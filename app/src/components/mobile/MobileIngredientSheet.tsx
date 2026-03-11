@@ -1,12 +1,11 @@
 import { useRef, useEffect, useState, useCallback } from 'react';
 import gsap from 'gsap';
-import { X, ChefHat } from 'lucide-react';
+import { X, GitCompareArrows } from 'lucide-react';
 import { useFlavorStore } from '../../store/flavorStore';
 import { groupColor } from '../../utils/colors';
 import { getFoodGroup } from '../../utils/foodGroups';
 import { getFlavorColor } from '../../utils/flavorColors';
 import { getIngredientImageUrl } from '../../utils/ingredientImage';
-import { RecipeDrawer } from '../recipes/RecipeDrawer';
 import type { Ingredient, Compound } from '../../types/flavor';
 
 interface Props {
@@ -20,8 +19,10 @@ export function MobileIngredientSheet({ ingredientId, onClose, onNavigate }: Pro
   const ingredientMap = useFlavorStore((s) => s.ingredientMap);
   const compoundMap = useFlavorStore((s) => s.compoundMap);
   const pairingIndex = useFlavorStore((s) => s.pairingIndex);
+  const comparisonSet = useFlavorStore((s) => s.comparisonSet);
+  const addToComparison = useFlavorStore((s) => s.addToComparison);
+  const removeFromComparison = useFlavorStore((s) => s.removeFromComparison);
   const [imgError, setImgError] = useState(false);
-  const [recipeIngredients, setRecipeIngredients] = useState<string[] | null>(null);
 
   const ingredient = ingredientMap.get(ingredientId);
 
@@ -125,13 +126,19 @@ export function MobileIngredientSheet({ ingredientId, onClose, onNavigate }: Pro
             </div>
           </div>
 
-          {/* Find Recipes button */}
+          {/* Add to Lab button */}
           <button
-            onClick={() => setRecipeIngredients([ingredient.name])}
-            className="flex items-center gap-2 mb-4 px-3 py-2 bg-[var(--bg)] rounded-lg border border-[var(--border)] active:scale-[0.98] transition-transform"
+            onClick={() => comparisonSet.has(ingredientId) ? removeFromComparison(ingredientId) : addToComparison(ingredientId)}
+            className={`flex items-center gap-2 mb-4 px-3 py-2 rounded-lg border active:scale-[0.98] transition-all ${
+              comparisonSet.has(ingredientId)
+                ? 'bg-[var(--fg)] text-white border-[var(--fg)]'
+                : 'bg-[var(--bg)] border-[var(--border)]'
+            }`}
           >
-            <ChefHat size={14} className="text-[var(--fg-muted)]" />
-            <span className="text-[12px] font-semibold text-[var(--fg)]">Find Recipes</span>
+            <GitCompareArrows size={14} className={comparisonSet.has(ingredientId) ? 'text-white' : 'text-[var(--fg-muted)]'} />
+            <span className={`text-[12px] font-semibold ${comparisonSet.has(ingredientId) ? 'text-white' : 'text-[var(--fg)]'}`}>
+              {comparisonSet.has(ingredientId) ? 'In Lab' : 'Add to Lab'}
+            </span>
           </button>
 
           {/* Flavor DNA bar */}
@@ -197,13 +204,6 @@ export function MobileIngredientSheet({ ingredientId, onClose, onNavigate }: Pro
                         {Math.round(p.overlapScore * 100)}%
                       </span>
                     </button>
-                    <button
-                      onClick={() => setRecipeIngredients([ingredient.name, other.name])}
-                      className="w-7 h-7 flex items-center justify-center rounded-full bg-[var(--hover-bg)] active:scale-[0.92] transition-transform shrink-0"
-                      title={`Recipes with ${ingredient.name} + ${other.name}`}
-                    >
-                      <ChefHat size={12} className="text-[var(--fg-muted)]" />
-                    </button>
                   </div>
                 );
               })}
@@ -227,13 +227,6 @@ export function MobileIngredientSheet({ ingredientId, onClose, onNavigate }: Pro
           )}
         </div>
 
-        {/* Recipe Drawer overlay */}
-        {recipeIngredients && (
-          <RecipeDrawer
-            ingredients={recipeIngredients}
-            onClose={() => setRecipeIngredients(null)}
-          />
-        )}
       </div>
     </div>
   );

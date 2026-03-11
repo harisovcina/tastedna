@@ -27,6 +27,12 @@ interface FlavorStore {
   // All unique cuisines
   allCuisines: string[];
 
+  // Comparison dock
+  comparisonSet: Set<string>;
+  addToComparison: (id: string) => void;
+  removeFromComparison: (id: string) => void;
+  clearComparison: () => void;
+
   loadData: () => Promise<void>;
   selectIngredient: (id: string | null) => void;
   toggleIngredientSelection: (id: string) => void;
@@ -69,6 +75,26 @@ export const useFlavorStore = create<FlavorStore>((set) => ({
   tasteScores: new Map(),
   allTastes: [],
   allCuisines: [],
+
+  comparisonSet: new Set<string>(),
+
+  addToComparison: (id) =>
+    set((state) => {
+      if (state.comparisonSet.has(id)) return state;
+      const next = new Set(state.comparisonSet);
+      next.add(id);
+      return { comparisonSet: next };
+    }),
+
+  removeFromComparison: (id) =>
+    set((state) => {
+      if (!state.comparisonSet.has(id)) return state;
+      const next = new Set(state.comparisonSet);
+      next.delete(id);
+      return { comparisonSet: next };
+    }),
+
+  clearComparison: () => set({ comparisonSet: new Set() }),
 
   loadData: async () => {
     set({ isLoading: true });

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import { Routes, Route, useNavigate } from 'react-router-dom';
 import { BookOpen } from 'lucide-react';
 import { useFlavorStore } from './store/flavorStore';
@@ -12,12 +12,14 @@ import { Logo } from './components/ui/Logo';
 import { FilterPanel } from './components/filters/FilterPanel';
 import { MobileLayout } from './components/mobile/MobileLayout';
 import { Onboarding } from './components/ui/Onboarding';
+import { SelectionDock } from './components/comparison/SelectionDock';
 import { useBreakpoint } from './hooks/useBreakpoint';
 
 function DesktopView() {
   const navigate = useNavigate();
   const { ingredients, compounds, pairings } = useFlavorStore();
   const idToSlug = useFlavorStore((s) => s.idToSlug);
+  const clearSelection = useFlavorStore((s) => s.clearSelection);
   const details = useIngredientDetails();
   const [panelOpen, setPanelOpen] = useState(false);
 
@@ -27,10 +29,15 @@ function DesktopView() {
     }
   }, [details]);
 
+  const handleBackgroundClick = useCallback(() => {
+    clearSelection();
+    setPanelOpen(false);
+  }, [clearSelection]);
+
   return (
     <div className="h-screen bg-[var(--bg)] text-[var(--fg)] flex flex-col overflow-hidden relative">
       <div className="relative flex flex-col flex-1 min-h-0">
-        <ChordContainer panelOpen={panelOpen} />
+        <ChordContainer panelOpen={panelOpen} onBackgroundClick={handleBackgroundClick} />
         {panelOpen && details && (
           <IngredientPanel
             details={details}
@@ -55,6 +62,7 @@ function DesktopView() {
       <FilterPanel />
       <InfoPanel />
       <Onboarding />
+      <SelectionDock />
 
       <button
         onClick={() => navigate('/kb')}

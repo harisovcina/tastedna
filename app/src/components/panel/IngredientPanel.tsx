@@ -1,14 +1,13 @@
 import { useRef, useState, useEffect, useCallback } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
-import { BookOpen, ChefHat } from 'lucide-react';
+import { BookOpen, GitCompareArrows } from 'lucide-react';
 import type { IngredientDetails } from '../../hooks/useIngredientDetails';
 import { groupColor } from '../../utils/colors';
 import { getFoodGroup } from '../../utils/foodGroups';
 import { useFlavorStore } from '../../store/flavorStore';
 import { PairingCard } from './PairingCard';
 import { CompoundsTab } from './CompoundsTab';
-import { RecipeDrawer } from '../recipes/RecipeDrawer';
 
 gsap.registerPlugin(useGSAP);
 
@@ -26,14 +25,19 @@ export function IngredientPanel({ details, onClose, onOpenKnowledgeBase }: Props
   const tabContentRef = useRef<HTMLDivElement>(null);
   const tabBarRef = useRef<HTMLDivElement>(null);
   const clearSelection = useFlavorStore((s) => s.clearSelection);
+  const comparisonSet = useFlavorStore((s) => s.comparisonSet);
+  const addToComparison = useFlavorStore((s) => s.addToComparison);
+  const removeFromComparison = useFlavorStore((s) => s.removeFromComparison);
   const [imgError, setImgError] = useState(false);
   const [isExiting, setIsExiting] = useState(false);
   const [activeTab, setActiveTab] = useState<TabId>('complementary');
   const [visibleCount, setVisibleCount] = useState(20);
-  const [recipeIngredients, setRecipeIngredients] = useState<string[] | null>(null);
+  const isInitialMount = useRef(true);
+  const ingredientSwitchRef = useRef(false);
 
   const { ingredient, imageUrl, compounds, complementary, contrasting } = details;
   const color = groupColor(getFoodGroup(ingredient.category).groupId);
+  const isInComparison = comparisonSet.has(ingredient.id);
 
   const tabs: { id: TabId; label: string; count: number }[] = [
     { id: 'complementary', label: 'Complement', count: complementary.length },
@@ -43,6 +47,7 @@ export function IngredientPanel({ details, onClose, onOpenKnowledgeBase }: Props
 
   // Reset state when ingredient changes
   useEffect(() => {
+    ingredientSwitchRef.current = true;
     setImgError(false);
     setActiveTab('complementary');
     setVisibleCount(20);
@@ -53,7 +58,7 @@ export function IngredientPanel({ details, onClose, onOpenKnowledgeBase }: Props
     setVisibleCount(20);
   }, [activeTab]);
 
-  // Enter animation
+  // Slide-in animation — first mount only
   useGSAP(() => {
     if (!panelRef.current) return;
     gsap.from(panelRef.current, {
@@ -61,7 +66,21 @@ export function IngredientPanel({ details, onClose, onOpenKnowledgeBase }: Props
       ease: 'back.out(1.7)',
       duration: 0.4,
     });
-  }, { dependencies: [ingredient.id], scope: panelRef });
+  }, { scope: panelRef });
+
+  // Subtle content refresh on ingredient switch
+  useEffect(() => {
+    if (isInitialMount.current) {
+      isInitialMount.current = false;
+      return;
+    }
+    if (!panelRef.current) return;
+    const sections = panelRef.current.querySelectorAll(':scope > div');
+    gsap.fromTo(sections,
+      { opacity: 0, y: 8 },
+      { opacity: 1, y: 0, duration: 0.25, ease: 'power2.out', stagger: 0.04 }
+    );
+  }, [ingredient.id]);
 
   // Tab indicator animation
   const updateIndicator = useCallback(() => {
@@ -83,8 +102,12 @@ export function IngredientPanel({ details, onClose, onOpenKnowledgeBase }: Props
     updateIndicator();
   }, [updateIndicator]);
 
-  // Tab content transition
+  // Tab content transition (skip when caused by ingredient switch)
   useEffect(() => {
+    if (ingredientSwitchRef.current) {
+      ingredientSwitchRef.current = false;
+      return;
+    }
     if (!tabContentRef.current) return;
     gsap.fromTo(
       tabContentRef.current,
@@ -182,11 +205,15 @@ export function IngredientPanel({ details, onClose, onOpenKnowledgeBase }: Props
                 Deep Dive
               </button>
               <button
-                onClick={() => setRecipeIngredients([ingredient.name])}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-semibold rounded-lg border border-[var(--border)] text-[var(--fg)] hover:bg-[var(--hover-bg)] transition-colors"
+                onClick={() => isInComparison ? removeFromComparison(ingredient.id) : addToComparison(ingredient.id)}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-semibold rounded-lg border transition-colors ${
+                  isInComparison
+                    ? 'bg-[var(--fg)] text-white border-[var(--fg)] hover:opacity-90'
+                    : 'border-[var(--border)] text-[var(--fg)] hover:bg-[var(--hover-bg)]'
+                }`}
               >
-                <ChefHat size={13} />
-                Find Recipes
+                <GitCompareArrows size={13} />
+                {isInComparison ? 'In Lab' : 'Add to Lab'}
               </button>
             </div>
           </div>
@@ -234,14 +261,6 @@ export function IngredientPanel({ details, onClose, onOpenKnowledgeBase }: Props
         <div className="absolute bottom-0 left-5 right-5 h-px bg-[var(--border-light)]" />
       </div>
 
-      {/* ── Recipe Drawer ── */}
-      {recipeIngredients && (
-        <RecipeDrawer
-          ingredients={recipeIngredients}
-          onClose={() => setRecipeIngredients(null)}
-        />
-      )}
-
       {/* ── Tab Content ── */}
       <div ref={tabContentRef} className="flex-1 overflow-y-auto overflow-x-hidden pt-4 pb-6">
         {activeTab === 'compounds' && (
@@ -257,7 +276,6 @@ export function IngredientPanel({ details, onClose, onOpenKnowledgeBase }: Props
                     key={d.ingredient.id}
                     detail={d}
                     index={i}
-                    onFindRecipes={(name) => setRecipeIngredients([ingredient.name, name])}
                   />
                 ))}
                 {visibleCount < complementary.length && (
@@ -286,7 +304,6 @@ export function IngredientPanel({ details, onClose, onOpenKnowledgeBase }: Props
                     key={d.ingredient.id}
                     detail={d}
                     index={i}
-                    onFindRecipes={(name) => setRecipeIngredients([ingredient.name, name])}
                   />
                 ))}
                 {visibleCount < contrasting.length && (

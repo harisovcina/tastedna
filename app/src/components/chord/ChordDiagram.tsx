@@ -18,6 +18,8 @@ interface Props {
   activeFilters: ActiveFilters;
   filteredIngredientIds: Set<string> | null;
   panelOpen?: boolean;
+  onBackgroundClick?: () => void;
+  onZoomChange?: (k: number) => void;
   onHover: (id: string | null) => void;
   onSelect: (id: string) => void;
 }
@@ -42,12 +44,15 @@ export function ChordDiagram({
   activeFilters,
   filteredIngredientIds,
   panelOpen = false,
+  onBackgroundClick,
+  onZoomChange,
   onHover,
   onSelect,
 }: Props) {
   const svgRef = useRef<SVGSVGElement>(null);
   const savedTransform = useRef(d3.zoomIdentity);
   const prevSelectionKey = useRef('');
+  const zoomOutOnClear = useRef(false);
 
   const { arcs, idToArc, minPairings, maxPairings } = useMemo(() => {
     const sorted = [...ingredients].sort((a, b) => {
@@ -505,9 +510,27 @@ export function ChordDiagram({
           const sw = parseFloat(el.attr('stroke-width'));
           if (sw > 0) el.attr('stroke-width', 0.5 / zk);
         });
+        onZoomChange?.(zk);
       });
 
     svg.call(zoom);
+
+    // Grab cursor for pan affordance
+    svg.style('cursor', 'grab')
+      .on('mousedown.cursor', function () { d3.select(this).style('cursor', 'grabbing'); })
+      .on('mouseup.cursor', function () { d3.select(this).style('cursor', 'grab'); });
+
+    // Click on empty background → zoom out + clear selection
+    svg.on('click.background', function (event) {
+      if (event.target === this) {
+        if (selectedIngredients.size > 0) {
+          zoomOutOnClear.current = true;
+          onBackgroundClick?.();
+        } else if (savedTransform.current.k !== 1) {
+          svg.transition().duration(600).call(zoom.transform, d3.zoomIdentity);
+        }
+      }
+    });
 
     const groupLabelRadius = outerRadius + 45;
     g.append('g')
@@ -563,7 +586,7 @@ export function ChordDiagram({
         const selectedArc = firstSelected ? idToArc.get(firstSelected) : undefined;
 
         if (selectedArc) {
-          const fixedScale = 2;
+          const fixedScale = 3.5;
           const mid = (selectedArc.startAngle + selectedArc.endAngle) / 2 - Math.PI / 2;
           const px = outerRadius * Math.cos(mid);
           const py = outerRadius * Math.sin(mid);
@@ -575,12 +598,11 @@ export function ChordDiagram({
           const targetTransform = d3.zoomIdentity.translate(tx, ty).scale(fixedScale);
           svg.transition().duration(600).call(zoom.transform, targetTransform);
         }
+      } else if (zoomOutOnClear.current) {
+        zoomOutOnClear.current = false;
+        svg.transition().duration(600).call(zoom.transform, d3.zoomIdentity);
       } else {
-        if (savedTransform.current !== d3.zoomIdentity) {
-          svg.transition().duration(600).call(zoom.transform, d3.zoomIdentity);
-        } else {
-          svg.call(zoom.transform, d3.zoomIdentity);
-        }
+        svg.call(zoom.transform, savedTransform.current);
       }
     } else {
       svg.call(zoom.transform, savedTransform.current);
@@ -593,7 +615,7 @@ export function ChordDiagram({
     arcs, idToArc, pairings, width, height, chordThreshold,
     selectedIngredients, selectedCompound,
     compoundToIngredients, activeFilters, filteredIngredientIds,
-    panelOpen, onHover, onSelect, minPairings, maxPairings,
+    panelOpen, onBackgroundClick, onZoomChange, onHover, onSelect, minPairings, maxPairings,
   ]);
 
   return <svg ref={svgRef} width={width} height={height} />;

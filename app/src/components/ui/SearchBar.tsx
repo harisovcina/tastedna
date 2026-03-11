@@ -4,6 +4,7 @@ import { useFlavorStore } from '../../store/flavorStore';
 import type { Ingredient, Pairing } from '../../types/flavor';
 import { getFoodGroup } from '../../utils/foodGroups';
 import { groupColor } from '../../utils/colors';
+import { getIngredientImageUrl } from '../../utils/ingredientImage';
 
 // ── Fuzzy matching for ingredient search ──
 
@@ -233,6 +234,61 @@ const SUGGESTIONS = [
   'Compare apple and cinnamon',
 ];
 
+// ── Select Card ──
+
+function IngredientSelectCard({
+  ingredient,
+  onSelect,
+}: {
+  ingredient: Ingredient;
+  onSelect: () => void;
+}) {
+  const [imgError, setImgError] = useState(false);
+  const fg = getFoodGroup(ingredient.category);
+  const color = groupColor(fg.groupId);
+  const imageUrl = getIngredientImageUrl(ingredient.name);
+
+  return (
+    <button
+      onClick={onSelect}
+      className="w-full flex items-center gap-3 p-3 rounded-xl bg-[var(--hover-bg)] border border-[var(--border)] hover:border-[var(--fg-muted)] transition-colors text-left group"
+    >
+      <div className="w-11 h-11 rounded-lg overflow-hidden shrink-0 border border-[var(--border-light)]">
+        {!imgError ? (
+          <img
+            src={imageUrl}
+            alt={ingredient.name}
+            className="w-full h-full object-cover"
+            onError={() => setImgError(true)}
+          />
+        ) : (
+          <div
+            className="w-full h-full flex items-center justify-center text-base font-bold bg-[#f3f4f6]"
+            style={{ color }}
+          >
+            {ingredient.name[0]?.toUpperCase()}
+          </div>
+        )}
+      </div>
+
+      <div className="flex-1 min-w-0">
+        <div className="text-[13px] font-semibold text-[var(--fg)] truncate">
+          {ingredient.name}
+        </div>
+        <div className="flex items-center gap-1.5 mt-0.5">
+          <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: color }} />
+          <span className="text-[10px] text-[var(--fg-dim)] truncate">{fg.groupName}</span>
+        </div>
+      </div>
+
+      <div className="shrink-0 flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[var(--fg)] text-white text-[11px] font-semibold group-hover:bg-[#111] transition-colors">
+        <ArrowRight size={12} />
+        Select
+      </div>
+    </button>
+  );
+}
+
 // ── Component ──
 
 interface Props {
@@ -393,78 +449,95 @@ export function SearchBar({ panelOpen }: Props) {
               {/* AI result */}
               {aiResult && (
                 <div className="p-3">
-                  <div className="flex items-center gap-2 mb-2 px-1">
-                    <Sparkles size={12} className="text-blue-500" />
-                    <p className="text-[12px] font-semibold text-[var(--fg)]">{aiResult.title}</p>
-                  </div>
-                  <p className="text-[11px] text-[var(--fg-muted)] mb-3 px-1 leading-relaxed">{aiResult.description}</p>
-
+                  {/* Select card at top */}
                   {aiResult.sourceIngredient && (
-                    <button
-                      onClick={() => handleSelect(aiResult.sourceIngredient!)}
-                      className="flex items-center gap-2 w-full px-3 py-2 mb-2 rounded-lg text-[12px] font-medium
-                                 bg-blue-50 text-blue-700 hover:bg-blue-100 transition-colors"
-                    >
-                      <ArrowRight size={12} />
-                      Select {aiResult.sourceIngredient.name} on the chart
-                    </button>
+                    <div className="mb-3">
+                      <IngredientSelectCard
+                        ingredient={aiResult.sourceIngredient}
+                        onSelect={() => handleSelect(aiResult.sourceIngredient!)}
+                      />
+                    </div>
                   )}
 
-                  <div className="space-y-0.5 max-h-[280px] overflow-y-auto hide-scrollbar">
-                    {aiResult.ingredients.map(({ ingredient, score, detail }) => {
-                      const fg = getFoodGroup(ingredient.category);
-                      const color = groupColor(fg.groupId);
-                      return (
-                        <button
-                          key={ingredient.id}
-                          onClick={() => handleSelect(ingredient)}
-                          className="w-full text-left px-3 py-2 rounded-lg hover:bg-[var(--hover-bg)] transition-colors flex items-center gap-3"
-                        >
-                          <span
-                            className="w-2.5 h-2.5 rounded-full shrink-0"
-                            style={{ backgroundColor: color }}
-                          />
-                          <span className="flex-1 min-w-0">
-                            <span className="text-[13px] text-[var(--fg)] font-medium">{ingredient.name}</span>
-                            {detail && (
-                              <span className="text-[11px] text-[var(--fg-dim)] ml-2">{detail}</span>
-                            )}
-                          </span>
-                          {score !== undefined && (
-                            <span className="text-[11px] font-mono text-[var(--fg-dim)] tabular-nums shrink-0">
-                              {score}%
-                            </span>
-                          )}
-                        </button>
-                      );
-                    })}
-                  </div>
+                  {/* Best pairings section */}
+                  {aiResult.ingredients.length > 0 && (
+                    <>
+                      <div className="flex items-center gap-2 mb-2 px-1">
+                        <Sparkles size={12} className="text-blue-500" />
+                        <p className="text-[12px] font-semibold text-[var(--fg)]">{aiResult.title}</p>
+                      </div>
+                      <p className="text-[11px] text-[var(--fg-muted)] mb-2.5 px-1 leading-relaxed">{aiResult.description}</p>
+
+                      <div className="space-y-0.5 max-h-[280px] overflow-y-auto hide-scrollbar">
+                        {aiResult.ingredients.map(({ ingredient, score, detail }) => {
+                          const fg = getFoodGroup(ingredient.category);
+                          const color = groupColor(fg.groupId);
+                          return (
+                            <button
+                              key={ingredient.id}
+                              onClick={() => handleSelect(ingredient)}
+                              className="w-full text-left px-3 py-2 rounded-lg hover:bg-[var(--hover-bg)] transition-colors flex items-center gap-3"
+                            >
+                              <span
+                                className="w-2.5 h-2.5 rounded-full shrink-0"
+                                style={{ backgroundColor: color }}
+                              />
+                              <span className="flex-1 min-w-0">
+                                <span className="text-[13px] text-[var(--fg)] font-medium">{ingredient.name}</span>
+                                {detail && (
+                                  <span className="text-[11px] text-[var(--fg-dim)] ml-2">{detail}</span>
+                                )}
+                              </span>
+                              {score !== undefined && (
+                                <span className="text-[11px] font-mono text-[var(--fg-dim)] tabular-nums shrink-0">
+                                  {score}%
+                                </span>
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </>
+                  )}
                 </div>
               )}
 
               {/* Regular ingredient search results */}
               {!aiResult && searchResults.length > 0 && (
-                <div className="py-1">
-                  {searchResults.map((ingr) => {
-                    const fg = getFoodGroup(ingr.category);
-                    const color = groupColor(fg.groupId);
-                    return (
-                      <button
-                        key={ingr.id}
-                        onClick={() => handleSelect(ingr)}
-                        className="w-full text-left px-4 py-2.5 hover:bg-[var(--hover-bg)] flex items-center gap-3 transition-colors"
-                      >
-                        <span
-                          className="w-2.5 h-2.5 rounded-full shrink-0"
-                          style={{ backgroundColor: color }}
-                        />
-                        <span className={`flex-1 text-[13px] ${selectedIngredients.has(ingr.id) ? 'text-[var(--fg)] font-medium' : 'text-[var(--fg-muted)]'}`}>
-                          {ingr.name}
-                        </span>
-                        <span className="text-[var(--fg-dim)] text-[11px]">{fg.groupName}</span>
-                      </button>
-                    );
-                  })}
+                <div className="p-3">
+                  {/* Top match as select card */}
+                  <div className="mb-2">
+                    <IngredientSelectCard
+                      ingredient={searchResults[0]}
+                      onSelect={() => handleSelect(searchResults[0])}
+                    />
+                  </div>
+
+                  {/* Remaining results */}
+                  {searchResults.length > 1 && (
+                    <div className="space-y-0.5">
+                      {searchResults.slice(1).map((ingr) => {
+                        const fg = getFoodGroup(ingr.category);
+                        const color = groupColor(fg.groupId);
+                        return (
+                          <button
+                            key={ingr.id}
+                            onClick={() => handleSelect(ingr)}
+                            className="w-full text-left px-3 py-2 rounded-lg hover:bg-[var(--hover-bg)] flex items-center gap-3 transition-colors"
+                          >
+                            <span
+                              className="w-2.5 h-2.5 rounded-full shrink-0"
+                              style={{ backgroundColor: color }}
+                            />
+                            <span className={`flex-1 text-[13px] ${selectedIngredients.has(ingr.id) ? 'text-[var(--fg)] font-medium' : 'text-[var(--fg-muted)]'}`}>
+                              {ingr.name}
+                            </span>
+                            <span className="text-[var(--fg-dim)] text-[11px]">{fg.groupName}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
                 </div>
               )}
             </div>

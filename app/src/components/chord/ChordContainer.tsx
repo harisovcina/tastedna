@@ -1,14 +1,15 @@
 import { useRef, useState, useEffect, useCallback, useMemo } from 'react';
-import { X } from 'lucide-react';
+import { X, ZoomIn, Hand, RotateCcw } from 'lucide-react';
 import { ChordDiagram } from './ChordDiagram';
 import { useFlavorStore } from '../../store/flavorStore';
 import { ingredientMatchesFilters } from '../../utils/filterHelpers';
 
 interface ChordContainerProps {
   panelOpen?: boolean;
+  onBackgroundClick?: () => void;
 }
 
-export function ChordContainer({ panelOpen = false }: ChordContainerProps) {
+export function ChordContainer({ panelOpen = false, onBackgroundClick }: ChordContainerProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [dims, setDims] = useState({ width: 800, height: 600 });
   const ingredients = useFlavorStore((s) => s.ingredients);
@@ -30,6 +31,13 @@ export function ChordContainer({ panelOpen = false }: ChordContainerProps) {
     (id: string) => selectIngredient(id),
     [selectIngredient]
   );
+
+  const zoomLevelRef = useRef<HTMLSpanElement>(null);
+  const handleZoomChange = useCallback((k: number) => {
+    if (zoomLevelRef.current) {
+      zoomLevelRef.current.textContent = `${Math.round(k * 100)}%`;
+    }
+  }, []);
 
   useEffect(() => {
     const el = containerRef.current;
@@ -111,23 +119,36 @@ export function ChordContainer({ panelOpen = false }: ChordContainerProps) {
           activeFilters={activeFilters}
           filteredIngredientIds={filteredIngredientIds}
           panelOpen={panelOpen}
+          onBackgroundClick={onBackgroundClick}
+          onZoomChange={handleZoomChange}
           onHover={onHover}
           onSelect={onSelect}
         />
       </div>
 
       <div
-        className="fixed bottom-5 z-30 text-[11px] text-[var(--fg-dim)] font-mono transition-all duration-300 ease-out flex items-center gap-3"
+        className="fixed bottom-5 z-30 text-[10px] text-[var(--fg-dim)] font-mono transition-all duration-300 ease-out flex items-center gap-2"
         style={{ right: panelOpen ? 'calc(400px + 1.25rem)' : '1.25rem' }}
       >
-        <span className="inline-flex items-center gap-1">
-          <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#6b7280] opacity-60" />
-          cuisine data
+        <span
+          ref={zoomLevelRef}
+          className="tabular-nums font-semibold text-[var(--fg-muted)] text-[11px]"
+        >
+          100%
         </span>
-        <span>&middot;</span>
-        <span>Taller arc = more pairings</span>
-        <span>&middot;</span>
-        <span>Scroll to zoom &middot; Drag to pan &middot; Double-click to reset</span>
+        <span className="w-px h-3 bg-[var(--fg-dim)] opacity-25" />
+        <div className="flex items-center gap-1.5 text-[var(--fg-dim)] opacity-60">
+          <ZoomIn size={11} className="shrink-0" title="Scroll to zoom" />
+          <span className="w-px h-2.5 bg-current opacity-30" />
+          <Hand size={11} className="shrink-0" title="Drag to pan" />
+          <span className="w-px h-2.5 bg-current opacity-30" />
+          <RotateCcw size={10} className="shrink-0" title="Double-click to reset" />
+        </div>
+        <span className="w-px h-3 bg-[var(--fg-dim)] opacity-25" />
+        <span className="inline-flex items-center gap-1">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#6b7280] opacity-60 shrink-0" />
+          arc height = pairings
+        </span>
       </div>
     </div>
   );

@@ -1,7 +1,6 @@
 import { useRef, useState } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
-import { ChefHat } from 'lucide-react';
 import type { PairingDetail } from '../../hooks/useIngredientDetails';
 import { groupColor } from '../../utils/colors';
 import { getFoodGroup } from '../../utils/foodGroups';
@@ -13,10 +12,9 @@ gsap.registerPlugin(useGSAP);
 interface Props {
   detail: PairingDetail;
   index: number;
-  onFindRecipes?: (ingredientName: string) => void;
 }
 
-export function PairingCard({ detail, index, onFindRecipes }: Props) {
+export function PairingCard({ detail, index }: Props) {
   const cardRef = useRef<HTMLDivElement>(null);
   const selectIngredient = useFlavorStore((s) => s.selectIngredient);
   const [imgError, setImgError] = useState(false);
@@ -114,19 +112,6 @@ export function PairingCard({ detail, index, onFindRecipes }: Props) {
         </div>
       </div>
 
-      {/* Recipe button */}
-      {onFindRecipes && (
-        <button
-          onClick={(e) => {
-            e.stopPropagation();
-            onFindRecipes(ingredient.name);
-          }}
-          className="shrink-0 w-8 h-8 flex items-center justify-center rounded-md text-[var(--fg-dim)] hover:text-[var(--fg)] hover:bg-[var(--hover-bg)] transition-colors"
-          title={`Find recipes with ${ingredient.name}`}
-        >
-          <ChefHat size={14} />
-        </button>
-      )}
     </div>
   );
 }

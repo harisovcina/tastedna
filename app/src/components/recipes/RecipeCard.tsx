@@ -5,9 +5,10 @@ import { getRecipeInfo } from '../../services/spoonacular';
 
 interface Props {
   recipe: RecipeByIngredient;
+  onExploreIngredient?: (name: string) => void;
 }
 
-export function RecipeCard({ recipe }: Props) {
+export function RecipeCard({ recipe, onExploreIngredient }: Props) {
   const [details, setDetails] = useState<RecipeDetails | null>(null);
   const [loading, setLoading] = useState(false);
   const [expanded, setExpanded] = useState(false);
@@ -118,14 +119,25 @@ export function RecipeCard({ recipe }: Props) {
                     {ing.name}
                   </span>
                 ))}
-                {recipe.missedIngredients.map((ing) => (
-                  <span
-                    key={ing.id}
-                    className="px-1.5 py-0.5 text-[10px] font-medium rounded bg-[var(--hover-bg)] text-[var(--fg-muted)] border border-[var(--border-light)]"
-                  >
-                    {ing.name}
-                  </span>
-                ))}
+                {recipe.missedIngredients.map((ing) =>
+                  onExploreIngredient ? (
+                    <button
+                      key={ing.id}
+                      onClick={() => onExploreIngredient(ing.name)}
+                      className="inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[10px] font-medium rounded bg-amber-50 text-amber-700 border border-amber-200/60 hover:bg-amber-100 hover:border-amber-300 transition-colors"
+                    >
+                      {ing.name}
+                      <span className="text-[8px] opacity-50">+</span>
+                    </button>
+                  ) : (
+                    <span
+                      key={ing.id}
+                      className="px-1.5 py-0.5 text-[10px] font-medium rounded bg-[var(--hover-bg)] text-[var(--fg-muted)] border border-[var(--border-light)]"
+                    >
+                      {ing.name}
+                    </span>
+                  ),
+                )}
               </div>
 
               {/* Diet tags */}
