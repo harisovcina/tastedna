@@ -1,0 +1,134 @@
+import { useRef, useState, useEffect, useCallback, useMemo } from 'react';
+import { X } from 'lucide-react';
+import { ChordDiagram } from './ChordDiagram';
+import { useFlavorStore } from '../../store/flavorStore';
+import { ingredientMatchesFilters } from '../../utils/filterHelpers';
+
+interface ChordContainerProps {
+  panelOpen?: boolean;
+}
+
+export function ChordContainer({ panelOpen = false }: ChordContainerProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [dims, setDims] = useState({ width: 800, height: 600 });
+  const ingredients = useFlavorStore((s) => s.ingredients);
+  const pairings = useFlavorStore((s) => s.pairings);
+  const selectedIngredients = useFlavorStore((s) => s.selectedIngredients);
+  const selectedCompound = useFlavorStore((s) => s.selectedCompound);
+  const activeFilters = useFlavorStore((s) => s.activeFilters);
+  const tasteScores = useFlavorStore((s) => s.tasteScores);
+  const clearFilters = useFlavorStore((s) => s.clearFilters);
+  const setHoveredIngredient = useFlavorStore((s) => s.setHoveredIngredient);
+  const selectIngredient = useFlavorStore((s) => s.selectIngredient);
+
+  const onHover = useCallback(
+    (id: string | null) => setHoveredIngredient(id),
+    [setHoveredIngredient]
+  );
+
+  const onSelect = useCallback(
+    (id: string) => selectIngredient(id),
+    [selectIngredient]
+  );
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const observer = new ResizeObserver((entries) => {
+      const entry = entries[0];
+      if (!entry) return;
+      const { width, height } = entry.contentRect;
+      setDims({ width, height });
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  // Precompute compound -> ingredient set mapping
+  const compoundToIngredients = useMemo(() => {
+    const map = new Map<string, Set<string>>();
+    for (const ing of ingredients) {
+      for (const cid of ing.compoundIds) {
+        if (!map.has(cid)) map.set(cid, new Set());
+        map.get(cid)!.add(ing.id);
+      }
+    }
+    return map;
+  }, [ingredients]);
+
+  // Precompute filtered ingredient IDs
+  const hasActiveFilters =
+    activeFilters.tasteProfile.length > 0 ||
+    activeFilters.cuisine.length > 0 ||
+    activeFilters.category.length > 0 ||
+    activeFilters.dietary.length > 0;
+
+  const filteredIngredientIds = useMemo(() => {
+    if (!hasActiveFilters) return null;
+    const ids = new Set<string>();
+    for (const ing of ingredients) {
+      if (ingredientMatchesFilters(ing, activeFilters, tasteScores)) {
+        ids.add(ing.id);
+      }
+    }
+    return ids;
+  }, [ingredients, activeFilters, tasteScores, hasActiveFilters]);
+
+  return (
+    <div className="relative flex flex-col flex-1 min-h-0">
+      {/* Filter result banner — only when filters active */}
+      {hasActiveFilters && filteredIngredientIds && (
+        <div
+          className="fixed top-5 left-1/2 -translate-x-1/2 z-30 transition-all duration-300"
+          style={{ marginLeft: panelOpen ? '-200px' : '0' }}
+        >
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 backdrop-blur-md border border-[var(--border)] shadow-sm">
+            <span className="text-xs font-medium text-[var(--fg)]">
+              Showing <strong className="tabular-nums">{filteredIngredientIds.size}</strong> of {ingredients.length} ingredients
+            </span>
+            <button
+              onClick={clearFilters}
+              className="text-[var(--fg-dim)] hover:text-[var(--fg)] transition-colors"
+              title="Clear all filters"
+            >
+              <X size={14} />
+            </button>
+          </div>
+        </div>
+      )}
+
+      <div ref={containerRef} className="flex-1 min-h-0">
+        <ChordDiagram
+          ingredients={ingredients}
+          pairings={pairings}
+          width={dims.width}
+          height={dims.height}
+          chordThreshold={0.3}
+          selectedIngredients={selectedIngredients}
+          hoveredIngredient={null}
+          selectedCompound={selectedCompound}
+          compoundToIngredients={compoundToIngredients}
+          activeFilters={activeFilters}
+          filteredIngredientIds={filteredIngredientIds}
+          panelOpen={panelOpen}
+          onHover={onHover}
+          onSelect={onSelect}
+        />
+      </div>
+
+      <div
+        className="fixed bottom-5 z-30 text-[11px] text-[var(--fg-dim)] font-mono transition-all duration-300 ease-out flex items-center gap-3"
+        style={{ right: panelOpen ? 'calc(400px + 1.25rem)' : '1.25rem' }}
+      >
+        <span className="inline-flex items-center gap-1">
+          <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#6b7280] opacity-60" />
+          cuisine data
+        </span>
+        <span>&middot;</span>
+        <span>Taller arc = more pairings</span>
+        <span>&middot;</span>
+        <span>Scroll to zoom &middot; Drag to pan &middot; Double-click to reset</span>
+      </div>
+    </div>
+  );
+}

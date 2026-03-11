@@ -1,0 +1,169 @@
+import { useRef, useState } from 'react';
+import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
+import type { PairingDetail } from '../../hooks/useIngredientDetails';
+import { groupColor } from '../../utils/colors';
+import { getFoodGroup } from '../../utils/foodGroups';
+import type { Ingredient } from '../../types/flavor';
+import { getIngredientImageUrl } from '../../utils/ingredientImage';
+
+gsap.registerPlugin(useGSAP);
+
+interface Props {
+  complementary: PairingDetail[];
+  contrasting: PairingDetail[];
+  ingredient: Ingredient;
+  onNavigate?: (id: string) => void;
+}
+
+function MiniVenn({ colorA, colorB }: { colorA: string; colorB: string }) {
+  return (
+    <svg width="28" height="20" viewBox="0 0 28 20" className="shrink-0">
+      <circle cx="10" cy="10" r="8" fill={colorA} opacity={0.5} />
+      <circle cx="18" cy="10" r="8" fill={colorB} opacity={0.5} />
+    </svg>
+  );
+}
+
+function PairingRow({
+  detail,
+  selfColor,
+  onNavigate,
+}: {
+  detail: PairingDetail;
+  selfColor: string;
+  onNavigate?: (id: string) => void;
+}) {
+  const rowRef = useRef<HTMLDivElement>(null);
+  const [imgError, setImgError] = useState(false);
+
+  const { ingredient, pairing, sharedCompounds, topCuisine } = detail;
+  const imageUrl = getIngredientImageUrl(ingredient.name);
+  const otherColor = groupColor(getFoodGroup(ingredient.category).groupId);
+  const pct = Math.round(pairing.overlapScore * 100);
+
+  const handleMouseEnter = () => {
+    if (!rowRef.current) return;
+    gsap.to(rowRef.current, { scale: 1.02, duration: 0.2, ease: 'power2.out' });
+  };
+  const handleMouseLeave = () => {
+    if (!rowRef.current) return;
+    gsap.to(rowRef.current, { scale: 1, duration: 0.2, ease: 'power2.out' });
+  };
+
+  return (
+    <div
+      ref={rowRef}
+      data-stagger-item
+      className={`flex items-center gap-3 p-2.5 bg-[var(--bg)] border border-[var(--border-light)] rounded-lg hover:border-[var(--border)] transition-colors ${onNavigate ? 'cursor-pointer' : ''}`}
+      onClick={onNavigate ? () => onNavigate(ingredient.id) : undefined}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+    >
+      {/* Image */}
+      <div className="w-10 h-10 overflow-hidden shrink-0 rounded-md border border-[var(--border-light)]">
+        {!imgError ? (
+          <img
+            src={imageUrl}
+            alt={ingredient.name}
+            className="w-full h-full object-cover"
+            onError={() => setImgError(true)}
+          />
+        ) : (
+          <div className="w-full h-full flex items-center justify-center text-sm font-bold bg-[#f3f4f6] text-[#1a1a1a]">
+            {ingredient.name[0]?.toUpperCase()}
+          </div>
+        )}
+      </div>
+
+      {/* Info */}
+      <div className="flex-1 min-w-0">
+        <div className="text-sm font-semibold text-[var(--fg)] truncate">
+          {ingredient.name}
+        </div>
+        <div className="mt-1 h-1 w-full bg-[var(--border-light)] rounded-full overflow-hidden">
+          <div
+            data-animate-bar
+            className="h-full rounded-full"
+            style={{ width: `${pct}%`, backgroundColor: '#e5e7eb' }}
+          />
+        </div>
+        <div className="mt-1 flex items-center gap-1.5 text-[10px] text-[var(--fg-muted)]">
+          <span>{sharedCompounds.length} shared</span>
+          {topCuisine && (
+            <>
+              <span className="text-[var(--fg-dim)]">&middot;</span>
+              <span>{topCuisine}</span>
+            </>
+          )}
+        </div>
+      </div>
+
+      {/* Score + Venn */}
+      <div className="flex items-center gap-2 shrink-0">
+        <span
+          className="text-sm font-bold text-[var(--fg)] tabular-nums"
+          style={{ fontFamily: "'DM Mono', monospace" }}
+        >
+          {pct}%
+        </span>
+        <MiniVenn colorA={selfColor} colorB={otherColor} />
+      </div>
+    </div>
+  );
+}
+
+export function PairingNetwork({ complementary, contrasting, ingredient, onNavigate }: Props) {
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const selfColor = groupColor(getFoodGroup(ingredient.category).groupId);
+
+  const topComp = complementary.slice(0, 20);
+  const topCont = contrasting.slice(0, 20);
+
+  return (
+    <div ref={sectionRef} data-reveal-section className="px-8 py-6">
+      <h3 data-section-header className="text-lg font-bold text-[var(--fg)] mb-1">
+        Pairing Network
+      </h3>
+      <p data-section-header className="text-sm text-[var(--fg-muted)] mb-6">
+        Top pairings by shared compound overlap
+      </p>
+
+      <div className="grid grid-cols-2 gap-6">
+        {/* Harmonies */}
+        <div>
+          <div className="text-[10px] font-bold tracking-[0.2em] text-[var(--fg)] uppercase mb-3">
+            Harmonies
+          </div>
+          <div className="space-y-2">
+            {topComp.map((d) => (
+              <PairingRow key={d.ingredient.id} detail={d} selfColor={selfColor} onNavigate={onNavigate} />
+            ))}
+            {topComp.length === 0 && (
+              <div className="text-center py-6 text-[var(--fg-dim)] text-sm">
+                No harmonies found
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Contrasts */}
+        <div>
+          <div className="text-[10px] font-bold tracking-[0.2em] text-[var(--fg)] uppercase mb-3">
+            Contrasts
+          </div>
+          <div className="space-y-2">
+            {topCont.map((d) => (
+              <PairingRow key={d.ingredient.id} detail={d} selfColor={selfColor} onNavigate={onNavigate} />
+            ))}
+            {topCont.length === 0 && (
+              <div className="text-center py-6 text-[var(--fg-dim)] text-sm">
+                No contrasts found
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

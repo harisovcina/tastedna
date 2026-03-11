@@ -1,0 +1,17 @@
+node_modules
+dist
+dist-ssr
+*.local
+.DS_Store
+*.log
+.idea
+.vscode
+*.sw?
+__pycache__
+*.pyc
+.env
+
+# Large data files (exceed GitHub 100MB limit)
+app/public/data/pairings.json
+data/raw/
+data/processed/pairings.json
