@@ -33,6 +33,10 @@ interface FlavorStore {
   removeFromComparison: (id: string) => void;
   clearComparison: () => void;
 
+  // Pro toggle (temporary, remove when real auth is in place)
+  isPro: boolean;
+  togglePro: () => void;
+
   loadData: () => Promise<void>;
   selectIngredient: (id: string | null) => void;
   toggleIngredientSelection: (id: string) => void;
@@ -95,6 +99,10 @@ export const useFlavorStore = create<FlavorStore>((set) => ({
     }),
 
   clearComparison: () => set({ comparisonSet: new Set() }),
+
+  // Pro toggle (temporary)
+  isPro: false,
+  togglePro: () => set((state) => ({ isPro: !state.isPro })),
 
   loadData: async () => {
     set({ isLoading: true });

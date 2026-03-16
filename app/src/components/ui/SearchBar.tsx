@@ -297,9 +297,9 @@ interface Props {
 
 export function SearchBar({ panelOpen }: Props) {
   const [query, setQuery] = useState('');
-  const [expanded, setExpanded] = useState(true);
   const [focused, setFocused] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  const wrapperRef = useRef<HTMLDivElement>(null);
 
   const ingredients = useFlavorStore((s) => s.ingredients);
   const ingredientMap = useFlavorStore((s) => s.ingredientMap);
@@ -328,6 +328,20 @@ export function SearchBar({ panelOpen }: Props) {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
+
+  // Click outside to deactivate (capture phase so D3 stopPropagation can't block it)
+  useEffect(() => {
+    if (!focused) return;
+    const handlePointerDown = (e: PointerEvent) => {
+      if (wrapperRef.current && !wrapperRef.current.contains(e.target as Node)) {
+        setFocused(false);
+        setQuery('');
+        inputRef.current?.blur();
+      }
+    };
+    window.addEventListener('pointerdown', handlePointerDown, true);
+    return () => window.removeEventListener('pointerdown', handlePointerDown, true);
+  }, [focused]);
 
   // Smart query result
   const aiResult = useMemo(() => {
@@ -358,28 +372,11 @@ export function SearchBar({ panelOpen }: Props) {
     inputRef.current?.focus();
   }, []);
 
-  const handleClose = () => {
-    setQuery('');
-    setExpanded(false);
-    setFocused(false);
-  };
-
   return (
     <div
-      className="fixed top-5 z-50 transition-all duration-300 ease-out"
-      style={{ right: panelOpen ? 'calc(400px + 1.25rem)' : '1.25rem' }}
+      ref={wrapperRef}
+      className="fixed top-5 left-1/2 -translate-x-1/2 z-50 transition-all duration-300 ease-out"
     >
-      {!expanded ? (
-        <button
-          onClick={() => { setExpanded(true); setTimeout(() => inputRef.current?.focus(), 100); }}
-          className="w-11 h-11 rounded-full flex items-center justify-center
-                     bg-white/70 backdrop-blur-md border border-[var(--border)]
-                     text-[var(--fg-muted)] hover:text-[var(--fg)] hover:border-[var(--fg-muted)]
-                     shadow-sm transition-colors"
-        >
-          <Search size={18} />
-        </button>
-      ) : (
         <div className="relative w-[380px]">
           {/* Input bar */}
           <div
@@ -414,12 +411,11 @@ export function SearchBar({ panelOpen }: Props) {
                 <X size={14} />
               </button>
             )}
-            <button
-              onClick={handleClose}
-              className="mr-2.5 shrink-0 text-[var(--fg-dim)] hover:text-[var(--fg)] transition-colors text-[11px] font-medium"
-            >
-              esc
-            </button>
+            {focused && (
+              <span className="mr-2.5 shrink-0 text-[var(--fg-dim)] text-[11px] font-medium pointer-events-none">
+                esc
+              </span>
+            )}
           </div>
 
           {/* Dropdown */}
@@ -543,15 +539,7 @@ export function SearchBar({ panelOpen }: Props) {
             </div>
           )}
 
-          {/* Click outside to close dropdown */}
-          {showDropdown && (
-            <div
-              className="fixed inset-0 z-[-1]"
-              onClick={() => setFocused(false)}
-            />
-          )}
         </div>
-      )}
     </div>
   );
 }

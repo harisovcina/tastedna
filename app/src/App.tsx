@@ -15,6 +15,35 @@ import { Onboarding } from './components/ui/Onboarding';
 import { SelectionDock } from './components/comparison/SelectionDock';
 import { useBreakpoint } from './hooks/useBreakpoint';
 
+// Temporary dev toggle — remove when real auth is in place
+function ProToggle() {
+  const isPro = useFlavorStore((s) => s.isPro);
+  const togglePro = useFlavorStore((s) => s.togglePro);
+
+  return (
+    <button
+      onClick={togglePro}
+      className="fixed top-5 right-5 z-50 flex items-center gap-2 px-3 py-1.5 rounded-full text-[11px] font-semibold border transition-colors select-none"
+      style={
+        isPro
+          ? { background: '#fef3c7', borderColor: '#fcd34d', color: '#92400e' }
+          : { background: 'rgba(255,255,255,0.7)', borderColor: '#d1d5db', color: '#6b7280' }
+      }
+    >
+      <span
+        className="w-6 h-3.5 rounded-full relative transition-colors"
+        style={{ backgroundColor: isPro ? '#f59e0b' : '#d1d5db' }}
+      >
+        <span
+          className="absolute top-0.5 w-2.5 h-2.5 rounded-full bg-white shadow-sm transition-all"
+          style={{ left: isPro ? '12px' : '2px' }}
+        />
+      </span>
+      {isPro ? 'Pro' : 'Free'}
+    </button>
+  );
+}
+
 function DesktopView() {
   const navigate = useNavigate();
   const { ingredients, compounds, pairings } = useFlavorStore();
@@ -63,6 +92,7 @@ function DesktopView() {
       <InfoPanel />
       <Onboarding />
       <SelectionDock />
+      <ProToggle />
 
       <button
         onClick={() => navigate('/kb')}

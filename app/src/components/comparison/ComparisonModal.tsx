@@ -5,6 +5,7 @@ import {
   X, Blend, Contrast, GitBranch,
   ZoomIn, ZoomOut, Maximize2,
   ChefHat, ArrowLeft, Sparkles, AlertCircle, Plus,
+  FlaskConical, Lock, Zap, BarChart3, BookOpen,
 } from 'lucide-react';
 import { useFlavorStore } from '../../store/flavorStore';
 import { groupColor } from '../../utils/colors';
@@ -100,6 +101,7 @@ export function ComparisonModal({ onClose }: Props) {
   const allIngredients = useFlavorStore((s) => s.ingredients);
   const addToComparison = useFlavorStore((s) => s.addToComparison);
   const removeFromComparison = useFlavorStore((s) => s.removeFromComparison);
+  const isPro = useFlavorStore((s) => s.isPro);
 
   // ── Refs ──
 
@@ -525,7 +527,67 @@ export function ComparisonModal({ onClose }: Props) {
         </div>
 
         {/* ── Main content: Recipes LEFT + Graph RIGHT ── */}
-        <div className="flex-1 flex min-h-0">
+        <div className="flex-1 flex min-h-0 relative">
+
+          {/* ── Pro Paywall Overlay ── */}
+          {!isPro && <div className="absolute inset-0 z-30 flex items-center justify-center" style={{ backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)', background: 'rgba(255,255,255,0.65)' }}>
+            <div className="max-w-[380px] w-full mx-4 text-center">
+              {/* Icon */}
+              <div className="mx-auto w-14 h-14 rounded-2xl flex items-center justify-center mb-5" style={{ background: 'linear-gradient(135deg, #92400e, #78350f)', boxShadow: '0 8px 24px rgba(120,53,15,0.25)' }}>
+                <FlaskConical size={24} className="text-amber-200" />
+              </div>
+
+              <h3 className="text-[20px] font-bold text-[var(--fg)] leading-tight">
+                Unlock Flavor Lab
+              </h3>
+              <p className="text-[13px] text-[var(--fg-muted)] mt-2 leading-relaxed max-w-[300px] mx-auto">
+                See how your ingredients connect, discover recipes, and explore the flavor graph.
+              </p>
+
+              {/* Feature list */}
+              <div className="mt-5 space-y-2.5 text-left max-w-[280px] mx-auto">
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-lg bg-[#fef3c7] flex items-center justify-center shrink-0">
+                    <BarChart3 size={15} className="text-amber-800" />
+                  </div>
+                  <div>
+                    <div className="text-[12px] font-semibold text-[var(--fg)]">Interactive pairing graph</div>
+                    <div className="text-[11px] text-[var(--fg-muted)]">Visualize harmony, contrast & bridge connections</div>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-lg bg-[#fef3c7] flex items-center justify-center shrink-0">
+                    <ChefHat size={15} className="text-amber-800" />
+                  </div>
+                  <div>
+                    <div className="text-[12px] font-semibold text-[var(--fg)]">Recipe discovery</div>
+                    <div className="text-[11px] text-[var(--fg-muted)]">Find real recipes using your ingredients</div>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-lg bg-[#fef3c7] flex items-center justify-center shrink-0">
+                    <Sparkles size={15} className="text-amber-800" />
+                  </div>
+                  <div>
+                    <div className="text-[12px] font-semibold text-[var(--fg)]">Smart suggestions</div>
+                    <div className="text-[11px] text-[var(--fg-muted)]">AI-powered ingredient exploration</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* CTA */}
+              <button
+                className="mt-6 w-full max-w-[280px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-[13px] font-bold transition-all hover:brightness-95 hover:shadow-lg active:scale-[0.97]"
+                style={{ background: 'linear-gradient(135deg, #fde68a, #fbbf24)', color: '#78350f', boxShadow: '0 4px 16px rgba(251,191,36,0.35)' }}
+              >
+                <Zap size={15} />
+                Upgrade to Pro
+              </button>
+              <p className="mt-2.5 text-[11px] text-[var(--fg-muted)]">
+                Start exploring unlimited flavor combinations
+              </p>
+            </div>
+          </div>}
 
           {/* ── Left: Recipes ── */}
           <div className="w-[38%] min-w-[300px] border-r border-[var(--border-light)] flex flex-col">

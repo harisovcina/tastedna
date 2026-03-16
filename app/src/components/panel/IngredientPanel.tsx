@@ -1,7 +1,7 @@
 import { useRef, useState, useEffect, useCallback } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
-import { BookOpen, GitCompareArrows } from 'lucide-react';
+import { BookOpen, FlaskConical, Check } from 'lucide-react';
 import type { IngredientDetails } from '../../hooks/useIngredientDetails';
 import { groupColor } from '../../utils/colors';
 import { getFoodGroup } from '../../utils/foodGroups';
@@ -152,8 +152,12 @@ export function IngredientPanel({ details, onClose, onOpenKnowledgeBase }: Props
 
       {/* ── Header ── */}
       <div className="p-5 pb-4">
-        <div className="flex items-start gap-4">
-          <div className="w-[80px] h-[80px] overflow-hidden shrink-0 border border-[var(--border-light)] rounded-lg">
+        {/* Top row: image + meta */}
+        <div className="flex items-start gap-3.5">
+          <div
+            className="w-[72px] h-[72px] overflow-hidden shrink-0 rounded-2xl shadow-sm"
+            style={{ border: `2px solid ${color}20` }}
+          >
             {!imgError ? (
               <img
                 src={imageUrl}
@@ -164,21 +168,27 @@ export function IngredientPanel({ details, onClose, onOpenKnowledgeBase }: Props
             ) : (
               <div
                 className="w-full h-full flex items-center justify-center text-2xl font-bold"
-                style={{ backgroundColor: '#f3f4f6', color: '#1a1a1a' }}
+                style={{ backgroundColor: `${color}12`, color }}
               >
                 {ingredient.name[0]?.toUpperCase()}
               </div>
             )}
           </div>
 
-          <div className="flex-1 min-w-0 pt-1">
-            <h2 className="text-xl font-bold text-[var(--fg)] truncate">
+          <div className="flex-1 min-w-0 py-0.5">
+            <h2 className="text-[20px] font-bold text-[var(--fg)] truncate leading-tight">
               {ingredient.name}
             </h2>
-            <p className="text-sm text-[var(--fg-muted)] mt-0.5">
-              {ingredient.category}
-            </p>
-            <div className="flex flex-wrap gap-1.5 mt-2">
+            <div className="flex items-center gap-1.5 mt-1">
+              <span
+                className="w-2 h-2 rounded-full shrink-0"
+                style={{ backgroundColor: color }}
+              />
+              <span className="text-[12px] text-[var(--fg-muted)] font-medium">
+                {ingredient.category}
+              </span>
+            </div>
+            <div className="flex flex-wrap gap-1 mt-2">
               {ingredient.clusterLabel
                 .split('(')[0]
                 .split(',')
@@ -187,36 +197,37 @@ export function IngredientPanel({ details, onClose, onOpenKnowledgeBase }: Props
                 .map((trait) => (
                   <span
                     key={trait}
-                    className="px-2 py-0.5 text-[11px] font-medium rounded"
-                    style={{ backgroundColor: '#374151', color: '#fff' }}
+                    className="px-1.5 py-px text-[10px] font-medium rounded-md text-[var(--fg-muted)]"
+                    style={{ backgroundColor: `${color}14`, color: `${color}cc` }}
                   >
                     {trait}
                   </span>
                 ))}
             </div>
-
-            {/* Action buttons */}
-            <div className="mt-3 flex items-center gap-2">
-              <button
-                onClick={onOpenKnowledgeBase}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-semibold rounded-lg border border-[var(--border)] text-[var(--fg)] hover:bg-[var(--hover-bg)] transition-colors"
-              >
-                <BookOpen size={13} />
-                Deep Dive
-              </button>
-              <button
-                onClick={() => isInComparison ? removeFromComparison(ingredient.id) : addToComparison(ingredient.id)}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-semibold rounded-lg border transition-colors ${
-                  isInComparison
-                    ? 'bg-[var(--fg)] text-white border-[var(--fg)] hover:opacity-90'
-                    : 'border-[var(--border)] text-[var(--fg)] hover:bg-[var(--hover-bg)]'
-                }`}
-              >
-                <GitCompareArrows size={13} />
-                {isInComparison ? 'In Lab' : 'Add to Lab'}
-              </button>
-            </div>
           </div>
+        </div>
+
+        {/* Action buttons */}
+        <div className="mt-4 flex items-center gap-2">
+          <button
+            onClick={() => isInComparison ? removeFromComparison(ingredient.id) : addToComparison(ingredient.id)}
+            className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-[12px] font-bold rounded-xl transition-all active:scale-[0.97] hover:brightness-110 hover:shadow-md"
+            style={
+              isInComparison
+                ? { backgroundColor: `${color}18`, color, border: `1.5px solid ${color}40` }
+                : { backgroundColor: color, color: '#fff', border: `1.5px solid ${color}` }
+            }
+          >
+            {isInComparison ? <Check size={14} strokeWidth={2.5} /> : <FlaskConical size={14} />}
+            {isInComparison ? 'Added to Lab' : 'Add to Flavor Lab'}
+          </button>
+          <button
+            onClick={onOpenKnowledgeBase}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 text-[12px] font-semibold rounded-xl border border-[var(--border)] text-[var(--fg-muted)] hover:text-[var(--fg)] hover:border-[var(--fg-dim)] hover:bg-[var(--hover-bg)] transition-colors"
+          >
+            <BookOpen size={13} />
+            Deep Dive
+          </button>
         </div>
       </div>
 
