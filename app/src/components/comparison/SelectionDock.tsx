@@ -43,11 +43,14 @@ export function SelectionDock() {
   // Entrance animation when first ingredient is added
   useEffect(() => {
     if (!dockRef.current || ingredients.length === 0) return;
-    if (prevCount.current === 0) {
-      gsap.fromTo(dockRef.current,
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prevCount.current === 0 && !prefersReducedMotion) {
+      const tween = gsap.fromTo(dockRef.current,
         { y: 48, opacity: 0, scale: 0.92 },
         { y: 0, opacity: 1, scale: 1, duration: 0.45, ease: 'back.out(1.6)' },
       );
+      prevCount.current = ingredients.length;
+      return () => { tween.kill(); };
     }
     prevCount.current = ingredients.length;
   }, [ingredients.length]);
@@ -55,11 +58,13 @@ export function SelectionDock() {
   // Pulse when new ingredient added
   useEffect(() => {
     if (!dockRef.current || ingredients.length <= 1) return;
-    if (ingredients.length > prevCount.current) {
-      gsap.fromTo(dockRef.current,
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (ingredients.length > prevCount.current && !prefersReducedMotion) {
+      const tween = gsap.fromTo(dockRef.current,
         { scale: 1.04 },
         { scale: 1, duration: 0.3, ease: 'elastic.out(1, 0.4)' },
       );
+      return () => { tween.kill(); };
     }
   }, [ingredients.length]);
 
@@ -101,11 +106,6 @@ export function SelectionDock() {
   const overflow = ingredients.length - MAX_AVATARS;
   const canCompare = ingredients.length >= 2;
 
-  const nameLabel =
-    ingredients.length <= 2
-      ? ingredients.map((i) => i.name).join(' & ')
-      : `${ingredients[0].name}, ${ingredients[1].name} +${ingredients.length - 2}`;
-
   return (
     <>
       <div
@@ -143,20 +143,12 @@ export function SelectionDock() {
             )}
           </div>
 
-          {/* Label */}
-          <div className="flex-1 min-w-0 px-1">
-            <div className="text-[12px] font-semibold text-[var(--fg)] truncate leading-tight">
-              {nameLabel}
-            </div>
-            <div className="text-[10px] text-[var(--fg-dim)] leading-tight mt-0.5">
-              {ingredients.length} ingredient{ingredients.length !== 1 ? 's' : ''} selected
-            </div>
-          </div>
-
           {/* Open Lab CTA */}
           <button
             onClick={() => canCompare && setModalOpen(true)}
             disabled={!canCompare}
+            aria-disabled={!canCompare}
+            aria-label={canCompare ? 'Open Flavor Lab' : 'Select at least 2 ingredients to open Flavor Lab'}
             className={`shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[11px] font-bold transition-all ${
               canCompare
                 ? 'bg-[var(--fg)] text-white hover:opacity-90 active:scale-[0.97]'
@@ -171,8 +163,8 @@ export function SelectionDock() {
           {/* Clear */}
           <button
             onClick={(e) => { e.stopPropagation(); clearComparison(); }}
+            aria-label="Clear all ingredients from Flavor Lab"
             className="shrink-0 w-7 h-7 flex items-center justify-center rounded-lg text-[var(--fg-dim)] hover:text-[var(--fg)] hover:bg-black/5 transition-colors"
-            title="Clear all"
           >
             <X size={13} />
           </button>

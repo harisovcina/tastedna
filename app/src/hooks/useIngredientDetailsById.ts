@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { useFlavorStore } from '../store/flavorStore';
 import type { Compound } from '../types/flavor';
-import type { IngredientDetails, PairingDetail } from './useIngredientDetails';
+import type { IngredientDetails, PairingDetail, PairingTag } from './useIngredientDetails';
 import { getFoodGroup } from '../utils/foodGroups';
 import { getIngredientImageUrl } from '../utils/ingredientImage';
 
@@ -51,14 +51,23 @@ export function useIngredientDetailsById(id: string | null): IngredientDetails |
         }
       }
 
+      const sameGroup = getFoodGroup(other.category).groupId === getFoodGroup(ingredient.category).groupId;
+      const sameCategory = other.category === ingredient.category;
+      const tScore = p.traditionalScore ?? 0;
+      const tags: PairingTag[] = [];
+
+      if (tScore >= 0.7) tags.push('classic');
+      if (sameCategory && p.overlapScore >= 0.8) tags.push('substitute');
+
       const detail: PairingDetail = {
         ingredient: other,
         pairing: p,
         sharedCompounds: shared,
         topCuisine,
+        tags,
       };
 
-      if (getFoodGroup(other.category).groupId === getFoodGroup(ingredient.category).groupId) {
+      if (sameGroup) {
         complementary.push(detail);
       } else {
         contrasting.push(detail);
@@ -68,6 +77,16 @@ export function useIngredientDetailsById(id: string | null): IngredientDetails |
     // Sort by overlap score descending
     complementary.sort((a, b) => b.pairing.overlapScore - a.pairing.overlapScore);
     contrasting.sort((a, b) => b.pairing.overlapScore - a.pairing.overlapScore);
+
+    // Tag top 3 contrasting pairings as "surprising"
+    let surprisingCount = 0;
+    for (const d of contrasting) {
+      if (surprisingCount >= 3) break;
+      if (d.pairing.overlapScore >= 0.6 && !d.tags.includes('classic')) {
+        d.tags.push('surprising');
+        surprisingCount++;
+      }
+    }
 
     return {
       ingredient,

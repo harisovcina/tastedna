@@ -11,7 +11,8 @@ interface ChordContainerProps {
 
 export function ChordContainer({ panelOpen = false, onBackgroundClick }: ChordContainerProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [dims, setDims] = useState({ width: 800, height: 600 });
+  const [dims, setDims] = useState({ width: 0, height: 0 });
+  const [ready, setReady] = useState(false);
   const ingredients = useFlavorStore((s) => s.ingredients);
   const pairings = useFlavorStore((s) => s.pairings);
   const selectedIngredients = useFlavorStore((s) => s.selectedIngredients);
@@ -46,7 +47,10 @@ export function ChordContainer({ panelOpen = false, onBackgroundClick }: ChordCo
       const entry = entries[0];
       if (!entry) return;
       const { width, height } = entry.contentRect;
-      setDims({ width, height });
+      if (width > 0 && height > 0) {
+        setDims({ width, height });
+        setReady(true);
+      }
     });
     observer.observe(el);
     return () => observer.disconnect();
@@ -106,7 +110,7 @@ export function ChordContainer({ panelOpen = false, onBackgroundClick }: ChordCo
       )}
 
       <div ref={containerRef} className="flex-1 min-h-0">
-        <ChordDiagram
+        {ready && <ChordDiagram
           ingredients={ingredients}
           pairings={pairings}
           width={dims.width}
@@ -123,7 +127,7 @@ export function ChordContainer({ panelOpen = false, onBackgroundClick }: ChordCo
           onZoomChange={handleZoomChange}
           onHover={onHover}
           onSelect={onSelect}
-        />
+        />}
       </div>
 
       <div
@@ -138,11 +142,20 @@ export function ChordContainer({ panelOpen = false, onBackgroundClick }: ChordCo
         </span>
         <span className="w-px h-3 bg-[var(--fg-dim)] opacity-25" />
         <div className="flex items-center gap-1.5 text-[var(--fg-dim)] opacity-60">
-          <ZoomIn size={11} className="shrink-0" title="Scroll to zoom" />
+          <span className="relative group shrink-0 cursor-default">
+            <ZoomIn size={11} />
+            <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 rounded-md bg-[var(--fg)] text-white text-[10px] font-medium whitespace-nowrap opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity">Scroll to zoom</span>
+          </span>
           <span className="w-px h-2.5 bg-current opacity-30" />
-          <Hand size={11} className="shrink-0" title="Drag to pan" />
+          <span className="relative group shrink-0 cursor-default">
+            <Hand size={11} />
+            <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 rounded-md bg-[var(--fg)] text-white text-[10px] font-medium whitespace-nowrap opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity">Drag to pan</span>
+          </span>
           <span className="w-px h-2.5 bg-current opacity-30" />
-          <RotateCcw size={10} className="shrink-0" title="Double-click to reset" />
+          <span className="relative group shrink-0 cursor-default">
+            <RotateCcw size={10} />
+            <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 rounded-md bg-[var(--fg)] text-white text-[10px] font-medium whitespace-nowrap opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity">Double-click to reset</span>
+          </span>
         </div>
         <span className="w-px h-3 bg-[var(--fg-dim)] opacity-25" />
         <span className="inline-flex items-center gap-1">

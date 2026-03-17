@@ -5,7 +5,6 @@ import type { Ingredient, Pairing } from '../../types/flavor';
 import { getFoodGroup } from '../../utils/foodGroups';
 import { groupColor } from '../../utils/colors';
 import { getIngredientImageUrl } from '../../utils/ingredientImage';
-
 // ── Fuzzy matching for ingredient search ──
 
 function fuzzyMatch(query: string, name: string): boolean {
@@ -31,7 +30,7 @@ function matchScore(query: string, name: string): number {
 // ── Smart query engine ──
 
 interface QueryResult {
-  type: 'pairings' | 'bridge' | 'compare' | 'search';
+  type: 'pairings' | 'bridge' | 'compare' | 'search' | 'classic' | 'surprising' | 'cuisine' | 'flavor' | 'versatile' | 'substitute' | 'info';
   title: string;
   description: string;
   ingredients: { ingredient: Ingredient; score?: number; detail?: string }[];
@@ -66,14 +65,267 @@ function findIngredient(name: string, ingredients: Ingredient[]): Ingredient | n
     ?? null;
 }
 
+// ── New query patterns ──
+
+const CLASSIC_PATTERNS = [
+  /(?:show|find|list|get)(?: me)? classic (?:pairings?|combos?|combinations?)/i,
+  /classic (?:pairings?|combos?|combinations?)/i,
+  /traditional (?:pairings?|combos?|combinations?)/i,
+  /best (?:known )?(?:pairings?|combos?|combinations?)/i,
+  /iconic (?:pairings?|combos?|combinations?)/i,
+  /famous (?:pairings?|combos?|combinations?)/i,
+];
+
+const SURPRISING_PATTERNS = [
+  /(?:show|find|list|get)(?: me)? surprising (?:pairings?|combos?|combinations?)/i,
+  /surprising (?:pairings?|combos?|combinations?)/i,
+  /unexpected (?:pairings?|combos?|combinations?)/i,
+  /unusual (?:pairings?|combos?|combinations?)/i,
+  /weird (?:pairings?|combos?|combinations?)/i,
+  /strange (?:pairings?|combos?|combinations?)/i,
+];
+
+const SUBSTITUTE_PATTERNS = [
+  /(?:substitute|replacement|alternative|replace|swap|instead of)(?: for)? (.+?)[\?\.]?$/i,
+  /what (?:can i|to) (?:use|substitute) (?:for|instead of) (.+?)[\?\.]?$/i,
+  /(.+?) (?:substitute|replacement|alternative)s?[\?\.]?$/i,
+];
+
+const CUISINE_PATTERNS = [
+  /(\w+) (?:ingredients?|foods?|cuisine)/i,
+  /(?:ingredients?|foods?) (?:from|in|used in) (\w+)(?: cuisine| cooking)?/i,
+  /(?:show|find|list)(?: me)? (\w+) (?:ingredients?|foods?)/i,
+  /what(?:'s| is) used in (\w+)(?: cuisine| cooking| food)?/i,
+];
+
+const FLAVOR_PATTERNS = [
+  /(\w+) (?:ingredients?|foods?|flavou?rs?)/i,
+  /(?:ingredients?|foods?) (?:that are|with) (\w+)(?: flavou?r| taste| notes?)?/i,
+  /(?:show|find|list)(?: me)? (?:something |ingredients? )?(\w+)/i,
+];
+
+const VERSATILE_PATTERNS = [
+  /most (?:versatile|popular|connected|used)/i,
+  /(?:which|what) (?:ingredient|food)s? (?:has|have|pairs? with) the most/i,
+  /top ingredients?/i,
+];
+
+const FLAVOR_WORDS = ['sweet', 'bitter', 'sour', 'salty', 'umami', 'spicy', 'smoky', 'nutty', 'fruity', 'floral', 'earthy', 'woody', 'herbal', 'pungent', 'creamy', 'citrus', 'green', 'roasted', 'savory', 'minty'];
+
+const INFO_PATTERNS: [RegExp, string][] = [
+  [/what (?:is|are) (?:a )?compounds?/i, 'Compounds are volatile chemical molecules that give ingredients their distinct flavors and aromas. Each ingredient contains dozens to hundreds of compounds — when two ingredients share many compounds, they tend to taste great together.'],
+  [/how does (?:this|it|the (?:graph|app|tool)) work/i, 'TasteDNA maps 936 ingredients by their shared flavor compounds. The chord diagram shows connections between ingredients — thicker ribbons mean more shared compounds. Click any ingredient to explore its pairings, compounds, and recipes.'],
+  [/what (?:is|does) (?:overlap|overlap score)/i, 'Overlap score (0–100%) measures how many flavor compounds two ingredients share using the Jaccard similarity index. Higher overlap means more shared chemistry — these pairings tend to create harmony on the palate.'],
+  [/what (?:is|are) (?:harmony|harmonies)/i, 'Harmony pairings share 30%+ of their flavor compounds. They create familiar, comforting flavor combinations — like tomato & basil or chocolate & coffee.'],
+  [/what (?:is|are) (?:contrast|contrasts|contrasting)/i, 'Contrasting pairings share less than 15% of compounds. They create exciting tension — each ingredient brings something completely different, like blue cheese & honey.'],
+  [/what (?:is|are) (?:bridge|bridges|bridging)/i, 'Bridge ingredients share 15–30% of compounds with each partner, acting as a flavor link between two otherwise unrelated ingredients. Great for building complex dishes.'],
+];
+
+function buildClassicResult(
+  pairings: Pairing[],
+  ingredientMap: Map<string, Ingredient>,
+): QueryResult {
+  // Deduplicate by keeping only the top pairing per ingredient
+  const seen = new Set<string>();
+  const classics = [...pairings]
+    .sort((a, b) => (b.traditionalScore ?? 0) - (a.traditionalScore ?? 0))
+    .reduce<{ p: Pairing; a: Ingredient; b: Ingredient }[]>((acc, p) => {
+      if (acc.length >= 10) return acc;
+      const a = ingredientMap.get(p.ingredientA);
+      const b = ingredientMap.get(p.ingredientB);
+      if (!a || !b) return acc;
+      const key = [a.name, b.name].sort().join('|');
+      if (seen.has(key)) return acc;
+      seen.add(key);
+      acc.push({ p, a, b });
+      return acc;
+    }, []);
+
+  return {
+    type: 'classic',
+    title: 'Classic pairings',
+    description: `Top ${classics.length} flavor combinations ranked by tradition, cuisine co-occurrence, and compound chemistry.`,
+    ingredients: classics.map(({ p, a, b }) => ({
+      ingredient: a,
+      score: Math.round((p.traditionalScore ?? 0) * 100),
+      detail: `with ${b.name}`,
+    })),
+  };
+}
+
+function buildSurprisingResult(
+  pairings: Pairing[],
+  ingredientMap: Map<string, Ingredient>,
+): QueryResult {
+  const surprising = pairings
+    .filter((p) => {
+      const a = ingredientMap.get(p.ingredientA);
+      const b = ingredientMap.get(p.ingredientB);
+      if (!a || !b) return false;
+      const diffGroup = getFoodGroup(a.category).groupId !== getFoodGroup(b.category).groupId;
+      return diffGroup && p.overlapScore >= 0.6 && (p.traditionalScore ?? 0) < 0.45;
+    })
+    .sort((a, b) => b.overlapScore - a.overlapScore)
+    .slice(0, 10);
+
+  return {
+    type: 'surprising',
+    title: 'Surprising pairings',
+    description: `${surprising.length} unexpected combinations with strong chemical backing.`,
+    ingredients: surprising.map((p) => {
+      const a = ingredientMap.get(p.ingredientA);
+      const b = ingredientMap.get(p.ingredientB);
+      if (!a || !b) return null;
+      return {
+        ingredient: a,
+        score: Math.round(p.overlapScore * 100),
+        detail: `with ${b.name}`,
+      };
+    }).filter(Boolean) as QueryResult['ingredients'],
+  };
+}
+
+function buildSubstituteResult(
+  ing: Ingredient,
+  ingredients: Ingredient[],
+  pairingIndex: Map<string, Pairing[]>,
+  ingredientMap: Map<string, Ingredient>,
+): QueryResult {
+  const pairings = pairingIndex.get(ing.id) || [];
+  const subs = pairings
+    .map((p) => {
+      const otherId = p.ingredientA === ing.id ? p.ingredientB : p.ingredientA;
+      const other = ingredientMap.get(otherId);
+      if (!other || other.category !== ing.category) return null;
+      return { ingredient: other, score: p.overlapScore };
+    })
+    .filter(Boolean)
+    .sort((a, b) => b!.score - a!.score)
+    .slice(0, 8) as { ingredient: Ingredient; score: number }[];
+
+  return {
+    type: 'substitute',
+    title: `Substitutes for ${ing.name}`,
+    description: subs.length > 0
+      ? `${subs.length} ingredients with similar flavor chemistry (same category: ${ing.category}).`
+      : `No close substitutes found in the same category.`,
+    sourceIngredient: ing,
+    ingredients: subs.map((s) => ({
+      ingredient: s.ingredient,
+      score: Math.round(s.score * 100),
+      detail: `${Math.round(s.score * 100)}% compound overlap`,
+    })),
+  };
+}
+
+function buildCuisineResult(
+  cuisineName: string,
+  ingredients: Ingredient[],
+): QueryResult | null {
+  const norm = cuisineName.toLowerCase();
+  const matches = ingredients
+    .filter((i) => i.cuisines.some((c) => c.toLowerCase().includes(norm)))
+    .slice(0, 10);
+
+  if (matches.length === 0) return null;
+
+  return {
+    type: 'cuisine',
+    title: `${cuisineName.charAt(0).toUpperCase() + cuisineName.slice(1)} ingredients`,
+    description: `${matches.length} ingredients commonly used in ${cuisineName} cuisine.`,
+    ingredients: matches.map((i) => ({
+      ingredient: i,
+      detail: i.category,
+    })),
+  };
+}
+
+function buildFlavorResult(
+  flavorName: string,
+  ingredients: Ingredient[],
+): QueryResult | null {
+  const norm = flavorName.toLowerCase();
+  if (!FLAVOR_WORDS.some((f) => f.includes(norm) || norm.includes(f))) return null;
+
+  const matches = ingredients
+    .filter((i) => i.flavorProfile.some((fp) => fp.toLowerCase().includes(norm)))
+    .slice(0, 10);
+
+  if (matches.length === 0) return null;
+
+  return {
+    type: 'flavor',
+    title: `${flavorName.charAt(0).toUpperCase() + flavorName.slice(1)} ingredients`,
+    description: `${matches.length} ingredients with ${flavorName} flavor notes.`,
+    ingredients: matches.map((i) => ({
+      ingredient: i,
+      detail: i.flavorProfile.slice(0, 3).join(', '),
+    })),
+  };
+}
+
+function buildVersatileResult(
+  ingredients: Ingredient[],
+): QueryResult {
+  const sorted = [...ingredients].sort((a, b) => b.pairingCount - a.pairingCount).slice(0, 10);
+  return {
+    type: 'versatile',
+    title: 'Most versatile ingredients',
+    description: 'The ingredients that pair well with the most other ingredients.',
+    ingredients: sorted.map((i) => ({
+      ingredient: i,
+      score: i.pairingCount,
+      detail: `${i.pairingCount} pairings`,
+    })),
+  };
+}
+
 function processQuery(
   query: string,
   ingredients: Ingredient[],
   pairingIndex: Map<string, Pairing[]>,
   ingredientMap: Map<string, Ingredient>,
+  pairings: Pairing[],
 ): QueryResult | null {
   const q = query.trim();
   if (q.length < 2) return null;
+
+  // Info / educational questions
+  for (const [pattern, answer] of INFO_PATTERNS) {
+    if (pattern.test(q)) {
+      return {
+        type: 'info',
+        title: 'Good question!',
+        description: answer,
+        ingredients: [],
+      };
+    }
+  }
+
+  // Classic pairings
+  for (const pattern of CLASSIC_PATTERNS) {
+    if (pattern.test(q)) return buildClassicResult(pairings, ingredientMap);
+  }
+
+  // Surprising pairings
+  for (const pattern of SURPRISING_PATTERNS) {
+    if (pattern.test(q)) return buildSurprisingResult(pairings, ingredientMap);
+  }
+
+  // Substitutes
+  for (const pattern of SUBSTITUTE_PATTERNS) {
+    const match = q.match(pattern);
+    if (match) {
+      const name = match[1];
+      const ing = findIngredient(name, ingredients);
+      if (ing) return buildSubstituteResult(ing, ingredients, pairingIndex, ingredientMap);
+    }
+  }
+
+  // Versatile / top
+  for (const pattern of VERSATILE_PATTERNS) {
+    if (pattern.test(q)) return buildVersatileResult(ingredients);
+  }
 
   // Check pairing patterns
   for (const pattern of PAIRING_PATTERNS) {
@@ -102,6 +354,26 @@ function processQuery(
       const ingA = findIngredient(match[1], ingredients);
       const ingB = findIngredient(match[2], ingredients);
       if (ingA && ingB) return buildCompareResult(ingA, ingB, pairingIndex, ingredientMap);
+    }
+  }
+
+  // Cuisine query (e.g. "italian ingredients")
+  for (const pattern of CUISINE_PATTERNS) {
+    const match = q.match(pattern);
+    if (match) {
+      const name = match[1];
+      const result = buildCuisineResult(name, ingredients);
+      if (result) return result;
+    }
+  }
+
+  // Flavor query (e.g. "sweet ingredients", "something spicy")
+  for (const pattern of FLAVOR_PATTERNS) {
+    const match = q.match(pattern);
+    if (match) {
+      const name = match[1];
+      const result = buildFlavorResult(name, ingredients);
+      if (result) return result;
     }
   }
 
@@ -227,11 +499,14 @@ function buildCompareResult(
 // ── Suggested queries ──
 
 const SUGGESTIONS = [
+  'Show me classic pairings',
+  'Surprising pairings',
+  'Substitute for butter',
   'What goes well with lemon?',
-  'Bridge chocolate and cheese',
-  'Tomato pairings',
-  'What pairs with garlic?',
-  'Compare apple and cinnamon',
+  'What is a compound?',
+  'Italian ingredients',
+  'Sweet ingredients',
+  'Most versatile ingredients',
 ];
 
 // ── Select Card ──
@@ -298,23 +573,30 @@ interface Props {
 export function SearchBar({ panelOpen }: Props) {
   const [query, setQuery] = useState('');
   const [focused, setFocused] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(-1);
   const inputRef = useRef<HTMLInputElement>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
 
   const ingredients = useFlavorStore((s) => s.ingredients);
   const ingredientMap = useFlavorStore((s) => s.ingredientMap);
   const pairingIndex = useFlavorStore((s) => s.pairingIndex);
+  const allPairings = useFlavorStore((s) => s.pairings);
   const selectedIngredients = useFlavorStore((s) => s.selectedIngredients);
   const selectIngredient = useFlavorStore((s) => s.selectIngredient);
   const clearSelection = useFlavorStore((s) => s.clearSelection);
+  const introAnimDone = useFlavorStore((s) => s.introAnimDone);
 
-  // Auto-focus on mount
+  // Show and auto-focus after intro animation completes
   useEffect(() => {
+    if (!introAnimDone) return;
+    // Small delay so it feels intentional, not abrupt
     const timer = setTimeout(() => {
-      inputRef.current?.focus();
-    }, 800);
+      setVisible(true);
+      setTimeout(() => inputRef.current?.focus(), 400);
+    }, 100);
     return () => clearTimeout(timer);
-  }, []);
+  }, [introAnimDone]);
 
   // Escape to close
   useEffect(() => {
@@ -345,8 +627,8 @@ export function SearchBar({ panelOpen }: Props) {
 
   // Smart query result
   const aiResult = useMemo(() => {
-    return processQuery(query, ingredients, pairingIndex, ingredientMap);
-  }, [query, ingredients, pairingIndex, ingredientMap]);
+    return processQuery(query, ingredients, pairingIndex, ingredientMap, allPairings);
+  }, [query, ingredients, pairingIndex, ingredientMap, allPairings]);
 
   // Fallback ingredient search
   const searchResults = useMemo(() => {
@@ -372,12 +654,48 @@ export function SearchBar({ panelOpen }: Props) {
     inputRef.current?.focus();
   }, []);
 
+  // Reset active index when results change
+  useEffect(() => { setActiveIndex(-1); }, [query, aiResult, searchResults.length]);
+
+  // Build navigable items list for keyboard nav
+  const navItems = useMemo(() => {
+    if (aiResult) {
+      return aiResult.ingredients.map((r) => ({ type: 'ingredient' as const, data: r.ingredient }));
+    }
+    if (searchResults.length > 0) {
+      return searchResults.map((r) => ({ type: 'ingredient' as const, data: r }));
+    }
+    return [];
+  }, [aiResult, searchResults]);
+
+  // Keyboard navigation handler
+  const handleInputKeyDown = useCallback((e: React.KeyboardEvent) => {
+    if (!showDropdown || navItems.length === 0) return;
+
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      setActiveIndex((i) => Math.min(i + 1, navItems.length - 1));
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      setActiveIndex((i) => Math.max(i - 1, -1));
+    } else if (e.key === 'Enter' && activeIndex >= 0) {
+      e.preventDefault();
+      const item = navItems[activeIndex];
+      handleSelect(item.data as Ingredient);
+    }
+  }, [showDropdown, navItems, activeIndex, handleSelect]);
+
   return (
     <div
       ref={wrapperRef}
-      className="fixed top-5 left-1/2 -translate-x-1/2 z-50 transition-all duration-300 ease-out"
+      className="fixed top-5 left-1/2 z-50 transition-all duration-700 ease-out"
+      style={{
+        opacity: visible ? 1 : 0,
+        transform: `translateX(-50%) translateY(${visible ? '0' : '-12px'})`,
+        pointerEvents: visible ? 'auto' : 'none',
+      }}
     >
-        <div className="relative w-[380px]">
+        <div className="relative w-[min(380px,calc(100vw-32px))]">
           {/* Input bar */}
           <div
             className={`relative flex items-center rounded-2xl shadow-md transition-all duration-200 ${
@@ -399,7 +717,11 @@ export function SearchBar({ panelOpen }: Props) {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               onFocus={() => setFocused(true)}
+              onKeyDown={handleInputKeyDown}
               placeholder={focused ? 'Ask "what goes well with lemon?"' : 'Search ingredients or ask a question...'}
+              role="combobox"
+              aria-expanded={showDropdown}
+              aria-autocomplete="list"
               className="flex-1 bg-transparent px-3 py-3 text-[13px] text-[var(--fg)]
                          placeholder-[var(--fg-dim)] outline-none! ring-0! border-none!"
             />
@@ -464,15 +786,18 @@ export function SearchBar({ panelOpen }: Props) {
                       </div>
                       <p className="text-[11px] text-[var(--fg-muted)] mb-2.5 px-1 leading-relaxed">{aiResult.description}</p>
 
-                      <div className="space-y-0.5 max-h-[280px] overflow-y-auto hide-scrollbar">
-                        {aiResult.ingredients.map(({ ingredient, score, detail }) => {
+                      <div className="space-y-0.5 max-h-[280px] overflow-y-auto hide-scrollbar" role="listbox">
+                        {aiResult.ingredients.map(({ ingredient, score, detail }, idx) => {
                           const fg = getFoodGroup(ingredient.category);
                           const color = groupColor(fg.groupId);
+                          const isActive = activeIndex === idx;
                           return (
                             <button
                               key={ingredient.id}
                               onClick={() => handleSelect(ingredient)}
-                              className="w-full text-left px-3 py-2 rounded-lg hover:bg-[var(--hover-bg)] transition-colors flex items-center gap-3"
+                              role="option"
+                              aria-selected={isActive}
+                              className={`w-full text-left px-3 py-2 rounded-lg transition-colors flex items-center gap-3 ${isActive ? 'bg-[var(--hover-bg)]' : 'hover:bg-[var(--hover-bg)]'}`}
                             >
                               <span
                                 className="w-2.5 h-2.5 rounded-full shrink-0"
@@ -511,15 +836,18 @@ export function SearchBar({ panelOpen }: Props) {
 
                   {/* Remaining results */}
                   {searchResults.length > 1 && (
-                    <div className="space-y-0.5">
-                      {searchResults.slice(1).map((ingr) => {
+                    <div className="space-y-0.5" role="listbox">
+                      {searchResults.slice(1).map((ingr, idx) => {
                         const fg = getFoodGroup(ingr.category);
                         const color = groupColor(fg.groupId);
+                        const isActive = activeIndex === idx + 1; // +1 because first item is the select card
                         return (
                           <button
                             key={ingr.id}
                             onClick={() => handleSelect(ingr)}
-                            className="w-full text-left px-3 py-2 rounded-lg hover:bg-[var(--hover-bg)] flex items-center gap-3 transition-colors"
+                            role="option"
+                            aria-selected={isActive}
+                            className={`w-full text-left px-3 py-2 rounded-lg flex items-center gap-3 transition-colors ${isActive ? 'bg-[var(--hover-bg)]' : 'hover:bg-[var(--hover-bg)]'}`}
                           >
                             <span
                               className="w-2.5 h-2.5 rounded-full shrink-0"

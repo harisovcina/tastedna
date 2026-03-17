@@ -1,26 +1,29 @@
 import { useRef, useMemo, useState } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
-import { Search, X } from 'lucide-react';
-import type { Compound } from '../../types/flavor';
+import { Search, X, ChevronDown } from 'lucide-react';
+import type { Compound, Ingredient } from '../../types/flavor';
 import { getFlavorColor } from '../../utils/flavorColors';
 import { useFlavorStore } from '../../store/flavorStore';
+import { getIngredientImageUrl } from '../../utils/ingredientImage';
 
 gsap.registerPlugin(useGSAP);
 
 interface Props {
   compounds: Compound[];
   accentColor: string;
+  ingredient: Ingredient;
 }
 
-export function CompoundsTab({ compounds }: Props) {
+export function CompoundsTab({ compounds, ingredient }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const dnaRef = useRef<HTMLDivElement>(null);
-  const selectedCompound = useFlavorStore((s) => s.selectedCompound);
-  const setSelectedCompound = useFlavorStore((s) => s.setSelectedCompound);
+  const selectIngredient = useFlavorStore((s) => s.selectIngredient);
+  const allIngredients = useFlavorStore((s) => s.ingredients);
 
   const [hoveredFlavor, setHoveredFlavor] = useState<string | null>(null);
   const [search, setSearch] = useState('');
+  const [expandedId, setExpandedId] = useState<string | null>(null);
 
   const { dnaSegments, flavorSummary } = useMemo(() => {
     const flavorCounts = new Map<string, number>();
@@ -57,6 +60,30 @@ export function CompoundsTab({ compounds }: Props) {
         c.flavorProfile.some((fp) => fp.toLowerCase().includes(q)),
     );
   }, [compounds, search]);
+
+  // Find ingredients sharing a compound (cached per expansion)
+  const getSharedIngredients = useMemo(() => {
+    const cache = new Map<string, { ingredient: Ingredient; compoundCount: number }[]>();
+    return (compoundId: string) => {
+      if (cache.has(compoundId)) return cache.get(compoundId)!;
+      const result: { ingredient: Ingredient; compoundCount: number }[] = [];
+      for (const ing of allIngredients) {
+        if (ing.id === ingredient.id) continue;
+        if (ing.compoundIds.includes(compoundId)) {
+          // Count how many compounds this ingredient shares with the current one
+          let shared = 0;
+          for (const cid of ing.compoundIds) {
+            if (ingredient.compoundIds.includes(cid)) shared++;
+          }
+          result.push({ ingredient: ing, compoundCount: shared });
+        }
+        if (result.length >= 10) break;
+      }
+      result.sort((a, b) => b.compoundCount - a.compoundCount);
+      cache.set(compoundId, result);
+      return result;
+    };
+  }, [allIngredients, ingredient]);
 
   useGSAP(() => {
     if (!containerRef.current) return;
@@ -154,7 +181,7 @@ export function CompoundsTab({ compounds }: Props) {
                     transform: isActive ? 'scale(1.3)' : 'scale(1)',
                   }}
                 />
-                <span className={`text-[10px] font-bold w-16 truncate transition-colors ${isActive ? 'text-[var(--fg)]' : 'text-[var(--fg)]'}`}>
+                <span className="text-[10px] font-bold w-16 truncate text-[var(--fg)]">
                   {flavor}
                 </span>
                 <div className="flex-1 h-[3px] bg-[var(--border-light)] rounded-full overflow-hidden">
@@ -180,26 +207,20 @@ export function CompoundsTab({ compounds }: Props) {
 
       <div className="mx-5 h-px bg-[var(--border-light)]" />
 
-      {/* Compound Ledger — clickable for compound highlight */}
+      {/* Compound List */}
       <div className="px-5">
         <div className="flex items-baseline justify-between mb-2">
           <span className="text-[10px] font-bold tracking-[0.2em] text-[var(--fg)]">
             Compounds
           </span>
-          {selectedCompound && (
-            <button
-              onClick={() => setSelectedCompound(null)}
-              className="text-[10px] text-[var(--fg-muted)] hover:text-[var(--fg)]"
-            >
-              Clear highlight
-            </button>
-          )}
         </div>
 
         {/* Search */}
-        <div className="relative mb-2">
+        <div className="relative mb-3">
+          <label htmlFor="compound-search" className="sr-only">Search compounds or flavors</label>
           <Search size={12} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[var(--fg-dim)]" />
           <input
+            id="compound-search"
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -217,77 +238,132 @@ export function CompoundsTab({ compounds }: Props) {
         </div>
 
         {search && (
-          <div className="text-[10px] text-[var(--fg-muted)] mb-1.5">
+          <div className="text-[10px] text-[var(--fg-muted)] mb-2">
             {filteredCompounds.length} result{filteredCompounds.length !== 1 ? 's' : ''}
           </div>
         )}
 
-        <div className="border-t border-[var(--border)]">
+        <div className="space-y-1.5">
           {filteredCompounds.map((c) => {
-            const intensity = Math.min(1, c.flavorProfile.length / 10);
-            const isSelected = selectedCompound === c.id;
+            const isExpanded = expandedId === c.id;
+            const shared = isExpanded ? getSharedIngredients(c.id) : [];
 
             return (
               <div
                 key={c.id}
                 data-compound-row
-                className={`border-b border-[var(--border-light)] py-2 flex items-center gap-3 cursor-pointer transition-colors ${
-                  isSelected
-                    ? 'bg-[var(--fg)] -mx-5 px-5'
-                    : 'hover:bg-[var(--hover-bg)]'
+                className={`rounded-lg border transition-colors ${
+                  isExpanded
+                    ? 'border-[var(--border)] bg-[var(--bg)]'
+                    : 'border-[var(--border-light)] bg-[var(--bg)] hover:border-[var(--border)]'
                 }`}
-                onClick={() => setSelectedCompound(c.id)}
               >
-                <div className="flex-1 min-w-0">
+                {/* Header — click to expand */}
+                <div
+                  className="flex items-center gap-2.5 p-2.5 cursor-pointer"
+                  onClick={() => setExpandedId(isExpanded ? null : c.id)}
+                >
+                  {/* Flavor color squares with tooltips */}
+                  <div className="flex gap-0.5 shrink-0">
+                    {c.flavorProfile.slice(0, 4).map((fp) => (
+                      <span
+                        key={fp}
+                        className="relative group w-3 h-3 rounded-sm border border-black/15"
+                        style={{ backgroundColor: getFlavorColor(fp) }}
+                      >
+                        <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 px-1.5 py-0.5 rounded bg-[var(--fg)] text-white text-[9px] font-medium whitespace-nowrap opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity z-30">
+                          {fp}
+                        </span>
+                      </span>
+                    ))}
+                    {c.flavorProfile.length > 4 && (
+                      <span className="text-[9px] font-bold text-[var(--fg-dim)] self-center ml-0.5">
+                        +{c.flavorProfile.length - 4}
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Name */}
                   <span
-                    className={`text-[11px] font-bold truncate block ${
-                      isSelected ? 'text-white' : 'text-[var(--fg)]'
-                    }`}
+                    className="flex-1 min-w-0 text-[11px] font-bold text-[var(--fg)] truncate"
                     style={{ fontFamily: "'DM Mono', monospace" }}
                   >
                     {c.name}
                   </span>
-                  {c.flavorProfile.length > 0 && (
-                    <div className="flex flex-wrap gap-1 mt-1">
+
+                  {/* Flavor pills (collapsed: top 2) */}
+                  <div className="flex gap-1 shrink-0">
+                    {c.flavorProfile.slice(0, 2).map((fp) => (
+                      <span
+                        key={fp}
+                        className="px-1.5 py-px rounded text-[9px] font-medium"
+                        style={{ backgroundColor: `${getFlavorColor(fp)}18`, color: getFlavorColor(fp) }}
+                      >
+                        {fp}
+                      </span>
+                    ))}
+                  </div>
+
+                  <ChevronDown
+                    size={12}
+                    className={`shrink-0 text-[var(--fg-dim)] transition-transform ${isExpanded ? 'rotate-180' : ''}`}
+                  />
+                </div>
+
+                {/* Expanded: shared ingredients */}
+                {isExpanded && (
+                  <div className="px-2.5 pb-2.5">
+                    {/* All flavor notes */}
+                    <div className="flex flex-wrap gap-1 mb-3">
                       {c.flavorProfile.map((fp) => (
                         <span
                           key={fp}
-                          className="inline-flex items-center gap-1 px-1.5 py-px rounded text-[9px] font-medium"
-                          style={
-                            isSelected
-                              ? { backgroundColor: 'rgba(255,255,255,0.15)', color: 'rgba(255,255,255,0.85)' }
-                              : { backgroundColor: `${getFlavorColor(fp)}18`, color: getFlavorColor(fp) }
-                          }
+                          className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-medium"
+                          style={{ backgroundColor: `${getFlavorColor(fp)}18`, color: getFlavorColor(fp) }}
                         >
-                          <span
-                            className="w-1.5 h-1.5 rounded-full shrink-0"
-                            style={{ backgroundColor: isSelected ? 'rgba(255,255,255,0.6)' : getFlavorColor(fp) }}
-                          />
+                          <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: getFlavorColor(fp) }} />
                           {fp}
                         </span>
                       ))}
                     </div>
-                  )}
-                </div>
 
-                <div className="flex gap-1 shrink-0">
-                  {c.flavorProfile.slice(0, 4).map((fp) => (
-                    <span
-                      key={fp}
-                      className={`w-3 h-3 rounded-sm ${isSelected ? 'border-white/30' : 'border-black/20'} border`}
-                      style={{ backgroundColor: getFlavorColor(fp) }}
-                      title={fp}
-                    />
-                  ))}
-                  {c.flavorProfile.length > 4 && (
-                    <span className={`text-[9px] font-bold self-center ml-0.5 ${isSelected ? 'text-white/60' : 'text-[var(--fg-muted)]'}`}>
-                      +{c.flavorProfile.length - 4}
-                    </span>
-                  )}
-                </div>
+                    <div className="border-t border-[var(--border-light)] pt-2.5">
+                      <div className="text-[9px] font-bold tracking-[0.15em] text-[var(--fg-muted)] uppercase mb-2">
+                        Also found in
+                      </div>
+                      {shared.length > 0 ? (
+                        <div className="space-y-1">
+                          {shared.map(({ ingredient: ing, compoundCount }) => (
+                            <button
+                              key={ing.id}
+                              onClick={(e) => { e.stopPropagation(); selectIngredient(ing.id); }}
+                              className="w-full flex items-center gap-2 px-2 py-1.5 rounded-md hover:bg-[var(--hover-bg)] transition-colors text-left"
+                            >
+                              <img
+                                src={getIngredientImageUrl(ing.name)}
+                                alt={ing.name}
+                                className="w-6 h-6 rounded-md object-cover shrink-0 border border-[var(--border-light)]"
+                                onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
+                              />
+                              <span className="flex-1 min-w-0 text-[11px] font-medium text-[var(--fg)] truncate">
+                                {ing.name}
+                              </span>
+                              <span className="text-[9px] text-[var(--fg-dim)] tabular-nums shrink-0">
+                                {compoundCount} shared
+                              </span>
+                            </button>
+                          ))}
+                        </div>
+                      ) : (
+                        <span className="text-[10px] text-[var(--fg-dim)]">Unique to this ingredient</span>
+                      )}
+                    </div>
+                  </div>
+                )}
               </div>
             );
           })}
+
           {search && filteredCompounds.length === 0 && (
             <div className="py-6 text-center text-[11px] text-[var(--fg-dim)]">
               No compounds match "{search}"

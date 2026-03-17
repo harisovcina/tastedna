@@ -1,7 +1,10 @@
 import { useRef, useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { Radar } from 'lucide-react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import type { IngredientDetails } from '../../hooks/useIngredientDetails';
+import { useFlavorStore } from '../../store/flavorStore';
 import { groupColor } from '../../utils/colors';
 import { getFoodGroup } from '../../utils/foodGroups';
 import { getFlavorColor } from '../../utils/flavorColors';
@@ -15,6 +18,8 @@ interface Props {
 export function HeroSection({ details }: Props) {
   const sectionRef = useRef<HTMLDivElement>(null);
   const dnaRef = useRef<HTMLDivElement>(null);
+  const navigate = useNavigate();
+  const selectIngredient = useFlavorStore((s) => s.selectIngredient);
 
   const { ingredient, imageUrl, compounds, complementary, contrasting } = details;
   const foodGroup = getFoodGroup(ingredient.category);
@@ -118,9 +123,21 @@ export function HeroSection({ details }: Props) {
 
         {/* Name + metadata */}
         <div className="flex-1 min-w-0 pt-1">
-          <h1 className="text-4xl font-bold text-[var(--fg)] leading-tight">
-            {ingredient.name}
-          </h1>
+          <div className="flex items-start justify-between gap-4">
+            <h1 className="text-4xl font-bold text-[var(--fg)] leading-tight">
+              {ingredient.name}
+            </h1>
+            <button
+              onClick={() => {
+                selectIngredient(ingredient.id);
+                navigate('/');
+              }}
+              className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[12px] font-semibold border border-[var(--border)] text-[var(--fg-muted)] hover:text-[var(--fg)] hover:border-[var(--fg-dim)] hover:bg-[var(--hover-bg)] transition-colors"
+            >
+              <Radar size={14} />
+              See in Graph
+            </button>
+          </div>
           <p className="text-base text-[var(--fg-muted)] mt-1">
             {ingredient.category}
           </p>
@@ -149,6 +166,11 @@ export function HeroSection({ details }: Props) {
           </div>
         </div>
       </div>
+
+      {/* Description */}
+      <p className="mt-5 text-sm leading-relaxed text-[var(--fg-muted)]">
+        {ingredient.description}
+      </p>
 
       {/* DNA bar */}
       <div

@@ -58,9 +58,11 @@ export function IngredientPanel({ details, onClose, onOpenKnowledgeBase }: Props
     setVisibleCount(20);
   }, [activeTab]);
 
-  // Slide-in animation — first mount only
+  // Slide-in animation — first mount only (respects reduced motion)
   useGSAP(() => {
     if (!panelRef.current) return;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
     gsap.from(panelRef.current, {
       x: 400,
       ease: 'back.out(1.7)',
@@ -75,11 +77,14 @@ export function IngredientPanel({ details, onClose, onOpenKnowledgeBase }: Props
       return;
     }
     if (!panelRef.current) return;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
     const sections = panelRef.current.querySelectorAll(':scope > div');
-    gsap.fromTo(sections,
+    const tween = gsap.fromTo(sections,
       { opacity: 0, y: 8 },
       { opacity: 1, y: 0, duration: 0.25, ease: 'power2.out', stagger: 0.04 }
     );
+    return () => { tween.kill(); };
   }, [ingredient.id]);
 
   // Tab indicator animation
@@ -138,11 +143,12 @@ export function IngredientPanel({ details, onClose, onOpenKnowledgeBase }: Props
   return (
     <div
       ref={panelRef}
-      className="absolute right-0 top-0 bottom-0 w-[400px] bg-[var(--bg-panel)] border-l border-[var(--border-light)] flex flex-col z-10 overflow-hidden"
+      className="absolute right-0 top-0 bottom-0 w-[400px] bg-[var(--bg-panel)] border-l border-[var(--border-light)] flex flex-col z-40 overflow-hidden"
     >
       {/* Close button */}
       <button
         onClick={handleClose}
+        aria-label="Close ingredient panel"
         className="absolute top-3 right-3 z-20 w-8 h-8 flex items-center justify-center bg-[var(--bg)] border border-[var(--border)] rounded-full text-[var(--fg-muted)] hover:text-[var(--fg)] hover:bg-[var(--hover-bg)] transition-colors"
       >
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
@@ -233,11 +239,13 @@ export function IngredientPanel({ details, onClose, onOpenKnowledgeBase }: Props
 
       {/* ── Tab Bar ── */}
       <div className="px-5 relative">
-        <div ref={tabBarRef} className="flex relative">
+        <div ref={tabBarRef} className="flex relative" role="tablist">
           {tabs.map((tab) => (
             <button
               key={tab.id}
               data-tab={tab.id}
+              role="tab"
+              aria-selected={activeTab === tab.id}
               onClick={() => setActiveTab(tab.id)}
               className={`flex-1 pb-2.5 pt-1 text-center transition-colors relative ${
                 activeTab === tab.id
@@ -275,7 +283,7 @@ export function IngredientPanel({ details, onClose, onOpenKnowledgeBase }: Props
       {/* ── Tab Content ── */}
       <div ref={tabContentRef} className="flex-1 overflow-y-auto overflow-x-hidden pt-4 pb-6">
         {activeTab === 'compounds' && (
-          <CompoundsTab compounds={compounds} accentColor={color} />
+          <CompoundsTab compounds={compounds} accentColor={color} ingredient={ingredient} />
         )}
 
         {activeTab === 'complementary' && (

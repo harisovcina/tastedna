@@ -60,24 +60,30 @@ export function InfoPanel() {
   const panelRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
 
+  // Panel entrance animation
   useEffect(() => {
-    if (!panelRef.current) return;
-    if (isOpen) {
-      gsap.fromTo(
-        panelRef.current,
-        { opacity: 0, y: 20, scale: 0.95 },
-        { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: 'back.out(1.7)' }
-      );
-    }
+    if (!panelRef.current || !isOpen) return;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+    const tween = gsap.fromTo(
+      panelRef.current,
+      { opacity: 0, y: 20, scale: 0.95 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: 'back.out(1.7)' }
+    );
+    return () => { tween.kill(); };
   }, [isOpen]);
 
+  // Tab content transition
   useEffect(() => {
     if (!contentRef.current || !isOpen) return;
-    gsap.fromTo(
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+    const tween = gsap.fromTo(
       contentRef.current,
       { opacity: 0, y: 6 },
       { opacity: 1, y: 0, duration: 0.25, ease: 'power2.out' }
     );
+    return () => { tween.kill(); };
   }, [activeTab, isOpen]);
 
   const content = TAB_CONTENT[activeTab];
@@ -87,7 +93,9 @@ export function InfoPanel() {
       {/* Floating button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed bottom-5 left-5 z-50 w-10 h-10 rounded-full flex items-center justify-center
+        aria-label={isOpen ? 'Close info panel' : 'Open info panel'}
+        aria-expanded={isOpen}
+        className="fixed top-5 right-5 z-30 w-10 h-10 rounded-full flex items-center justify-center
                    bg-white/70 backdrop-blur-md border border-[var(--border)]
                    text-[var(--fg-muted)] hover:text-[var(--fg)] hover:border-[var(--fg-muted)]
                    shadow-sm transition-colors"
@@ -99,15 +107,19 @@ export function InfoPanel() {
       {isOpen && (
         <div
           ref={panelRef}
-          className="fixed bottom-18 left-5 z-50 w-[380px] max-h-[70vh] flex flex-col
+          role="dialog"
+          aria-label="About TasteDNA"
+          className="fixed top-18 right-5 z-50 w-[min(380px,calc(100vw-40px))] max-h-[70vh] flex flex-col
                      bg-white/80 backdrop-blur-xl border border-[var(--border)]
                      rounded-xl shadow-lg overflow-hidden"
         >
           {/* Tab bar */}
-          <div className="flex border-b border-[var(--border-light)] shrink-0">
+          <div className="flex border-b border-[var(--border-light)] shrink-0" role="tablist">
             {TABS.map((tab) => (
               <button
                 key={tab.id}
+                role="tab"
+                aria-selected={activeTab === tab.id}
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex-1 py-2.5 text-[11px] font-semibold tracking-wide transition-colors ${
                   activeTab === tab.id
@@ -121,7 +133,7 @@ export function InfoPanel() {
           </div>
 
           {/* Content */}
-          <div ref={contentRef} className="flex-1 overflow-y-auto p-5">
+          <div ref={contentRef} className="flex-1 overflow-y-auto p-5" role="tabpanel">
             <h3 className="text-sm font-bold text-[var(--fg)] mb-3">
               {content.title}
             </h3>

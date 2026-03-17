@@ -1,7 +1,7 @@
 import { useState, useRef, useMemo, useCallback } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
-import { SlidersHorizontal, X, ChevronDown, Info } from 'lucide-react';
+import { SlidersHorizontal, X, ChevronDown, Info, Lock } from 'lucide-react';
 import { useFlavorStore } from '../../store/flavorStore';
 import { getFlavorColor } from '../../utils/flavorColors';
 import { getCuisineFlag } from '../../utils/cuisineFlags';
@@ -52,6 +52,8 @@ export function FilterPanel() {
   const ingredients = useFlavorStore((s) => s.ingredients);
   const tasteScores = useFlavorStore((s) => s.tasteScores);
   const allCuisines = useFlavorStore((s) => s.allCuisines);
+  const isPro = useFlavorStore((s) => s.isPro);
+  const setShowPaywall = useFlavorStore((s) => s.setShowPaywall);
 
   const hasActiveFilters =
     activeFilters.tasteProfile.length > 0 ||
@@ -154,20 +156,34 @@ export function FilterPanel() {
                   <Info size={11} className="text-[var(--fg-dim)]" />
                 </div>
               </div>
-              <div className="grid grid-cols-2 gap-1.5">
+              <div className="grid grid-cols-2 gap-1.5" role="radiogroup" aria-label="Connection mode">
                 {MODE_INFO.map((mode) => {
                   const active = activeFilters.connectionMode === mode.id;
+                  const locked = !isPro && mode.id !== 'all';
                   return (
                     <button
                       key={mode.id}
-                      onClick={() => setConnectionMode(mode.id)}
-                      className={`px-2.5 py-1.5 rounded-lg text-[11px] font-medium border transition-all text-left ${
+                      role="radio"
+                      aria-checked={active}
+                      aria-disabled={locked}
+                      onClick={() => locked ? setShowPaywall(true) : setConnectionMode(mode.id)}
+                      className={`group relative flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[11px] font-medium border transition-all text-left ${
                         active
                           ? 'bg-[var(--fg)] text-white border-transparent'
-                          : 'border-[var(--border-light)] text-[var(--fg-muted)] hover:border-[var(--border)] hover:text-[var(--fg)]'
+                          : locked
+                            ? 'border-[var(--border-light)] text-[var(--fg-dim)] opacity-60 cursor-default'
+                            : 'border-[var(--border-light)] text-[var(--fg-muted)] hover:border-[var(--border)] hover:text-[var(--fg)]'
                       }`}
                     >
                       {mode.label}
+                      {locked && (
+                        <>
+                          <Lock size={10} className="text-[var(--fg-dim)] shrink-0" />
+                          <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 rounded-md bg-[var(--fg)] text-white text-[10px] font-medium whitespace-nowrap opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity z-50">
+                            Upgrade to Pro to unlock
+                          </span>
+                        </>
+                      )}
                     </button>
                   );
                 })}

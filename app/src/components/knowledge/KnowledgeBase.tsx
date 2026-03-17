@@ -267,7 +267,7 @@ export function KnowledgeBase() {
   return (
     <div
       ref={overlayRef}
-      className="fixed inset-0 z-50 bg-[var(--bg-panel)] flex flex-col"
+      className="fixed inset-0 z-[999] bg-[var(--bg-panel)] flex flex-col"
     >
       <Routes>
         <Route path=":slug" element={<KBDetailPage onClose={handleClose} />} />

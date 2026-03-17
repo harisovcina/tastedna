@@ -33,6 +33,17 @@ interface FlavorStore {
   removeFromComparison: (id: string) => void;
   clearComparison: () => void;
 
+  // Intro animation
+  introAnimDone: boolean;
+  setIntroAnimDone: () => void;
+
+  // Free tier limits
+  freeViewsUsed: number;
+  freeViewsLimit: number;
+  showPaywall: boolean;
+  setShowPaywall: (v: boolean) => void;
+  recordView: () => void;
+
   // Pro toggle (temporary, remove when real auth is in place)
   isPro: boolean;
   togglePro: () => void;
@@ -100,9 +111,45 @@ export const useFlavorStore = create<FlavorStore>((set) => ({
 
   clearComparison: () => set({ comparisonSet: new Set() }),
 
+  // Intro animation
+  introAnimDone: false,
+  setIntroAnimDone: () => set({ introAnimDone: true }),
+
+  // Free tier limits
+  freeViewsUsed: (() => {
+    try {
+      const stored = localStorage.getItem('tastedna_views');
+      if (!stored) return 0;
+      const { count, date } = JSON.parse(stored);
+      // Reset if it's a new day
+      if (date !== new Date().toDateString()) return 0;
+      return count as number;
+    } catch { return 0; }
+  })(),
+  freeViewsLimit: 10,
+  showPaywall: false,
+  setShowPaywall: (v) => set({ showPaywall: v }),
+  recordView: () =>
+    set((state) => {
+      const next = state.freeViewsUsed + 1;
+      try {
+        localStorage.setItem('tastedna_views', JSON.stringify({ count: next, date: new Date().toDateString() }));
+      } catch {}
+      return { freeViewsUsed: next };
+    }),
+
   // Pro toggle (temporary)
   isPro: false,
-  togglePro: () => set((state) => ({ isPro: !state.isPro })),
+  togglePro: () =>
+    set((state) => {
+      const next = !state.isPro;
+      // When toggling back to free, reset views for testing
+      if (!next) {
+        try { localStorage.removeItem('tastedna_views'); } catch {}
+        return { isPro: next, freeViewsUsed: 0, showPaywall: false };
+      }
+      return { isPro: next, showPaywall: false };
+    }),
 
   loadData: async () => {
     set({ isLoading: true });
@@ -202,7 +249,22 @@ export const useFlavorStore = create<FlavorStore>((set) => ({
   },
 
   selectIngredient: (id) =>
-    set({ selectedIngredients: id ? new Set([id]) : new Set(), selectedCompound: null }),
+    set((state) => {
+      // Clearing selection is always allowed
+      if (!id) return { selectedIngredients: new Set<string>(), selectedCompound: null };
+      // Pro users have no limits
+      if (state.isPro) return { selectedIngredients: new Set([id]), selectedCompound: null };
+      // Free users: check limit
+      if (state.freeViewsUsed >= state.freeViewsLimit) {
+        return { showPaywall: true };
+      }
+      // Record the view
+      const next = state.freeViewsUsed + 1;
+      try {
+        localStorage.setItem('tastedna_views', JSON.stringify({ count: next, date: new Date().toDateString() }));
+      } catch {}
+      return { selectedIngredients: new Set([id]), selectedCompound: null, freeViewsUsed: next };
+    }),
 
   toggleIngredientSelection: (id) =>
     set((state) => {

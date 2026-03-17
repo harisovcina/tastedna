@@ -1,11 +1,18 @@
 import { useRef, useState } from 'react';
+import { Sparkles, Repeat2 } from 'lucide-react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
-import type { PairingDetail } from '../../hooks/useIngredientDetails';
+import type { PairingDetail, PairingTag } from '../../hooks/useIngredientDetails';
 import { groupColor } from '../../utils/colors';
 import { getFoodGroup } from '../../utils/foodGroups';
 import { useFlavorStore } from '../../store/flavorStore';
 import { getIngredientImageUrl } from '../../utils/ingredientImage';
+
+const TAG_STYLES: Record<PairingTag, { bg: string; text: string; label: string; icon?: typeof Sparkles }> = {
+  classic:     { bg: 'bg-amber-100',  text: 'text-amber-700',  label: 'Classic' },
+  surprising:  { bg: 'bg-violet-100', text: 'text-violet-700', label: 'Surprising', icon: Sparkles },
+  substitute:  { bg: 'bg-sky-100',    text: 'text-sky-700',    label: 'Substitute', icon: Repeat2 },
+};
 
 gsap.registerPlugin(useGSAP);
 
@@ -23,9 +30,11 @@ export function PairingCard({ detail, index }: Props) {
   const imageUrl = getIngredientImageUrl(ingredient.name);
   const color = groupColor(getFoodGroup(ingredient.category).groupId);
 
-  // Stagger entrance
+  // Stagger entrance (respects reduced motion)
   useGSAP(() => {
     if (!cardRef.current) return;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
     gsap.from(cardRef.current, {
       y: 40,
       opacity: 0,
@@ -56,8 +65,12 @@ export function PairingCard({ detail, index }: Props) {
   return (
     <div
       ref={cardRef}
+      role="button"
+      tabIndex={0}
+      aria-label={`View pairings for ${ingredient.name}`}
       className="flex items-center gap-3 p-2.5 bg-[var(--bg)] border border-[var(--border-light)] hover:border-[var(--border)] rounded-lg cursor-pointer transition-colors"
       onClick={() => selectIngredient(ingredient.id)}
+      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectIngredient(ingredient.id); } }}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
@@ -82,11 +95,8 @@ export function PairingCard({ detail, index }: Props) {
 
       {/* Info */}
       <div className="flex-1 min-w-0">
-        <div className="text-sm font-semibold text-[var(--fg)] truncate flex items-center gap-1.5">
+        <div className="text-sm font-semibold text-[var(--fg)] truncate">
           {ingredient.name}
-          {pairing.traditionalScore != null && pairing.traditionalScore >= 0.7 && (
-            <span className="px-1.5 py-0.5 text-[9px] font-semibold rounded bg-amber-100 text-amber-700">Classic</span>
-          )}
         </div>
 
         {/* Overlap score bar */}
@@ -112,6 +122,21 @@ export function PairingCard({ detail, index }: Props) {
         </div>
       </div>
 
+      {/* Tags */}
+      {detail.tags.length > 0 && (
+        <div className="flex flex-col gap-1 shrink-0">
+          {detail.tags.map((tag) => {
+            const s = TAG_STYLES[tag];
+            const Icon = s.icon;
+            return (
+              <span key={tag} className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[9px] font-semibold rounded ${s.bg} ${s.text}`}>
+                {Icon && <Icon size={8} />}
+                {s.label}
+              </span>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }

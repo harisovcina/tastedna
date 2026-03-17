@@ -4,6 +4,7 @@ import type { Ingredient, Pairing, ActiveFilters } from '../../types/flavor';
 import { groupColor, chordColor, dimmedColor } from '../../utils/colors';
 import { getFoodGroup } from '../../utils/foodGroups';
 import { pairingMatchesMode } from '../../utils/filterHelpers';
+import { useFlavorStore } from '../../store/flavorStore';
 
 interface Props {
   ingredients: Ingredient[];
@@ -53,6 +54,9 @@ export function ChordDiagram({
   const savedTransform = useRef(d3.zoomIdentity);
   const prevSelectionKey = useRef('');
   const zoomOutOnClear = useRef(false);
+  const initialAnimDone = useRef(false);
+  const animFrameRef = useRef(0);
+  const setIntroAnimDone = useFlavorStore((s) => s.setIntroAnimDone);
 
   const { arcs, idToArc, minPairings, maxPairings } = useMemo(() => {
     const sorted = [...ingredients].sort((a, b) => {
@@ -194,10 +198,19 @@ export function ChordDiagram({
       return chordColor(colorA, colorB);
     };
 
-    // Arc generator
+    // Arc generators
     const arcGen = d3
       .arc<ArcDatum>()
       .innerRadius((d) => arcInnerRadius(d))
+      .outerRadius(outerRadius)
+      .startAngle((d) => d.startAngle)
+      .endAngle((d) => d.endAngle);
+
+    const isEntrance = !initialAnimDone.current;
+
+    const flatArcGen = d3
+      .arc<ArcDatum>()
+      .innerRadius(outerRadius)
       .outerRadius(outerRadius)
       .startAngle((d) => d.startAngle)
       .endAngle((d) => d.endAngle);
@@ -208,11 +221,12 @@ export function ChordDiagram({
       .selectAll('path')
       .data(arcs)
       .join('path')
-      .attr('d', (d) => arcGen(d))
+      .attr('d', (d) => (isEntrance ? flatArcGen(d) : arcGen(d)) || '')
       .attr('fill', (d) => baseArcFill(d))
-      .attr('fill-opacity', 0.85)
+      .attr('fill-opacity', isEntrance ? 0 : 0.85)
       .attr('stroke', (d) => baseHighlighted(d.ingredient.id) ? '#1a1a1a' : '#6b7280')
       .attr('stroke-width', (d) => (baseHighlighted(d.ingredient.id) ? 2 : 0.5) / k)
+      .attr('stroke-opacity', isEntrance ? 0 : 1)
       .style('cursor', 'pointer');
 
     // --- Base ribbons ---
@@ -264,12 +278,13 @@ export function ChordDiagram({
         } as d3.RibbonSubgroup);
       })
       .attr('fill', (p) => modeChordFill(p))
-      .attr('fill-opacity', (p) => baseRibbonOpacity(p))
+      .attr('fill-opacity', (p) => isEntrance ? 0 : baseRibbonOpacity(p))
       .attr('stroke', (p) => {
         if (mode === 'bridge') return '#81b29a';
         return p.sharedCompounds.length < 5 ? '#ccc' : 'none';
       })
       .attr('stroke-width', () => 0.5 / k)
+      .attr('stroke-opacity', isEntrance ? 0 : 1)
       .attr('stroke-dasharray', () => mode === 'bridge' ? '3,3' : 'none');
 
     // Compound highlight label in center
@@ -301,7 +316,7 @@ export function ChordDiagram({
       })
       .attr('r', 1.5 / k)
       .attr('fill', '#6b7280')
-      .attr('opacity', (d) => baseDimmed(d.ingredient.id) ? 0.1 : 0.6);
+      .attr('opacity', (d) => isEntrance ? 0 : (baseDimmed(d.ingredient.id) ? 0.1 : 0.6));
 
     // Labels
     g.append('g')
@@ -340,6 +355,7 @@ export function ChordDiagram({
           .attr('font-size', `${fontSize}px`)
           .attr('font-family', "'DM Mono', monospace")
           .attr('font-weight', isActive || isCompoundHit ? '700' : '400')
+          .attr('opacity', isEntrance ? 0 : 1)
           .text(d.ingredient.name);
       });
 
@@ -572,8 +588,103 @@ export function ChordDiagram({
             const targetTransform = d3.zoomIdentity.translate(tx, ty).scale(zoomScale);
             svg.transition().duration(600).call(zoom.transform, targetTransform);
           })
+          .attr('opacity', isEntrance ? 0 : 1)
           .text(info.label);
       });
+
+    // ── Entrance animation (first render only) ──
+    // Uses rAF so the animation survives React StrictMode's effect double-fire.
+    // Respects prefers-reduced-motion for accessibility.
+    if (isEntrance) {
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReducedMotion) {
+        initialAnimDone.current = true;
+        // Snap to final state instantly
+        g.selectAll('.arcs path').attr('d', (d: ArcDatum) => arcGen(d) || '').attr('fill-opacity', 0.85).attr('stroke-opacity', 1);
+        g.selectAll('.ribbons path').attr('fill-opacity', (p: Pairing) => baseRibbonOpacity(p)).attr('stroke-opacity', 1);
+        g.selectAll('.labels text').attr('opacity', 1);
+        g.selectAll('.cuisine-indicators circle').attr('opacity', (d: ArcDatum) => baseDimmed(d.ingredient.id) ? 0.1 : 0.6);
+        g.selectAll('.group-labels text').attr('opacity', 1);
+        setIntroAnimDone();
+      }
+
+      animFrameRef.current = requestAnimationFrame(() => {
+        if (prefersReducedMotion) return;
+        initialAnimDone.current = true;
+
+        const n = arcs.length;
+        const staggerSpan = 750; // wave sweep duration
+
+        // Whole diagram: subtle scale-up from center
+        g.attr('transform', `translate(${width / 2}, ${height / 2}) scale(0.88)`)
+          .transition()
+          .duration(1700)
+          .ease(d3.easeCubicOut)
+          .attr('transform', `translate(${width / 2}, ${height / 2}) scale(1)`);
+
+        // Arcs: grow from zero thickness with staggered wave + overshoot
+        g.selectAll<SVGPathElement, ArcDatum>('.arcs path')
+          .transition()
+          .delay((d) => 100 + (d.index / n) * staggerSpan)
+          .duration(1000)
+          .ease(d3.easeBackOut.overshoot(0.6))
+          .attr('fill-opacity', 0.85)
+          .attr('stroke-opacity', 1)
+          .attrTween('d', (d) => {
+            const interp = d3.interpolateNumber(outerRadius, arcInnerRadius(d));
+            return (t: number) =>
+              d3.arc<ArcDatum>()
+                .innerRadius(interp(t))
+                .outerRadius(outerRadius)
+                .startAngle(d.startAngle)
+                .endAngle(d.endAngle)(d) || '';
+          });
+
+        // Ribbons: fade in after arc wave is well underway
+        g.selectAll<SVGPathElement, Pairing>('.ribbons path')
+          .transition()
+          .delay(900)
+          .duration(800)
+          .ease(d3.easeCubicOut)
+          .attr('fill-opacity', (p) => baseRibbonOpacity(p))
+          .attr('stroke-opacity', 1);
+
+        // Labels: fade in
+        g.selectAll('.labels text')
+          .transition()
+          .delay(1100)
+          .duration(600)
+          .ease(d3.easeCubicOut)
+          .attr('opacity', 1);
+
+        // Cuisine indicators: fade in
+        g.selectAll<SVGCircleElement, ArcDatum>('.cuisine-indicators circle')
+          .transition()
+          .delay(1000)
+          .duration(500)
+          .ease(d3.easeCubicOut)
+          .attr('opacity', (d) => baseDimmed(d.ingredient.id) ? 0.1 : 0.6);
+
+        // Group labels: fade in last
+        g.selectAll('.group-labels text')
+          .transition()
+          .delay(1400)
+          .duration(500)
+          .ease(d3.easeCubicOut)
+          .attr('opacity', 1)
+          .on('end', function (_d, i) {
+            // Signal completion on the last group label
+            if (i === g.selectAll('.group-labels text').size() - 1) {
+              setIntroAnimDone();
+            }
+          });
+
+        // Fallback: if no group labels, signal after ribbons
+        if (g.selectAll('.group-labels text').size() === 0) {
+          setTimeout(setIntroAnimDone, 2100);
+        }
+      });
+    }
 
     // Zoom transitions on selection change
     const selectionKey = [...selectedIngredients].sort().join(',') + (panelOpen ? '|P' : '') + (selectedCompound ?? '');
@@ -581,6 +692,8 @@ export function ChordDiagram({
     prevSelectionKey.current = selectionKey;
 
     if (selectionChanged) {
+      // Interrupt any in-progress zoom transition to prevent race conditions
+      svg.interrupt();
       if (selectedIngredients.size > 0) {
         const firstSelected = selectedIngredients.values().next().value;
         const selectedArc = firstSelected ? idToArc.get(firstSelected) : undefined;
@@ -611,6 +724,17 @@ export function ChordDiagram({
     svg.on('dblclick.zoom', () => {
       svg.transition().duration(500).call(zoom.transform, d3.zoomIdentity);
     });
+
+    return () => {
+      cancelAnimationFrame(animFrameRef.current);
+      // Clean up D3 event listeners to prevent memory leaks
+      svg.on('.zoom', null);
+      svg.on('.hover', null);
+      svg.on('.background', null);
+      svg.on('.cursor', null);
+      g.selectAll('.arcs path').on('mouseenter', null).on('mouseleave', null).on('click', null);
+      g.selectAll('.group-labels text').on('click', null);
+    };
   }, [
     arcs, idToArc, pairings, width, height, chordThreshold,
     selectedIngredients, selectedCompound,

@@ -4,7 +4,7 @@ import gsap from 'gsap';
 import {
   X, Blend, Contrast, GitBranch,
   ZoomIn, ZoomOut, Maximize2,
-  ChefHat, ArrowLeft, Sparkles, AlertCircle, Plus,
+  ChefHat, ArrowLeft, Sparkles, AlertCircle, Plus, Search,
   FlaskConical, Lock, Zap, BarChart3, BookOpen,
 } from 'lucide-react';
 import { useFlavorStore } from '../../store/flavorStore';
@@ -113,6 +113,13 @@ export function ComparisonModal({ onClose }: Props) {
   const transformRef = useRef(d3.zoomIdentity);
   const recipeScrollRef = useRef<HTMLDivElement>(null);
 
+  // ── Search state ──
+
+  const [searchQuery, setSearchQuery] = useState('');
+  const [searchFocused, setSearchFocused] = useState(false);
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  const searchWrapperRef = useRef<HTMLDivElement>(null);
+
   // ── Graph state ──
 
   const [graphSize, setGraphSize] = useState({ width: 500, height: 500 });
@@ -158,6 +165,54 @@ export function ComparisonModal({ onClose }: Props) {
     () => recipeIngredients.filter((n) => !comparisonNames.has(n.toLowerCase())),
     [recipeIngredients, comparisonNames],
   );
+
+  // ── Search logic ──
+
+  const searchResults = useMemo(() => {
+    if (searchQuery.length < 1) return [];
+    const q = searchQuery.toLowerCase();
+    return allIngredients
+      .filter((i) => {
+        if (comparisonSet.has(i.id)) return false;
+        const n = i.name.toLowerCase();
+        if (n.includes(q)) return true;
+        let qi = 0;
+        for (let ni = 0; ni < n.length && qi < q.length; ni++) {
+          if (n[ni] === q[qi]) qi++;
+        }
+        return qi === q.length;
+      })
+      .sort((a, b) => {
+        const an = a.name.toLowerCase();
+        const bn = b.name.toLowerCase();
+        const aScore = an === q ? 100 : an.startsWith(q) ? 90 : an.includes(q) ? 80 : 50;
+        const bScore = bn === q ? 100 : bn.startsWith(q) ? 90 : bn.includes(q) ? 80 : 50;
+        return bScore - aScore;
+      })
+      .slice(0, 6);
+  }, [searchQuery, allIngredients, comparisonSet]);
+
+  const handleSearchAdd = useCallback((ing: Ingredient) => {
+    addToComparison(ing.id);
+    if (!recipeIngredients.some((s) => s.toLowerCase() === ing.name.toLowerCase())) {
+      setRecipeHistory((h) => [...h, recipeIngredients]);
+      setRecipeIngredients((prev) => [...prev, ing.name]);
+    }
+    setSearchQuery('');
+    setSearchFocused(false);
+  }, [addToComparison, recipeIngredients]);
+
+  // Close search dropdown on click outside
+  useEffect(() => {
+    if (!searchFocused) return;
+    const handlePointerDown = (e: PointerEvent) => {
+      if (searchWrapperRef.current && !searchWrapperRef.current.contains(e.target as Node)) {
+        setSearchFocused(false);
+      }
+    };
+    window.addEventListener('pointerdown', handlePointerDown, true);
+    return () => window.removeEventListener('pointerdown', handlePointerDown, true);
+  }, [searchFocused]);
 
   // ── Callbacks ──
 
@@ -307,7 +362,9 @@ export function ComparisonModal({ onClose }: Props) {
     const el = graphRef.current;
     if (!el) return;
     const observer = new ResizeObserver((entries) => {
-      const { width, height } = entries[0].contentRect;
+      const entry = entries[0];
+      if (!entry) return;
+      const { width, height } = entry.contentRect;
       if (width > 0 && height > 0) setGraphSize({ width, height });
     });
     observer.observe(el);
@@ -447,6 +504,9 @@ export function ComparisonModal({ onClose }: Props) {
   return (
     <div
       ref={overlayRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Flavor Lab"
       className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6"
       style={{ backgroundColor: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)' }}
       onClick={(e) => { if (e.target === e.currentTarget) handleClose(); }}
@@ -463,6 +523,7 @@ export function ComparisonModal({ onClose }: Props) {
         <div className="px-5 sm:px-6 pt-4 pb-3.5 shrink-0 border-b border-[var(--border-light)]">
           <button
             onClick={handleClose}
+            aria-label="Close Flavor Lab"
             className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full text-[var(--fg-dim)] hover:text-[var(--fg)] hover:bg-[var(--hover-bg)] transition-colors z-10"
           >
             <X size={16} />
@@ -523,6 +584,69 @@ export function ComparisonModal({ onClose }: Props) {
                 </button>
               </span>
             ))}
+
+            {/* Inline search to add ingredients */}
+            <div ref={searchWrapperRef} className="relative">
+              <div
+                className={`inline-flex items-center gap-1.5 rounded-full text-[11px] transition-all ${
+                  searchFocused
+                    ? 'bg-white border border-[var(--fg-dim)] shadow-sm'
+                    : 'border border-dashed border-[var(--border)] hover:border-[var(--fg-dim)] cursor-pointer'
+                }`}
+                onClick={() => {
+                  setSearchFocused(true);
+                  setTimeout(() => searchInputRef.current?.focus(), 0);
+                }}
+              >
+                <Search size={10} className={`shrink-0 ml-2.5 ${searchFocused ? 'text-[var(--fg-muted)]' : 'text-[var(--fg-dim)]'}`} />
+                {searchFocused ? (
+                  <input
+                    ref={searchInputRef}
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Escape') { setSearchFocused(false); setSearchQuery(''); }
+                      if (e.key === 'Enter' && searchResults.length > 0) handleSearchAdd(searchResults[0]);
+                    }}
+                    placeholder="Add ingredient..."
+                    className="bg-transparent py-1 pr-2.5 text-[11px] text-[var(--fg)] placeholder-[var(--fg-dim)] outline-none! ring-0! border-none! w-[130px]"
+                    autoFocus
+                  />
+                ) : (
+                  <span className="py-1 pr-2.5 text-[var(--fg-dim)] font-medium">Add...</span>
+                )}
+              </div>
+
+              {/* Search dropdown */}
+              {searchFocused && searchResults.length > 0 && (
+                <div
+                  className="absolute top-full left-0 mt-1.5 w-[220px] bg-white rounded-xl shadow-lg border border-[var(--border-light)] overflow-hidden z-50"
+                >
+                  {searchResults.map((ing) => {
+                    const c = groupColor(getFoodGroup(ing.category).groupId);
+                    return (
+                      <button
+                        key={ing.id}
+                        onClick={() => handleSearchAdd(ing)}
+                        className="w-full flex items-center gap-2.5 px-3 py-2 text-left hover:bg-[var(--hover-bg)] transition-colors"
+                      >
+                        <span
+                          className="w-5 h-5 rounded-full flex items-center justify-center text-[9px] font-bold text-white shrink-0"
+                          style={{ backgroundColor: c }}
+                        >
+                          {ing.name[0]?.toUpperCase()}
+                        </span>
+                        <span className="flex-1 min-w-0 truncate text-[12px] font-medium text-[var(--fg)]">
+                          {ing.name}
+                        </span>
+                        <span className="text-[10px] text-[var(--fg-dim)] shrink-0">{getFoodGroup(ing.category).groupName}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
           </div>
         </div>
 
@@ -681,7 +805,11 @@ export function ComparisonModal({ onClose }: Props) {
           </div>
 
           {/* ── Right: Graph ── */}
-          <div ref={graphRef} className="flex-1 relative overflow-hidden">
+          <div
+            ref={graphRef}
+            className="flex-1 relative overflow-hidden"
+            style={{ backgroundImage: 'radial-gradient(circle, #d1d5db 1px, transparent 1px)', backgroundSize: '20px 20px' }}
+          >
             {ingredients.length < 2 ? (
               <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-8">
                 <div className="w-12 h-12 rounded-xl bg-[var(--hover-bg)] flex items-center justify-center mb-3">
@@ -804,13 +932,13 @@ export function ComparisonModal({ onClose }: Props) {
 
                 {/* Zoom controls */}
                 <div className="absolute top-3 right-3 flex flex-col gap-1 z-10">
-                  <button onClick={handleZoomIn} className="w-7 h-7 flex items-center justify-center rounded-lg bg-white/80 backdrop-blur-sm border border-[var(--border-light)] text-[var(--fg-muted)] hover:text-[var(--fg)] hover:bg-white transition-colors shadow-sm" title="Zoom in">
+                  <button onClick={handleZoomIn} aria-label="Zoom in" className="w-7 h-7 flex items-center justify-center rounded-lg bg-white/80 backdrop-blur-sm border border-[var(--border-light)] text-[var(--fg-muted)] hover:text-[var(--fg)] hover:bg-white transition-colors shadow-sm">
                     <ZoomIn size={13} />
                   </button>
-                  <button onClick={handleZoomOut} className="w-7 h-7 flex items-center justify-center rounded-lg bg-white/80 backdrop-blur-sm border border-[var(--border-light)] text-[var(--fg-muted)] hover:text-[var(--fg)] hover:bg-white transition-colors shadow-sm" title="Zoom out">
+                  <button onClick={handleZoomOut} aria-label="Zoom out" className="w-7 h-7 flex items-center justify-center rounded-lg bg-white/80 backdrop-blur-sm border border-[var(--border-light)] text-[var(--fg-muted)] hover:text-[var(--fg)] hover:bg-white transition-colors shadow-sm">
                     <ZoomOut size={13} />
                   </button>
-                  <button onClick={handleZoomReset} className="w-7 h-7 flex items-center justify-center rounded-lg bg-white/80 backdrop-blur-sm border border-[var(--border-light)] text-[var(--fg-muted)] hover:text-[var(--fg)] hover:bg-white transition-colors shadow-sm" title="Reset zoom">
+                  <button onClick={handleZoomReset} aria-label="Reset zoom" className="w-7 h-7 flex items-center justify-center rounded-lg bg-white/80 backdrop-blur-sm border border-[var(--border-light)] text-[var(--fg-muted)] hover:text-[var(--fg)] hover:bg-white transition-colors shadow-sm">
                     <Maximize2 size={12} />
                   </button>
                   <span className="text-[9px] font-mono text-[var(--fg-dim)] text-center mt-0.5 tabular-nums">
@@ -819,25 +947,29 @@ export function ComparisonModal({ onClose }: Props) {
                 </div>
 
                 {/* Legend */}
-                <div className="absolute bottom-3 left-3 flex items-center gap-3 px-3 py-2 rounded-xl bg-white/70 backdrop-blur-sm border border-[var(--border-light)] z-10">
-                  <span className="inline-flex items-center gap-1 text-[9px] text-[var(--fg-muted)]">
+                <div className="absolute bottom-3 left-3 flex items-center gap-3 px-3 py-2 rounded-xl bg-white/70 backdrop-blur-sm border border-[var(--border-light)] z-20">
+                  <span className="relative group inline-flex items-center gap-1 text-[9px] text-[var(--fg-muted)] cursor-default">
                     <Blend size={9} style={{ color: TYPE_STYLES.harmony.color }} />
                     <span className="w-3 h-[1.5px] rounded" style={{ backgroundColor: TYPE_STYLES.harmony.color }} />
                     Harmony
+                    <span className="absolute bottom-full left-0 mb-2 px-2.5 py-1.5 rounded-lg bg-[var(--fg)] text-white text-[10px] font-medium leading-snug w-[180px] opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity z-50 shadow-lg">High compound overlap — these ingredients share many flavors</span>
                   </span>
-                  <span className="inline-flex items-center gap-1 text-[9px] text-[var(--fg-muted)]">
+                  <span className="relative group inline-flex items-center gap-1 text-[9px] text-[var(--fg-muted)] cursor-default">
                     <Contrast size={9} style={{ color: TYPE_STYLES.contrast.color }} />
                     <span className="w-3 border-t-[1.5px] border-dashed" style={{ borderColor: TYPE_STYLES.contrast.color }} />
                     Contrast
+                    <span className="absolute bottom-full left-0 mb-2 px-2.5 py-1.5 rounded-lg bg-[var(--fg)] text-white text-[10px] font-medium leading-snug w-[180px] opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity z-50 shadow-lg">Low overlap — complementary flavors that create tension and depth</span>
                   </span>
-                  <span className="inline-flex items-center gap-1 text-[9px] text-[var(--fg-muted)]">
+                  <span className="relative group inline-flex items-center gap-1 text-[9px] text-[var(--fg-muted)] cursor-default">
                     <GitBranch size={9} style={{ color: TYPE_STYLES.bridge.color }} />
                     <span className="w-3 border-t-[1.5px] border-dotted" style={{ borderColor: TYPE_STYLES.bridge.color }} />
                     Bridge
+                    <span className="absolute bottom-full left-0 mb-2 px-2.5 py-1.5 rounded-lg bg-[var(--fg)] text-white text-[10px] font-medium leading-snug w-[180px] opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity z-50 shadow-lg">Medium overlap — a linking ingredient that connects two flavor worlds</span>
                   </span>
-                  <span className="inline-flex items-center gap-1 text-[9px] text-[var(--fg-muted)]">
+                  <span className="relative group inline-flex items-center gap-1 text-[9px] text-[var(--fg-muted)] cursor-default">
                     <span className="w-2.5 h-2.5 rounded-full bg-amber-400 text-white text-[6px] font-bold flex items-center justify-center leading-none">C</span>
                     Classic
+                    <span className="absolute bottom-full left-0 mb-2 px-2.5 py-1.5 rounded-lg bg-[var(--fg)] text-white text-[10px] font-medium leading-snug w-[180px] opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity z-50 shadow-lg">A culturally established pairing backed by tradition and cuisine data</span>
                   </span>
                 </div>
 

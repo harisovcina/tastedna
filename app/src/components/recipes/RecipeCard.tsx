@@ -50,7 +50,7 @@ export function RecipeCard({ recipe, onExploreIngredient }: Props) {
               onError={() => setImgError(true)}
             />
           ) : (
-            <div className="w-full h-full flex items-center justify-center text-lg text-[var(--fg-dim)]">
+            <div className="w-full h-full flex items-center justify-center text-lg text-[var(--fg-dim)]" aria-label="No recipe image">
               🍽
             </div>
           )}

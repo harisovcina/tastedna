@@ -9,8 +9,8 @@
   --bg: #f8f8f8;
   --bg-panel: #ffffff;
   --fg: #1a1a1a;
-  --fg-muted: #6b7280;
-  --fg-dim: #9ca3af;
+  --fg-muted: #525a6a;
+  --fg-dim: #7a8492;
   --border: #d1d5db;
   --border-light: #e5e7eb;
   --hover-bg: #f3f4f6;
@@ -43,12 +43,31 @@ html, body {
   -ms-overflow-style: none;
 }
 
-/* Reduced motion */
+/* Fade-in animation for UI overlays */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out both;
+}
+
+/* Reduced motion — CSS animations/transitions */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Reduced motion — JS-accessible flag for GSAP/D3 */
+:root {
+  --reduced-motion: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --reduced-motion: 1;
   }
 }
 
@@ -61,6 +80,25 @@ html, body {
 
 button:focus:not(:focus-visible) {
   outline: none;
+}
+
+/* Screen reader only utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Pointer cursor on all clickable elements */
+button, [role="button"], [role="tab"], [role="radio"], [role="option"],
+a, summary, select, label[for] {
+  cursor: pointer;
 }
 
 /* Touch targets */
