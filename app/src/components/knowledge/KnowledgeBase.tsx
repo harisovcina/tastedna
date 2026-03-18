@@ -10,17 +10,15 @@ import { HeroSection } from './HeroSection';
 import { FlavorGenome } from './FlavorGenome';
 import { CompoundLibrary } from './CompoundLibrary';
 import { PairingNetwork } from './PairingNetwork';
-import { CuisineAtlas } from './CuisineAtlas';
 import { ClusterNeighbors } from './ClusterNeighbors';
 import { KnowledgeHome } from './KnowledgeHome';
 
 gsap.registerPlugin(useGSAP);
 
-type KBTabId = 'pairings' | 'cuisines' | 'flavors' | 'compounds' | 'neighbors';
+type KBTabId = 'pairings' | 'flavors' | 'compounds' | 'neighbors';
 
 const KB_TABS: { id: KBTabId; label: string }[] = [
   { id: 'pairings', label: 'Pairings' },
-  { id: 'cuisines', label: 'Cuisines' },
   { id: 'flavors', label: 'Flavors' },
   { id: 'compounds', label: 'Compounds' },
   { id: 'neighbors', label: 'Neighbors' },
@@ -31,7 +29,6 @@ const KB_TABS: { id: KBTabId; label: string }[] = [
 function KBDetailPage({ onClose }: { onClose: () => void }) {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
-  const overlayRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const tabBarRef = useRef<HTMLDivElement>(null);
   const tabIndicatorRef = useRef<HTMLDivElement>(null);
@@ -41,7 +38,7 @@ function KBDetailPage({ onClose }: { onClose: () => void }) {
   const idToSlug = useFlavorStore((s) => s.idToSlug);
 
   const viewingId = slug ? slugMap.get(slug) ?? null : null;
-  const details = useIngredientDetailsById(viewingId);
+  const { details, isLoadingPairings: _isLoadingPairings } = useIngredientDetailsById(viewingId);
   const [activeTab, setActiveTab] = useState<KBTabId>('pairings');
 
   useScrollReveal(scrollRef);
@@ -158,13 +155,12 @@ function KBDetailPage({ onClose }: { onClose: () => void }) {
             <div ref={tabContentRef}>
               {activeTab === 'pairings' && (
                 <PairingNetwork
-                  complementary={details.complementary}
-                  contrasting={details.contrasting}
+                  classic={details.classic}
+                  discover={details.discover}
                   ingredient={details.ingredient}
                   onNavigate={handleNavigate}
                 />
               )}
-              {activeTab === 'cuisines' && <CuisineAtlas details={details} />}
               {activeTab === 'flavors' && <FlavorGenome compounds={details.compounds} />}
               {activeTab === 'compounds' && <CompoundLibrary compounds={details.compounds} ingredient={details.ingredient} />}
               {activeTab === 'neighbors' && <ClusterNeighbors ingredient={details.ingredient} onNavigate={handleNavigate} />}
@@ -250,7 +246,7 @@ export function KnowledgeBase() {
     if (!overlayRef.current) { navigate('/'); return; }
     gsap.to(overlayRef.current, {
       opacity: 0, scale: 0.97, y: 30,
-      duration: 0.3, ease: 'power2.in', onComplete: () => navigate('/'),
+      duration: 0.3, ease: 'power2.in', onComplete: () => { navigate('/'); },
     });
   }, [navigate]);
 

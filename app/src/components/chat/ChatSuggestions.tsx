@@ -1,4 +1,4 @@
-import { ChefHat, Search, Sparkles, FlaskConical, GitCompareArrows } from 'lucide-react';
+import { ChefHat, Search, Sparkles, FlaskConical, GitCompareArrows, MousePointerClick, SlidersHorizontal, ArrowRightLeft } from 'lucide-react';
 
 const SUGGESTIONS = [
   {
@@ -23,6 +23,12 @@ const SUGGESTIONS = [
   },
 ];
 
+const ONBOARDING_STEPS = [
+  { icon: MousePointerClick, label: 'Click an ingredient arc on the ring' },
+  { icon: ArrowRightLeft, label: 'Switch modes: Harmony, Contrast, or Bridge' },
+  { icon: SlidersHorizontal, label: 'Use filters to narrow by taste, cuisine, or category' },
+];
+
 interface Props {
   onSelect: (query: string) => void;
 }
@@ -30,18 +36,15 @@ interface Props {
 export function ChatSuggestions({ onSelect }: Props) {
   return (
     <div className="flex-1 overflow-y-auto px-5 py-6 hide-scrollbar flex flex-col">
-      {/* Welcome */}
-      <div className="text-center mb-6 mt-2">
+      {/* Welcome + Onboarding merged */}
+      <div className="text-center mb-5 mt-1">
         {/* Molecule-inspired icon cluster */}
-        <div className="relative w-16 h-16 mx-auto mb-4">
+        <div className="relative w-16 h-16 mx-auto mb-3">
           <svg width="64" height="64" viewBox="0 0 64 64" fill="none" className="opacity-80">
-            {/* Central node */}
             <circle cx="32" cy="28" r="6" fill="#f59e0b" opacity="0.9" />
-            {/* Orbiting nodes */}
             <circle cx="14" cy="42" r="4" fill="#10b981" opacity="0.7" />
             <circle cx="50" cy="42" r="4" fill="#8b5cf6" opacity="0.7" />
             <circle cx="32" cy="56" r="3.5" fill="#f43f5e" opacity="0.6" />
-            {/* Bonds */}
             <line x1="28" y1="32" x2="17" y2="40" stroke="#d1d5db" strokeWidth="1.2" strokeDasharray="3 2" />
             <line x1="36" y1="32" x2="47" y2="40" stroke="#d1d5db" strokeWidth="1.2" strokeDasharray="3 2" />
             <line x1="32" y1="34" x2="32" y2="53" stroke="#d1d5db" strokeWidth="1.2" strokeDasharray="3 2" />
@@ -51,11 +54,31 @@ export function ChatSuggestions({ onSelect }: Props) {
         </div>
 
         <h3 className="text-[15px] font-bold text-[var(--fg)] leading-tight tracking-tight">
-          What are you cooking?
+          Welcome to TasteDNA
         </h3>
-        <p className="text-[11.5px] text-[var(--fg-muted)] mt-1.5 leading-relaxed max-w-[260px] mx-auto">
-          Ask about flavor pairings, compound science, or ingredient ideas. Powered by real data from 938 ingredients.
+        <p className="text-[11.5px] text-[var(--fg-muted)] mt-1.5 leading-relaxed max-w-[280px] mx-auto">
+          Discover how ingredients connect through shared flavor compounds.
+          Each arc is an ingredient — lines show shared compounds.
         </p>
+      </div>
+
+      {/* Quick-start steps */}
+      <div className="mb-5 space-y-1.5 px-1">
+        {ONBOARDING_STEPS.map(({ icon: Icon, label }, i) => (
+          <div key={i} className="flex items-center gap-2.5">
+            <span className="w-5 h-5 rounded bg-[var(--hover-bg)] border border-[var(--border-light)] flex items-center justify-center text-[9px] font-semibold text-[var(--fg-muted)] shrink-0">
+              {i + 1}
+            </span>
+            <span className="text-[11px] text-[var(--fg-muted)] leading-snug">{label}</span>
+          </div>
+        ))}
+      </div>
+
+      {/* Divider */}
+      <div className="flex items-center gap-2 mb-4 px-1">
+        <div className="h-px flex-1 bg-[var(--border-light)]" />
+        <span className="text-[10px] text-[var(--fg-dim)] font-medium uppercase tracking-wider">or ask me anything</span>
+        <div className="h-px flex-1 bg-[var(--border-light)]" />
       </div>
 
       {/* Suggestion chips */}

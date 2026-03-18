@@ -1,10 +1,9 @@
 import { useState, useRef, useMemo, useCallback } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
-import { SlidersHorizontal, X, ChevronDown, Info, Lock } from 'lucide-react';
+import { SlidersHorizontal, X, Info, Lock } from 'lucide-react';
 import { useFlavorStore } from '../../store/flavorStore';
 import { getFlavorColor } from '../../utils/flavorColors';
-import { getCuisineFlag } from '../../utils/cuisineFlags';
 import { ingredientMatchesFilters } from '../../utils/filterHelpers';
 const DIETARY_PREFERENCES = [
   { id: 'vegan', label: 'Vegan' },
@@ -32,8 +31,6 @@ const MODE_INFO: { id: ConnectionMode; label: string; desc: string }[] = [
 
 export function FilterPanel() {
   const [isOpen, setIsOpen] = useState(false);
-  const [cuisineSearch, setCuisineSearch] = useState('');
-  const [showAllCuisines, setShowAllCuisines] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
   const [tooltip, setTooltip] = useState<{ x: number; y: number } | null>(null);
   const infoRef = useRef<HTMLDivElement>(null);
@@ -51,13 +48,11 @@ export function FilterPanel() {
   const setConnectionMode = useFlavorStore((s) => s.setConnectionMode);
   const ingredients = useFlavorStore((s) => s.ingredients);
   const tasteScores = useFlavorStore((s) => s.tasteScores);
-  const allCuisines = useFlavorStore((s) => s.allCuisines);
   const isPro = useFlavorStore((s) => s.isPro);
   const setShowPaywall = useFlavorStore((s) => s.setShowPaywall);
 
   const hasActiveFilters =
     activeFilters.tasteProfile.length > 0 ||
-    activeFilters.cuisine.length > 0 ||
     activeFilters.dietary.length > 0;
 
   const matchCount = useMemo(() => {
@@ -66,15 +61,6 @@ export function FilterPanel() {
       ingredientMatchesFilters(i, activeFilters, tasteScores)
     ).length;
   }, [ingredients, activeFilters, tasteScores, hasActiveFilters]);
-
-  const filteredCuisines = useMemo(() => {
-    let list = allCuisines;
-    if (cuisineSearch) {
-      const q = cuisineSearch.toLowerCase();
-      list = list.filter((c) => c.toLowerCase().includes(q));
-    }
-    return showAllCuisines ? list : list.slice(0, 12);
-  }, [allCuisines, cuisineSearch, showAllCuisines]);
 
   useGSAP(() => {
     if (!panelRef.current) return;
@@ -257,50 +243,6 @@ export function FilterPanel() {
               </div>
             </div>
 
-            {/* Cuisine */}
-            <div>
-              <h3 className="text-[11px] font-bold tracking-[0.15em] text-[var(--fg)] uppercase mb-2">
-                Cuisine
-              </h3>
-              <p className="text-[11px] text-[var(--fg-dim)] mb-2 leading-relaxed">
-                Filter by culinary tradition
-              </p>
-              <input
-                type="text"
-                value={cuisineSearch}
-                onChange={(e) => setCuisineSearch(e.target.value)}
-                placeholder="Search cuisines..."
-                className="w-full px-2.5 py-1.5 text-[11px] bg-[var(--bg)] border border-[var(--border-light)] rounded-lg text-[var(--fg)] placeholder-[var(--fg-dim)] outline-none focus:border-[var(--border)] mb-2"
-              />
-              <div className="flex flex-wrap gap-1.5">
-                {filteredCuisines.map((cuisine) => {
-                  const active = activeFilters.cuisine.includes(cuisine);
-                  return (
-                    <button
-                      key={cuisine}
-                      onClick={() => toggleFilter('cuisine', cuisine)}
-                      className={`inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-medium border transition-all ${
-                        active
-                          ? 'bg-[var(--fg)] text-white border-transparent'
-                          : 'border-[var(--border-light)] text-[var(--fg-muted)] hover:border-[var(--border)] hover:text-[var(--fg)]'
-                      }`}
-                    >
-                      <span className="text-[11px]">{getCuisineFlag(cuisine)}</span>
-                      {cuisine}
-                    </button>
-                  );
-                })}
-              </div>
-              {!showAllCuisines && allCuisines.length > 12 && !cuisineSearch && (
-                <button
-                  onClick={() => setShowAllCuisines(true)}
-                  className="mt-2 flex items-center gap-1 text-[11px] text-[var(--fg-muted)] hover:text-[var(--fg)]"
-                >
-                  <ChevronDown size={12} />
-                  Show all {allCuisines.length} cuisines
-                </button>
-              )}
-            </div>
 
           </div>
         </div>

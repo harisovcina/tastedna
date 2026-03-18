@@ -4,7 +4,6 @@ import { ArrowLeft } from 'lucide-react';
 import { useFlavorStore } from '../../store/flavorStore';
 import { groupColor } from '../../utils/colors';
 import { getFoodGroup } from '../../utils/foodGroups';
-import { getIngredientImageUrl } from '../../utils/ingredientImage';
 import { pairingMatchesMode } from '../../utils/filterHelpers';
 import type { Ingredient, PairingIndexEntry } from '../../types/flavor';
 

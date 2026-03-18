@@ -21,12 +21,11 @@ export function HeroSection({ details }: Props) {
   const navigate = useNavigate();
   const selectIngredient = useFlavorStore((s) => s.selectIngredient);
 
-  const { ingredient, imageUrl, compounds, complementary, contrasting } = details;
+  const { ingredient, imageUrl, compounds, classic, discover } = details;
   const foodGroup = getFoodGroup(ingredient.category);
   const color = groupColor(foodGroup.groupId);
 
-  const totalPairings = complementary.length + contrasting.length;
-  const cuisineCount = ingredient.cuisines.length;
+  const totalPairings = classic.length + discover.length;
   const traits = ingredient.clusterLabel
     ? ingredient.clusterLabel.split('(')[0].split(',').map((t) => t.trim()).filter(Boolean)
     : [];
@@ -42,10 +41,10 @@ export function HeroSection({ details }: Props) {
 
   // Avg overlap across all pairings
   const avgOverlap = useMemo(() => {
-    const all = [...complementary, ...contrasting];
+    const all = [...classic, ...discover];
     if (all.length === 0) return 0;
     return all.reduce((sum, d) => sum + d.pairing.overlapScore, 0) / all.length;
-  }, [complementary, contrasting]);
+  }, [classic, discover]);
 
   // DNA bar segments
   const dnaSegments = useMemo(() => {
@@ -215,11 +214,10 @@ export function HeroSection({ details }: Props) {
       )}
 
       {/* Stat boxes */}
-      <div className="mt-6 grid grid-cols-4 gap-4">
+      <div className="mt-6 grid grid-cols-3 gap-4">
         {[
           { label: 'Compounds', value: compounds.length },
           { label: 'Pairings', value: totalPairings },
-          { label: 'Cuisines', value: cuisineCount },
           { label: 'Flavors', value: uniqueFlavorCount },
         ].map((stat) => (
           <div

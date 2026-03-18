@@ -19,7 +19,7 @@ const FOOD_GROUPS: { id: number; name: string; categories: string[] }[] = [
   { id: 8, name: 'Meat', categories: ['meat'] },
   { id: 9, name: 'Seafood', categories: ['seafood', 'fish'] },
   { id: 10, name: 'Beverages', categories: ['beverage', 'beverage alcoholic', 'beverage caffeinated'] },
-  { id: 11, name: 'Plants & Other', categories: ['plant', 'plant derivative', 'fungus', 'additive', 'dish'] },
+  { id: 11, name: 'Other', categories: ['plant', 'plant derivative', 'fungus', 'additive', 'dish'] },
 ];
 
 // Build a lookup map: category → FoodGroup
@@ -30,7 +30,7 @@ for (const group of FOOD_GROUPS) {
   }
 }
 
-const DEFAULT_GROUP: FoodGroup = { groupId: 11, groupName: 'Plants & Other' };
+const DEFAULT_GROUP: FoodGroup = { groupId: 11, groupName: 'Other' };
 
 export function getFoodGroup(category: string): FoodGroup {
   return CATEGORY_MAP.get(category) ?? DEFAULT_GROUP;

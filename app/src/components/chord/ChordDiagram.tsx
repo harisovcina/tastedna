@@ -331,7 +331,7 @@ export function ChordDiagram({
         const isCompoundHit = compoundHighlightIds.has(d.ingredient.id);
         const showByDefault = span >= 0.035;
         const showLabel =
-          k >= 1.5 ||
+          k >= 2.25 ||
           isActive ||
           isCompoundHit ||
           (isConnected && hasSelection) ||
@@ -512,7 +512,7 @@ export function ChordDiagram({
             return `${(isActive ? 12 : baseFontSize) / zk}px`;
           })
           .attr('visibility', function () {
-            if (zk >= 1.5) return 'visible';
+            if (zk >= 2.25) return 'visible';
             return d3.select(this).attr('data-default-visible') === 'true' ? 'visible' : 'hidden';
           });
         g.selectAll('.group-labels text').attr('font-size', `${12 / zk}px`);
