@@ -12,12 +12,11 @@ import { CompoundLibrary } from './CompoundLibrary';
 import { PairingNetwork } from './PairingNetwork';
 import { CuisineAtlas } from './CuisineAtlas';
 import { ClusterNeighbors } from './ClusterNeighbors';
-import { RecipeExplorer } from './RecipeExplorer';
 import { KnowledgeHome } from './KnowledgeHome';
 
 gsap.registerPlugin(useGSAP);
 
-type KBTabId = 'pairings' | 'cuisines' | 'flavors' | 'compounds' | 'neighbors' | 'recipes';
+type KBTabId = 'pairings' | 'cuisines' | 'flavors' | 'compounds' | 'neighbors';
 
 const KB_TABS: { id: KBTabId; label: string }[] = [
   { id: 'pairings', label: 'Pairings' },
@@ -25,7 +24,6 @@ const KB_TABS: { id: KBTabId; label: string }[] = [
   { id: 'flavors', label: 'Flavors' },
   { id: 'compounds', label: 'Compounds' },
   { id: 'neighbors', label: 'Neighbors' },
-  { id: 'recipes', label: 'Recipes' },
 ];
 
 /* ── Detail view (ingredient page with tabs) ── */
@@ -170,7 +168,6 @@ function KBDetailPage({ onClose }: { onClose: () => void }) {
               {activeTab === 'flavors' && <FlavorGenome compounds={details.compounds} />}
               {activeTab === 'compounds' && <CompoundLibrary compounds={details.compounds} ingredient={details.ingredient} />}
               {activeTab === 'neighbors' && <ClusterNeighbors ingredient={details.ingredient} onNavigate={handleNavigate} />}
-              {activeTab === 'recipes' && <RecipeExplorer ingredientName={details.ingredient.name} />}
             </div>
           </div>
         </div>

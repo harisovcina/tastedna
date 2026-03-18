@@ -1,7 +1,10 @@
 import { useState, useCallback } from 'react';
+import { ChefHat } from 'lucide-react';
 import { MobileHome } from './MobileHome';
 import { RadialGraph } from './RadialGraph';
 import { MobileIngredientSheet } from './MobileIngredientSheet';
+import { MobileChatSheet } from './MobileChatSheet';
+import { useChatStore } from '../../store/chatStore';
 
 type MobileView = 'home' | 'radial';
 
@@ -9,6 +12,8 @@ export function MobileLayout() {
   const [view, setView] = useState<MobileView>('home');
   const [activeIngredientId, setActiveIngredientId] = useState<string | null>(null);
   const [sheetIngredientId, setSheetIngredientId] = useState<string | null>(null);
+  const chatIsOpen = useChatStore((s) => s.isOpen);
+  const openChat = useChatStore((s) => s.openChat);
 
   const handleSelectIngredient = useCallback((id: string) => {
     setActiveIngredientId(id);
@@ -57,6 +62,21 @@ export function MobileLayout() {
           onNavigate={handleNavigateFromSheet}
         />
       )}
+
+      {/* Floating AI button */}
+      {!chatIsOpen && (
+        <button
+          onClick={() => openChat()}
+          className="fixed bottom-14 right-10 z-50 w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 text-white
+                     flex items-center justify-center shadow-lg shadow-amber-500/30 active:scale-95 transition-transform"
+          aria-label="Open AI chat"
+        >
+          <ChefHat size={26} />
+        </button>
+      )}
+
+      {/* Mobile AI Chat */}
+      <MobileChatSheet />
     </div>
   );
 }

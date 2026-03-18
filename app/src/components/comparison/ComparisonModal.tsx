@@ -4,17 +4,16 @@ import gsap from 'gsap';
 import {
   X, Blend, Contrast, GitBranch,
   ZoomIn, ZoomOut, Maximize2,
-  ChefHat, ArrowLeft, Sparkles, AlertCircle, Plus, Search,
-  FlaskConical, Lock, Zap, BarChart3, BookOpen,
+  Sparkles, Plus, Search,
+  FlaskConical, Zap, BarChart3,
+  Atom, Star, ChevronDown,
 } from 'lucide-react';
 import { useFlavorStore } from '../../store/flavorStore';
 import { groupColor } from '../../utils/colors';
 import { getFoodGroup } from '../../utils/foodGroups';
 import { getIngredientImageUrl } from '../../utils/ingredientImage';
-import { findByIngredients } from '../../services/spoonacular';
-import { RecipeCard } from '../recipes/RecipeCard';
-import type { Ingredient, Pairing } from '../../types/flavor';
-import type { RecipeByIngredient } from '../../services/spoonacular';
+import { getTraditionalScore, isClassicPairing } from '../../utils/traditionalPairings';
+import type { Ingredient, Pairing, Compound } from '../../types/flavor';
 
 // ── Types ──
 
@@ -35,9 +34,20 @@ interface EdgeData {
   sharedCount: number;
   type: 'harmony' | 'contrast' | 'bridge' | 'none';
   isClassic: boolean;
+  classicScore: number;
   color: string;
   dash: string;
   typeLabel: string;
+}
+
+interface RemixSuggestion {
+  id: string;
+  ingredient: Ingredient;
+  connections: number;
+  avgOverlap: number;
+  bestType: 'harmony' | 'contrast' | 'bridge';
+  classicWith: string[];
+  reason: string;
 }
 
 // ── Constants ──
@@ -50,6 +60,23 @@ const TYPE_STYLES = {
 } as const;
 
 const NODE_RADIUS = 28;
+
+const CLASSIC_STARTERS: [string, string][] = [
+  ['tomato', 'basil'],
+  ['chocolate', 'coffee'],
+  ['strawberry', 'cream'],
+  ['apple', 'cinnamon'],
+  ['garlic', 'butter'],
+  ['lemon', 'fish'],
+];
+
+const FLAVOR_COLORS: Record<string, string> = {
+  sweet: '#f59e0b', fruity: '#ef4444', green: '#22c55e', floral: '#ec4899',
+  earthy: '#92400e', woody: '#78350f', citrus: '#f97316', smoky: '#6b7280',
+  nutty: '#d97706', spicy: '#dc2626', herbal: '#16a34a', sour: '#eab308',
+  bitter: '#64748b', umami: '#7c3aed', creamy: '#fbbf24', roasted: '#b45309',
+  minty: '#06b6d4', pungent: '#be185d',
+};
 
 // ── Helpers ──
 
@@ -74,20 +101,6 @@ function curvedEdge(x1: number, y1: number, x2: number, y2: number, offset: numb
   };
 }
 
-/** Fuzzy match a recipe ingredient name against our database */
-function findIngredientByName(name: string, all: Ingredient[]): Ingredient | undefined {
-  const norm = name.toLowerCase().trim();
-  // Exact match
-  let match = all.find((i) => i.name.toLowerCase() === norm);
-  if (match) return match;
-  // Our name contains the search term
-  match = all.find((i) => i.name.toLowerCase().includes(norm));
-  if (match) return match;
-  // The search term contains our name
-  match = all.find((i) => norm.includes(i.name.toLowerCase()));
-  return match;
-}
-
 // ── Component ──
 
 interface Props {
@@ -98,6 +111,7 @@ export function ComparisonModal({ onClose }: Props) {
   const comparisonSet = useFlavorStore((s) => s.comparisonSet);
   const ingredientMap = useFlavorStore((s) => s.ingredientMap);
   const pairingIndex = useFlavorStore((s) => s.pairingIndex);
+  const compoundMap = useFlavorStore((s) => s.compoundMap);
   const allIngredients = useFlavorStore((s) => s.ingredients);
   const addToComparison = useFlavorStore((s) => s.addToComparison);
   const removeFromComparison = useFlavorStore((s) => s.removeFromComparison);
@@ -111,39 +125,22 @@ export function ComparisonModal({ onClose }: Props) {
   const svgRef = useRef<SVGSVGElement>(null);
   const zoomRef = useRef<d3.ZoomBehavior<SVGSVGElement, unknown>>();
   const transformRef = useRef(d3.zoomIdentity);
-  const recipeScrollRef = useRef<HTMLDivElement>(null);
+  const sidebarRef = useRef<HTMLDivElement>(null);
 
-  // ── Search state ──
+  // ── State ──
 
   const [searchQuery, setSearchQuery] = useState('');
   const [searchFocused, setSearchFocused] = useState(false);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const searchWrapperRef = useRef<HTMLDivElement>(null);
 
-  // ── Graph state ──
-
   const [graphSize, setGraphSize] = useState({ width: 500, height: 500 });
   const [hoveredNode, setHoveredNode] = useState<string | null>(null);
   const [hoveredEdge, setHoveredEdge] = useState<string | null>(null);
+  const [selectedEdge, setSelectedEdge] = useState<string | null>(null);
   const [zoomLevel, setZoomLevel] = useState(100);
 
-  // ── Recipe state ──
-
-  const [recipeIngredients, setRecipeIngredients] = useState<string[]>(() => {
-    const names: string[] = [];
-    for (const id of comparisonSet) {
-      const ing = ingredientMap.get(id);
-      if (ing) names.push(ing.name);
-    }
-    return names;
-  });
-  const [recipes, setRecipes] = useState<RecipeByIngredient[]>([]);
-  const [recipeLoading, setRecipeLoading] = useState(true);
-  const [recipeError, setRecipeError] = useState<string | null>(null);
-  const [recipeSuggestions, setRecipeSuggestions] = useState<string[]>([]);
-  const [recipeHistory, setRecipeHistory] = useState<string[][]>([]);
-
-  // ── Derived data ──
+  // ── Derived: ingredients ──
 
   const ingredients = useMemo(() => {
     const list: Ingredient[] = [];
@@ -154,17 +151,18 @@ export function ComparisonModal({ onClose }: Props) {
     return list;
   }, [comparisonSet, ingredientMap]);
 
-  // Names in the comparison set (graph) — lowercased for lookup
-  const comparisonNames = useMemo(
-    () => new Set(ingredients.map((i) => i.name.toLowerCase())),
-    [ingredients],
-  );
+  // ── Classic starter pairs ──
 
-  // Recipe-only explored names (not in the comparison/graph set)
-  const recipeOnlyNames = useMemo(
-    () => recipeIngredients.filter((n) => !comparisonNames.has(n.toLowerCase())),
-    [recipeIngredients, comparisonNames],
-  );
+  const classicStarterPairs = useMemo(() => {
+    return CLASSIC_STARTERS
+      .map(([nameA, nameB]) => {
+        const a = allIngredients.find(i => i.name.toLowerCase() === nameA);
+        const b = allIngredients.find(i => i.name.toLowerCase() === nameB);
+        if (!a || !b) return null;
+        return [a, b] as [Ingredient, Ingredient];
+      })
+      .filter(Boolean) as [Ingredient, Ingredient][];
+  }, [allIngredients]);
 
   // ── Search logic ──
 
@@ -194,13 +192,9 @@ export function ComparisonModal({ onClose }: Props) {
 
   const handleSearchAdd = useCallback((ing: Ingredient) => {
     addToComparison(ing.id);
-    if (!recipeIngredients.some((s) => s.toLowerCase() === ing.name.toLowerCase())) {
-      setRecipeHistory((h) => [...h, recipeIngredients]);
-      setRecipeIngredients((prev) => [...prev, ing.name]);
-    }
     setSearchQuery('');
     setSearchFocused(false);
-  }, [addToComparison, recipeIngredients]);
+  }, [addToComparison]);
 
   // Close search dropdown on click outside
   useEffect(() => {
@@ -222,35 +216,9 @@ export function ComparisonModal({ onClose }: Props) {
     gsap.to(overlayRef.current, { opacity: 0, duration: 0.25, ease: 'power2.in', onComplete: onClose });
   }, [onClose]);
 
-  const exploreIngredient = useCallback((name: string) => {
-    const norm = name.toLowerCase().trim();
-    if (recipeIngredients.some((s) => s.toLowerCase() === norm)) return;
-    setRecipeHistory((h) => [...h, recipeIngredients]);
-    setRecipeIngredients((prev) => [...prev, name]);
-    recipeScrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
-
-    // Also add to graph if we can match in our database
-    const match = findIngredientByName(name, allIngredients);
-    if (match) addToComparison(match.id);
-  }, [recipeIngredients, allIngredients, addToComparison]);
-
-  const removeIngredient = useCallback((name: string, id?: string) => {
-    // Remove from recipe search
-    setRecipeIngredients((prev) => {
-      const next = prev.filter((s) => s.toLowerCase() !== name.toLowerCase());
-      return next.length > 0 ? next : prev;
-    });
-    // Remove from comparison set if it's there
-    if (id) removeFromComparison(id);
+  const removeIngredient = useCallback((id: string) => {
+    removeFromComparison(id);
   }, [removeFromComparison]);
-
-  const goBackRecipes = useCallback(() => {
-    const prev = recipeHistory[recipeHistory.length - 1];
-    if (prev) {
-      setRecipeIngredients(prev);
-      setRecipeHistory((h) => h.slice(0, -1));
-    }
-  }, [recipeHistory]);
 
   // ── Node layout ──
 
@@ -318,17 +286,20 @@ export function ComparisonModal({ onClose }: Props) {
         if (pairing) {
           const type = classifyPairing(pairing.overlapScore);
           const style = TYPE_STYLES[type];
+          const classicScore = getTraditionalScore(a.name, b.name);
           result.push({
             key: `${a.id}-${b.id}`, fromId: a.id, toId: b.id, pairing,
             overlapScore: pairing.overlapScore,
             sharedCount: pairing.sharedCompounds.length,
             type, isClassic: (pairing.traditionalScore ?? 0) >= 0.7,
+            classicScore,
             color: style.color, dash: style.dash, typeLabel: style.label,
           });
         } else {
           result.push({
             key: `${a.id}-${b.id}`, fromId: a.id, toId: b.id, pairing: null,
             overlapScore: 0, sharedCount: 0, type: 'none', isClassic: false,
+            classicScore: 0,
             color: TYPE_STYLES.none.color, dash: TYPE_STYLES.none.dash, typeLabel: TYPE_STYLES.none.label,
           });
         }
@@ -337,7 +308,100 @@ export function ComparisonModal({ onClose }: Props) {
     return result;
   }, [ingredients, pairingIndex]);
 
-  // ── Stats for header ──
+  // ── Connection summary ──
+
+  const connectionSummary = useMemo(() => {
+    let harmony = 0, contrast = 0, bridge = 0, classic = 0;
+    for (const e of edges) {
+      if (e.type === 'harmony') harmony++;
+      else if (e.type === 'contrast') contrast++;
+      else if (e.type === 'bridge') bridge++;
+      if (e.isClassic) classic++;
+    }
+    return { harmony, contrast, bridge, classic, total: edges.filter(e => e.type !== 'none').length };
+  }, [edges]);
+
+  const overallHarmony = useMemo(() => {
+    const valid = edges.filter(e => e.type !== 'none');
+    if (valid.length === 0) return 0;
+    return valid.reduce((sum, e) => sum + e.overlapScore, 0) / valid.length;
+  }, [edges]);
+
+  // ── Remix suggestions ──
+
+  const remixSuggestions = useMemo<RemixSuggestion[]>(() => {
+    if (ingredients.length === 0) return [];
+
+    const currentIds = new Set(ingredients.map(i => i.id));
+    const candidates = new Map<string, {
+      connections: number;
+      totalOverlap: number;
+      classicWith: string[];
+      bestOverlap: number;
+      bestType: 'harmony' | 'contrast' | 'bridge';
+    }>();
+
+    for (const ing of ingredients) {
+      const pairs = pairingIndex.get(ing.id) || [];
+      for (const p of pairs) {
+        const otherId = p.ingredientA === ing.id ? p.ingredientB : p.ingredientA;
+        if (currentIds.has(otherId)) continue;
+
+        const other = ingredientMap.get(otherId);
+        if (!other) continue;
+
+        const entry = candidates.get(otherId) || {
+          connections: 0, totalOverlap: 0, classicWith: [],
+          bestOverlap: 0, bestType: 'contrast' as const,
+        };
+
+        entry.connections++;
+        entry.totalOverlap += p.overlapScore;
+
+        if (p.overlapScore > entry.bestOverlap) {
+          entry.bestOverlap = p.overlapScore;
+          entry.bestType = classifyPairing(p.overlapScore);
+        }
+
+        if (isClassicPairing(ing.name, other.name)) {
+          entry.classicWith.push(ing.name);
+        }
+
+        candidates.set(otherId, entry);
+      }
+    }
+
+    return [...candidates.entries()]
+      .map(([id, data]) => {
+        const ingredient = ingredientMap.get(id);
+        if (!ingredient) return null;
+        const avgOverlap = data.totalOverlap / data.connections;
+
+        let reason: string;
+        if (data.classicWith.length > 0) {
+          reason = `Classic with ${data.classicWith.slice(0, 2).join(' & ')}`;
+        } else if (data.connections >= ingredients.length && ingredients.length >= 2) {
+          const verb = data.bestType === 'harmony' ? 'Harmonizes' : data.bestType === 'bridge' ? 'Bridges' : 'Contrasts';
+          reason = `${verb} with all ${ingredients.length}`;
+        } else {
+          const verb = data.bestType === 'harmony' ? 'Harmonizes' : data.bestType === 'bridge' ? 'Bridges' : 'Contrasts';
+          reason = `${verb} with ${data.connections}`;
+        }
+
+        return { id, ingredient, connections: data.connections, avgOverlap, bestType: data.bestType, classicWith: data.classicWith, reason } as RemixSuggestion;
+      })
+      .filter(Boolean as unknown as (v: RemixSuggestion | null) => v is RemixSuggestion)
+      .sort((a, b) => {
+        const classicDiff = b.classicWith.length - a.classicWith.length;
+        if (classicDiff !== 0) return classicDiff;
+        const connDiff = b.connections - a.connections;
+        if (connDiff !== 0) return connDiff;
+        return b.avgOverlap - a.avgOverlap;
+      })
+      .slice(0, 6);
+  }, [ingredients, pairingIndex, ingredientMap]);
+
+  // ── Stats ──
 
   const pairingCount = edges.filter((e) => e.type !== 'none').length;
 
@@ -350,6 +414,14 @@ export function ComparisonModal({ onClose }: Props) {
       { scale: 0.9, opacity: 0, y: 30 },
       { scale: 1, opacity: 1, y: 0, duration: 0.5, ease: 'back.out(1.3)', delay: 0.05 },
     );
+    // Stagger sidebar sections
+    if (sidebarRef.current) {
+      const sections = sidebarRef.current.querySelectorAll('[data-sidebar-section]');
+      gsap.fromTo(sections,
+        { opacity: 0, x: 16 },
+        { opacity: 1, x: 0, duration: 0.4, ease: 'power2.out', stagger: 0.08, delay: 0.3 },
+      );
+    }
   }, []);
 
   useEffect(() => {
@@ -399,50 +471,6 @@ export function ComparisonModal({ onClose }: Props) {
     return () => { sel.on('.zoom', null); zoomRef.current = undefined; };
   }, [canGraph]);
 
-  // Fetch recipes
-  useEffect(() => {
-    if (recipeIngredients.length === 0) return;
-    let cancelled = false;
-    async function load() {
-      setRecipeLoading(true);
-      setRecipeError(null);
-      try {
-        const results = await findByIngredients(recipeIngredients, 12);
-        if (cancelled) return;
-        setRecipes(results);
-        const freq = new Map<string, number>();
-        for (const r of results) {
-          for (const ing of r.missedIngredients) {
-            const n = ing.name.toLowerCase();
-            if (!recipeIngredients.some((s) => s.toLowerCase() === n)) {
-              freq.set(n, (freq.get(n) || 0) + 1);
-            }
-          }
-        }
-        setRecipeSuggestions(
-          [...freq.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([n]) => n),
-        );
-      } catch (e) {
-        if (!cancelled) setRecipeError(e instanceof Error ? e.message : 'Failed to fetch recipes');
-      } finally {
-        if (!cancelled) setRecipeLoading(false);
-      }
-    }
-    load();
-    return () => { cancelled = true; };
-  }, [recipeIngredients]);
-
-  // Stagger recipe cards
-  useEffect(() => {
-    if (recipeLoading || !recipeScrollRef.current) return;
-    const cards = recipeScrollRef.current.querySelectorAll('.recipe-card');
-    if (cards.length === 0) return;
-    gsap.fromTo(cards,
-      { opacity: 0, y: 12 },
-      { opacity: 1, y: 0, duration: 0.3, ease: 'power2.out', stagger: 0.04 },
-    );
-  }, [recipeLoading, recipes]);
-
   // ── Zoom handlers ──
 
   const handleZoomIn = useCallback(() => {
@@ -484,7 +512,7 @@ export function ComparisonModal({ onClose }: Props) {
     return 0.08;
   }
 
-  // ── Tooltip ──
+  // ── Tooltip position ──
 
   const tooltipEdge = edges.find((e) => e.key === hoveredEdge) ?? null;
   const tooltipPos = useMemo(() => {
@@ -497,7 +525,7 @@ export function ComparisonModal({ onClose }: Props) {
     const { labelX, labelY } = curvedEdge(fromNode.x, fromNode.y, toNode.x, toNode.y, offset);
     const t = transformRef.current;
     return { x: t.applyX(labelX), y: t.applyY(labelY) };
-  }, [tooltipEdge, nodeMap, zoomLevel]);
+  }, [tooltipEdge, nodeMap, zoomLevel]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // ── Render ──
 
@@ -514,12 +542,12 @@ export function ComparisonModal({ onClose }: Props) {
       <div
         ref={modalRef}
         className="relative bg-[var(--bg-panel)] rounded-2xl flex flex-col overflow-hidden"
-        style={{ boxShadow: '0 30px 70px -15px rgba(0,0,0,0.25), 0 0 0 1px rgba(0,0,0,0.06)', width: '80vw', height: '80vh' }}
+        style={{ boxShadow: '0 30px 70px -15px rgba(0,0,0,0.25), 0 0 0 1px rgba(0,0,0,0.06)', width: '82vw', height: '82vh', maxWidth: '1400px' }}
       >
         {/* Accent bar */}
         <div className="h-[3px] shrink-0" style={{ background: 'linear-gradient(90deg, #e07a5f 0%, #81b29a 50%, #264653 100%)' }} />
 
-        {/* ── Unified Header ── */}
+        {/* ── Header ── */}
         <div className="px-5 sm:px-6 pt-4 pb-3.5 shrink-0 border-b border-[var(--border-light)]">
           <button
             onClick={handleClose}
@@ -534,15 +562,14 @@ export function ComparisonModal({ onClose }: Props) {
               Flavor Lab
             </h2>
             <span className="text-[10px] text-[var(--fg-dim)] font-mono tabular-nums">
-              {ingredients.length + recipeOnlyNames.length} ingredient{ingredients.length + recipeOnlyNames.length !== 1 ? 's' : ''}
-              {pairingCount > 0 && <> · {pairingCount} pairing{pairingCount !== 1 ? 's' : ''}</>}
-              {!recipeLoading && recipes.length > 0 && <> · {recipes.length} recipe{recipes.length !== 1 ? 's' : ''}</>}
+              {ingredients.length} ingredient{ingredients.length !== 1 ? 's' : ''}
+              {pairingCount > 0 && <> &middot; {pairingCount} pairing{pairingCount !== 1 ? 's' : ''}</>}
+              {connectionSummary.classic > 0 && <> &middot; {connectionSummary.classic} classic</>}
             </span>
           </div>
 
-          {/* Unified ingredient pills */}
+          {/* Ingredient pills + inline search */}
           <div className="flex flex-wrap gap-1.5">
-            {/* Graph ingredients — colored by food group */}
             {ingredients.map((ing) => {
               const color = groupColor(getFoodGroup(ing.category).groupId);
               return (
@@ -559,7 +586,7 @@ export function ComparisonModal({ onClose }: Props) {
                   </span>
                   {ing.name}
                   <button
-                    onClick={() => removeIngredient(ing.name, ing.id)}
+                    onClick={() => removeIngredient(ing.id)}
                     className="ml-0.5 w-3.5 h-3.5 flex items-center justify-center rounded-full hover:bg-black/10 transition-colors"
                   >
                     <X size={8} />
@@ -568,24 +595,7 @@ export function ComparisonModal({ onClose }: Props) {
               );
             })}
 
-            {/* Recipe-only explored ingredients — amber style */}
-            {recipeOnlyNames.map((name) => (
-              <span
-                key={name}
-                className="inline-flex items-center gap-1 pl-1.5 pr-2 py-0.5 rounded-full text-[11px] font-semibold border border-amber-200/70 bg-amber-50/80 text-amber-700 transition-colors"
-              >
-                <Plus size={10} className="text-amber-400 shrink-0" />
-                {name}
-                <button
-                  onClick={() => removeIngredient(name)}
-                  className="ml-0.5 w-3.5 h-3.5 flex items-center justify-center rounded-full hover:bg-amber-200/60 transition-colors"
-                >
-                  <X size={8} />
-                </button>
-              </span>
-            ))}
-
-            {/* Inline search to add ingredients */}
+            {/* Inline search */}
             <div ref={searchWrapperRef} className="relative">
               <div
                 className={`inline-flex items-center gap-1.5 rounded-full text-[11px] transition-all ${
@@ -620,9 +630,7 @@ export function ComparisonModal({ onClose }: Props) {
 
               {/* Search dropdown */}
               {searchFocused && searchResults.length > 0 && (
-                <div
-                  className="absolute top-full left-0 mt-1.5 w-[220px] bg-white rounded-xl shadow-lg border border-[var(--border-light)] overflow-hidden z-50"
-                >
+                <div className="absolute top-full left-0 mt-1.5 w-[220px] bg-white rounded-xl shadow-lg border border-[var(--border-light)] overflow-hidden z-50">
                   {searchResults.map((ing) => {
                     const c = groupColor(getFoodGroup(ing.category).groupId);
                     return (
@@ -650,175 +658,119 @@ export function ComparisonModal({ onClose }: Props) {
           </div>
         </div>
 
-        {/* ── Main content: Recipes LEFT + Graph RIGHT ── */}
+        {/* ── Main content ── */}
         <div className="flex-1 flex min-h-0 relative">
 
           {/* ── Pro Paywall Overlay ── */}
-          {!isPro && <div className="absolute inset-0 z-30 flex items-center justify-center" style={{ backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)', background: 'rgba(255,255,255,0.65)' }}>
-            <div className="max-w-[380px] w-full mx-4 text-center">
-              {/* Icon */}
-              <div className="mx-auto w-14 h-14 rounded-2xl flex items-center justify-center mb-5" style={{ background: 'linear-gradient(135deg, #92400e, #78350f)', boxShadow: '0 8px 24px rgba(120,53,15,0.25)' }}>
-                <FlaskConical size={24} className="text-amber-200" />
-              </div>
-
-              <h3 className="text-[20px] font-bold text-[var(--fg)] leading-tight">
-                Unlock Flavor Lab
-              </h3>
-              <p className="text-[13px] text-[var(--fg-muted)] mt-2 leading-relaxed max-w-[300px] mx-auto">
-                See how your ingredients connect, discover recipes, and explore the flavor graph.
-              </p>
-
-              {/* Feature list */}
-              <div className="mt-5 space-y-2.5 text-left max-w-[280px] mx-auto">
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-[#fef3c7] flex items-center justify-center shrink-0">
-                    <BarChart3 size={15} className="text-amber-800" />
-                  </div>
-                  <div>
-                    <div className="text-[12px] font-semibold text-[var(--fg)]">Interactive pairing graph</div>
-                    <div className="text-[11px] text-[var(--fg-muted)]">Visualize harmony, contrast & bridge connections</div>
-                  </div>
+          {!isPro && (
+            <div className="absolute inset-0 z-30 flex items-center justify-center" style={{ backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)', background: 'rgba(255,255,255,0.65)' }}>
+              <div className="max-w-[380px] w-full mx-4 text-center">
+                <div className="mx-auto w-14 h-14 rounded-2xl flex items-center justify-center mb-5" style={{ background: 'linear-gradient(135deg, #92400e, #78350f)', boxShadow: '0 8px 24px rgba(120,53,15,0.25)' }}>
+                  <FlaskConical size={24} className="text-amber-200" />
                 </div>
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-[#fef3c7] flex items-center justify-center shrink-0">
-                    <ChefHat size={15} className="text-amber-800" />
-                  </div>
-                  <div>
-                    <div className="text-[12px] font-semibold text-[var(--fg)]">Recipe discovery</div>
-                    <div className="text-[11px] text-[var(--fg-muted)]">Find real recipes using your ingredients</div>
-                  </div>
-                </div>
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-[#fef3c7] flex items-center justify-center shrink-0">
-                    <Sparkles size={15} className="text-amber-800" />
-                  </div>
-                  <div>
-                    <div className="text-[12px] font-semibold text-[var(--fg)]">Smart suggestions</div>
-                    <div className="text-[11px] text-[var(--fg-muted)]">AI-powered ingredient exploration</div>
-                  </div>
-                </div>
-              </div>
 
-              {/* CTA */}
-              <button
-                className="mt-6 w-full max-w-[280px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-[13px] font-bold transition-all hover:brightness-95 hover:shadow-lg active:scale-[0.97]"
-                style={{ background: 'linear-gradient(135deg, #fde68a, #fbbf24)', color: '#78350f', boxShadow: '0 4px 16px rgba(251,191,36,0.35)' }}
-              >
-                <Zap size={15} />
-                Upgrade to Pro
-              </button>
-              <p className="mt-2.5 text-[11px] text-[var(--fg-muted)]">
-                Start exploring unlimited flavor combinations
-              </p>
-            </div>
-          </div>}
+                <h3 className="text-[20px] font-bold text-[var(--fg)] leading-tight">
+                  Unlock Flavor Lab
+                </h3>
+                <p className="text-[13px] text-[var(--fg-muted)] mt-2 leading-relaxed max-w-[300px] mx-auto">
+                  Explore compound connections, discover classic pairings, and remix your flavor combinations.
+                </p>
 
-          {/* ── Left: Recipes ── */}
-          <div className="w-[38%] min-w-[300px] border-r border-[var(--border-light)] flex flex-col">
-            {/* Recipe sub-header */}
-            <div className="px-4 pt-3 pb-2.5 shrink-0 flex items-center gap-2.5">
-              {recipeHistory.length > 0 && (
-                <button
-                  onClick={goBackRecipes}
-                  className="w-7 h-7 flex items-center justify-center rounded-lg border border-[var(--border)] text-[var(--fg-muted)] hover:text-[var(--fg)] hover:bg-[var(--hover-bg)] transition-colors shrink-0"
-                  title="Back to previous search"
-                >
-                  <ArrowLeft size={13} />
-                </button>
-              )}
-              <ChefHat size={15} className="text-[var(--fg-dim)] shrink-0" />
-              <span className="text-[11px] font-semibold text-[var(--fg-muted)] uppercase tracking-wider">
-                Recipes
-              </span>
-              {recipeHistory.length > 0 && (
-                <span className="text-[9px] text-[var(--fg-dim)] font-mono">
-                  step {recipeHistory.length + 1}
-                </span>
-              )}
-            </div>
-
-            {/* Recipe results */}
-            <div ref={recipeScrollRef} className="flex-1 overflow-y-auto px-4 pb-3 hide-scrollbar">
-              {recipeLoading && (
-                <div className="py-16 text-center">
-                  <div className="inline-block w-5 h-5 border-2 border-emerald-200 border-t-emerald-500 rounded-full animate-spin" />
-                  <p className="mt-2.5 text-[11px] text-[var(--fg-dim)] font-medium">Searching recipes...</p>
-                </div>
-              )}
-
-              {recipeError && (
-                <div className="py-12 text-center">
-                  <AlertCircle size={20} className="mx-auto text-[var(--fg-dim)] mb-2" />
-                  <p className="text-xs text-[var(--fg-muted)]">{recipeError}</p>
-                </div>
-              )}
-
-              {!recipeLoading && !recipeError && recipes.length === 0 && (
-                <div className="py-12 text-center">
-                  <div className="text-2xl mb-2 opacity-40">🍽</div>
-                  <p className="text-xs font-medium text-[var(--fg-muted)]">No recipes found</p>
-                  <p className="text-[10px] text-[var(--fg-dim)] mt-1">Try different ingredients</p>
-                </div>
-              )}
-
-              {!recipeLoading && !recipeError && (
-                <div className="space-y-1.5">
-                  {recipes.map((r) => (
-                    <div key={r.id} className="recipe-card">
-                      <RecipeCard recipe={r} onExploreIngredient={exploreIngredient} />
+                <div className="mt-5 space-y-2.5 text-left max-w-[280px] mx-auto">
+                  <div className="flex items-center gap-3">
+                    <div className="w-8 h-8 rounded-lg bg-[#fef3c7] flex items-center justify-center shrink-0">
+                      <BarChart3 size={15} className="text-amber-800" />
                     </div>
-                  ))}
-                </div>
-              )}
-
-              {/* Explore more suggestions */}
-              {!recipeLoading && !recipeError && recipeSuggestions.length > 0 && (
-                <div className="mt-4 pt-3 border-t border-[var(--border-light)]">
-                  <div className="flex items-center gap-1.5 mb-2">
-                    <Sparkles size={10} className="text-amber-500" />
-                    <span className="text-[9px] font-bold tracking-wider text-[var(--fg-dim)] uppercase">
-                      Explore more
-                    </span>
+                    <div>
+                      <div className="text-[12px] font-semibold text-[var(--fg)]">Interactive pairing graph</div>
+                      <div className="text-[11px] text-[var(--fg-muted)]">Visualize harmony, contrast & bridge connections</div>
+                    </div>
                   </div>
-                  <div className="flex flex-wrap gap-1">
-                    {recipeSuggestions.map((name) => (
-                      <button
-                        key={name}
-                        onClick={() => exploreIngredient(name)}
-                        className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-amber-50 text-amber-700 border border-amber-200/60 hover:bg-amber-100 hover:border-amber-300 transition-colors"
-                      >
-                        + {name}
-                      </button>
-                    ))}
+                  <div className="flex items-center gap-3">
+                    <div className="w-8 h-8 rounded-lg bg-[#fef3c7] flex items-center justify-center shrink-0">
+                      <Atom size={15} className="text-amber-800" />
+                    </div>
+                    <div>
+                      <div className="text-[12px] font-semibold text-[var(--fg)]">Compound DNA analysis</div>
+                      <div className="text-[11px] text-[var(--fg-muted)]">See exactly which compounds create each pairing</div>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <div className="w-8 h-8 rounded-lg bg-[#fef3c7] flex items-center justify-center shrink-0">
+                      <Sparkles size={15} className="text-amber-800" />
+                    </div>
+                    <div>
+                      <div className="text-[12px] font-semibold text-[var(--fg)]">Smart remix suggestions</div>
+                      <div className="text-[11px] text-[var(--fg-muted)]">AI-powered next-ingredient recommendations</div>
+                    </div>
                   </div>
                 </div>
-              )}
-            </div>
 
-            {/* Recipe footer */}
-            {!recipeLoading && recipes.length > 0 && (
-              <div className="px-4 py-2 border-t border-[var(--border-light)] shrink-0 flex items-center justify-between">
-                <span className="text-[9px] text-[var(--fg-dim)] font-mono">Spoonacular</span>
-                <span className="text-[9px] text-[var(--fg-dim)] font-mono tabular-nums">{recipes.length} results</span>
+                <button
+                  className="mt-6 w-full max-w-[280px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-[13px] font-bold transition-all hover:brightness-95 hover:shadow-lg active:scale-[0.97]"
+                  style={{ background: 'linear-gradient(135deg, #fde68a, #fbbf24)', color: '#78350f', boxShadow: '0 4px 16px rgba(251,191,36,0.35)' }}
+                >
+                  <Zap size={15} />
+                  Upgrade to Pro
+                </button>
+                <p className="mt-2.5 text-[11px] text-[var(--fg-muted)]">
+                  Unlimited flavor exploration
+                </p>
               </div>
-            )}
-          </div>
+            </div>
+          )}
 
-          {/* ── Right: Graph ── */}
+          {/* ── Graph Area ── */}
           <div
             ref={graphRef}
             className="flex-1 relative overflow-hidden"
             style={{ backgroundImage: 'radial-gradient(circle, #d1d5db 1px, transparent 1px)', backgroundSize: '20px 20px' }}
           >
-            {ingredients.length < 2 ? (
-              <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-8">
-                <div className="w-12 h-12 rounded-xl bg-[var(--hover-bg)] flex items-center justify-center mb-3">
-                  <GitBranch size={20} className="text-[var(--fg-dim)]" />
+            {!canGraph ? (
+              /* ── Empty state: Classic starters ── */
+              <div className="absolute inset-0 flex flex-col items-center justify-center px-8">
+                <div className="w-14 h-14 rounded-2xl flex items-center justify-center mb-4"
+                  style={{ background: 'linear-gradient(135deg, #e07a5f20, #81b29a20)', border: '1px solid #e5e7eb' }}>
+                  <FlaskConical size={22} className="text-[var(--fg-dim)]" />
                 </div>
-                <p className="text-sm font-medium text-[var(--fg-muted)]">Pairing Graph</p>
-                <p className="text-[11px] text-[var(--fg-dim)] mt-1 max-w-[220px]">
-                  Add at least 2 ingredients to visualize how they pair together
+                <h3 className="text-base font-bold text-[var(--fg)] mb-1">Start exploring</h3>
+                <p className="text-[12px] text-[var(--fg-muted)] mb-6 text-center max-w-[280px]">
+                  Add 2+ ingredients above, or start with a classic pairing
                 </p>
+                <div className="grid grid-cols-2 gap-2 w-full max-w-[400px]">
+                  {classicStarterPairs.map(([a, b]) => {
+                    const colorA = groupColor(getFoodGroup(a.category).groupId);
+                    const colorB = groupColor(getFoodGroup(b.category).groupId);
+                    const score = getTraditionalScore(a.name, b.name);
+                    return (
+                      <button
+                        key={`${a.id}-${b.id}`}
+                        onClick={() => { addToComparison(a.id); addToComparison(b.id); }}
+                        className="flex items-center gap-3 p-3 rounded-xl border border-[var(--border-light)] hover:border-[var(--border)] hover:bg-white/80 transition-all text-left group active:scale-[0.98]"
+                      >
+                        <div className="flex -space-x-1.5 shrink-0">
+                          <span className="w-7 h-7 rounded-full border-2 border-white flex items-center justify-center text-[10px] font-bold text-white shadow-sm"
+                            style={{ backgroundColor: colorA }}>
+                            {a.name[0]?.toUpperCase()}
+                          </span>
+                          <span className="w-7 h-7 rounded-full border-2 border-white flex items-center justify-center text-[10px] font-bold text-white shadow-sm"
+                            style={{ backgroundColor: colorB }}>
+                            {b.name[0]?.toUpperCase()}
+                          </span>
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <div className="text-[11px] font-semibold text-[var(--fg)] truncate">
+                            {a.name} + {b.name}
+                          </div>
+                          <div className="text-[9px] text-[var(--fg-dim)] flex items-center gap-1">
+                            <Star size={8} className="text-amber-500 fill-amber-500" />
+                            {score >= 0.95 ? 'Iconic' : score >= 0.85 ? 'Very classic' : 'Classic'}
+                          </div>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             ) : (
               <>
@@ -847,6 +799,7 @@ export function ComparisonModal({ onClose }: Props) {
                   </defs>
 
                   <g className="zoom-layer">
+                    {/* Edges */}
                     <g>
                       {edges.map((edge) => {
                         const fromNode = nodeMap.get(edge.fromId);
@@ -867,7 +820,7 @@ export function ComparisonModal({ onClose }: Props) {
                               onMouseLeave={() => setHoveredEdge(null)}
                             />
                             <path d={path} fill="none" stroke={edge.color}
-                              strokeWidth={isHovered ? thickness + 1 : thickness}
+                              strokeWidth={isHovered ? thickness + 1.5 : thickness}
                               strokeDasharray={edge.dash || undefined}
                               strokeLinecap="round" style={{ transition: 'stroke-width 0.15s' }}
                             />
@@ -893,6 +846,7 @@ export function ComparisonModal({ onClose }: Props) {
                       })}
                     </g>
 
+                    {/* Nodes */}
                     <g>
                       {nodes.map((node, i) => {
                         const id = node.ingredient.id;
@@ -923,6 +877,18 @@ export function ComparisonModal({ onClose }: Props) {
                               fill="var(--fg-muted)" style={{ fontFamily: "'DM Mono', monospace" }}>
                               {node.ingredient.category}
                             </text>
+                            {/* Delete button — top-right of node */}
+                            {isHovered && (
+                              <g
+                                className="node-delete-btn"
+                                transform={`translate(${NODE_RADIUS * 0.7}, ${-NODE_RADIUS * 0.7})`}
+                                onPointerDown={(e) => { e.stopPropagation(); e.preventDefault(); removeFromComparison(id); setHoveredNode(null); }}
+                                style={{ cursor: 'pointer' }}
+                              >
+                                <circle r={10} fill="white" stroke="#e5e7eb" strokeWidth={1.5} />
+                                <path d="M-3.5,-3.5 L3.5,3.5 M3.5,-3.5 L-3.5,3.5" stroke="#9ca3af" strokeWidth={1.8} strokeLinecap="round" />
+                              </g>
+                            )}
                           </g>
                         );
                       })}
@@ -958,18 +924,17 @@ export function ComparisonModal({ onClose }: Props) {
                     <Contrast size={9} style={{ color: TYPE_STYLES.contrast.color }} />
                     <span className="w-3 border-t-[1.5px] border-dashed" style={{ borderColor: TYPE_STYLES.contrast.color }} />
                     Contrast
-                    <span className="absolute bottom-full left-0 mb-2 px-2.5 py-1.5 rounded-lg bg-[var(--fg)] text-white text-[10px] font-medium leading-snug w-[180px] opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity z-50 shadow-lg">Low overlap — complementary flavors that create tension and depth</span>
+                    <span className="absolute bottom-full left-0 mb-2 px-2.5 py-1.5 rounded-lg bg-[var(--fg)] text-white text-[10px] font-medium leading-snug w-[180px] opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity z-50 shadow-lg">Low overlap — complementary flavors that create tension</span>
                   </span>
                   <span className="relative group inline-flex items-center gap-1 text-[9px] text-[var(--fg-muted)] cursor-default">
                     <GitBranch size={9} style={{ color: TYPE_STYLES.bridge.color }} />
                     <span className="w-3 border-t-[1.5px] border-dotted" style={{ borderColor: TYPE_STYLES.bridge.color }} />
                     Bridge
-                    <span className="absolute bottom-full left-0 mb-2 px-2.5 py-1.5 rounded-lg bg-[var(--fg)] text-white text-[10px] font-medium leading-snug w-[180px] opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity z-50 shadow-lg">Medium overlap — a linking ingredient that connects two flavor worlds</span>
+                    <span className="absolute bottom-full left-0 mb-2 px-2.5 py-1.5 rounded-lg bg-[var(--fg)] text-white text-[10px] font-medium leading-snug w-[180px] opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity z-50 shadow-lg">Medium overlap — links two flavor worlds together</span>
                   </span>
-                  <span className="relative group inline-flex items-center gap-1 text-[9px] text-[var(--fg-muted)] cursor-default">
+                  <span className="inline-flex items-center gap-1 text-[9px] text-[var(--fg-muted)]">
                     <span className="w-2.5 h-2.5 rounded-full bg-amber-400 text-white text-[6px] font-bold flex items-center justify-center leading-none">C</span>
                     Classic
-                    <span className="absolute bottom-full left-0 mb-2 px-2.5 py-1.5 rounded-lg bg-[var(--fg)] text-white text-[10px] font-medium leading-snug w-[180px] opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity z-50 shadow-lg">A culturally established pairing backed by tradition and cuisine data</span>
                   </span>
                 </div>
 
@@ -987,7 +952,9 @@ export function ComparisonModal({ onClose }: Props) {
                         <div>Overlap: <span className="font-semibold text-[var(--fg)]">{Math.round(tooltipEdge.overlapScore * 100)}%</span></div>
                         <div>Shared compounds: <span className="font-semibold text-[var(--fg)]">{tooltipEdge.sharedCount}</span></div>
                         {tooltipEdge.isClassic && (
-                          <div className="text-amber-600 font-semibold">Classic pairing</div>
+                          <div className="text-amber-600 font-semibold flex items-center gap-1">
+                            <Star size={9} className="fill-amber-500" /> Classic pairing
+                          </div>
                         )}
                       </div>
                     </div>
@@ -995,6 +962,236 @@ export function ComparisonModal({ onClose }: Props) {
                 )}
               </>
             )}
+          </div>
+
+          {/* ── Flavor Intelligence Sidebar ── */}
+          <div className="w-[340px] shrink-0 border-l border-[var(--border-light)] flex flex-col overflow-hidden bg-[var(--bg-panel)]">
+            <div ref={sidebarRef} className="flex-1 overflow-y-auto p-4 space-y-5 hide-scrollbar">
+
+              {/* ── Section: Connections ── */}
+              {canGraph && (
+                <div data-sidebar-section>
+                  <div className="flex items-center gap-2 mb-3">
+                    <div className="w-4 h-[2px] rounded-full" style={{ backgroundColor: '#e07a5f' }} />
+                    <span className="text-[9px] font-mono uppercase tracking-[0.1em] text-[var(--fg-dim)]">
+                      Connections
+                    </span>
+                  </div>
+
+                  {/* Type counts */}
+                  <div className="flex items-center gap-3 mb-3">
+                    {connectionSummary.harmony > 0 && (
+                      <span className="inline-flex items-center gap-1 text-[10px] font-medium" style={{ color: TYPE_STYLES.harmony.color }}>
+                        <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: TYPE_STYLES.harmony.color }} />
+                        {connectionSummary.harmony} harmony
+                      </span>
+                    )}
+                    {connectionSummary.bridge > 0 && (
+                      <span className="inline-flex items-center gap-1 text-[10px] font-medium" style={{ color: TYPE_STYLES.bridge.color }}>
+                        <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: TYPE_STYLES.bridge.color }} />
+                        {connectionSummary.bridge} bridge
+                      </span>
+                    )}
+                    {connectionSummary.contrast > 0 && (
+                      <span className="inline-flex items-center gap-1 text-[10px] font-medium" style={{ color: TYPE_STYLES.contrast.color }}>
+                        <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: TYPE_STYLES.contrast.color }} />
+                        {connectionSummary.contrast} contrast
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Overall harmony bar */}
+                  <div className="mb-4">
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="text-[10px] text-[var(--fg-muted)]">Average overlap</span>
+                      <span className="text-[11px] font-mono font-bold tabular-nums text-[var(--fg)]">{Math.round(overallHarmony * 100)}%</span>
+                    </div>
+                    <div className="h-1.5 bg-[var(--border-light)] rounded-full overflow-hidden">
+                      <div
+                        className="h-full rounded-full transition-all duration-500"
+                        style={{
+                          width: `${Math.round(overallHarmony * 100)}%`,
+                          background: `linear-gradient(90deg, ${TYPE_STYLES.contrast.color}, ${TYPE_STYLES.bridge.color}, ${TYPE_STYLES.harmony.color})`,
+                        }}
+                      />
+                    </div>
+                  </div>
+
+                  {/* Connection rows — each expandable inline */}
+                  <div className="space-y-1">
+                    {edges.filter(e => e.type !== 'none').map((edge) => {
+                      const fromName = ingredientMap.get(edge.fromId)?.name || '';
+                      const toName = ingredientMap.get(edge.toId)?.name || '';
+                      const isOpen = selectedEdge === edge.key;
+
+                      // Compute compound groups inline for the open edge
+                      let compoundData: { flavorGroups: [string, { compounds: Compound[]; count: number }][]; topCompounds: Compound[]; totalShared: number } | null = null;
+                      if (isOpen && edge.pairing) {
+                        const groups = new Map<string, { compounds: Compound[]; count: number }>();
+                        for (const cid of edge.pairing.sharedCompounds) {
+                          const c = compoundMap.get(cid);
+                          if (!c) continue;
+                          const primary = (c.flavorProfile[0] || 'other').toLowerCase();
+                          const group = groups.get(primary) || { compounds: [], count: 0 };
+                          group.compounds.push(c);
+                          group.count++;
+                          groups.set(primary, group);
+                        }
+                        compoundData = {
+                          flavorGroups: [...groups.entries()].sort((a, b) => b[1].count - a[1].count).slice(0, 6),
+                          topCompounds: edge.pairing.sharedCompounds.slice(0, 5).map(cid => compoundMap.get(cid)).filter(Boolean) as Compound[],
+                          totalShared: edge.pairing.sharedCompounds.length,
+                        };
+                      }
+
+                      return (
+                        <div
+                          key={edge.key}
+                          className={`rounded-lg border transition-colors ${
+                            isOpen ? 'border-[var(--border)] bg-[var(--hover-bg)]/50' : 'border-transparent hover:bg-[var(--hover-bg)]/30'
+                          }`}
+                        >
+                          {/* Row header — click to toggle */}
+                          <button
+                            onClick={() => setSelectedEdge(isOpen ? null : edge.key)}
+                            className="flex items-center gap-2 w-full px-2.5 py-2 text-left"
+                          >
+                            <ChevronDown
+                              size={11}
+                              className="shrink-0 text-[var(--fg-dim)] transition-transform duration-200"
+                              style={{ transform: isOpen ? 'rotate(0deg)' : 'rotate(-90deg)' }}
+                            />
+                            <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: edge.color }} />
+                            <span className="text-[11px] font-medium text-[var(--fg)] truncate">{fromName}</span>
+                            <span className="text-[9px] text-[var(--fg-dim)]">&harr;</span>
+                            <span className="text-[11px] font-medium text-[var(--fg)] truncate">{toName}</span>
+                            <span className="ml-auto text-[10px] font-mono tabular-nums text-[var(--fg-muted)] shrink-0">
+                              {Math.round(edge.overlapScore * 100)}%
+                            </span>
+                            {edge.isClassic && (
+                              <Star size={9} className="text-amber-500 fill-amber-500 shrink-0" />
+                            )}
+                          </button>
+
+                          {/* Expanded: compound DNA inline */}
+                          {isOpen && compoundData && (
+                            <div className="px-3 pb-3 pt-0.5">
+                              <div className="text-[10px] text-[var(--fg-muted)] mb-2.5">
+                                {compoundData.totalShared} shared compound{compoundData.totalShared !== 1 ? 's' : ''}
+                              </div>
+
+                              {/* Flavor bars */}
+                              {compoundData.flavorGroups.length > 0 && (
+                                <div className="space-y-1.5 mb-2.5">
+                                  {compoundData.flavorGroups.map(([flavor, { count }]) => {
+                                    const maxCount = compoundData!.flavorGroups[0]?.[1].count || 1;
+                                    const width = Math.max(12, (count / maxCount) * 100);
+                                    const barColor = FLAVOR_COLORS[flavor] || '#9ca3af';
+                                    return (
+                                      <div key={flavor} className="flex items-center gap-2">
+                                        <span className="text-[9px] text-[var(--fg-muted)] w-[44px] text-right shrink-0 truncate">
+                                          {flavor}
+                                        </span>
+                                        <div className="flex-1 h-[4px] bg-[var(--border-light)] rounded-full overflow-hidden">
+                                          <div
+                                            className="h-full rounded-full"
+                                            style={{ width: `${width}%`, backgroundColor: barColor }}
+                                          />
+                                        </div>
+                                        <span className="text-[8px] font-mono text-[var(--fg-dim)] w-3 tabular-nums text-right">{count}</span>
+                                      </div>
+                                    );
+                                  })}
+                                </div>
+                              )}
+
+                              {/* Key compounds */}
+                              {compoundData.topCompounds.length > 0 && (
+                                <div className="flex flex-wrap gap-1 mb-2.5">
+                                  {compoundData.topCompounds.map((c) => (
+                                    <span key={c.id} className="px-1.5 py-px text-[8px] font-medium rounded bg-white text-[var(--fg-muted)] border border-[var(--border-light)]">
+                                      {c.name}
+                                    </span>
+                                  ))}
+                                </div>
+                              )}
+
+                              {/* Why it works */}
+                              <p className="text-[9px] text-[var(--fg-dim)] leading-relaxed">
+                                {edge.type === 'harmony'
+                                  ? `High overlap — these flavors blend seamlessly with ${compoundData.totalShared} shared molecules.`
+                                  : edge.type === 'bridge'
+                                    ? `Moderate overlap bridges two flavor worlds through ${compoundData.totalShared} shared compounds.`
+                                    : `Low overlap creates exciting contrast, sharing just ${compoundData.totalShared} compounds.`
+                                }
+                                {edge.isClassic && ' A time-tested classic pairing.'}
+                              </p>
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {/* ── Section: Remix Suggestions ── */}
+              {remixSuggestions.length > 0 && (
+                <div data-sidebar-section className="pt-1">
+                  <div className="flex items-center gap-2 mb-3">
+                    <div className="w-4 h-[2px] rounded-full" style={{ backgroundColor: '#264653' }} />
+                    <span className="text-[9px] font-mono uppercase tracking-[0.1em] text-[var(--fg-dim)]">
+                      Remix
+                    </span>
+                    <span className="text-[9px] text-[var(--fg-dim)] ml-auto">try next</span>
+                  </div>
+
+                  <div className="space-y-1">
+                    {remixSuggestions.map((sug) => {
+                      const color = groupColor(getFoodGroup(sug.ingredient.category).groupId);
+                      return (
+                        <button
+                          key={sug.id}
+                          onClick={() => addToComparison(sug.id)}
+                          className="flex items-center gap-2.5 w-full px-2.5 py-2 rounded-lg border border-[var(--border-light)] hover:border-[var(--border)] hover:bg-[var(--hover-bg)] transition-all text-left active:scale-[0.98]"
+                        >
+                          <span
+                            className="w-6 h-6 rounded-full flex items-center justify-center text-[9px] font-bold text-white shrink-0"
+                            style={{ backgroundColor: color }}
+                          >
+                            {sug.ingredient.name[0]?.toUpperCase()}
+                          </span>
+                          <div className="flex-1 min-w-0">
+                            <div className="text-[11px] font-semibold text-[var(--fg)] truncate">
+                              {sug.ingredient.name}
+                            </div>
+                            <div className="text-[9px] text-[var(--fg-muted)] truncate flex items-center gap-1">
+                              <span className="w-1 h-1 rounded-full shrink-0" style={{ backgroundColor: TYPE_STYLES[sug.bestType].color }} />
+                              {sug.reason}
+                            </div>
+                          </div>
+                          {sug.classicWith.length > 0 && (
+                            <Star size={10} className="text-amber-500 fill-amber-500 shrink-0" />
+                          )}
+                          <Plus size={12} className="text-[var(--fg-dim)] shrink-0" />
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {/* ── Empty sidebar state ── */}
+              {!canGraph && (
+                <div data-sidebar-section className="flex flex-col items-center justify-center text-center py-8">
+                  <Atom size={24} className="text-[var(--fg-dim)] mb-3" />
+                  <p className="text-[12px] font-medium text-[var(--fg-muted)] mb-1">Flavor Intelligence</p>
+                  <p className="text-[10px] text-[var(--fg-dim)] max-w-[220px]">
+                    Connection analysis, compound breakdowns, and remix suggestions will appear here once you add 2+ ingredients.
+                  </p>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </div>

@@ -500,10 +500,8 @@ function buildCompareResult(
 
 const SUGGESTIONS = [
   'Show me classic pairings',
-  'Surprising pairings',
-  'Substitute for butter',
   'What goes well with lemon?',
-  'What is a compound?',
+  'Substitute for butter',
   'Italian ingredients',
   'Sweet ingredients',
   'Most versatile ingredients',
@@ -718,7 +716,7 @@ export function SearchBar({ panelOpen }: Props) {
               onChange={(e) => setQuery(e.target.value)}
               onFocus={() => setFocused(true)}
               onKeyDown={handleInputKeyDown}
-              placeholder={focused ? 'Ask "what goes well with lemon?"' : 'Search ingredients or ask a question...'}
+              placeholder={focused ? 'Try "what goes well with lemon?"' : 'Search ingredients...'}
               role="combobox"
               aria-expanded={showDropdown}
               aria-autocomplete="list"
@@ -743,6 +741,7 @@ export function SearchBar({ panelOpen }: Props) {
           {/* Dropdown */}
           {showDropdown && (
             <div className="absolute z-50 w-full mt-2 bg-white rounded-2xl shadow-xl border border-[var(--border-light)] overflow-hidden">
+
               {/* No query — show suggestions */}
               {query.length === 0 && (
                 <div className="p-3">

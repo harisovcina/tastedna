@@ -108,3 +108,18 @@ a, summary, select, label[for] {
     min-width: 44px;
   }
 }
+
+/* Node delete button — red on hover */
+.node-delete-btn {
+  transition: transform 0.15s ease;
+}
+.node-delete-btn:hover circle {
+  fill: #fee2e2;
+  stroke: #fca5a5;
+}
+.node-delete-btn:hover path {
+  stroke: #ef4444;
+}
+.node-delete-btn:active {
+  transform: scale(0.85);
+}

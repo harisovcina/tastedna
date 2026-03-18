@@ -42,7 +42,7 @@ export function ClusterNeighbors({ ingredient, onNavigate }: Props) {
         Cluster Neighbors
       </h3>
       <p data-section-header className="text-sm text-[var(--fg-muted)] mb-6">
-        Ingredients in the same flavor cluster ({ingredient.clusterLabel.split('(')[0].trim()})
+        Ingredients in the same flavor cluster ({ingredient.clusterLabel?.split('(')[0].trim() ?? 'Unknown'})
       </p>
 
       {neighbors.length === 0 ? (

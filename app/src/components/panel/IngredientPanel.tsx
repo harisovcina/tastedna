@@ -195,7 +195,7 @@ export function IngredientPanel({ details, onClose, onOpenKnowledgeBase }: Props
               </span>
             </div>
             <div className="flex flex-wrap gap-1 mt-2">
-              {ingredient.clusterLabel
+              {(ingredient.clusterLabel ?? '')
                 .split('(')[0]
                 .split(',')
                 .map((t) => t.trim())
@@ -307,8 +307,18 @@ export function IngredientPanel({ details, onClose, onOpenKnowledgeBase }: Props
                 )}
               </>
             ) : (
-              <div className="text-center py-8 text-[var(--fg-dim)] text-sm">
-                No complementary pairings found
+              <div className="flex flex-col items-center py-10 px-4">
+                {/* Two overlapping circles — harmony illustration */}
+                <svg width="120" height="80" viewBox="0 0 120 80" fill="none" className="mb-4">
+                  <circle cx="42" cy="40" r="28" stroke="#9ca3af" strokeWidth="1.5" strokeDasharray="4 3" />
+                  <circle cx="78" cy="40" r="28" stroke="#9ca3af" strokeWidth="1.5" strokeDasharray="4 3" />
+                  <path d="M60 16.5 A28 28 0 0 1 60 63.5 A28 28 0 0 1 60 16.5Z" fill="#9ca3af" opacity="0.12" />
+                  <path d="M56 36L64 44M64 36L56 44" stroke="#6b7280" strokeWidth="1.5" strokeLinecap="round" />
+                </svg>
+                <p className="text-[13px] font-semibold text-[var(--fg)] mb-1">No harmony pairings</p>
+                <p className="text-[12px] text-[var(--fg-muted)] text-center leading-relaxed max-w-[220px]">
+                  This ingredient doesn't share enough compounds with others to form strong complementary connections
+                </p>
               </div>
             )}
           </div>
@@ -335,8 +345,21 @@ export function IngredientPanel({ details, onClose, onOpenKnowledgeBase }: Props
                 )}
               </>
             ) : (
-              <div className="text-center py-8 text-[var(--fg-dim)] text-sm">
-                No contrasting pairings found
+              <div className="flex flex-col items-center py-10 px-4">
+                {/* Two separate circles — contrast illustration */}
+                <svg width="120" height="80" viewBox="0 0 120 80" fill="none" className="mb-4">
+                  <circle cx="32" cy="40" r="22" stroke="#9ca3af" strokeWidth="1.5" strokeDasharray="4 3" />
+                  <circle cx="88" cy="40" r="22" stroke="#9ca3af" strokeWidth="1.5" strokeDasharray="4 3" />
+                  <path d="M55 40L58 34L61 46L64 34L67 46L70 40" stroke="#6b7280" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                  <circle cx="28" cy="36" r="2.5" fill="#9ca3af" opacity="0.5" />
+                  <circle cx="36" cy="44" r="2.5" fill="#9ca3af" opacity="0.5" />
+                  <circle cx="84" cy="36" r="2.5" fill="#9ca3af" opacity="0.5" />
+                  <circle cx="92" cy="44" r="2.5" fill="#9ca3af" opacity="0.5" />
+                </svg>
+                <p className="text-[13px] font-semibold text-[var(--fg)] mb-1">No contrast pairings</p>
+                <p className="text-[12px] text-[var(--fg-muted)] text-center leading-relaxed max-w-[220px]">
+                  This ingredient's compound profile overlaps too much with its pairings to create strong contrasts
+                </p>
               </div>
             )}
           </div>

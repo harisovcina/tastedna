@@ -1,7 +1,7 @@
 import { Component, useEffect, useState, useCallback } from 'react';
 import type { ReactNode, ErrorInfo } from 'react';
 import { Routes, Route, useNavigate } from 'react-router-dom';
-import { BookOpen, Zap, FlaskConical, Sparkles, BarChart3, Globe, AlertTriangle, RotateCcw } from 'lucide-react';
+import { BookOpen, Zap, FlaskConical, Sparkles, BarChart3, Globe, AlertTriangle, RotateCcw, Bot, ChefHat } from 'lucide-react';
 import { useFlavorStore } from './store/flavorStore';
 import { ChordContainer } from './components/chord/ChordContainer';
 import { SearchBar } from './components/ui/SearchBar';
@@ -14,6 +14,8 @@ import { FilterPanel } from './components/filters/FilterPanel';
 import { MobileLayout } from './components/mobile/MobileLayout';
 import { Onboarding } from './components/ui/Onboarding';
 import { SelectionDock } from './components/comparison/SelectionDock';
+import { ChatPanel } from './components/chat/ChatPanel';
+import { useChatStore } from './store/chatStore';
 import { useBreakpoint } from './hooks/useBreakpoint';
 
 // ── Error Boundary ──
@@ -147,6 +149,7 @@ function PaywallOverlay() {
               { icon: FlaskConical, label: 'Flavor Lab', desc: 'Compare ingredients side-by-side with recipes' },
               { icon: Sparkles, label: 'All connection modes', desc: 'Harmony, Contrast, Bridge & Aroma filters' },
               { icon: Globe, label: 'Full Knowledge Base', desc: 'Deep dives, cuisine atlas & compound library' },
+              { icon: Bot, label: 'AI Flavor Assistant', desc: 'Unlimited AI-powered flavor science chat' },
             ].map(({ icon: Icon, label, desc }) => (
               <div key={label} className="flex items-start gap-3.5">
                 <div className="w-9 h-9 rounded-xl bg-amber-50 flex items-center justify-center shrink-0">
@@ -176,6 +179,38 @@ function PaywallOverlay() {
         </div>
       </div>
     </div>
+  );
+}
+
+// ── Floating AI Chat Widget ──
+
+function AiChatWidget() {
+  const isOpen = useChatStore((s) => s.isOpen);
+  const openChat = useChatStore((s) => s.openChat);
+  const introAnimDone = useFlavorStore((s) => s.introAnimDone);
+
+  if (!introAnimDone) return null;
+
+  return (
+    <>
+      {/* Floating button — always visible */}
+      {!isOpen && (
+        <button
+          onClick={() => openChat()}
+          className="fixed bottom-14 right-14 z-[150] w-14 h-14 rounded-2xl
+                     bg-gradient-to-br from-amber-500 to-orange-600 text-white
+                     flex items-center justify-center shadow-lg shadow-amber-500/25
+                     hover:shadow-xl hover:shadow-amber-500/30 hover:scale-105
+                     active:scale-95 transition-all animate-fade-in"
+          aria-label="Open AI chat"
+        >
+          <ChefHat size={24} />
+        </button>
+      )}
+
+      {/* Chat panel — bottom-right, above Flavor Lab */}
+      <ChatPanel />
+    </>
   );
 }
 
@@ -250,6 +285,9 @@ function DesktopView() {
 
       {/* SearchBar has its own entrance animation */}
       <SearchBar panelOpen={panelOpen} />
+
+      {/* Floating AI Chat — bottom-right, above Flavor Lab modal */}
+      <AiChatWidget />
 
       {/* Paywall modal */}
       {showPaywall && <PaywallOverlay />}

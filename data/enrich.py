@@ -85,8 +85,11 @@ NUT_CATS = {"nut"}
 ALCOHOL_CATS = {"beverage alcoholic"}
 GLUTEN_CATS = {"bakery", "cereal"}
 EGG_NAMES = re.compile(r"\begg\b", re.I)
-SOY_NAMES = re.compile(r"\b(soy|tofu|tempeh|miso|edamame)\b", re.I)
+SOY_NAMES = re.compile(r"\b(soy|soybean|tofu|tempeh|miso|edamame)\b", re.I)
 PORK_NAMES = re.compile(r"\b(pork|ham|bacon|prosciutto|lard|pancetta|chorizo|salami|sausage)\b", re.I)
+ALCOHOL_NAMES = re.compile(r"\b(mirin|sake|wine|beer|rum|gin|vodka|whisky|brandy|champagne|cider|arrack|mead|port|sherry|vermouth|absinthe|bourbon|cognac|tequila|liqueur)\b", re.I)
+HONEY_NAMES = re.compile(r"\bhoney\b", re.I)
+GELATIN_NAMES = re.compile(r"\bgelatin\b", re.I)
 GLUTEN_FREE_NAMES = re.compile(
     r"\b(rice|corn|maize|oat|millet|sorghum|quinoa|buckwheat|amaranth|teff|popcorn|sweetcorn)\b", re.I
 )
@@ -116,13 +119,15 @@ def classify_dietary(cat: str, name: str) -> dict:
     is_shellfish = cat_l in SHELLFISH_CATS
     is_dairy = cat_l in DAIRY_CATS
     is_egg = bool(EGG_NAMES.search(name))
-    is_alcohol = cat_l in ALCOHOL_CATS
+    is_alcohol = cat_l in ALCOHOL_CATS or bool(ALCOHOL_NAMES.search(name))
     is_pork = bool(PORK_NAMES.search(name))
-    is_animal = is_meat or is_fish or is_shellfish or is_dairy or is_egg
+    is_honey = bool(HONEY_NAMES.search(name))
+    is_gelatin = bool(GELATIN_NAMES.search(name))
+    is_animal = is_meat or is_fish or is_shellfish or is_dairy or is_egg or is_honey or is_gelatin
 
     dietary = {
         "vegan": not is_animal,
-        "vegetarian": not is_meat and not is_fish and not is_shellfish,
+        "vegetarian": not is_meat and not is_fish and not is_shellfish and not is_gelatin,
         "glutenFree": "gluten" not in allergens,
         "dairyFree": not is_dairy,
         "nutFree": cat_l not in NUT_CATS,
@@ -197,8 +202,14 @@ def get_season(name: str) -> list | None:
 
 # ── Top flavor profile (from compounds) ─────────────────────────
 
-def get_flavor_profile(compound_ids: list) -> list:
+FLAVOR_OVERRIDES = {
+    "mirin": ["sweet", "fruity", "umami", "mild", "alcoholic"],
+}
+
+def get_flavor_profile(compound_ids: list, name: str = "") -> list:
     """Get the top 5 flavor descriptors for an ingredient based on its compounds."""
+    if name.lower() in FLAVOR_OVERRIDES:
+        return FLAVOR_OVERRIDES[name.lower()]
     counts = defaultdict(int)
     for cid in compound_ids:
         c = compound_map.get(cid)
@@ -306,7 +317,7 @@ for ing in ingredients:
     ing["foodGroup"] = CATEGORY_LABELS.get(ing["category"], ing["category"]).title()
 
     # Flavor profile
-    flavor_profile = get_flavor_profile(ing["compoundIds"])
+    flavor_profile = get_flavor_profile(ing["compoundIds"], ing["name"])
     ing["flavorProfile"] = flavor_profile
 
     # Dietary & allergens

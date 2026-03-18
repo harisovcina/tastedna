@@ -27,7 +27,9 @@ export function HeroSection({ details }: Props) {
 
   const totalPairings = complementary.length + contrasting.length;
   const cuisineCount = ingredient.cuisines.length;
-  const traits = ingredient.clusterLabel.split('(')[0].split(',').map((t) => t.trim()).filter(Boolean);
+  const traits = ingredient.clusterLabel
+    ? ingredient.clusterLabel.split('(')[0].split(',').map((t) => t.trim()).filter(Boolean)
+    : [];
 
   // Unique flavor count
   const uniqueFlavorCount = useMemo(() => {

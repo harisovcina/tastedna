@@ -1,0 +1,13 @@
+{
+  "name": "tastedna",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -n app,server -c cyan,yellow \"cd app && npm run dev\" \"cd server && npm run dev\"",
+    "dev:app": "cd app && npm run dev",
+    "dev:server": "cd server && npm run dev",
+    "install:all": "cd app && npm install && cd ../server && npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
