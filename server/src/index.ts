@@ -2,6 +2,7 @@ import express from 'express';
 import { corsMiddleware } from './middleware/cors.js';
 import { loadDatabase } from './data/loader.js';
 import { createChatRouter } from './routes/chat.js';
+import { createPairingsRouter } from './routes/pairings.js';
 
 const PORT = parseInt(process.env.PORT || '3001', 10);
 
@@ -15,6 +16,7 @@ const db = loadDatabase();
 
 // Routes
 app.use('/api', createChatRouter(db));
+app.use('/api', createPairingsRouter(db));
 
 // Health check
 app.get('/api/health', (_req, res) => {

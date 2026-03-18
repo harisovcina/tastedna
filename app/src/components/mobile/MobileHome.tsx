@@ -47,7 +47,7 @@ function IngredientChip({ ingredient, onClick }: { ingredient: Ingredient; onCli
 
 export function MobileHome({ onSelectIngredient }: Props) {
   const ingredients = useFlavorStore((s) => s.ingredients);
-  const pairingIndex = useFlavorStore((s) => s.pairingIndex);
+  const pairingLookup = useFlavorStore((s) => s.pairingLookup);
   const allCuisines = useFlavorStore((s) => s.allCuisines);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCuisine, setSelectedCuisine] = useState<string | null>(null);
@@ -61,29 +61,28 @@ export function MobileHome({ onSelectIngredient }: Props) {
 
   const popularIngredients = useMemo(() => {
     return [...ingredients]
-      .sort((a, b) => (pairingIndex.get(b.id)?.length || 0) - (pairingIndex.get(a.id)?.length || 0))
+      .sort((a, b) => (pairingLookup.get(b.id)?.length || 0) - (pairingLookup.get(a.id)?.length || 0))
       .slice(0, 12);
-  }, [ingredients, pairingIndex]);
+  }, [ingredients, pairingLookup]);
 
   const surprisingPairs = useMemo(() => {
-    // Cross-group pairings with high overlap
     const pairs: { a: Ingredient; b: Ingredient; score: number }[] = [];
     for (const ing of ingredients) {
-      const ps = pairingIndex.get(ing.id) || [];
+      const ps = pairingLookup.get(ing.id) || [];
       for (const p of ps) {
-        if (p.overlapScore < 0.2) continue;
-        const otherId = p.ingredientA === ing.id ? p.ingredientB : p.ingredientA;
+        if (p.s < 0.2) continue;
+        const otherId = p.a === ing.id ? p.b : p.a;
         const other = ingredients.find((x) => x.id === otherId);
         if (!other) continue;
         if (getFoodGroup(ing.category).groupId === getFoodGroup(other.category).groupId) continue;
         if (pairs.length < 6) {
-          pairs.push({ a: ing, b: other, score: p.overlapScore });
+          pairs.push({ a: ing, b: other, score: p.s });
         }
       }
       if (pairs.length >= 6) break;
     }
     return pairs;
-  }, [ingredients, pairingIndex]);
+  }, [ingredients, pairingLookup]);
 
   const cuisineIngredients = useMemo(() => {
     if (!selectedCuisine) return null;

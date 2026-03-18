@@ -72,6 +72,15 @@ export interface Pairing {
   traditionalScore?: number; // 0-1 composite score
 }
 
+/** Lightweight pairing entry for chord diagram rendering (no compound arrays) */
+export interface PairingIndexEntry {
+  a: string;  // ingredientA
+  b: string;  // ingredientB
+  s: number;  // overlapScore
+  n: number;  // sharedCompounds count
+  t?: number; // traditionalScore
+}
+
 export type ConnectionMode = 'harmony' | 'contrast' | 'bridge' | 'aroma' | 'all';
 
 export interface ActiveFilters {

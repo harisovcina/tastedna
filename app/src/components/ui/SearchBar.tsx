@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect, useMemo, useCallback } from 'react';
 import { Search, X, Sparkles, ArrowRight } from 'lucide-react';
 import { useFlavorStore } from '../../store/flavorStore';
-import type { Ingredient, Pairing } from '../../types/flavor';
+import type { Ingredient, PairingIndexEntryIndexEntry } from '../../types/flavor';
 import { getFoodGroup } from '../../utils/foodGroups';
 import { groupColor } from '../../utils/colors';
 import { getIngredientImageUrl } from '../../utils/ingredientImage';
@@ -122,17 +122,17 @@ const INFO_PATTERNS: [RegExp, string][] = [
 ];
 
 function buildClassicResult(
-  pairings: Pairing[],
+  pairings: PairingIndexEntry[],
   ingredientMap: Map<string, Ingredient>,
 ): QueryResult {
   // Deduplicate by keeping only the top pairing per ingredient
   const seen = new Set<string>();
   const classics = [...pairings]
     .sort((a, b) => (b.traditionalScore ?? 0) - (a.traditionalScore ?? 0))
-    .reduce<{ p: Pairing; a: Ingredient; b: Ingredient }[]>((acc, p) => {
+    .reduce<{ p: PairingIndexEntry; a: Ingredient; b: Ingredient }[]>((acc, p) => {
       if (acc.length >= 10) return acc;
-      const a = ingredientMap.get(p.ingredientA);
-      const b = ingredientMap.get(p.ingredientB);
+      const a = ingredientMap.get(p.a);
+      const b = ingredientMap.get(p.b);
       if (!a || !b) return acc;
       const key = [a.name, b.name].sort().join('|');
       if (seen.has(key)) return acc;
@@ -147,23 +147,23 @@ function buildClassicResult(
     description: `Top ${classics.length} flavor combinations ranked by tradition, cuisine co-occurrence, and compound chemistry.`,
     ingredients: classics.map(({ p, a, b }) => ({
       ingredient: a,
-      score: Math.round((p.traditionalScore ?? 0) * 100),
+      score: Math.round((p.t ?? 0) * 100),
       detail: `with ${b.name}`,
     })),
   };
 }
 
 function buildSurprisingResult(
-  pairings: Pairing[],
+  pairings: PairingIndexEntry[],
   ingredientMap: Map<string, Ingredient>,
 ): QueryResult {
   const surprising = pairings
     .filter((p) => {
-      const a = ingredientMap.get(p.ingredientA);
-      const b = ingredientMap.get(p.ingredientB);
+      const a = ingredientMap.get(p.a);
+      const b = ingredientMap.get(p.b);
       if (!a || !b) return false;
       const diffGroup = getFoodGroup(a.category).groupId !== getFoodGroup(b.category).groupId;
-      return diffGroup && p.overlapScore >= 0.6 && (p.traditionalScore ?? 0) < 0.45;
+      return diffGroup && p.s >= 0.6 && (p.t ?? 0) < 0.45;
     })
     .sort((a, b) => b.overlapScore - a.overlapScore)
     .slice(0, 10);
@@ -173,12 +173,12 @@ function buildSurprisingResult(
     title: 'Surprising pairings',
     description: `${surprising.length} unexpected combinations with strong chemical backing.`,
     ingredients: surprising.map((p) => {
-      const a = ingredientMap.get(p.ingredientA);
-      const b = ingredientMap.get(p.ingredientB);
+      const a = ingredientMap.get(p.a);
+      const b = ingredientMap.get(p.b);
       if (!a || !b) return null;
       return {
         ingredient: a,
-        score: Math.round(p.overlapScore * 100),
+        score: Math.round(p.s * 100),
         detail: `with ${b.name}`,
       };
     }).filter(Boolean) as QueryResult['ingredients'],
@@ -188,16 +188,16 @@ function buildSurprisingResult(
 function buildSubstituteResult(
   ing: Ingredient,
   ingredients: Ingredient[],
-  pairingIndex: Map<string, Pairing[]>,
+  pairingIndex: Map<string, PairingIndexEntry[]>,
   ingredientMap: Map<string, Ingredient>,
 ): QueryResult {
   const pairings = pairingIndex.get(ing.id) || [];
   const subs = pairings
     .map((p) => {
-      const otherId = p.ingredientA === ing.id ? p.ingredientB : p.ingredientA;
+      const otherId = p.a === ing.id ? p.b : p.a;
       const other = ingredientMap.get(otherId);
       if (!other || other.category !== ing.category) return null;
-      return { ingredient: other, score: p.overlapScore };
+      return { ingredient: other, score: p.s };
     })
     .filter(Boolean)
     .sort((a, b) => b!.score - a!.score)
@@ -283,9 +283,9 @@ function buildVersatileResult(
 function processQuery(
   query: string,
   ingredients: Ingredient[],
-  pairingIndex: Map<string, Pairing[]>,
+  pairingIndex: Map<string, PairingIndexEntry[]>,
   ingredientMap: Map<string, Ingredient>,
-  pairings: Pairing[],
+  pairings: PairingIndexEntry[],
 ): QueryResult | null {
   const q = query.trim();
   if (q.length < 2) return null;
@@ -386,7 +386,7 @@ function processQuery(
 
 function buildPairingResult(
   ing: Ingredient,
-  pairingIndex: Map<string, Pairing[]>,
+  pairingIndex: Map<string, PairingIndexEntry[]>,
   ingredientMap: Map<string, Ingredient>,
 ): QueryResult {
   const pairings = pairingIndex.get(ing.id) || [];
@@ -399,11 +399,11 @@ function buildPairingResult(
     description: `${ing.name} has ${pairings.length} pairings. Here are the strongest matches based on shared flavor compounds.`,
     sourceIngredient: ing,
     ingredients: top.map((p) => {
-      const otherId = p.ingredientA === ing.id ? p.ingredientB : p.ingredientA;
+      const otherId = p.a === ing.id ? p.b : p.a;
       const other = ingredientMap.get(otherId)!;
       return {
         ingredient: other,
-        score: Math.round(p.overlapScore * 100),
+        score: Math.round(p.s * 100),
         detail: `${p.sharedCompounds.length} shared compounds`,
       };
     }).filter((r) => r.ingredient),
@@ -414,17 +414,17 @@ function buildBridgeResult(
   ingA: Ingredient,
   ingB: Ingredient,
   allIngredients: Ingredient[],
-  pairingIndex: Map<string, Pairing[]>,
+  pairingIndex: Map<string, PairingIndexEntry[]>,
   ingredientMap: Map<string, Ingredient>,
 ): QueryResult {
-  const pairingsA = new Map<string, Pairing>();
+  const pairingsA = new Map<string, PairingIndexEntry>();
   for (const p of pairingIndex.get(ingA.id) || []) {
-    const otherId = p.ingredientA === ingA.id ? p.ingredientB : p.ingredientA;
+    const otherId = p.a === ingA.id ? p.b : p.a;
     pairingsA.set(otherId, p);
   }
-  const pairingsB = new Map<string, Pairing>();
+  const pairingsB = new Map<string, PairingIndexEntry>();
   for (const p of pairingIndex.get(ingB.id) || []) {
-    const otherId = p.ingredientA === ingB.id ? p.ingredientB : p.ingredientA;
+    const otherId = p.a === ingB.id ? p.b : p.a;
     pairingsB.set(otherId, p);
   }
 
@@ -464,16 +464,16 @@ function buildBridgeResult(
 function buildCompareResult(
   ingA: Ingredient,
   ingB: Ingredient,
-  pairingIndex: Map<string, Pairing[]>,
+  pairingIndex: Map<string, PairingIndexEntry[]>,
   ingredientMap: Map<string, Ingredient>,
 ): QueryResult {
   const pairingsA = new Set<string>();
   for (const p of pairingIndex.get(ingA.id) || []) {
-    pairingsA.add(p.ingredientA === ingA.id ? p.ingredientB : p.ingredientA);
+    pairingsA.add(p.a === ingA.id ? p.b : p.a);
   }
   const pairingsB = new Set<string>();
   for (const p of pairingIndex.get(ingB.id) || []) {
-    pairingsB.add(p.ingredientA === ingB.id ? p.ingredientB : p.ingredientA);
+    pairingsB.add(p.a === ingB.id ? p.b : p.a);
   }
 
   // Shared pairings — ingredients that pair with both
@@ -578,8 +578,8 @@ export function SearchBar({ panelOpen }: Props) {
 
   const ingredients = useFlavorStore((s) => s.ingredients);
   const ingredientMap = useFlavorStore((s) => s.ingredientMap);
-  const pairingIndex = useFlavorStore((s) => s.pairingIndex);
-  const allPairings = useFlavorStore((s) => s.pairings);
+  const pairingLookup = useFlavorStore((s) => s.pairingLookup);
+  const allPairings = useFlavorStore((s) => s.pairingIndex);
   const selectedIngredients = useFlavorStore((s) => s.selectedIngredients);
   const selectIngredient = useFlavorStore((s) => s.selectIngredient);
   const clearSelection = useFlavorStore((s) => s.clearSelection);
@@ -625,8 +625,8 @@ export function SearchBar({ panelOpen }: Props) {
 
   // Smart query result
   const aiResult = useMemo(() => {
-    return processQuery(query, ingredients, pairingIndex, ingredientMap, allPairings);
-  }, [query, ingredients, pairingIndex, ingredientMap, allPairings]);
+    return processQuery(query, ingredients, pairingLookup, ingredientMap, allPairings);
+  }, [query, ingredients, pairingLookup, ingredientMap, allPairings]);
 
   // Fallback ingredient search
   const searchResults = useMemo(() => {

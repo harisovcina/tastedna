@@ -1,6 +1,6 @@
 import { useEffect, useRef, useMemo } from 'react';
 import * as d3 from 'd3';
-import type { Ingredient, Pairing, ActiveFilters } from '../../types/flavor';
+import type { Ingredient, PairingIndexEntry, ActiveFilters } from '../../types/flavor';
 import { groupColor, chordColor, dimmedColor } from '../../utils/colors';
 import { getFoodGroup } from '../../utils/foodGroups';
 import { pairingMatchesMode } from '../../utils/filterHelpers';
@@ -8,7 +8,7 @@ import { useFlavorStore } from '../../store/flavorStore';
 
 interface Props {
   ingredients: Ingredient[];
-  pairings: Pairing[];
+  pairings: PairingIndexEntry[];
   width: number;
   height: number;
   chordThreshold: number;
@@ -71,8 +71,8 @@ export function ChordDiagram({
 
     const pairingCounts = new Map<string, number>();
     for (const p of pairings) {
-      pairingCounts.set(p.ingredientA, (pairingCounts.get(p.ingredientA) || 0) + 1);
-      pairingCounts.set(p.ingredientB, (pairingCounts.get(p.ingredientB) || 0) + 1);
+      pairingCounts.set(p.a, (pairingCounts.get(p.a) || 0) + 1);
+      pairingCounts.set(p.b, (pairingCounts.get(p.b) || 0) + 1);
     }
 
     const counts = sorted.map((ing) => pairingCounts.get(ing.id) || 0);
@@ -155,10 +155,10 @@ export function ChordDiagram({
     const selectionPairingKeys = new Set<string>();
     if (selectionIds.size > 0) {
       for (const p of pairings) {
-        if (selectionIds.has(p.ingredientA) || selectionIds.has(p.ingredientB)) {
-          selectionPairingKeys.add(`${p.ingredientA}-${p.ingredientB}`);
-          selectionConnected.add(p.ingredientA);
-          selectionConnected.add(p.ingredientB);
+        if (selectionIds.has(p.a) || selectionIds.has(p.b)) {
+          selectionPairingKeys.add(`${p.a}-${p.b}`);
+          selectionConnected.add(p.a);
+          selectionConnected.add(p.b);
         }
       }
     }
@@ -185,16 +185,16 @@ export function ChordDiagram({
     };
 
     // Mode colors
-    const modeChordFill = (p: Pairing) => {
+    const modeChordFill = (p: PairingIndexEntry) => {
       const mode = activeFilters.connectionMode;
       if (mode === 'harmony') {
-        return d3.interpolateRgb('#f2cc8f', '#e07a5f')(Math.min(1, p.overlapScore / 0.5));
+        return d3.interpolateRgb('#f2cc8f', '#e07a5f')(Math.min(1, p.s / 0.5));
       }
       if (mode === 'contrast') return '#264653';
       if (mode === 'bridge') return '#81b29a';
       if (mode === 'aroma') return '#c084fc';
-      const colorA = groupColor(getFoodGroup(idToArc.get(p.ingredientA)?.ingredient.category ?? '').groupId);
-      const colorB = groupColor(getFoodGroup(idToArc.get(p.ingredientB)?.ingredient.category ?? '').groupId);
+      const colorA = groupColor(getFoodGroup(idToArc.get(p.a)?.ingredient.category ?? '').groupId);
+      const colorB = groupColor(getFoodGroup(idToArc.get(p.b)?.ingredient.category ?? '').groupId);
       return chordColor(colorA, colorB);
     };
 
@@ -230,22 +230,22 @@ export function ChordDiagram({
       .style('cursor', 'pointer');
 
     // --- Base ribbons ---
-    let basePairings: Pairing[];
+    let basePairings: PairingIndexEntry[];
 
     if (hasCompoundSelect) {
       basePairings = pairings.filter((p) =>
-        compoundHighlightIds.has(p.ingredientA) && compoundHighlightIds.has(p.ingredientB)
+        compoundHighlightIds.has(p.a) && compoundHighlightIds.has(p.b)
       );
     } else if (hasSelection) {
       basePairings = pairings.filter((p) =>
-        selectionPairingKeys.has(`${p.ingredientA}-${p.ingredientB}`) &&
+        selectionPairingKeys.has(`${p.a}-${p.b}`) &&
         pairingMatchesMode(p, activeFilters)
       );
     } else {
       basePairings = pairings.filter((p) => {
         if (!pairingMatchesMode(p, activeFilters)) return false;
-        if (hasFilters && (!filteredIngredientIds!.has(p.ingredientA) || !filteredIngredientIds!.has(p.ingredientB))) return false;
-        if (activeFilters.connectionMode === 'all') return p.overlapScore >= chordThreshold;
+        if (hasFilters && (!filteredIngredientIds!.has(p.a) || !filteredIngredientIds!.has(p.b))) return false;
+        if (activeFilters.connectionMode === 'all') return p.s >= chordThreshold;
         return true;
       });
     }
@@ -257,10 +257,10 @@ export function ChordDiagram({
     const ribbon = d3.ribbon().radius(ribbonRadius);
     const mode = activeFilters.connectionMode;
 
-    const baseRibbonOpacity = (p: Pairing) => {
+    const baseRibbonOpacity = (p: PairingIndexEntry) => {
       if (hasCompoundSelect) return 0.25;
-      if (hasSelection) return 0.15 + p.overlapScore * 0.6;
-      return 0.05 + p.overlapScore * 0.3;
+      if (hasSelection) return 0.15 + p.s * 0.6;
+      return 0.05 + p.s * 0.3;
     };
 
     g.append('g')
@@ -269,8 +269,8 @@ export function ChordDiagram({
       .data(cappedBasePairings)
       .join('path')
       .attr('d', (p) => {
-        const arcA = idToArc.get(p.ingredientA);
-        const arcB = idToArc.get(p.ingredientB);
+        const arcA = idToArc.get(p.a);
+        const arcB = idToArc.get(p.b);
         if (!arcA || !arcB) return null;
         return ribbon({
           source: { startAngle: arcA.startAngle, endAngle: arcA.endAngle },
@@ -281,7 +281,7 @@ export function ChordDiagram({
       .attr('fill-opacity', (p) => isEntrance ? 0 : baseRibbonOpacity(p))
       .attr('stroke', (p) => {
         if (mode === 'bridge') return '#81b29a';
-        return p.sharedCompounds.length < 5 ? '#ccc' : 'none';
+        return p.n < 5 ? '#ccc' : 'none';
       })
       .attr('stroke-width', () => 0.5 / k)
       .attr('stroke-opacity', isEntrance ? 0 : 1)
@@ -362,11 +362,11 @@ export function ChordDiagram({
     // --- Hover handlers (imperative D3, no React re-render) ---
     const applyHover = (hoveredId: string) => {
       const hoverConnected = new Set<string>([hoveredId]);
-      const hoverPairings: Pairing[] = [];
+      const hoverPairings: PairingIndexEntry[] = [];
       for (const p of pairings) {
-        if (p.ingredientA === hoveredId || p.ingredientB === hoveredId) {
-          hoverConnected.add(p.ingredientA);
-          hoverConnected.add(p.ingredientB);
+        if (p.a === hoveredId || p.b === hoveredId) {
+          hoverConnected.add(p.a);
+          hoverConnected.add(p.b);
           if (pairingMatchesMode(p, activeFilters)) {
             hoverPairings.push(p);
           }
@@ -399,8 +399,8 @@ export function ChordDiagram({
         .data(topHoverPairings)
         .join('path')
         .attr('d', (p) => {
-          const arcA = idToArc.get(p.ingredientA);
-          const arcB = idToArc.get(p.ingredientB);
+          const arcA = idToArc.get(p.a);
+          const arcB = idToArc.get(p.b);
           if (!arcA || !arcB) return null;
           return ribbon({
             source: { startAngle: arcA.startAngle, endAngle: arcA.endAngle },
@@ -408,7 +408,7 @@ export function ChordDiagram({
           } as d3.RibbonSubgroup);
         })
         .attr('fill', (p) => modeChordFill(p))
-        .attr('fill-opacity', (p) => 0.15 + p.overlapScore * 0.6)
+        .attr('fill-opacity', (p) => 0.15 + p.s * 0.6)
         .attr('stroke', 'none');
 
       // Update labels — when zoomed out, only show the hovered ingredient name
@@ -601,7 +601,7 @@ export function ChordDiagram({
         initialAnimDone.current = true;
         // Snap to final state instantly
         g.selectAll('.arcs path').attr('d', (d: ArcDatum) => arcGen(d) || '').attr('fill-opacity', 0.85).attr('stroke-opacity', 1);
-        g.selectAll('.ribbons path').attr('fill-opacity', (p: Pairing) => baseRibbonOpacity(p)).attr('stroke-opacity', 1);
+        g.selectAll('.ribbons path').attr('fill-opacity', (p: PairingIndexEntry) => baseRibbonOpacity(p)).attr('stroke-opacity', 1);
         g.selectAll('.labels text').attr('opacity', 1);
         g.selectAll('.cuisine-indicators circle').attr('opacity', (d: ArcDatum) => baseDimmed(d.ingredient.id) ? 0.1 : 0.6);
         g.selectAll('.group-labels text').attr('opacity', 1);
@@ -641,7 +641,7 @@ export function ChordDiagram({
           });
 
         // Ribbons: fade in after arc wave is well underway
-        g.selectAll<SVGPathElement, Pairing>('.ribbons path')
+        g.selectAll<SVGPathElement, PairingIndexEntry>('.ribbons path')
           .transition()
           .delay(900)
           .duration(800)

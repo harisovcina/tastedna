@@ -1,16 +1,18 @@
 import { create } from 'zustand';
-import type { Ingredient, Compound, Pairing, ActiveFilters, ConnectionMode } from '../types/flavor';
+import type { Ingredient, Compound, Pairing, PairingIndexEntry, ActiveFilters, ConnectionMode } from '../types/flavor';
 import { loadFlavorData } from '../utils/dataLoader';
 import { slugify } from '../utils/slugify';
-import { getTraditionalScore } from '../utils/traditionalPairings';
+import { fetchPairingsForIngredient } from '../services/pairingsApi';
 
 interface FlavorStore {
   ingredients: Ingredient[];
   ingredientMap: Map<string, Ingredient>;
   compounds: Compound[];
   compoundMap: Map<string, Compound>;
-  pairings: Pairing[];
-  pairingIndex: Map<string, Pairing[]>;
+  /** Lightweight pairing index for chord diagram */
+  pairingIndex: PairingIndexEntry[];
+  /** Lightweight lookup: ingredientId → PairingIndexEntry[] */
+  pairingLookup: Map<string, PairingIndexEntry[]>;
   slugMap: Map<string, string>;
   idToSlug: Map<string, string>;
   isLoading: boolean;
@@ -48,6 +50,11 @@ interface FlavorStore {
   isPro: boolean;
   togglePro: () => void;
 
+  // On-demand full pairings (fetched from API)
+  fetchedPairings: Map<string, Pairing[]>;
+  fetchingPairings: Set<string>;
+  fetchPairingsFor: (ingredientId: string) => Promise<Pairing[]>;
+
   loadData: () => Promise<void>;
   selectIngredient: (id: string | null) => void;
   toggleIngredientSelection: (id: string) => void;
@@ -72,13 +79,13 @@ const defaultFilters: ActiveFilters = {
   contrastThreshold: 0.1,
 };
 
-export const useFlavorStore = create<FlavorStore>((set) => ({
+export const useFlavorStore = create<FlavorStore>((set, get) => ({
   ingredients: [],
   ingredientMap: new Map(),
   compounds: [],
   compoundMap: new Map(),
-  pairings: [],
-  pairingIndex: new Map(),
+  pairingIndex: [],
+  pairingLookup: new Map(),
   slugMap: new Map(),
   idToSlug: new Map(),
   isLoading: true,
@@ -121,7 +128,6 @@ export const useFlavorStore = create<FlavorStore>((set) => ({
       const stored = localStorage.getItem('tastedna_views');
       if (!stored) return 0;
       const { count, date } = JSON.parse(stored);
-      // Reset if it's a new day
       if (date !== new Date().toDateString()) return 0;
       return count as number;
     } catch { return 0; }
@@ -143,13 +149,56 @@ export const useFlavorStore = create<FlavorStore>((set) => ({
   togglePro: () =>
     set((state) => {
       const next = !state.isPro;
-      // When toggling back to free, reset views for testing
       if (!next) {
         try { localStorage.removeItem('tastedna_views'); } catch {}
         return { isPro: next, freeViewsUsed: 0, showPaywall: false };
       }
       return { isPro: next, showPaywall: false };
     }),
+
+  // On-demand full pairings
+  fetchedPairings: new Map(),
+  fetchingPairings: new Set(),
+
+  fetchPairingsFor: async (ingredientId: string) => {
+    const state = get();
+    // Return cached if available
+    const cached = state.fetchedPairings.get(ingredientId);
+    if (cached) return cached;
+
+    // Prevent duplicate fetches
+    if (state.fetchingPairings.has(ingredientId)) {
+      // Wait for existing fetch
+      return new Promise<Pairing[]>((resolve) => {
+        const unsub = useFlavorStore.subscribe((s) => {
+          const data = s.fetchedPairings.get(ingredientId);
+          if (data) {
+            unsub();
+            resolve(data);
+          }
+        });
+      });
+    }
+
+    // Mark as fetching
+    set((s) => {
+      const next = new Set(s.fetchingPairings);
+      next.add(ingredientId);
+      return { fetchingPairings: next };
+    });
+
+    const pairings = await fetchPairingsForIngredient(ingredientId);
+
+    set((s) => {
+      const nextFetched = new Map(s.fetchedPairings);
+      nextFetched.set(ingredientId, pairings);
+      const nextFetching = new Set(s.fetchingPairings);
+      nextFetching.delete(ingredientId);
+      return { fetchedPairings: nextFetched, fetchingPairings: nextFetching };
+    });
+
+    return pairings;
+  },
 
   loadData: async () => {
     set({ isLoading: true });
@@ -159,30 +208,13 @@ export const useFlavorStore = create<FlavorStore>((set) => ({
       data.ingredients.map((i) => [i.id, i])
     );
 
-    // Enrich pairings with traditionalScore
-    // First compute maxTotalCuisineFreq across all pairings
-    let maxTotalCuisineFreq = 0;
-    for (const p of data.pairings) {
-      const totalFreq = Object.values(p.cuisineFrequency).reduce((s, v) => s + v, 0);
-      if (totalFreq > maxTotalCuisineFreq) maxTotalCuisineFreq = totalFreq;
-    }
-
-    for (const p of data.pairings) {
-      const nameA = ingredientMap.get(p.ingredientA)?.name ?? '';
-      const nameB = ingredientMap.get(p.ingredientB)?.name ?? '';
-      const normalizedOverlap = p.overlapScore; // already 0-1
-      const totalCuisineFreq = Object.values(p.cuisineFrequency).reduce((s, v) => s + v, 0);
-      const normalizedCuisineFreq = maxTotalCuisineFreq > 0 ? totalCuisineFreq / maxTotalCuisineFreq : 0;
-      const curatedScore = getTraditionalScore(nameA, nameB);
-      p.traditionalScore = 0.4 * normalizedOverlap + 0.3 * normalizedCuisineFreq + 0.3 * curatedScore;
-    }
-
-    const pairingIndex = new Map<string, Pairing[]>();
-    for (const p of data.pairings) {
-      if (!pairingIndex.has(p.ingredientA)) pairingIndex.set(p.ingredientA, []);
-      if (!pairingIndex.has(p.ingredientB)) pairingIndex.set(p.ingredientB, []);
-      pairingIndex.get(p.ingredientA)!.push(p);
-      pairingIndex.get(p.ingredientB)!.push(p);
+    // Build lightweight pairing lookup
+    const pairingLookup = new Map<string, PairingIndexEntry[]>();
+    for (const p of data.pairingIndex) {
+      if (!pairingLookup.has(p.a)) pairingLookup.set(p.a, []);
+      if (!pairingLookup.has(p.b)) pairingLookup.set(p.b, []);
+      pairingLookup.get(p.a)!.push(p);
+      pairingLookup.get(p.b)!.push(p);
     }
 
     const slugMap = new Map<string, string>();
@@ -237,8 +269,8 @@ export const useFlavorStore = create<FlavorStore>((set) => ({
       ingredientMap,
       compounds: data.compounds,
       compoundMap: data.compoundMap,
-      pairings: data.pairings,
-      pairingIndex,
+      pairingIndex: data.pairingIndex,
+      pairingLookup,
       slugMap,
       idToSlug,
       tasteScores,
@@ -250,15 +282,11 @@ export const useFlavorStore = create<FlavorStore>((set) => ({
 
   selectIngredient: (id) =>
     set((state) => {
-      // Clearing selection is always allowed
       if (!id) return { selectedIngredients: new Set<string>(), selectedCompound: null };
-      // Pro users have no limits
       if (state.isPro) return { selectedIngredients: new Set([id]), selectedCompound: null };
-      // Free users: check limit
       if (state.freeViewsUsed >= state.freeViewsLimit) {
         return { showPaywall: true };
       }
-      // Record the view
       const next = state.freeViewsUsed + 1;
       try {
         localStorage.setItem('tastedna_views', JSON.stringify({ count: next, date: new Date().toDateString() }));

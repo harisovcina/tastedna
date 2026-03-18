@@ -1,9 +1,9 @@
-import type { Ingredient, Compound, Pairing } from '../types/flavor';
+import type { Ingredient, Compound, PairingIndexEntry } from '../types/flavor';
 
 export interface FlavorData {
   ingredients: Ingredient[];
   compounds: Compound[];
-  pairings: Pairing[];
+  pairingIndex: PairingIndexEntry[];
   compoundMap: Map<string, Compound>;
 }
 
@@ -12,10 +12,10 @@ let cached: FlavorData | null = null;
 export async function loadFlavorData(): Promise<FlavorData> {
   if (cached) return cached;
 
-  const [ingredients, compounds, pairings] = await Promise.all([
+  const [ingredients, compounds, pairingIndex] = await Promise.all([
     fetch('/data/ingredients.json').then((r) => r.json()) as Promise<Ingredient[]>,
     fetch('/data/compounds.json').then((r) => r.json()) as Promise<Compound[]>,
-    fetch('/data/pairings.json').then((r) => r.json()) as Promise<Pairing[]>,
+    fetch('/data/pairing-index.json').then((r) => r.json()) as Promise<PairingIndexEntry[]>,
   ]);
 
   const compoundMap = new Map<string, Compound>(
@@ -25,7 +25,7 @@ export async function loadFlavorData(): Promise<FlavorData> {
   cached = {
     ingredients,
     compounds,
-    pairings,
+    pairingIndex,
     compoundMap,
   };
   return cached;

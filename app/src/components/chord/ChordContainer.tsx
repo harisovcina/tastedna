@@ -14,7 +14,7 @@ export function ChordContainer({ panelOpen = false, onBackgroundClick }: ChordCo
   const [dims, setDims] = useState({ width: 0, height: 0 });
   const [ready, setReady] = useState(false);
   const ingredients = useFlavorStore((s) => s.ingredients);
-  const pairings = useFlavorStore((s) => s.pairings);
+  const pairings = useFlavorStore((s) => s.pairingIndex);
   const selectedIngredients = useFlavorStore((s) => s.selectedIngredients);
   const selectedCompound = useFlavorStore((s) => s.selectedCompound);
   const activeFilters = useFlavorStore((s) => s.activeFilters);

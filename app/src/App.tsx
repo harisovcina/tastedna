@@ -218,12 +218,14 @@ function AiChatWidget() {
 
 function DesktopView() {
   const navigate = useNavigate();
-  const { ingredients, compounds, pairings } = useFlavorStore();
+  const ingredients = useFlavorStore((s) => s.ingredients);
+  const compounds = useFlavorStore((s) => s.compounds);
+  const pairingIndex = useFlavorStore((s) => s.pairingIndex);
   const idToSlug = useFlavorStore((s) => s.idToSlug);
   const clearSelection = useFlavorStore((s) => s.clearSelection);
   const introAnimDone = useFlavorStore((s) => s.introAnimDone);
   const showPaywall = useFlavorStore((s) => s.showPaywall);
-  const details = useIngredientDetails();
+  const { details } = useIngredientDetails();
   const [panelOpen, setPanelOpen] = useState(false);
 
   useEffect(() => {
@@ -260,7 +262,7 @@ function DesktopView() {
             <Logo
               ingredients={ingredients.length}
               compounds={compounds.length}
-              pairings={pairings.length}
+              pairings={pairingIndex.length}
             />
           </div>
 

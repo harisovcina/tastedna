@@ -6,7 +6,7 @@ import { groupColor } from '../../utils/colors';
 import { getFoodGroup } from '../../utils/foodGroups';
 import { getIngredientImageUrl } from '../../utils/ingredientImage';
 import { pairingMatchesMode } from '../../utils/filterHelpers';
-import type { Ingredient, Pairing } from '../../types/flavor';
+import type { Ingredient, PairingIndexEntry } from '../../types/flavor';
 
 interface Props {
   ingredientId: string;
@@ -17,7 +17,7 @@ interface Props {
 
 interface NodeDatum {
   ingredient: Ingredient;
-  pairing: Pairing;
+  pairing: PairingIndexEntry;
   angle: number;
   x: number;
   y: number;
@@ -29,26 +29,26 @@ export function RadialGraph({ ingredientId, onSelectIngredient, onBack, onOpenDe
   const [dims, setDims] = useState({ width: 0, height: 0 });
 
   const ingredientMap = useFlavorStore((s) => s.ingredientMap);
-  const pairingIndex = useFlavorStore((s) => s.pairingIndex);
+  const pairingLookup = useFlavorStore((s) => s.pairingLookup);
   const activeFilters = useFlavorStore((s) => s.activeFilters);
 
   const center = ingredientMap.get(ingredientId);
 
   const connections = useMemo(() => {
     if (!center) return [];
-    const ps = pairingIndex.get(ingredientId) || [];
+    const ps = pairingLookup.get(ingredientId) || [];
     return ps
       .filter((p) => pairingMatchesMode(p, activeFilters))
       .map((p) => {
-        const otherId = p.ingredientA === ingredientId ? p.ingredientB : p.ingredientA;
+        const otherId = p.a === ingredientId ? p.b : p.a;
         const other = ingredientMap.get(otherId);
         if (!other) return null;
         return { ingredient: other, pairing: p };
       })
-      .filter((x): x is { ingredient: Ingredient; pairing: Pairing } => x !== null)
-      .sort((a, b) => b.pairing.overlapScore - a.pairing.overlapScore)
+      .filter((x): x is { ingredient: Ingredient; pairing: PairingIndexEntry } => x !== null)
+      .sort((a, b) => b.pairing.s - a.pairing.s)
       .slice(0, 16);
-  }, [center, ingredientId, pairingIndex, ingredientMap, activeFilters]);
+  }, [center, ingredientId, pairingLookup, ingredientMap, activeFilters]);
 
   useEffect(() => {
     const el = containerRef.current;
@@ -93,8 +93,8 @@ export function RadialGraph({ ingredientId, onSelectIngredient, onBack, onOpenDe
       .attr('x2', (d) => d.x)
       .attr('y2', (d) => d.y)
       .attr('stroke', (d) => groupColor(getFoodGroup(d.ingredient.category).groupId))
-      .attr('stroke-width', (d) => 1 + d.pairing.overlapScore * 4)
-      .attr('stroke-opacity', (d) => 0.2 + d.pairing.overlapScore * 0.5);
+      .attr('stroke-width', (d) => 1 + d.pairing.s * 4)
+      .attr('stroke-opacity', (d) => 0.2 + d.pairing.s * 0.5);
 
     // Outer nodes
     const nodeG = g.selectAll('g.node')
@@ -137,7 +137,7 @@ export function RadialGraph({ ingredientId, onSelectIngredient, onBack, onOpenDe
       .attr('fill', '#9ca3af')
       .attr('font-size', '9px')
       .attr('font-family', "'DM Mono', monospace")
-      .text((d) => `${Math.round(d.pairing.overlapScore * 100)}%`);
+      .text((d) => `${Math.round(d.pairing.s * 100)}%`);
 
     // Center node
     const centerColor = groupColor(getFoodGroup(center.category).groupId);
