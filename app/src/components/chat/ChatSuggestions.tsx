@@ -1,41 +1,25 @@
-import { Bot } from 'lucide-react';
+import { ChefHat, Search, Sparkles, FlaskConical, GitCompareArrows } from 'lucide-react';
 
-const CATEGORIES = [
+const SUGGESTIONS = [
   {
-    title: 'Explore pairings',
-    color: 'text-emerald-600',
-    bg: 'bg-emerald-50',
-    prompts: [
-      'What pairs well with goat cheese?',
-      'Surprising pairings for dark chocolate',
-    ],
+    icon: Sparkles,
+    text: 'What pairs well with goat cheese?',
+    color: '#d97706',
   },
   {
-    title: 'Understand the science',
-    color: 'text-blue-600',
-    bg: 'bg-blue-50',
-    prompts: [
-      'Why do tomato and basil work together?',
-      'What compound makes coffee and chocolate similar?',
-    ],
+    icon: FlaskConical,
+    text: 'Why do tomato and basil work together?',
+    color: '#059669',
   },
   {
-    title: 'Get creative',
-    color: 'text-amber-600',
-    bg: 'bg-amber-50',
-    prompts: [
-      'Build a dessert around lavender',
-      'Suggest a vegan umami flavor base',
-    ],
+    icon: GitCompareArrows,
+    text: 'What bridges strawberry and black pepper?',
+    color: '#7c3aed',
   },
   {
-    title: 'Compare & bridge',
-    color: 'text-violet-600',
-    bg: 'bg-violet-50',
-    prompts: [
-      'What bridges strawberry and black pepper?',
-      'Compare lemon vs lime flavor profiles',
-    ],
+    icon: ChefHat,
+    text: 'Build a dessert around lavender',
+    color: '#e11d48',
   },
 ];
 
@@ -45,40 +29,65 @@ interface Props {
 
 export function ChatSuggestions({ onSelect }: Props) {
   return (
-    <div className="flex-1 overflow-y-auto px-4 py-5 hide-scrollbar">
-      {/* Header */}
-      <div className="flex items-center gap-2.5 mb-4">
-        <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-500 flex items-center justify-center shadow-sm">
-          <Bot size={16} className="text-white" />
+    <div className="flex-1 overflow-y-auto px-5 py-6 hide-scrollbar flex flex-col">
+      {/* Welcome */}
+      <div className="text-center mb-6 mt-2">
+        {/* Molecule-inspired icon cluster */}
+        <div className="relative w-16 h-16 mx-auto mb-4">
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none" className="opacity-80">
+            {/* Central node */}
+            <circle cx="32" cy="28" r="6" fill="#f59e0b" opacity="0.9" />
+            {/* Orbiting nodes */}
+            <circle cx="14" cy="42" r="4" fill="#10b981" opacity="0.7" />
+            <circle cx="50" cy="42" r="4" fill="#8b5cf6" opacity="0.7" />
+            <circle cx="32" cy="56" r="3.5" fill="#f43f5e" opacity="0.6" />
+            {/* Bonds */}
+            <line x1="28" y1="32" x2="17" y2="40" stroke="#d1d5db" strokeWidth="1.2" strokeDasharray="3 2" />
+            <line x1="36" y1="32" x2="47" y2="40" stroke="#d1d5db" strokeWidth="1.2" strokeDasharray="3 2" />
+            <line x1="32" y1="34" x2="32" y2="53" stroke="#d1d5db" strokeWidth="1.2" strokeDasharray="3 2" />
+            <line x1="18" y1="44" x2="29" y2="54" stroke="#d1d5db" strokeWidth="1" strokeDasharray="2 2" opacity="0.5" />
+            <line x1="46" y1="44" x2="35" y2="54" stroke="#d1d5db" strokeWidth="1" strokeDasharray="2 2" opacity="0.5" />
+          </svg>
         </div>
-        <div>
-          <h3 className="text-[13px] font-bold text-[var(--fg)] leading-tight">Flavor AI</h3>
-          <p className="text-[11px] text-[var(--fg-muted)]">936 ingredients. Real compound data. Ask anything.</p>
-        </div>
+
+        <h3 className="text-[15px] font-bold text-[var(--fg)] leading-tight tracking-tight">
+          What are you cooking?
+        </h3>
+        <p className="text-[11.5px] text-[var(--fg-muted)] mt-1.5 leading-relaxed max-w-[260px] mx-auto">
+          Ask about flavor pairings, compound science, or ingredient ideas. Powered by real data from 938 ingredients.
+        </p>
       </div>
 
-      {/* Categorized suggestions */}
-      <div className="space-y-3">
-        {CATEGORIES.map((cat) => (
-          <div key={cat.title}>
-            <p className={`text-[10px] font-bold uppercase tracking-wider mb-1.5 px-0.5 ${cat.color}`}>
-              {cat.title}
-            </p>
-            <div className="space-y-1">
-              {cat.prompts.map((prompt) => (
-                <button
-                  key={prompt}
-                  onClick={() => onSelect(prompt)}
-                  className={`w-full text-left px-3 py-2.5 rounded-xl text-[12px] text-[var(--fg)]
-                             ${cat.bg} border border-transparent
-                             hover:border-[var(--border)] hover:shadow-sm transition-all`}
-                >
-                  {prompt}
-                </button>
-              ))}
+      {/* Suggestion chips */}
+      <div className="space-y-1.5">
+        {SUGGESTIONS.map(({ icon: Icon, text, color }) => (
+          <button
+            key={text}
+            onClick={() => onSelect(text)}
+            className="w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-left
+                       bg-[var(--hover-bg)] border border-transparent
+                       hover:border-[var(--border)] hover:shadow-sm
+                       active:scale-[0.98] transition-all group"
+          >
+            <div
+              className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 transition-transform group-hover:scale-110"
+              style={{ backgroundColor: color + '12' }}
+            >
+              <Icon size={13} style={{ color }} />
             </div>
-          </div>
+            <span className="text-[12px] text-[var(--fg)] leading-snug">{text}</span>
+          </button>
         ))}
+      </div>
+
+      {/* Search bar hint */}
+      <div className="mt-auto pt-5">
+        <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-[var(--hover-bg)] opacity-60">
+          <Search size={11} className="text-[var(--fg-dim)] shrink-0" />
+          <p className="text-[10px] text-[var(--fg-dim)] leading-relaxed">
+            <span className="font-medium">Tip:</span> Use the search bar above to jump to any ingredient on the chord diagram
+          </p>
+        </div>
       </div>
     </div>
   );

@@ -154,7 +154,7 @@ export function ChatPanel() {
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--border-light)] bg-white/80 backdrop-blur-sm shrink-0">
         <div className="flex items-center gap-2">
-          <div className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" />
+          <div className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
           <span className="text-[13px] font-semibold text-[var(--fg)]">TasteDNA AI</span>
         </div>
         <div className="flex items-center gap-1">

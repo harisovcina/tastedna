@@ -1,4 +1,4 @@
-import { Component, useEffect, useState, useCallback } from 'react';
+import { Component, useEffect, useRef, useState, useCallback } from 'react';
 import type { ReactNode, ErrorInfo } from 'react';
 import { Routes, Route, useNavigate } from 'react-router-dom';
 import { BookOpen, Zap, FlaskConical, Sparkles, BarChart3, Globe, AlertTriangle, RotateCcw, Bot, ChefHat } from 'lucide-react';
@@ -188,6 +188,21 @@ function AiChatWidget() {
   const isOpen = useChatStore((s) => s.isOpen);
   const openChat = useChatStore((s) => s.openChat);
   const introAnimDone = useFlavorStore((s) => s.introAnimDone);
+  const autoOpened = useRef(false);
+
+  // Auto-open chat on first visit after intro animation
+  useEffect(() => {
+    if (!introAnimDone || autoOpened.current) return;
+    const hasVisited = sessionStorage.getItem('tastedna_chat_shown');
+    if (!hasVisited) {
+      autoOpened.current = true;
+      sessionStorage.setItem('tastedna_chat_shown', '1');
+      // Small delay so the chord diagram settles first
+      const timer = setTimeout(() => openChat(), 800);
+      return () => clearTimeout(timer);
+    }
+    autoOpened.current = true;
+  }, [introAnimDone, openChat]);
 
   if (!introAnimDone) return null;
 
