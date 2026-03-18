@@ -1,3 +1,5 @@
+import { API_BASE } from '../config';
+
 interface StreamCallbacks {
   onToken: (token: string) => void;
   onToolUse: (toolName: string) => void;
@@ -15,7 +17,7 @@ export function streamChat(
 
   (async () => {
     try {
-      const res = await fetch('/api/chat', {
+      const res = await fetch(`${API_BASE}/api/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ messages, sessionId, isPro }),

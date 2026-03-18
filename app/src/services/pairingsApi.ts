@@ -1,4 +1,5 @@
 import type { Pairing } from '../types/flavor';
+import { API_BASE } from '../config';
 
 const cache = new Map<string, { data: Pairing[]; timestamp: number }>();
 const CACHE_TTL = 5 * 60 * 1000; // 5 minutes
@@ -22,7 +23,7 @@ export async function fetchPairingsForIngredient(
   const cached = getCached(cacheKey);
   if (cached) return cached;
 
-  const res = await fetch(`/api/pairings/${ingredientId}?limit=${limit}`);
+  const res = await fetch(`${API_BASE}/api/pairings/${ingredientId}?limit=${limit}`);
   if (!res.ok) return [];
 
   const data: Pairing[] = await res.json();
@@ -38,7 +39,7 @@ export async function fetchPairingsBetween(ids: string[]): Promise<Pairing[]> {
   const cached = getCached(cacheKey);
   if (cached) return cached;
 
-  const res = await fetch(`/api/pairings/between?ids=${sorted.join(',')}`);
+  const res = await fetch(`${API_BASE}/api/pairings/between?ids=${sorted.join(',')}`);
   if (!res.ok) return [];
 
   const data: Pairing[] = await res.json();
