@@ -310,7 +310,7 @@ function SearchHit({
 
 export function KnowledgeHome({ onSelectIngredient }: Props) {
   const ingredients = useFlavorStore((s) => s.ingredients);
-  const pairingIndex = useFlavorStore((s) => s.pairingIndex);
+  const pairingLookup = useFlavorStore((s) => s.pairingLookup);
   const [searchQuery, setSearchQuery] = useState('');
   const heroRef = useRef<HTMLDivElement>(null);
   const resultsRef = useRef<HTMLDivElement>(null);
@@ -327,20 +327,20 @@ export function KnowledgeHome({ onSelectIngredient }: Props) {
     const mostConnected: IngredientCard[] = ingredients
       .map((i) => ({
         ingredient: i,
-        sortValue: (pairingIndex.get(i.id) || []).length,
-        stat: `${(pairingIndex.get(i.id) || []).length} pairings`,
+        sortValue: (pairingLookup.get(i.id) || []).length,
+        stat: `${(pairingLookup.get(i.id) || []).length} pairings`,
       }))
       .sort((a, b) => b.sortValue - a.sortValue)
       .slice(0, 12);
 
     const flavorBridges: IngredientCard[] = ingredients
       .map((i) => {
-        const p = pairingIndex.get(i.id) || [];
+        const p = pairingLookup.get(i.id) || [];
         if (p.length < 5) return null;
         const self = getFoodGroup(i.category).groupId;
         let cross = 0;
         for (const pr of p) {
-          const oid = pr.ingredientA === i.id ? pr.ingredientB : pr.ingredientA;
+          const oid = pr.a === i.id ? pr.b : pr.a;
           const o = ingredients.find((x) => x.id === oid);
           if (o && getFoodGroup(o.category).groupId !== self) cross++;
         }
@@ -364,9 +364,9 @@ export function KnowledgeHome({ onSelectIngredient }: Props) {
 
     const hiddenGems: IngredientCard[] = ingredients
       .map((i) => {
-        const p = pairingIndex.get(i.id) || [];
+        const p = pairingLookup.get(i.id) || [];
         if (p.length === 0) return null;
-        const avg = p.reduce((s, x) => s + x.overlapScore, 0) / p.length;
+        const avg = p.reduce((sum, x) => sum + x.s, 0) / p.length;
         return { ingredient: i, sortValue: avg, stat: `${Math.round(avg * 100)}% avg overlap` };
       })
       .filter((x): x is IngredientCard => x !== null)
@@ -380,7 +380,7 @@ export function KnowledgeHome({ onSelectIngredient }: Props) {
       { key: 'travelers', title: 'World Travelers', cards: worldTravelers },
       { key: 'gems', title: 'Hidden Gems', cards: hiddenGems },
     ];
-  }, [ingredients, pairingIndex]);
+  }, [ingredients, pairingLookup]);
 
   /* Hero entrance */
   useGSAP(() => {

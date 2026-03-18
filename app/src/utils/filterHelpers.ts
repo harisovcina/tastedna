@@ -1,4 +1,4 @@
-import type { Ingredient, Pairing, ActiveFilters, DietaryFlags } from '../types/flavor';
+import type { Ingredient, Pairing, PairingIndexEntry, ActiveFilters, DietaryFlags } from '../types/flavor';
 import { getFoodGroup } from './foodGroups';
 
 const TASTE_THRESHOLD = 0.03;
@@ -66,17 +66,19 @@ export function ingredientMatchesFilters(
   return true;
 }
 
+/** Works with both full Pairing and lightweight PairingIndexEntry */
 export function pairingMatchesMode(
-  p: Pairing,
+  p: Pairing | PairingIndexEntry,
   filters: ActiveFilters,
 ): boolean {
   const { connectionMode, harmonyThreshold, contrastThreshold } = filters;
+  const score = 's' in p ? p.s : p.overlapScore;
   if (connectionMode === 'all') return true;
-  if (connectionMode === 'harmony') return p.overlapScore >= harmonyThreshold;
-  if (connectionMode === 'contrast') return p.overlapScore < contrastThreshold;
-  if (connectionMode === 'aroma') return true; // show all; rendering layer handles aroma-based opacity
+  if (connectionMode === 'harmony') return score >= harmonyThreshold;
+  if (connectionMode === 'contrast') return score < contrastThreshold;
+  if (connectionMode === 'aroma') return true;
   // bridge
-  return p.overlapScore >= contrastThreshold && p.overlapScore < harmonyThreshold;
+  return score >= contrastThreshold && score < harmonyThreshold;
 }
 
 export function getTasteIntensity(

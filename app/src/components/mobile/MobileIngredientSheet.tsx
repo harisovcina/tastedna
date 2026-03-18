@@ -18,7 +18,7 @@ export function MobileIngredientSheet({ ingredientId, onClose, onNavigate }: Pro
   const sheetRef = useRef<HTMLDivElement>(null);
   const ingredientMap = useFlavorStore((s) => s.ingredientMap);
   const compoundMap = useFlavorStore((s) => s.compoundMap);
-  const pairingIndex = useFlavorStore((s) => s.pairingIndex);
+  const pairingLookup = useFlavorStore((s) => s.pairingLookup);
   const comparisonSet = useFlavorStore((s) => s.comparisonSet);
   const addToComparison = useFlavorStore((s) => s.addToComparison);
   const removeFromComparison = useFlavorStore((s) => s.removeFromComparison);
@@ -34,8 +34,8 @@ export function MobileIngredientSheet({ ingredientId, onClose, onNavigate }: Pro
     }
   }
 
-  const pairings = (pairingIndex.get(ingredientId) || [])
-    .sort((a, b) => b.overlapScore - a.overlapScore)
+  const pairings = (pairingLookup.get(ingredientId) || [])
+    .sort((a, b) => b.s - a.s)
     .slice(0, 15);
 
   // Flavor distribution
@@ -177,7 +177,7 @@ export function MobileIngredientSheet({ ingredientId, onClose, onNavigate }: Pro
             </div>
             <div className="space-y-1.5">
               {pairings.map((p) => {
-                const otherId = p.ingredientA === ingredientId ? p.ingredientB : p.ingredientA;
+                const otherId = p.a === ingredientId ? p.b : p.a;
                 const other = ingredientMap.get(otherId);
                 if (!other) return null;
                 const oColor = groupColor(getFoodGroup(other.category).groupId);
@@ -194,14 +194,14 @@ export function MobileIngredientSheet({ ingredientId, onClose, onNavigate }: Pro
                       <div className="flex-1 min-w-0 text-left">
                         <div className="text-[12px] font-semibold text-[var(--fg)] truncate flex items-center gap-1.5">
                           {other.name}
-                          {p.traditionalScore != null && p.traditionalScore >= 0.7 && (
+                          {p.t != null && p.t >= 0.7 && (
                             <span className="px-1.5 py-0.5 text-[9px] font-semibold rounded bg-amber-100 text-amber-700 shrink-0">Classic</span>
                           )}
                         </div>
-                        <div className="text-[10px] text-[var(--fg-dim)]">{p.sharedCompounds.length} shared compounds</div>
+                        <div className="text-[10px] text-[var(--fg-dim)]">{p.n} shared compounds</div>
                       </div>
                       <span className="text-[11px] font-mono text-[var(--fg-muted)]">
-                        {Math.round(p.overlapScore * 100)}%
+                        {Math.round(p.s * 100)}%
                       </span>
                     </button>
                   </div>

@@ -110,7 +110,7 @@ interface Props {
 export function ComparisonModal({ onClose }: Props) {
   const comparisonSet = useFlavorStore((s) => s.comparisonSet);
   const ingredientMap = useFlavorStore((s) => s.ingredientMap);
-  const pairingIndex = useFlavorStore((s) => s.pairingIndex);
+  const pairingLookup = useFlavorStore((s) => s.pairingLookup);
   const compoundMap = useFlavorStore((s) => s.compoundMap);
   const allIngredients = useFlavorStore((s) => s.ingredients);
   const addToComparison = useFlavorStore((s) => s.addToComparison);
@@ -276,22 +276,22 @@ export function ComparisonModal({ onClose }: Props) {
       for (let j = i + 1; j < ingredients.length; j++) {
         const a = ingredients[i];
         const b = ingredients[j];
-        const pairingsOfA = pairingIndex.get(a.id) || [];
+        const pairingsOfA = pairingLookup.get(a.id) || [];
         const pairing = pairingsOfA.find(
           (p) =>
-            (p.ingredientA === a.id && p.ingredientB === b.id) ||
-            (p.ingredientA === b.id && p.ingredientB === a.id),
+            (p.a === a.id && p.b === b.id) ||
+            (p.a === b.id && p.b === a.id),
         ) ?? null;
 
         if (pairing) {
-          const type = classifyPairing(pairing.overlapScore);
+          const type = classifyPairing(pairing.s);
           const style = TYPE_STYLES[type];
           const classicScore = getTraditionalScore(a.name, b.name);
           result.push({
-            key: `${a.id}-${b.id}`, fromId: a.id, toId: b.id, pairing,
-            overlapScore: pairing.overlapScore,
-            sharedCount: pairing.sharedCompounds.length,
-            type, isClassic: (pairing.traditionalScore ?? 0) >= 0.7,
+            key: `${a.id}-${b.id}`, fromId: a.id, toId: b.id, pairing: null,
+            overlapScore: pairing.s,
+            sharedCount: pairing.n,
+            type, isClassic: (pairing.t ?? 0) >= 0.7,
             classicScore,
             color: style.color, dash: style.dash, typeLabel: style.label,
           });
@@ -306,7 +306,7 @@ export function ComparisonModal({ onClose }: Props) {
       }
     }
     return result;
-  }, [ingredients, pairingIndex]);
+  }, [ingredients, pairingLookup]);
 
   // ── Connection summary ──
 
@@ -342,9 +342,9 @@ export function ComparisonModal({ onClose }: Props) {
     }>();
 
     for (const ing of ingredients) {
-      const pairs = pairingIndex.get(ing.id) || [];
+      const pairs = pairingLookup.get(ing.id) || [];
       for (const p of pairs) {
-        const otherId = p.ingredientA === ing.id ? p.ingredientB : p.ingredientA;
+        const otherId = p.a === ing.id ? p.b : p.a;
         if (currentIds.has(otherId)) continue;
 
         const other = ingredientMap.get(otherId);
@@ -356,11 +356,11 @@ export function ComparisonModal({ onClose }: Props) {
         };
 
         entry.connections++;
-        entry.totalOverlap += p.overlapScore;
+        entry.totalOverlap += p.s;
 
-        if (p.overlapScore > entry.bestOverlap) {
-          entry.bestOverlap = p.overlapScore;
-          entry.bestType = classifyPairing(p.overlapScore);
+        if (p.s > entry.bestOverlap) {
+          entry.bestOverlap = p.s;
+          entry.bestType = classifyPairing(p.s);
         }
 
         if (isClassicPairing(ing.name, other.name)) {
@@ -399,7 +399,7 @@ export function ComparisonModal({ onClose }: Props) {
         return b.avgOverlap - a.avgOverlap;
       })
       .slice(0, 6);
-  }, [ingredients, pairingIndex, ingredientMap]);
+  }, [ingredients, pairingLookup, ingredientMap]);
 
   // ── Stats ──
 
