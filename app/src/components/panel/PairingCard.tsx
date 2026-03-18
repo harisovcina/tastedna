@@ -1,15 +1,14 @@
 import { useRef, useState } from 'react';
-import { Sparkles, Repeat2 } from 'lucide-react';
+import { Sparkles, Repeat2, TrendingUp } from 'lucide-react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import type { PairingDetail, PairingTag } from '../../hooks/useIngredientDetails';
-import { groupColor } from '../../utils/colors';
-import { getFoodGroup } from '../../utils/foodGroups';
 import { useFlavorStore } from '../../store/flavorStore';
 import { getIngredientImageUrl } from '../../utils/ingredientImage';
 
 const TAG_STYLES: Record<PairingTag, { bg: string; text: string; label: string; icon?: typeof Sparkles }> = {
   classic:     { bg: 'bg-amber-100',  text: 'text-amber-700',  label: 'Classic' },
+  popular:     { bg: 'bg-emerald-100', text: 'text-emerald-700', label: 'Popular', icon: TrendingUp },
   surprising:  { bg: 'bg-violet-100', text: 'text-violet-700', label: 'Surprising', icon: Sparkles },
   substitute:  { bg: 'bg-sky-100',    text: 'text-sky-700',    label: 'Substitute', icon: Repeat2 },
 };
@@ -26,10 +25,11 @@ export function PairingCard({ detail, index }: Props) {
   const selectIngredient = useFlavorStore((s) => s.selectIngredient);
   const [imgError, setImgError] = useState(false);
 
-  const { ingredient, pairing, sharedCompounds, topCuisine } = detail;
+  const { ingredient, pairing, sharedCompounds, mode } = detail;
   const imageUrl = getIngredientImageUrl(ingredient.name);
-  const color = groupColor(getFoodGroup(ingredient.category).groupId);
-
+  // Mode-aware colors: warm amber for harmony, cool indigo for contrast
+  const barColor = mode === 'harmony' ? '#f59e0b' : mode === 'contrast' ? '#6366f1' : '#e5e7eb';
+  const accentColor = mode === 'harmony' ? '#fbbf24' : mode === 'contrast' ? '#818cf8' : undefined;
   // Stagger entrance (respects reduced motion)
   useGSAP(() => {
     if (!cardRef.current) return;
@@ -69,6 +69,7 @@ export function PairingCard({ detail, index }: Props) {
       tabIndex={0}
       aria-label={`View pairings for ${ingredient.name}`}
       className="flex items-center gap-3 p-2.5 bg-[var(--bg)] border border-[var(--border-light)] hover:border-[var(--border)] rounded-lg cursor-pointer transition-colors"
+      style={accentColor ? { borderLeftColor: accentColor, borderLeftWidth: '2.5px' } : undefined}
       onClick={() => selectIngredient(ingredient.id)}
       onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectIngredient(ingredient.id); } }}
       onMouseEnter={handleMouseEnter}
@@ -105,20 +106,15 @@ export function PairingCard({ detail, index }: Props) {
             className="h-full rounded-full"
             style={{
               width: `${Math.round(pairing.overlapScore * 100)}%`,
-              backgroundColor: '#e5e7eb',
+              backgroundColor: barColor,
+              opacity: 0.6,
             }}
           />
         </div>
 
-        {/* Shared compounds + cuisine */}
-        <div className="mt-1 flex items-center gap-1.5 text-[10px] text-[var(--fg-muted)]">
-          <span>{sharedCompounds.length} shared</span>
-          {topCuisine && (
-            <>
-              <span className="text-[var(--fg-dim)]">&middot;</span>
-              <span>{topCuisine}</span>
-            </>
-          )}
+        {/* Shared compounds */}
+        <div className="mt-1 text-[10px] text-[var(--fg-muted)]">
+          {sharedCompounds.length} shared compounds
         </div>
       </div>
 

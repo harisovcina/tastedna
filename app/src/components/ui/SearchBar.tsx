@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect, useMemo, useCallback } from 'react';
 import { Search, X, Sparkles, ArrowRight } from 'lucide-react';
 import { useFlavorStore } from '../../store/flavorStore';
-import type { Ingredient, PairingIndexEntryIndexEntry } from '../../types/flavor';
+import type { Ingredient, PairingIndexEntry } from '../../types/flavor';
 import { getFoodGroup } from '../../utils/foodGroups';
 import { groupColor } from '../../utils/colors';
 import { getIngredientImageUrl } from '../../utils/ingredientImage';
@@ -128,7 +128,7 @@ function buildClassicResult(
   // Deduplicate by keeping only the top pairing per ingredient
   const seen = new Set<string>();
   const classics = [...pairings]
-    .sort((a, b) => (b.traditionalScore ?? 0) - (a.traditionalScore ?? 0))
+    .sort((a, b) => (b.t ?? 0) - (a.t ?? 0))
     .reduce<{ p: PairingIndexEntry; a: Ingredient; b: Ingredient }[]>((acc, p) => {
       if (acc.length >= 10) return acc;
       const a = ingredientMap.get(p.a);
@@ -165,7 +165,7 @@ function buildSurprisingResult(
       const diffGroup = getFoodGroup(a.category).groupId !== getFoodGroup(b.category).groupId;
       return diffGroup && p.s >= 0.6 && (p.t ?? 0) < 0.45;
     })
-    .sort((a, b) => b.overlapScore - a.overlapScore)
+    .sort((a, b) => b.s - a.s)
     .slice(0, 10);
 
   return {
@@ -187,7 +187,7 @@ function buildSurprisingResult(
 
 function buildSubstituteResult(
   ing: Ingredient,
-  ingredients: Ingredient[],
+  _ingredients: Ingredient[],
   pairingIndex: Map<string, PairingIndexEntry[]>,
   ingredientMap: Map<string, Ingredient>,
 ): QueryResult {
@@ -390,7 +390,7 @@ function buildPairingResult(
   ingredientMap: Map<string, Ingredient>,
 ): QueryResult {
   const pairings = pairingIndex.get(ing.id) || [];
-  const sorted = [...pairings].sort((a, b) => b.overlapScore - a.overlapScore);
+  const sorted = [...pairings].sort((a, b) => b.s - a.s);
   const top = sorted.slice(0, 10);
 
   return {
@@ -404,7 +404,7 @@ function buildPairingResult(
       return {
         ingredient: other,
         score: Math.round(p.s * 100),
-        detail: `${p.sharedCompounds.length} shared compounds`,
+        detail: `${p.n} shared compounds`,
       };
     }).filter((r) => r.ingredient),
   };
@@ -413,7 +413,7 @@ function buildPairingResult(
 function buildBridgeResult(
   ingA: Ingredient,
   ingB: Ingredient,
-  allIngredients: Ingredient[],
+  _allIngredients: Ingredient[],
   pairingIndex: Map<string, PairingIndexEntry[]>,
   ingredientMap: Map<string, Ingredient>,
 ): QueryResult {
@@ -437,9 +437,9 @@ function buildBridgeResult(
       if (other) {
         bridges.push({
           ingredient: other,
-          scoreA: pA.overlapScore,
-          scoreB: pB.overlapScore,
-          combined: pA.overlapScore + pB.overlapScore,
+          scoreA: pA.s,
+          scoreB: pB.s,
+          combined: pA.s + pB.s,
         });
       }
     }
@@ -568,7 +568,7 @@ interface Props {
   panelOpen: boolean;
 }
 
-export function SearchBar({ panelOpen }: Props) {
+export function SearchBar({ panelOpen: _panelOpen }: Props) {
   const [query, setQuery] = useState('');
   const [focused, setFocused] = useState(false);
   const [visible, setVisible] = useState(false);
@@ -582,17 +582,12 @@ export function SearchBar({ panelOpen }: Props) {
   const allPairings = useFlavorStore((s) => s.pairingIndex);
   const selectedIngredients = useFlavorStore((s) => s.selectedIngredients);
   const selectIngredient = useFlavorStore((s) => s.selectIngredient);
-  const clearSelection = useFlavorStore((s) => s.clearSelection);
   const introAnimDone = useFlavorStore((s) => s.introAnimDone);
 
-  // Show and auto-focus after intro animation completes
+  // Show after intro animation completes (no auto-focus — chat opens first)
   useEffect(() => {
     if (!introAnimDone) return;
-    // Small delay so it feels intentional, not abrupt
-    const timer = setTimeout(() => {
-      setVisible(true);
-      setTimeout(() => inputRef.current?.focus(), 400);
-    }, 100);
+    const timer = setTimeout(() => setVisible(true), 100);
     return () => clearTimeout(timer);
   }, [introAnimDone]);
 
@@ -637,7 +632,7 @@ export function SearchBar({ panelOpen }: Props) {
       .slice(0, 8);
   }, [query, ingredients, aiResult]);
 
-  const hasResults = aiResult || searchResults.length > 0;
+  const hasResults = !!(aiResult || searchResults.length > 0);
   const showDropdown = focused && (hasResults || (query.length === 0));
 
   const handleSelect = useCallback((ingredient: Ingredient) => {

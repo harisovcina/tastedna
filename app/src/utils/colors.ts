@@ -3,7 +3,7 @@ import * as d3 from 'd3';
 // Food-group palette: 12 colors mapped to food supergroups
 // 0: Fruit, 1: Vegetables, 2: Herbs, 3: Spices, 4: Aromatics,
 // 5: Nuts & Legumes, 6: Grains, 7: Dairy, 8: Meat, 9: Seafood,
-// 10: Beverages, 11: Plants & Other
+// 10: Beverages, 11: Other
 const GROUP_PALETTE = [
   '#e07a5f', // 0: Fruit — terracotta
   '#81b29a', // 1: Vegetables — sage green
@@ -16,7 +16,7 @@ const GROUP_PALETTE = [
   '#a44a3f', // 8: Meat — wine red
   '#264653', // 9: Seafood — dark teal
   '#3d405b', // 10: Beverages — deep navy
-  '#606c38', // 11: Plants & Other — olive green
+  '#606c38', // 11: Other — olive green
 ];
 
 export function groupColor(groupId: number): string {

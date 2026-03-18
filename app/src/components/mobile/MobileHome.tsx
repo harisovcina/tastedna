@@ -6,7 +6,6 @@ import { useFlavorStore } from '../../store/flavorStore';
 import { groupColor } from '../../utils/colors';
 import { getFoodGroup } from '../../utils/foodGroups';
 import { getIngredientImageUrl } from '../../utils/ingredientImage';
-import { getCuisineFlag } from '../../utils/cuisineFlags';
 import type { Ingredient } from '../../types/flavor';
 
 gsap.registerPlugin(useGSAP);
@@ -48,9 +47,7 @@ function IngredientChip({ ingredient, onClick }: { ingredient: Ingredient; onCli
 export function MobileHome({ onSelectIngredient }: Props) {
   const ingredients = useFlavorStore((s) => s.ingredients);
   const pairingLookup = useFlavorStore((s) => s.pairingLookup);
-  const allCuisines = useFlavorStore((s) => s.allCuisines);
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCuisine, setSelectedCuisine] = useState<string | null>(null);
   const heroRef = useRef<HTMLDivElement>(null);
 
   const searchResults = useMemo(() => {
@@ -84,17 +81,10 @@ export function MobileHome({ onSelectIngredient }: Props) {
     return pairs;
   }, [ingredients, pairingLookup]);
 
-  const cuisineIngredients = useMemo(() => {
-    if (!selectedCuisine) return null;
-    return ingredients.filter((i) => i.cuisines.includes(selectedCuisine)).slice(0, 20);
-  }, [ingredients, selectedCuisine]);
-
   useGSAP(() => {
     if (!heroRef.current) return;
     gsap.from('[data-m-hero]', { y: 20, opacity: 0, duration: 0.5, stagger: 0.06, ease: 'power3.out' });
   }, { scope: heroRef });
-
-  const topCuisines = allCuisines.slice(0, 10);
 
   return (
     <div ref={heroRef} className="min-h-screen bg-[var(--bg)] pb-20">
@@ -111,7 +101,7 @@ export function MobileHome({ onSelectIngredient }: Props) {
           <input
             type="text"
             value={searchQuery}
-            onChange={(e) => { setSearchQuery(e.target.value); setSelectedCuisine(null); }}
+            onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search ingredients..."
             className="w-full pl-10 pr-4 py-3 text-sm bg-white border border-[var(--border)] rounded-xl text-[var(--fg)] placeholder-[var(--fg-dim)] outline-none focus:border-[var(--fg-muted)]"
           />
@@ -136,42 +126,8 @@ export function MobileHome({ onSelectIngredient }: Props) {
             </div>
           )}
         </div>
-      ) : cuisineIngredients ? (
-        <div className="px-5">
-          <div className="flex items-center justify-between mb-3">
-            <div className="text-[11px] font-bold tracking-wider text-[var(--fg-dim)] uppercase">
-              {getCuisineFlag(selectedCuisine!)} {selectedCuisine} ingredients
-            </div>
-            <button onClick={() => setSelectedCuisine(null)} className="text-[11px] text-[var(--fg-muted)]">
-              Back
-            </button>
-          </div>
-          <div className="grid grid-cols-1 gap-2">
-            {cuisineIngredients.map((i) => (
-              <IngredientChip key={i.id} ingredient={i} onClick={() => onSelectIngredient(i.id)} />
-            ))}
-          </div>
-        </div>
       ) : (
         <>
-          {/* Cuisine chips */}
-          <div className="px-5 mb-6" data-m-hero>
-            <div className="text-[10px] font-bold tracking-wider text-[var(--fg-dim)] uppercase mb-2">
-              Explore by cuisine
-            </div>
-            <div className="flex gap-2 overflow-x-auto hide-scrollbar pb-1">
-              {topCuisines.map((c) => (
-                <button
-                  key={c}
-                  onClick={() => setSelectedCuisine(c)}
-                  className="shrink-0 px-3 py-2 bg-white border border-[var(--border-light)] rounded-lg text-[12px] font-medium text-[var(--fg-muted)] active:scale-[0.97] transition-transform"
-                >
-                  {getCuisineFlag(c)} {c}
-                </button>
-              ))}
-            </div>
-          </div>
-
           {/* Surprising pairs */}
           {surprisingPairs.length > 0 && (
             <div className="px-5 mb-6" data-m-hero>

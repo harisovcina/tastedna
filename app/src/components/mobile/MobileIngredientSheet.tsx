@@ -6,7 +6,7 @@ import { groupColor } from '../../utils/colors';
 import { getFoodGroup } from '../../utils/foodGroups';
 import { getFlavorColor } from '../../utils/flavorColors';
 import { getIngredientImageUrl } from '../../utils/ingredientImage';
-import type { Ingredient, Compound } from '../../types/flavor';
+import type { Compound } from '../../types/flavor';
 
 interface Props {
   ingredientId: string;
@@ -116,12 +116,6 @@ export function MobileIngredientSheet({ ingredientId, onClose, onNavigate }: Pro
                 <span>{compounds.length} compounds</span>
                 <span>&middot;</span>
                 <span>{pairings.length} pairings</span>
-                {ingredient.cuisines.length > 0 && (
-                  <>
-                    <span>&middot;</span>
-                    <span>{ingredient.cuisines.length} cuisines</span>
-                  </>
-                )}
               </div>
             </div>
           </div>
@@ -210,21 +204,6 @@ export function MobileIngredientSheet({ ingredientId, onClose, onNavigate }: Pro
             </div>
           </div>
 
-          {/* Cuisines */}
-          {ingredient.cuisines.length > 0 && (
-            <div>
-              <div className="text-[10px] font-bold tracking-wider text-[var(--fg-dim)] uppercase mb-2">
-                Cuisines
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                {ingredient.cuisines.map((c) => (
-                  <span key={c} className="px-2.5 py-1 bg-[var(--bg)] rounded-md text-[11px] text-[var(--fg-muted)]">
-                    {c}
-                  </span>
-                ))}
-              </div>
-            </div>
-          )}
         </div>
 
       </div>

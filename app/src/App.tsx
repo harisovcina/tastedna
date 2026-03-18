@@ -12,7 +12,6 @@ import { InfoPanel } from './components/ui/InfoPanel';
 import { Logo } from './components/ui/Logo';
 import { FilterPanel } from './components/filters/FilterPanel';
 import { MobileLayout } from './components/mobile/MobileLayout';
-import { Onboarding } from './components/ui/Onboarding';
 import { SelectionDock } from './components/comparison/SelectionDock';
 import { ChatPanel } from './components/chat/ChatPanel';
 import { useChatStore } from './store/chatStore';
@@ -70,8 +69,6 @@ function ProToggle() {
   const isPro = useFlavorStore((s) => s.isPro);
   const togglePro = useFlavorStore((s) => s.togglePro);
 
-  // Only show in development
-  if (import.meta.env.PROD) return null;
 
   return (
     <button
@@ -190,18 +187,13 @@ function AiChatWidget() {
   const introAnimDone = useFlavorStore((s) => s.introAnimDone);
   const autoOpened = useRef(false);
 
-  // Auto-open chat on first visit after intro animation
+  // Auto-open chat after intro animation completes
   useEffect(() => {
     if (!introAnimDone || autoOpened.current) return;
-    const hasVisited = sessionStorage.getItem('tastedna_chat_shown');
-    if (!hasVisited) {
-      autoOpened.current = true;
-      sessionStorage.setItem('tastedna_chat_shown', '1');
-      // Small delay so the chord diagram settles first
-      const timer = setTimeout(() => openChat(), 800);
-      return () => clearTimeout(timer);
-    }
     autoOpened.current = true;
+    // Small delay so the chord diagram settles first
+    const timer = setTimeout(() => openChat(), 800);
+    return () => clearTimeout(timer);
   }, [introAnimDone, openChat]);
 
   if (!introAnimDone) return null;
@@ -283,7 +275,6 @@ function DesktopView() {
 
           <FilterPanel />
           <InfoPanel />
-          <Onboarding />
           <SelectionDock />
           <ProToggle />
 

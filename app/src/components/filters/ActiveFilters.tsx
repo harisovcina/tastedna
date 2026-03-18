@@ -7,16 +7,13 @@ export function ActiveFilters() {
   const toggleFilter = useFlavorStore((s) => s.toggleFilter);
   const clearFilters = useFlavorStore((s) => s.clearFilters);
 
-  const pills: { type: 'tasteProfile' | 'cuisine' | 'category'; value: string; color?: string }[] = [];
+  const pills: { type: 'tasteProfile' | 'category'; value: string; color?: string }[] = [];
 
   for (const t of activeFilters.tasteProfile) {
     pills.push({ type: 'tasteProfile', value: t, color: getFlavorColor(t) });
   }
   for (const c of activeFilters.category) {
     pills.push({ type: 'category', value: c });
-  }
-  for (const c of activeFilters.cuisine) {
-    pills.push({ type: 'cuisine', value: c });
   }
 
   if (pills.length === 0) return null;

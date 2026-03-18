@@ -1,8 +1,8 @@
-import { useRef, useState, useEffect, useCallback } from 'react';
+import { useRef, useState, useEffect, useCallback, useMemo } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { BookOpen, FlaskConical, Check } from 'lucide-react';
-import type { IngredientDetails } from '../../hooks/useIngredientDetails';
+import type { IngredientDetails, PairingDetail } from '../../hooks/useIngredientDetails';
 import { groupColor } from '../../utils/colors';
 import { getFoodGroup } from '../../utils/foodGroups';
 import { useFlavorStore } from '../../store/flavorStore';
@@ -11,12 +11,32 @@ import { CompoundsTab } from './CompoundsTab';
 
 gsap.registerPlugin(useGSAP);
 
-type TabId = 'compounds' | 'complementary' | 'contrasting';
+type TabId = 'compounds' | 'classic' | 'discover';
 
 interface Props {
   details: IngredientDetails;
   onClose: () => void;
   onOpenKnowledgeBase: () => void;
+}
+
+/** Inline Venn icon for section headers — overlapping circles represent shared/separate chemistry */
+function VennIcon({ variant }: { variant: 'harmony' | 'contrast' }) {
+  if (variant === 'harmony') {
+    // Two heavily overlapping circles
+    return (
+      <svg width="20" height="14" viewBox="0 0 20 14" className="shrink-0">
+        <circle cx="7" cy="7" r="6" fill="#f59e0b" opacity={0.35} />
+        <circle cx="13" cy="7" r="6" fill="#f59e0b" opacity={0.35} />
+      </svg>
+    );
+  }
+  // Two barely-touching circles
+  return (
+    <svg width="22" height="14" viewBox="0 0 22 14" className="shrink-0">
+      <circle cx="6" cy="7" r="5.5" fill="#6366f1" opacity={0.3} />
+      <circle cx="16" cy="7" r="5.5" fill="#6366f1" opacity={0.3} />
+    </svg>
+  );
 }
 
 export function IngredientPanel({ details, onClose, onOpenKnowledgeBase }: Props) {
@@ -30,28 +50,39 @@ export function IngredientPanel({ details, onClose, onOpenKnowledgeBase }: Props
   const removeFromComparison = useFlavorStore((s) => s.removeFromComparison);
   const [imgError, setImgError] = useState(false);
   const [isExiting, setIsExiting] = useState(false);
-  const [activeTab, setActiveTab] = useState<TabId>('complementary');
+  const [activeTab, setActiveTab] = useState<TabId>('classic');
   const [visibleCount, setVisibleCount] = useState(20);
   const isInitialMount = useRef(true);
   const ingredientSwitchRef = useRef(false);
 
-  const { ingredient, imageUrl, compounds, complementary, contrasting } = details;
+  const { ingredient, imageUrl, compounds, classic, discover } = details;
   const color = groupColor(getFoodGroup(ingredient.category).groupId);
   const isInComparison = comparisonSet.has(ingredient.id);
 
+  // Split discover pairings into harmony + contrast sections
+  const { discoverHarmonies, discoverContrasts } = useMemo(() => {
+    const harmonies: PairingDetail[] = [];
+    const contrasts: PairingDetail[] = [];
+    for (const d of discover) {
+      if (d.mode === 'harmony') harmonies.push(d);
+      else contrasts.push(d);
+    }
+    return { discoverHarmonies: harmonies, discoverContrasts: contrasts };
+  }, [discover]);
+
   const tabs: { id: TabId; label: string; count: number }[] = [
-    { id: 'complementary', label: 'Complement', count: complementary.length },
-    { id: 'contrasting', label: 'Contrast', count: contrasting.length },
+    { id: 'classic', label: 'Classic', count: classic.length },
+    { id: 'discover', label: 'Discover', count: discover.length },
     { id: 'compounds', label: 'Compounds', count: compounds.length },
   ];
 
-  // Reset state when ingredient changes
+  // Reset state when ingredient changes — auto-switch to discover if classic is empty
   useEffect(() => {
     ingredientSwitchRef.current = true;
     setImgError(false);
-    setActiveTab('complementary');
+    setActiveTab(classic.length > 0 ? 'classic' : 'discover');
     setVisibleCount(20);
-  }, [ingredient.id]);
+  }, [ingredient.id, classic.length]);
 
   // Reset visible count when tab changes
   useEffect(() => {
@@ -138,6 +169,150 @@ export function IngredientPanel({ details, onClose, onOpenKnowledgeBase }: Props
         onClose();
       },
     });
+  };
+
+  const renderPairingList = (items: PairingDetail[], emptyTitle: string, emptyDesc: string) => (
+    <div className="px-5 space-y-1.5">
+      {items.length > 0 ? (
+        <>
+          {items.slice(0, visibleCount).map((d, i) => (
+            <PairingCard
+              key={d.ingredient.id}
+              detail={d}
+              index={i}
+            />
+          ))}
+          {visibleCount < items.length && (
+            <button
+              onClick={() => setVisibleCount((c) => c + 20)}
+              className="w-full py-2.5 text-xs font-medium text-[var(--fg-muted)] hover:text-[var(--fg)] border border-[var(--border-light)] hover:border-[var(--border)] rounded-lg transition-colors"
+            >
+              Show more ({items.length - visibleCount} remaining)
+            </button>
+          )}
+        </>
+      ) : (
+        <div className="flex flex-col items-center py-10 px-4">
+          <svg width="120" height="80" viewBox="0 0 120 80" fill="none" className="mb-4">
+            <circle cx="42" cy="40" r="28" stroke="#9ca3af" strokeWidth="1.5" strokeDasharray="4 3" />
+            <circle cx="78" cy="40" r="28" stroke="#9ca3af" strokeWidth="1.5" strokeDasharray="4 3" />
+            <path d="M60 16.5 A28 28 0 0 1 60 63.5 A28 28 0 0 1 60 16.5Z" fill="#9ca3af" opacity="0.12" />
+            <path d="M56 36L64 44M64 36L56 44" stroke="#6b7280" strokeWidth="1.5" strokeLinecap="round" />
+          </svg>
+          <p className="text-[13px] font-semibold text-[var(--fg)] mb-1">{emptyTitle}</p>
+          <p className="text-[12px] text-[var(--fg-muted)] text-center leading-relaxed max-w-[220px]">
+            {emptyDesc}
+          </p>
+        </div>
+      )}
+    </div>
+  );
+
+  /** Renders Discover tab — two inline sections (Harmonies + Contrasts) with visual headers */
+  const renderDiscoverTab = () => {
+    if (discover.length === 0) {
+      return renderPairingList(
+        [],
+        'No discover pairings',
+        'All known pairings for this ingredient are in the Classic tab'
+      );
+    }
+
+    // Running index for stagger animation across both sections
+    let cardIndex = 0;
+
+    return (
+      <div className="px-5 space-y-4">
+        {/* ── Harmonies section ── */}
+        {discoverHarmonies.length > 0 && (
+          <div>
+            {/* Section header — warm amber accent */}
+            <div className="flex items-center gap-2 mb-2.5 pl-0.5">
+              <div className="w-[3px] h-4 rounded-full bg-amber-400" />
+              <VennIcon variant="harmony" />
+              <div className="flex-1 min-w-0">
+                <span className="text-[11px] font-bold tracking-wide uppercase text-[var(--fg)]">
+                  Harmonies
+                </span>
+                <span className="ml-1.5 text-[10px] text-[var(--fg-dim)] tabular-nums">
+                  {discoverHarmonies.length}
+                </span>
+              </div>
+            </div>
+            <p className="text-[10px] text-[var(--fg-muted)] mb-2.5 pl-[18px] leading-relaxed">
+              Shared chemistry — these ingredients overlap in flavor compounds
+            </p>
+            <div className="space-y-1.5">
+              {discoverHarmonies.slice(0, visibleCount).map((d) => {
+                const idx = cardIndex++;
+                return (
+                  <PairingCard
+                    key={d.ingredient.id}
+                    detail={d}
+                    index={idx}
+                  />
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* ── Divider between sections ── */}
+        {discoverHarmonies.length > 0 && discoverContrasts.length > 0 && (
+          <div className="flex items-center gap-3 py-1">
+            <div className="flex-1 h-px bg-[var(--border-light)]" />
+            <svg width="16" height="10" viewBox="0 0 16 10" className="text-[var(--fg-dim)] shrink-0">
+              <path d="M1 5h4M11 5h4M6 1l2 4-2 4M10 1L8 5l2 4" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" fill="none" opacity="0.5" />
+            </svg>
+            <div className="flex-1 h-px bg-[var(--border-light)]" />
+          </div>
+        )}
+
+        {/* ── Contrasts section ── */}
+        {discoverContrasts.length > 0 && (
+          <div>
+            {/* Section header — cool indigo accent */}
+            <div className="flex items-center gap-2 mb-2.5 pl-0.5">
+              <div className="w-[3px] h-4 rounded-full bg-indigo-400" />
+              <VennIcon variant="contrast" />
+              <div className="flex-1 min-w-0">
+                <span className="text-[11px] font-bold tracking-wide uppercase text-[var(--fg)]">
+                  Contrasts
+                </span>
+                <span className="ml-1.5 text-[10px] text-[var(--fg-dim)] tabular-nums">
+                  {discoverContrasts.length}
+                </span>
+              </div>
+            </div>
+            <p className="text-[10px] text-[var(--fg-muted)] mb-2.5 pl-[18px] leading-relaxed">
+              Creative tension — different compound profiles that excite the palate
+            </p>
+            <div className="space-y-1.5">
+              {discoverContrasts.slice(0, Math.max(0, visibleCount - discoverHarmonies.length)).map((d) => {
+                const idx = cardIndex++;
+                return (
+                  <PairingCard
+                    key={d.ingredient.id}
+                    detail={d}
+                    index={idx}
+                  />
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* Show more button across both sections */}
+        {visibleCount < discover.length && (
+          <button
+            onClick={() => setVisibleCount((c) => c + 20)}
+            className="w-full py-2.5 text-xs font-medium text-[var(--fg-muted)] hover:text-[var(--fg)] border border-[var(--border-light)] hover:border-[var(--border)] rounded-lg transition-colors"
+          >
+            Show more ({discover.length - visibleCount} remaining)
+          </button>
+        )}
+      </div>
+    );
   };
 
   return (
@@ -286,84 +461,13 @@ export function IngredientPanel({ details, onClose, onOpenKnowledgeBase }: Props
           <CompoundsTab compounds={compounds} accentColor={color} ingredient={ingredient} />
         )}
 
-        {activeTab === 'complementary' && (
-          <div className="px-5 space-y-1.5">
-            {complementary.length > 0 ? (
-              <>
-                {complementary.slice(0, visibleCount).map((d, i) => (
-                  <PairingCard
-                    key={d.ingredient.id}
-                    detail={d}
-                    index={i}
-                  />
-                ))}
-                {visibleCount < complementary.length && (
-                  <button
-                    onClick={() => setVisibleCount((c) => c + 20)}
-                    className="w-full py-2.5 text-xs font-medium text-[var(--fg-muted)] hover:text-[var(--fg)] border border-[var(--border-light)] hover:border-[var(--border)] rounded-lg transition-colors"
-                  >
-                    Show more ({complementary.length - visibleCount} remaining)
-                  </button>
-                )}
-              </>
-            ) : (
-              <div className="flex flex-col items-center py-10 px-4">
-                {/* Two overlapping circles — harmony illustration */}
-                <svg width="120" height="80" viewBox="0 0 120 80" fill="none" className="mb-4">
-                  <circle cx="42" cy="40" r="28" stroke="#9ca3af" strokeWidth="1.5" strokeDasharray="4 3" />
-                  <circle cx="78" cy="40" r="28" stroke="#9ca3af" strokeWidth="1.5" strokeDasharray="4 3" />
-                  <path d="M60 16.5 A28 28 0 0 1 60 63.5 A28 28 0 0 1 60 16.5Z" fill="#9ca3af" opacity="0.12" />
-                  <path d="M56 36L64 44M64 36L56 44" stroke="#6b7280" strokeWidth="1.5" strokeLinecap="round" />
-                </svg>
-                <p className="text-[13px] font-semibold text-[var(--fg)] mb-1">No harmony pairings</p>
-                <p className="text-[12px] text-[var(--fg-muted)] text-center leading-relaxed max-w-[220px]">
-                  This ingredient doesn't share enough compounds with others to form strong complementary connections
-                </p>
-              </div>
-            )}
-          </div>
+        {activeTab === 'classic' && renderPairingList(
+          classic,
+          'No classic pairings',
+          'Check the Discover tab for science-backed pairing suggestions'
         )}
 
-        {activeTab === 'contrasting' && (
-          <div className="px-5 space-y-1.5">
-            {contrasting.length > 0 ? (
-              <>
-                {contrasting.slice(0, visibleCount).map((d, i) => (
-                  <PairingCard
-                    key={d.ingredient.id}
-                    detail={d}
-                    index={i}
-                  />
-                ))}
-                {visibleCount < contrasting.length && (
-                  <button
-                    onClick={() => setVisibleCount((c) => c + 20)}
-                    className="w-full py-2.5 text-xs font-medium text-[var(--fg-muted)] hover:text-[var(--fg)] border border-[var(--border-light)] hover:border-[var(--border)] rounded-lg transition-colors"
-                  >
-                    Show more ({contrasting.length - visibleCount} remaining)
-                  </button>
-                )}
-              </>
-            ) : (
-              <div className="flex flex-col items-center py-10 px-4">
-                {/* Two separate circles — contrast illustration */}
-                <svg width="120" height="80" viewBox="0 0 120 80" fill="none" className="mb-4">
-                  <circle cx="32" cy="40" r="22" stroke="#9ca3af" strokeWidth="1.5" strokeDasharray="4 3" />
-                  <circle cx="88" cy="40" r="22" stroke="#9ca3af" strokeWidth="1.5" strokeDasharray="4 3" />
-                  <path d="M55 40L58 34L61 46L64 34L67 46L70 40" stroke="#6b7280" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                  <circle cx="28" cy="36" r="2.5" fill="#9ca3af" opacity="0.5" />
-                  <circle cx="36" cy="44" r="2.5" fill="#9ca3af" opacity="0.5" />
-                  <circle cx="84" cy="36" r="2.5" fill="#9ca3af" opacity="0.5" />
-                  <circle cx="92" cy="44" r="2.5" fill="#9ca3af" opacity="0.5" />
-                </svg>
-                <p className="text-[13px] font-semibold text-[var(--fg)] mb-1">No contrast pairings</p>
-                <p className="text-[12px] text-[var(--fg-muted)] text-center leading-relaxed max-w-[220px]">
-                  This ingredient's compound profile overlaps too much with its pairings to create strong contrasts
-                </p>
-              </div>
-            )}
-          </div>
-        )}
+        {activeTab === 'discover' && renderDiscoverTab()}
       </div>
     </div>
   );

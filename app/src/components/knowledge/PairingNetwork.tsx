@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Sparkles, Repeat2 } from 'lucide-react';
+import { Sparkles, Repeat2, TrendingUp } from 'lucide-react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import type { PairingDetail, PairingTag } from '../../hooks/useIngredientDetails';
@@ -10,6 +10,7 @@ import { getIngredientImageUrl } from '../../utils/ingredientImage';
 
 const TAG_STYLES: Record<PairingTag, { bg: string; text: string; label: string; icon?: typeof Sparkles }> = {
   classic:     { bg: 'bg-amber-100',  text: 'text-amber-700',  label: 'Classic' },
+  popular:     { bg: 'bg-emerald-100', text: 'text-emerald-700', label: 'Popular', icon: TrendingUp },
   surprising:  { bg: 'bg-violet-100', text: 'text-violet-700', label: 'Surprising', icon: Sparkles },
   substitute:  { bg: 'bg-sky-100',    text: 'text-sky-700',    label: 'Substitute', icon: Repeat2 },
 };
@@ -17,8 +18,8 @@ const TAG_STYLES: Record<PairingTag, { bg: string; text: string; label: string; 
 gsap.registerPlugin(useGSAP);
 
 interface Props {
-  complementary: PairingDetail[];
-  contrasting: PairingDetail[];
+  classic: PairingDetail[];
+  discover: PairingDetail[];
   ingredient: Ingredient;
   onNavigate?: (id: string) => void;
 }
@@ -44,7 +45,7 @@ function PairingRow({
   const rowRef = useRef<HTMLDivElement>(null);
   const [imgError, setImgError] = useState(false);
 
-  const { ingredient, pairing, sharedCompounds, topCuisine } = detail;
+  const { ingredient, pairing, sharedCompounds } = detail;
   const imageUrl = getIngredientImageUrl(ingredient.name);
   const otherColor = groupColor(getFoodGroup(ingredient.category).groupId);
   const pct = Math.round(pairing.overlapScore * 100);
@@ -95,14 +96,8 @@ function PairingRow({
             style={{ width: `${pct}%`, backgroundColor: '#e5e7eb' }}
           />
         </div>
-        <div className="mt-1 flex items-center gap-1.5 text-[10px] text-[var(--fg-muted)]">
-          <span>{sharedCompounds.length} shared</span>
-          {topCuisine && (
-            <>
-              <span className="text-[var(--fg-dim)]">&middot;</span>
-              <span>{topCuisine}</span>
-            </>
-          )}
+        <div className="mt-1 text-[10px] text-[var(--fg-muted)]">
+          {sharedCompounds.length} shared compounds
         </div>
       </div>
 
@@ -136,12 +131,13 @@ function PairingRow({
   );
 }
 
-export function PairingNetwork({ complementary, contrasting, ingredient, onNavigate }: Props) {
+export function PairingNetwork({ classic, discover, ingredient, onNavigate }: Props) {
   const sectionRef = useRef<HTMLDivElement>(null);
   const selfColor = groupColor(getFoodGroup(ingredient.category).groupId);
 
-  const topComp = complementary.slice(0, 20);
-  const topCont = contrasting.slice(0, 20);
+  const topClassic = classic.slice(0, 20);
+  const discoverHarmonies = discover.filter((d) => d.mode === 'harmony').slice(0, 10);
+  const discoverContrasts = discover.filter((d) => d.mode === 'contrast').slice(0, 10);
 
   return (
     <div ref={sectionRef} data-reveal-section className="px-8 py-6">
@@ -149,42 +145,70 @@ export function PairingNetwork({ complementary, contrasting, ingredient, onNavig
         Pairing Network
       </h3>
       <p data-section-header className="text-sm text-[var(--fg-muted)] mb-6">
-        Top pairings by shared compound overlap
+        Top pairings by culinary tradition and compound overlap
       </p>
 
       <div className="grid grid-cols-2 gap-6">
-        {/* Harmonies */}
+        {/* Classic */}
         <div>
           <div className="text-[10px] font-bold tracking-[0.2em] text-[var(--fg)] uppercase mb-3">
-            Harmonies
+            Classic
           </div>
           <div className="space-y-2">
-            {topComp.map((d) => (
+            {topClassic.map((d) => (
               <PairingRow key={d.ingredient.id} detail={d} selfColor={selfColor} onNavigate={onNavigate} />
             ))}
-            {topComp.length === 0 && (
+            {topClassic.length === 0 && (
               <div className="text-center py-6 text-[var(--fg-dim)] text-sm">
-                No harmonies found
+                No classic pairings found
               </div>
             )}
           </div>
         </div>
 
-        {/* Contrasts */}
+        {/* Discover — split into Harmonies + Contrasts */}
         <div>
-          <div className="text-[10px] font-bold tracking-[0.2em] text-[var(--fg)] uppercase mb-3">
-            Contrasts
-          </div>
-          <div className="space-y-2">
-            {topCont.map((d) => (
-              <PairingRow key={d.ingredient.id} detail={d} selfColor={selfColor} onNavigate={onNavigate} />
-            ))}
-            {topCont.length === 0 && (
-              <div className="text-center py-6 text-[var(--fg-dim)] text-sm">
-                No contrasts found
+          {/* Harmonies subsection */}
+          {discoverHarmonies.length > 0 && (
+            <div className="mb-4">
+              <div className="flex items-center gap-1.5 mb-3">
+                <div className="w-[3px] h-3.5 rounded-full bg-amber-400" />
+                <div className="text-[10px] font-bold tracking-[0.2em] text-[var(--fg)] uppercase">
+                  Harmonies
+                </div>
+                <span className="text-[9px] text-[var(--fg-dim)] ml-auto tabular-nums">{discoverHarmonies.length}</span>
               </div>
-            )}
-          </div>
+              <div className="space-y-2">
+                {discoverHarmonies.map((d) => (
+                  <PairingRow key={d.ingredient.id} detail={d} selfColor={selfColor} onNavigate={onNavigate} />
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Contrasts subsection */}
+          {discoverContrasts.length > 0 && (
+            <div>
+              <div className="flex items-center gap-1.5 mb-3">
+                <div className="w-[3px] h-3.5 rounded-full bg-indigo-400" />
+                <div className="text-[10px] font-bold tracking-[0.2em] text-[var(--fg)] uppercase">
+                  Contrasts
+                </div>
+                <span className="text-[9px] text-[var(--fg-dim)] ml-auto tabular-nums">{discoverContrasts.length}</span>
+              </div>
+              <div className="space-y-2">
+                {discoverContrasts.map((d) => (
+                  <PairingRow key={d.ingredient.id} detail={d} selfColor={selfColor} onNavigate={onNavigate} />
+                ))}
+              </div>
+            </div>
+          )}
+
+          {discoverHarmonies.length === 0 && discoverContrasts.length === 0 && (
+            <div className="text-center py-6 text-[var(--fg-dim)] text-sm">
+              No discover pairings found
+            </div>
+          )}
         </div>
       </div>
     </div>

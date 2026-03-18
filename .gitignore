@@ -19,3 +19,4 @@ server/dist
 app/public/data/pairings.json
 data/raw/
 data/processed/pairings.json
+.vercel
