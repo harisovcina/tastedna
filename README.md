@@ -78,13 +78,13 @@ See [Data Pipeline](#data-pipeline) below.
 
 ### 3. Configure environment
 
-**AI Chat:**
+**AI Chat (optional):**
 
 ```bash
 cp server/.env.example server/.env
 ```
 
-The API key is included in the example file. Just copy it and you're good to go.
+Edit `server/.env` and add an Anthropic API key from [console.anthropic.com](https://console.anthropic.com). The app works without it — AI chat just won't respond.
 
 ### 4. Run
 
