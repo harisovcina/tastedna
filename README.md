@@ -76,19 +76,13 @@ See [Data Pipeline](#data-pipeline) below.
 
 ### 3. Configure environment
 
-**AI Chat (optional):**
+**AI Chat:**
 
 ```bash
 cp server/.env.example server/.env
 ```
 
-Edit `server/.env` and add your Anthropic API key:
-
-```
-ANTHROPIC_API_KEY=sk-ant-your-key-here
-```
-
-Get an API key at [console.anthropic.com](https://console.anthropic.com). The app works without it — the AI chat button just won't have a working backend.
+The API key is included in the example file. Just copy it and you're good to go.
 
 ### 4. Run
 
