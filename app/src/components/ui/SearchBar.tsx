@@ -1,10 +1,11 @@
 import { useState, useRef, useEffect, useMemo, useCallback } from 'react';
 import { Search, X, Sparkles, ArrowRight } from 'lucide-react';
 import { useFlavorStore } from '../../store/flavorStore';
-import type { Ingredient, PairingIndexEntry } from '../../types/flavor';
+import type { Ingredient, Pairing, PairingIndexEntry } from '../../types/flavor';
 import { getFoodGroup } from '../../utils/foodGroups';
 import { groupColor } from '../../utils/colors';
 import { getIngredientImageUrl } from '../../utils/ingredientImage';
+import { getTraditionalScore } from '../../utils/traditionalPairings';
 // ── Fuzzy matching for ingredient search ──
 
 function fuzzyMatch(query: string, name: string): boolean {
@@ -286,6 +287,7 @@ function processQuery(
   pairingIndex: Map<string, PairingIndexEntry[]>,
   ingredientMap: Map<string, Ingredient>,
   pairings: PairingIndexEntry[],
+  fetchedPairings: Map<string, Pairing[]>,
 ): QueryResult | null {
   const q = query.trim();
   if (q.length < 2) return null;
@@ -318,7 +320,11 @@ function processQuery(
     if (match) {
       const name = match[1];
       const ing = findIngredient(name, ingredients);
-      if (ing) return buildSubstituteResult(ing, ingredients, pairingIndex, ingredientMap);
+      if (ing) {
+        const apiPairings = fetchedPairings.get(ing.id);
+        if (apiPairings) return buildSubstituteResultFromApi(ing, apiPairings, ingredientMap);
+        return buildSubstituteResult(ing, ingredients, pairingIndex, ingredientMap);
+      }
     }
   }
 
@@ -333,7 +339,11 @@ function processQuery(
     if (match) {
       const name = match[match.length === 3 ? 2 : 1];
       const ing = findIngredient(name, ingredients);
-      if (ing) return buildPairingResult(ing, pairingIndex, ingredientMap);
+      if (ing) {
+        const apiPairings = fetchedPairings.get(ing.id);
+        if (apiPairings) return buildPairingResultFromApi(ing, apiPairings, ingredientMap);
+        return buildPairingResult(ing, pairingIndex, ingredientMap);
+      }
     }
   }
 
@@ -379,7 +389,11 @@ function processQuery(
 
   // Fallback: try to find an ingredient directly and show pairings
   const directMatch = findIngredient(q, ingredients);
-  if (directMatch) return buildPairingResult(directMatch, pairingIndex, ingredientMap);
+  if (directMatch) {
+    const apiPairings = fetchedPairings.get(directMatch.id);
+    if (apiPairings) return buildPairingResultFromApi(directMatch, apiPairings, ingredientMap);
+    return buildPairingResult(directMatch, pairingIndex, ingredientMap);
+  }
 
   return null;
 }
@@ -407,6 +421,91 @@ function buildPairingResult(
         detail: `${p.n} shared compounds`,
       };
     }).filter((r) => r.ingredient),
+  };
+}
+
+/** Build pairing results from full API data — matches the panel's filtering and scoring */
+function buildPairingResultFromApi(
+  ing: Ingredient,
+  pairings: Pairing[],
+  ingredientMap: Map<string, Ingredient>,
+): QueryResult {
+  const selfGroup = getFoodGroup(ing.category).groupId;
+
+  // Max cuisine frequency for normalization
+  let maxCuisineFreq = 0;
+  for (const p of pairings) {
+    let sum = 0;
+    for (const freq of Object.values(p.cuisineFrequency)) sum += freq;
+    if (sum > maxCuisineFreq) maxCuisineFreq = sum;
+  }
+
+  const scored: { ingredient: Ingredient; culinaryScore: number; sharedCount: number }[] = [];
+
+  for (const p of pairings) {
+    const otherId = p.ingredientA === ing.id ? p.ingredientB : p.ingredientA;
+    const other = ingredientMap.get(otherId);
+    if (!other) continue;
+
+    // Filter out same food-group pairings (same as panel)
+    if (getFoodGroup(other.category).groupId === selfGroup) continue;
+
+    const tScore = getTraditionalScore(ing.name, other.name);
+    let cuisineFreq = 0;
+    for (const freq of Object.values(p.cuisineFrequency)) cuisineFreq += freq;
+    const cuisineFreqNorm = maxCuisineFreq > 0 ? cuisineFreq / maxCuisineFreq : 0;
+
+    // Blended culinary score (same weights as panel)
+    const culinaryScore = (tScore * 0.5) + (cuisineFreqNorm * 0.3) + (p.overlapScore * 0.2);
+
+    scored.push({ ingredient: other, culinaryScore, sharedCount: p.sharedCompounds.length });
+  }
+
+  scored.sort((a, b) => b.culinaryScore - a.culinaryScore);
+  const top = scored.slice(0, 10);
+
+  return {
+    type: 'pairings',
+    title: `Best pairings for ${ing.name}`,
+    description: `${ing.name} has ${scored.length} pairings. Here are the strongest matches by flavor chemistry and culinary tradition.`,
+    sourceIngredient: ing,
+    ingredients: top.map((r) => ({
+      ingredient: r.ingredient,
+      score: Math.round(r.culinaryScore * 100),
+      detail: `${r.sharedCount} shared compounds`,
+    })),
+  };
+}
+
+/** Build substitute results from full API data */
+function buildSubstituteResultFromApi(
+  ing: Ingredient,
+  pairings: Pairing[],
+  ingredientMap: Map<string, Ingredient>,
+): QueryResult {
+  const subs = pairings
+    .map((p) => {
+      const otherId = p.ingredientA === ing.id ? p.ingredientB : p.ingredientA;
+      const other = ingredientMap.get(otherId);
+      if (!other || other.category !== ing.category) return null;
+      return { ingredient: other, score: p.overlapScore };
+    })
+    .filter(Boolean)
+    .sort((a, b) => b!.score - a!.score)
+    .slice(0, 8) as { ingredient: Ingredient; score: number }[];
+
+  return {
+    type: 'substitute',
+    title: `Substitutes for ${ing.name}`,
+    description: subs.length > 0
+      ? `${subs.length} ingredients with similar flavor chemistry (same category: ${ing.category}).`
+      : `No close substitutes found in the same category.`,
+    sourceIngredient: ing,
+    ingredients: subs.map((s) => ({
+      ingredient: s.ingredient,
+      score: Math.round(s.score * 100),
+      detail: `${Math.round(s.score * 100)}% compound overlap`,
+    })),
   };
 }
 
@@ -583,6 +682,8 @@ export function SearchBar({ panelOpen: _panelOpen }: Props) {
   const selectedIngredients = useFlavorStore((s) => s.selectedIngredients);
   const selectIngredient = useFlavorStore((s) => s.selectIngredient);
   const introAnimDone = useFlavorStore((s) => s.introAnimDone);
+  const fetchPairingsFor = useFlavorStore((s) => s.fetchPairingsFor);
+  const fetchedPairings = useFlavorStore((s) => s.fetchedPairings);
 
   // Show after intro animation completes (no auto-focus — chat opens first)
   useEffect(() => {
@@ -604,6 +705,46 @@ export function SearchBar({ panelOpen: _panelOpen }: Props) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
+  // Detect which ingredient needs full pairings for the current query
+  const pairingTargetId = useMemo(() => {
+    const q = query.trim();
+    if (q.length < 2) return null;
+
+    // Check pairing patterns
+    for (const pattern of PAIRING_PATTERNS) {
+      const match = q.match(pattern);
+      if (match) {
+        const name = match[match.length === 3 ? 2 : 1];
+        const ing = findIngredient(name, ingredients);
+        if (ing) return ing.id;
+      }
+    }
+
+    // Check substitute patterns
+    for (const pattern of SUBSTITUTE_PATTERNS) {
+      const match = q.match(pattern);
+      if (match) {
+        const ing = findIngredient(match[1], ingredients);
+        if (ing) return ing.id;
+      }
+    }
+
+    // Direct ingredient match
+    const direct = findIngredient(q, ingredients);
+    if (direct) return direct.id;
+
+    return null;
+  }, [query, ingredients]);
+
+  // Fetch full pairings for target ingredient (consistent with panel)
+  const [pairingLoading, setPairingLoading] = useState(false);
+  useEffect(() => {
+    if (!pairingTargetId) { setPairingLoading(false); return; }
+    if (fetchedPairings.has(pairingTargetId)) { setPairingLoading(false); return; }
+    setPairingLoading(true);
+    fetchPairingsFor(pairingTargetId).finally(() => setPairingLoading(false));
+  }, [pairingTargetId, fetchedPairings, fetchPairingsFor]);
+
   // Click outside to deactivate (capture phase so D3 stopPropagation can't block it)
   useEffect(() => {
     if (!focused) return;
@@ -618,10 +759,10 @@ export function SearchBar({ panelOpen: _panelOpen }: Props) {
     return () => window.removeEventListener('pointerdown', handlePointerDown, true);
   }, [focused]);
 
-  // Smart query result
+  // Smart query result — uses full API pairings when available for consistency with panel
   const aiResult = useMemo(() => {
-    return processQuery(query, ingredients, pairingLookup, ingredientMap, allPairings);
-  }, [query, ingredients, pairingLookup, ingredientMap, allPairings]);
+    return processQuery(query, ingredients, pairingLookup, ingredientMap, allPairings, fetchedPairings);
+  }, [query, ingredients, pairingLookup, ingredientMap, allPairings, fetchedPairings]);
 
   // Fallback ingredient search
   const searchResults = useMemo(() => {
@@ -755,6 +896,14 @@ export function SearchBar({ panelOpen: _panelOpen }: Props) {
                       </button>
                     ))}
                   </div>
+                </div>
+              )}
+
+              {/* Loading indicator while fetching full pairings */}
+              {pairingLoading && !aiResult && pairingTargetId && (
+                <div className="p-4 flex items-center justify-center gap-2">
+                  <div className="w-3.5 h-3.5 border-2 border-blue-400 border-t-transparent rounded-full animate-spin" />
+                  <span className="text-[12px] text-[var(--fg-muted)]">Loading pairings…</span>
                 </div>
               )}
 
