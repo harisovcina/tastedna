@@ -1,5 +1,7 @@
 # TasteDNA
 
+![TasteDNA Screenshot](app/public/tastedna-screenshot.png)
+
 **Interactive flavor compound network explorer.** Discover how ingredients connect through shared aromatic molecules, find complementary pairings backed by food science, and chat with an AI flavor assistant — all in one visual tool.
 
 Built on [FlavorDB](https://cosylab.iiitd.edu.in/flavordb/) and [FlavorNet](https://www.nature.com/articles/srep00196) scientific datasets.
