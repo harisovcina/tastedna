@@ -55,7 +55,7 @@ export function Onboarding() {
         </div>
         <div className="flex items-center gap-2">
           <span className="w-5 h-5 rounded bg-[var(--bg)] border border-[var(--border)] flex items-center justify-center text-[11px]">3</span>
-          <span>Use filters to narrow by taste, cuisine, or category</span>
+          <span>Use filters to narrow by taste or category</span>
         </div>
       </div>
       <button

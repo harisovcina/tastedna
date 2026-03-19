@@ -17,8 +17,8 @@ const TAB_CONTENT: Record<TabId, { title: string; blocks: string[] }> = {
     blocks: [
       'Two open datasets power everything here.',
       'FlavorDB is a database of 935 food ingredients and 1,788 volatile flavor compounds identified through gas chromatography. Each ingredient maps to a set of PubChem compound IDs. Each compound has a human-labeled flavor profile (sweet, smoky, citrus, etc). FlavorDB was built by researchers at IIT Delhi.',
-      'FlavorNet is a recipe-level dataset of 1,530 ingredients scraped from major recipe sites across 69 cuisines. It tracks which ingredients appear together in real dishes. We use it to attach cuisine context: which cuisines use each ingredient, and how often two ingredients co-occur in a given cuisine.',
-      'We fuzzy-match FlavorDB ingredients to FlavorNet using exact name matching, synonym resolution, and token-sorted Levenshtein distance (85% threshold). About 39% of FlavorDB ingredients find a FlavorNet match \u2014 these get cuisine data. The rest keep their compound profiles but lack cuisine enrichment.',
+      'FlavorNet is a recipe-level dataset of 1,530 ingredients scraped from major recipe sites. It tracks which ingredients appear together in real dishes, giving us co-occurrence data that complements the chemical analysis.',
+      'We fuzzy-match FlavorDB ingredients to FlavorNet using exact name matching, synonym resolution, and token-sorted Levenshtein distance (85% threshold). About 39% of FlavorDB ingredients find a FlavorNet match — these get recipe co-occurrence data. The rest keep their compound profiles.',
     ],
   },
   science: {
@@ -36,7 +36,6 @@ const TAB_CONTENT: Record<TabId, { title: string; blocks: string[] }> = {
     blocks: [
       'Each arc on the outer ring is one ingredient. All arcs span the same angle so labels stay readable. Arc height (how far it extends inward) reflects how many pairings that ingredient has \u2014 taller arcs have more connections.',
       'Arcs are colored by food group (fruit, dairy, spice, meat, etc) and positioned by flavor similarity. Ingredients that cluster near each other on the ring have similar compound profiles.',
-      'Small gray dots next to some arcs mark ingredients with cuisine data \u2014 they were matched to recipe datasets. Ingredients without a dot have compound profiles but no cuisine enrichment.',
       'Ribbons connecting two arcs represent shared compounds. Thicker, more opaque ribbons mean stronger chemical overlap. When nothing is selected, only pairs above a 0.3 overlap threshold are shown to avoid visual noise.',
       'Click any arc to select it. The diagram zooms in and highlights all connections for that ingredient. The side panel shows detailed pairing data, compound breakdown, and flavor profile.',
       'Scroll to zoom, drag to pan, double-click to reset the view.',
@@ -48,7 +47,7 @@ const TAB_CONTENT: Record<TabId, { title: string; blocks: string[] }> = {
       'Shared volatile compounds are a useful signal, not the whole story. Flavor perception depends on concentration, temperature, texture, cooking method, and individual biology. Two ingredients can share 50 compounds and still taste terrible together if the ratios are wrong.',
       'The compound data comes from gas chromatography of raw ingredients. Cooking transforms compounds \u2014 the Maillard reaction alone creates hundreds of new volatiles. The data here reflects raw chemical profiles, not what happens in a pan.',
       'FlavorDB covers 935 ingredients. That\u2019s broad but not exhaustive. Many regional ingredients, fermented foods, and prepared products are missing.',
-      'Cuisine frequency data depends on recipe datasets that skew toward English-language sources. Representation of non-Western cuisines is uneven.',
+      'Recipe co-occurrence data depends on datasets that skew toward English-language sources. Representation is uneven across regions.',
       'This is a research tool, not a recipe generator. Use the pairings as starting points for experimentation, not as rules.',
     ],
   },

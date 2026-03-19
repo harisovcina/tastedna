@@ -26,7 +26,7 @@ const SUGGESTIONS = [
 const ONBOARDING_STEPS = [
   { icon: MousePointerClick, label: 'Click an ingredient arc on the ring' },
   { icon: ArrowRightLeft, label: 'Switch modes: Harmony, Contrast, or Bridge' },
-  { icon: SlidersHorizontal, label: 'Use filters to narrow by taste, cuisine, or category' },
+  { icon: SlidersHorizontal, label: 'Use filters to narrow by taste or category' },
 ];
 
 interface Props {

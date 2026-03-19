@@ -299,25 +299,6 @@ export function ChordDiagram({
         .text(`${compoundHighlightIds.size} ingredients share this compound`);
     }
 
-    // Cuisine indicators
-    const indicatorRadius = outerRadius + 2;
-    g.append('g')
-      .attr('class', 'cuisine-indicators')
-      .selectAll('circle')
-      .data(arcs.filter((d) => d.ingredient.cuisines.length > 0))
-      .join('circle')
-      .attr('cx', (d) => {
-        const a = (d.startAngle + d.endAngle) / 2 - Math.PI / 2;
-        return indicatorRadius * Math.cos(a);
-      })
-      .attr('cy', (d) => {
-        const a = (d.startAngle + d.endAngle) / 2 - Math.PI / 2;
-        return indicatorRadius * Math.sin(a);
-      })
-      .attr('r', 1.5 / k)
-      .attr('fill', '#6b7280')
-      .attr('opacity', (d) => isEntrance ? 0 : (baseDimmed(d.ingredient.id) ? 0.1 : 0.6));
-
     // Labels
     g.append('g')
       .attr('class', 'labels')
@@ -426,9 +407,6 @@ export function ChordDiagram({
         .attr('font-weight', (ad) => ad.ingredient.id === hoveredId ? '700' : '400')
         .attr('font-size', (ad) => ((ad.ingredient.id === hoveredId ? 12 : baseFontSize) / curK) + 'px');
 
-      // Cuisine indicators
-      g.selectAll<SVGCircleElement, ArcDatum>('.cuisine-indicators circle')
-        .attr('opacity', (ad) => hoverConnected.has(ad.ingredient.id) ? 0.6 : 0.1);
     };
 
     const clearHover = () => {
@@ -461,9 +439,6 @@ export function ChordDiagram({
             .attr('font-size', ((isActive || isCompoundHit ? 12 : baseFontSize) / curK) + 'px');
         });
 
-      // Restore cuisine indicators
-      g.selectAll<SVGCircleElement, ArcDatum>('.cuisine-indicators circle')
-        .attr('opacity', (ad) => baseDimmed(ad.ingredient.id) ? 0.1 : 0.6);
     };
 
     // --- Attach event handlers ---
@@ -533,7 +508,7 @@ export function ChordDiagram({
           const sw = d3.select(this).attr('stroke') === '#1a1a1a' ? 2 : 0.5;
           return sw / zk;
         });
-        g.selectAll('.cuisine-indicators circle').attr('r', 1.5 / zk);
+
         g.selectAll('.ribbons path').each(function () {
           const el = d3.select(this);
           const sw = parseFloat(el.attr('stroke-width'));
@@ -616,7 +591,7 @@ export function ChordDiagram({
         g.selectAll('.arcs path').attr('d', (d: ArcDatum) => arcGen(d) || '').attr('fill-opacity', 0.85).attr('stroke-opacity', 1);
         g.selectAll('.ribbons path').attr('fill-opacity', (p: PairingIndexEntry) => baseRibbonOpacity(p)).attr('stroke-opacity', 1);
         g.selectAll('.labels text').attr('opacity', 1);
-        g.selectAll('.cuisine-indicators circle').attr('opacity', (d: ArcDatum) => baseDimmed(d.ingredient.id) ? 0.1 : 0.6);
+
         g.selectAll('.group-labels text').attr('opacity', 1);
         setIntroAnimDone();
       }
@@ -670,13 +645,6 @@ export function ChordDiagram({
           .ease(d3.easeCubicOut)
           .attr('opacity', 1);
 
-        // Cuisine indicators: fade in
-        g.selectAll<SVGCircleElement, ArcDatum>('.cuisine-indicators circle')
-          .transition()
-          .delay(1000)
-          .duration(500)
-          .ease(d3.easeCubicOut)
-          .attr('opacity', (d) => baseDimmed(d.ingredient.id) ? 0.1 : 0.6);
 
         // Group labels: fade in last
         g.selectAll('.group-labels text')

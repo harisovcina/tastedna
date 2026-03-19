@@ -356,12 +356,6 @@ export function KnowledgeHome({ onSelectIngredient }: Props) {
       .sort((a, b) => b.sortValue - a.sortValue)
       .slice(0, 12);
 
-    const worldTravelers: IngredientCard[] = ingredients
-      .filter((i) => i.cuisines.length > 0)
-      .map((i) => ({ ingredient: i, sortValue: i.cuisines.length, stat: `${i.cuisines.length} cuisines` }))
-      .sort((a, b) => b.sortValue - a.sortValue)
-      .slice(0, 12);
-
     const hiddenGems: IngredientCard[] = ingredients
       .map((i) => {
         const p = pairingLookup.get(i.id) || [];
@@ -377,7 +371,6 @@ export function KnowledgeHome({ onSelectIngredient }: Props) {
       { key: 'connected', title: 'Most Connected', cards: mostConnected },
       { key: 'bridges', title: 'Flavor Bridges', cards: flavorBridges },
       { key: 'complex', title: 'Most Complex', cards: mostComplex },
-      { key: 'travelers', title: 'World Travelers', cards: worldTravelers },
       { key: 'gems', title: 'Hidden Gems', cards: hiddenGems },
     ];
   }, [ingredients, pairingLookup]);
@@ -439,7 +432,7 @@ export function KnowledgeHome({ onSelectIngredient }: Props) {
             data-hero-sub
             className="text-[13px] text-[var(--fg-muted)] mt-3 leading-relaxed max-w-sm"
           >
-            Compounds, pairings, cuisines, and flavor profiles — all in one place.
+            Compounds, pairings, and flavor profiles — all in one place.
           </p>
 
           {/* Search */}

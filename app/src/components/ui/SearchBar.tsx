@@ -31,7 +31,7 @@ function matchScore(query: string, name: string): number {
 // ── Smart query engine ──
 
 interface QueryResult {
-  type: 'pairings' | 'bridge' | 'compare' | 'search' | 'classic' | 'surprising' | 'cuisine' | 'flavor' | 'versatile' | 'substitute' | 'info';
+  type: 'pairings' | 'bridge' | 'compare' | 'search' | 'classic' | 'surprising' | 'flavor' | 'versatile' | 'substitute' | 'info';
   title: string;
   description: string;
   ingredients: { ingredient: Ingredient; score?: number; detail?: string }[];
@@ -92,12 +92,6 @@ const SUBSTITUTE_PATTERNS = [
   /(.+?) (?:substitute|replacement|alternative)s?[\?\.]?$/i,
 ];
 
-const CUISINE_PATTERNS = [
-  /(\w+) (?:ingredients?|foods?|cuisine)/i,
-  /(?:ingredients?|foods?) (?:from|in|used in) (\w+)(?: cuisine| cooking)?/i,
-  /(?:show|find|list)(?: me)? (\w+) (?:ingredients?|foods?)/i,
-  /what(?:'s| is) used in (\w+)(?: cuisine| cooking| food)?/i,
-];
 
 const FLAVOR_PATTERNS = [
   /(\w+) (?:ingredients?|foods?|flavou?rs?)/i,
@@ -145,7 +139,7 @@ function buildClassicResult(
   return {
     type: 'classic',
     title: 'Classic pairings',
-    description: `Top ${classics.length} flavor combinations ranked by tradition, cuisine co-occurrence, and compound chemistry.`,
+    description: `Top ${classics.length} flavor combinations ranked by tradition and compound chemistry.`,
     ingredients: classics.map(({ p, a, b }) => ({
       ingredient: a,
       score: Math.round((p.t ?? 0) * 100),
@@ -219,27 +213,6 @@ function buildSubstituteResult(
   };
 }
 
-function buildCuisineResult(
-  cuisineName: string,
-  ingredients: Ingredient[],
-): QueryResult | null {
-  const norm = cuisineName.toLowerCase();
-  const matches = ingredients
-    .filter((i) => i.cuisines.some((c) => c.toLowerCase().includes(norm)))
-    .slice(0, 10);
-
-  if (matches.length === 0) return null;
-
-  return {
-    type: 'cuisine',
-    title: `${cuisineName.charAt(0).toUpperCase() + cuisineName.slice(1)} ingredients`,
-    description: `${matches.length} ingredients commonly used in ${cuisineName} cuisine.`,
-    ingredients: matches.map((i) => ({
-      ingredient: i,
-      detail: i.category,
-    })),
-  };
-}
 
 function buildFlavorResult(
   flavorName: string,
@@ -367,16 +340,6 @@ function processQuery(
     }
   }
 
-  // Cuisine query (e.g. "italian ingredients")
-  for (const pattern of CUISINE_PATTERNS) {
-    const match = q.match(pattern);
-    if (match) {
-      const name = match[1];
-      const result = buildCuisineResult(name, ingredients);
-      if (result) return result;
-    }
-  }
-
   // Flavor query (e.g. "sweet ingredients", "something spicy")
   for (const pattern of FLAVOR_PATTERNS) {
     const match = q.match(pattern);
@@ -432,14 +395,6 @@ function buildPairingResultFromApi(
 ): QueryResult {
   const selfGroup = getFoodGroup(ing.category).groupId;
 
-  // Max cuisine frequency for normalization
-  let maxCuisineFreq = 0;
-  for (const p of pairings) {
-    let sum = 0;
-    for (const freq of Object.values(p.cuisineFrequency)) sum += freq;
-    if (sum > maxCuisineFreq) maxCuisineFreq = sum;
-  }
-
   const scored: { ingredient: Ingredient; culinaryScore: number; sharedCount: number }[] = [];
 
   for (const p of pairings) {
@@ -451,12 +406,9 @@ function buildPairingResultFromApi(
     if (getFoodGroup(other.category).groupId === selfGroup) continue;
 
     const tScore = getTraditionalScore(ing.name, other.name);
-    let cuisineFreq = 0;
-    for (const freq of Object.values(p.cuisineFrequency)) cuisineFreq += freq;
-    const cuisineFreqNorm = maxCuisineFreq > 0 ? cuisineFreq / maxCuisineFreq : 0;
 
-    // Blended culinary score (same weights as panel)
-    const culinaryScore = (tScore * 0.5) + (cuisineFreqNorm * 0.3) + (p.overlapScore * 0.2);
+    // Blended culinary score: traditional knowledge + compound overlap
+    const culinaryScore = (tScore * 0.6) + (p.overlapScore * 0.4);
 
     scored.push({ ingredient: other, culinaryScore, sharedCount: p.sharedCompounds.length });
   }
