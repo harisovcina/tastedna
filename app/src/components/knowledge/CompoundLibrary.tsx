@@ -131,7 +131,7 @@ export function CompoundLibrary({ compounds, ingredient }: Props) {
 
       {/* Sort pills */}
       <div className="flex items-center gap-2 mb-3">
-        <span className="text-[10px] font-bold tracking-[0.15em] text-[var(--fg-muted)] uppercase">Sort</span>
+        <span className="text-[11px] font-bold tracking-[0.15em] text-[var(--fg-muted)] uppercase">Sort</span>
         {sortPills.map((pill) => (
           <button
             key={pill.id}
@@ -161,7 +161,7 @@ export function CompoundLibrary({ compounds, ingredient }: Props) {
           <button
             key={flavor}
             onClick={() => { setFlavorFilter(flavor); setVisibleCount(30); }}
-            className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] rounded-full bg-[var(--bg)] border border-[var(--border-light)] text-[var(--fg-muted)] hover:border-[var(--border)] transition-colors"
+            className="inline-flex items-center gap-1 px-2 py-0.5 text-[11px] rounded-full bg-[var(--bg)] border border-[var(--border-light)] text-[var(--fg-muted)] hover:border-[var(--border)] transition-colors"
           >
             <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: getFlavorColor(flavor) }} />
             {flavor}
@@ -194,14 +194,14 @@ export function CompoundLibrary({ compounds, ingredient }: Props) {
                 {c.flavorProfile.slice(0, 4).map((fp) => (
                   <span
                     key={fp}
-                    className="inline-flex items-center gap-1 px-1.5 py-0.5 text-[9px] rounded bg-[var(--bg-panel)] border border-[var(--border-light)]"
+                    className="inline-flex items-center gap-1 px-1.5 py-0.5 text-[11px] rounded bg-[var(--bg-panel)] border border-[var(--border-light)]"
                   >
                     <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: getFlavorColor(fp) }} />
                     {fp}
                   </span>
                 ))}
                 {c.flavorProfile.length > 4 && (
-                  <span className="text-[9px] text-[var(--fg-dim)] self-center">
+                  <span className="text-[11px] text-[var(--fg-dim)] self-center">
                     +{c.flavorProfile.length - 4}
                   </span>
                 )}
@@ -218,20 +218,20 @@ export function CompoundLibrary({ compounds, ingredient }: Props) {
               {/* Expanded: shared ingredients */}
               {isExpanded && (
                 <div className="mt-3 pt-3 border-t border-[var(--border-light)]">
-                  <div className="text-[9px] font-bold tracking-[0.15em] text-[var(--fg-muted)] uppercase mb-2">
+                  <div className="text-[11px] font-bold tracking-[0.15em] text-[var(--fg-muted)] uppercase mb-2">
                     Also found in
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {getSharedIngredients(c.id).map((ing) => (
                       <span
                         key={ing.id}
-                        className="px-2 py-0.5 text-[10px] bg-[var(--bg-panel)] border border-[var(--border-light)] rounded text-[var(--fg)]"
+                        className="px-2 py-0.5 text-[11px] bg-[var(--bg-panel)] border border-[var(--border-light)] rounded text-[var(--fg)]"
                       >
                         {ing.name}
                       </span>
                     ))}
                     {getSharedIngredients(c.id).length === 0 && (
-                      <span className="text-[10px] text-[var(--fg-dim)]">Unique to this ingredient</span>
+                      <span className="text-[11px] text-[var(--fg-dim)]">Unique to this ingredient</span>
                     )}
                   </div>
                 </div>

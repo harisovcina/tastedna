@@ -8,7 +8,7 @@ interface Props {
   message: ChatMessageType;
 }
 
-/** Lightweight markdown: **bold**, *italic*, - lists, paragraph breaks */
+/** Lightweight markdown: **bold**, *italic*, `code`, ### headers, lists, paragraph breaks */
 function renderMarkdown(text: string): (string | JSX.Element)[] {
   const parts: (string | JSX.Element)[] = [];
   let key = 0;
@@ -17,7 +17,6 @@ function renderMarkdown(text: string): (string | JSX.Element)[] {
   const paragraphs = text.split(/\n{2,}/);
   for (let p = 0; p < paragraphs.length; p++) {
     if (p > 0) {
-      // Paragraph break — visible spacing
       parts.push(<span key={`pb-${key++}`} className="block h-3" />);
     }
 
@@ -26,11 +25,36 @@ function renderMarkdown(text: string): (string | JSX.Element)[] {
       const line = lines[i];
       if (i > 0) parts.push(<br key={`br-${key++}`} />);
 
-      // List items
+      // Headings: ### text
+      const headingMatch = line.match(/^(#{1,3})\s+(.+)/);
+      if (headingMatch) {
+        const level = headingMatch[1].length;
+        const cls = level === 1
+          ? 'text-[15px] font-bold mt-2 mb-1'
+          : level === 2
+            ? 'text-[14px] font-bold mt-1.5 mb-0.5'
+            : 'text-[13px] font-semibold mt-1 mb-0.5';
+        parts.push(
+          <span key={`h-${key++}`} className={`block text-[var(--fg)] ${cls}`}>
+            {renderInlineMarkdown(headingMatch[2], key)}
+          </span>,
+        );
+        key++;
+        continue;
+      }
+
+      // Horizontal rule
+      if (/^[-*_]{3,}\s*$/.test(line)) {
+        parts.push(<span key={`hr-${key++}`} className="block h-px bg-[var(--border-light)] my-2" />);
+        key++;
+        continue;
+      }
+
+      // List items (- or *)
       if (/^[-*]\s/.test(line)) {
         parts.push(
           <span key={`li-${key++}`} className="flex gap-1.5 ml-1">
-            <span className="text-[var(--fg-dim)]">{'  \u2022'}</span>
+            <span className="text-[var(--fg-dim)]">{'\u2022'}</span>
             <span>{renderInlineMarkdown(line.slice(2), key)}</span>
           </span>,
         );
@@ -63,17 +87,26 @@ function renderInlineMarkdown(text: string, baseKey: number): (string | JSX.Elem
   const parts: (string | JSX.Element)[] = [];
   let key = baseKey * 100;
 
-  // Bold **text** and *italic*
-  const regex = /(\*\*(.+?)\*\*|\*(.+?)\*)/g;
+  // Match: **bold**, *italic*, `code` — order matters: ** before *
+  const regex = /(\*\*(.+?)\*\*|\*(.+?)\*|`([^`]+)`)/g;
   let lastIdx = 0;
   for (const match of text.matchAll(regex)) {
     if (match.index! > lastIdx) {
       parts.push(text.slice(lastIdx, match.index!));
     }
     if (match[2]) {
+      // **bold**
       parts.push(<strong key={`b-${key++}`} className="font-semibold">{match[2]}</strong>);
     } else if (match[3]) {
+      // *italic*
       parts.push(<em key={`i-${key++}`}>{match[3]}</em>);
+    } else if (match[4]) {
+      // `code`
+      parts.push(
+        <code key={`c-${key++}`} className="px-1 py-0.5 rounded bg-[var(--hover-bg)] text-[var(--fg)] text-[12px] font-mono">
+          {match[4]}
+        </code>,
+      );
     }
     lastIdx = match.index! + match[0].length;
   }

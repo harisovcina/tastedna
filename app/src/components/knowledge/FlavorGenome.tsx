@@ -129,10 +129,10 @@ export function FlavorGenome({ compounds }: Props) {
             </path>
           ))}
           {/* Center label */}
-          <text x={cx} y={cy - 4} textAnchor="middle" className="text-[10px] font-bold fill-[var(--fg)]">
+          <text x={cx} y={cy - 4} textAnchor="middle" className="text-[11px] font-bold fill-[var(--fg)]">
             {sorted.length}
           </text>
-          <text x={cx} y={cy + 10} textAnchor="middle" className="text-[8px] fill-[var(--fg-muted)]">
+          <text x={cx} y={cy + 10} textAnchor="middle" className="text-[11px] fill-[var(--fg-muted)]">
             flavors
           </text>
         </svg>
@@ -141,7 +141,7 @@ export function FlavorGenome({ compounds }: Props) {
       {/* Dominant notes */}
       {dominant.length > 0 && (
         <div className="mb-6">
-          <div className="text-[10px] font-bold tracking-[0.2em] text-[var(--fg)] mb-3 uppercase">
+          <div className="text-[11px] font-bold tracking-[0.2em] text-[var(--fg)] mb-3 uppercase">
             Dominant Notes
           </div>
           <div className="space-y-2">
@@ -179,7 +179,7 @@ export function FlavorGenome({ compounds }: Props) {
       {/* Subtle notes */}
       {subtle.length > 0 && (
         <div className="mb-4">
-          <div className="text-[10px] font-bold tracking-[0.2em] text-[var(--fg)] mb-3 uppercase">
+          <div className="text-[11px] font-bold tracking-[0.2em] text-[var(--fg)] mb-3 uppercase">
             Subtle Notes
           </div>
           <div className="space-y-2">

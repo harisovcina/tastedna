@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useMemo, useCallback } from 'react';
-import { Search, X, Sparkles, ArrowRight } from 'lucide-react';
+import { Search, X, Sparkles, ArrowRight, FlaskConical } from 'lucide-react';
 import { useFlavorStore } from '../../store/flavorStore';
 import type { Ingredient, Pairing, PairingIndexEntry } from '../../types/flavor';
 import { getFoodGroup } from '../../utils/foodGroups';
@@ -649,15 +649,45 @@ function IngredientSelectCard({
         </div>
         <div className="flex items-center gap-1.5 mt-0.5">
           <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: color }} />
-          <span className="text-[10px] text-[var(--fg-dim)] truncate">{fg.groupName}</span>
+          <span className="text-[11px] text-[var(--fg-dim)] truncate">{fg.groupName}</span>
         </div>
       </div>
 
-      <div className="shrink-0 flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[var(--fg)] text-white text-[11px] font-semibold group-hover:bg-[#111] transition-colors">
-        <ArrowRight size={12} />
-        Select
+      <div className="shrink-0 flex items-center gap-2">
+        <AddToLabButton ingredientId={ingredient.id} />
+        <div
+          className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[var(--fg)] text-white text-[11px] font-semibold group-hover:bg-[#111] transition-colors"
+        >
+          <ArrowRight size={12} />
+          Select
+        </div>
       </div>
     </button>
+  );
+}
+
+/** Small "Add to Flavor Lab" icon button with CSS hover tooltip */
+function AddToLabButton({ ingredientId }: { ingredientId: string }) {
+  const addToComparison = useFlavorStore((s) => s.addToComparison);
+  const comparisonSet = useFlavorStore((s) => s.comparisonSet);
+  const inLab = comparisonSet.has(ingredientId);
+
+  return (
+    <div className="relative group/lab shrink-0">
+      <button
+        onClick={(e) => { e.stopPropagation(); addToComparison(ingredientId); }}
+        className={`w-7 h-7 rounded-md flex items-center justify-center transition-colors ${
+          inLab
+            ? 'bg-emerald-100 text-emerald-600'
+            : 'text-[var(--fg-dim)] hover:bg-[var(--hover-bg)] hover:text-[var(--fg)]'
+        }`}
+      >
+        <FlaskConical size={13} />
+      </button>
+      <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 px-2 py-1 rounded-md bg-[var(--fg)] text-white text-[11px] font-medium whitespace-nowrap opacity-0 pointer-events-none group-hover/lab:opacity-100 transition-opacity z-50 shadow-lg">
+        {inLab ? 'In Flavor Lab' : 'Add to Flavor Lab'}
+      </span>
+    </div>
   );
 }
 
@@ -681,6 +711,8 @@ export function SearchBar({ panelOpen: _panelOpen }: Props) {
   const allPairings = useFlavorStore((s) => s.pairingIndex);
   const selectedIngredients = useFlavorStore((s) => s.selectedIngredients);
   const selectIngredient = useFlavorStore((s) => s.selectIngredient);
+  const addToComparison = useFlavorStore((s) => s.addToComparison);
+  const comparisonSet = useFlavorStore((s) => s.comparisonSet);
   const introAnimDone = useFlavorStore((s) => s.introAnimDone);
   const fetchPairingsFor = useFlavorStore((s) => s.fetchPairingsFor);
   const fetchedPairings = useFlavorStore((s) => s.fetchedPairings);
@@ -957,6 +989,21 @@ export function SearchBar({ panelOpen: _panelOpen }: Props) {
                                   {score}%
                                 </span>
                               )}
+                              <div className="relative group/lab shrink-0">
+                                <button
+                                  onClick={(e) => { e.stopPropagation(); addToComparison(ingredient.id); }}
+                                  className={`w-6 h-6 rounded-md flex items-center justify-center transition-colors ${
+                                    comparisonSet.has(ingredient.id)
+                                      ? 'bg-emerald-100 text-emerald-600'
+                                      : 'text-[var(--fg-dim)] hover:bg-[var(--hover-bg)] hover:text-[var(--fg)]'
+                                  }`}
+                                >
+                                  <FlaskConical size={12} />
+                                </button>
+                                <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 px-2 py-1 rounded-md bg-[var(--fg)] text-white text-[11px] font-medium whitespace-nowrap opacity-0 pointer-events-none group-hover/lab:opacity-100 transition-opacity z-50 shadow-lg">
+                                  {comparisonSet.has(ingredient.id) ? 'In Flavor Lab' : 'Add to Flavor Lab'}
+                                </span>
+                              </div>
                             </button>
                           );
                         })}
@@ -1000,6 +1047,21 @@ export function SearchBar({ panelOpen: _panelOpen }: Props) {
                               {ingr.name}
                             </span>
                             <span className="text-[var(--fg-dim)] text-[11px]">{fg.groupName}</span>
+                            <div className="relative group/lab shrink-0">
+                              <button
+                                onClick={(e) => { e.stopPropagation(); addToComparison(ingr.id); }}
+                                className={`w-6 h-6 rounded-md flex items-center justify-center transition-colors ${
+                                  comparisonSet.has(ingr.id)
+                                    ? 'bg-emerald-100 text-emerald-600'
+                                    : 'text-[var(--fg-dim)] hover:bg-[var(--hover-bg)] hover:text-[var(--fg)]'
+                                }`}
+                              >
+                                <FlaskConical size={12} />
+                              </button>
+                              <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 px-2 py-1 rounded-md bg-[var(--fg)] text-white text-[11px] font-medium whitespace-nowrap opacity-0 pointer-events-none group-hover/lab:opacity-100 transition-opacity z-50 shadow-lg">
+                                {comparisonSet.has(ingr.id) ? 'In Flavor Lab' : 'Add to Flavor Lab'}
+                              </span>
+                            </div>
                           </button>
                         );
                       })}

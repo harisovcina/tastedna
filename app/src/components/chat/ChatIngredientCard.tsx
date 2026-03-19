@@ -50,7 +50,7 @@ export function ChatIngredientCard({ ingredientId, name }: Props) {
       >
         <Crosshair size={10} strokeWidth={2.5} />
         <span className="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5
-                         px-2 py-1 rounded-md bg-[var(--fg)] text-white text-[10px] font-medium whitespace-nowrap
+                         px-2 py-1 rounded-md bg-[var(--fg)] text-white text-[11px] font-medium whitespace-nowrap
                          opacity-0 group-hover/loc:opacity-100 transition-opacity">
           Show on diagram
         </span>
@@ -65,7 +65,7 @@ export function ChatIngredientCard({ ingredientId, name }: Props) {
           />
         ) : (
           <span
-            className="w-full h-full flex items-center justify-center text-[8px] font-bold"
+            className="w-full h-full flex items-center justify-center text-[11px] font-bold"
             style={{ backgroundColor: color + '20', color }}
           >
             {ingredient.name[0]?.toUpperCase()}
@@ -85,7 +85,7 @@ export function ChatIngredientCard({ ingredientId, name }: Props) {
       >
         {inLab ? <Check size={10} strokeWidth={3} /> : <Plus size={10} strokeWidth={3} />}
         <span className="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5
-                         px-2 py-1 rounded-md bg-[var(--fg)] text-white text-[10px] font-medium whitespace-nowrap
+                         px-2 py-1 rounded-md bg-[var(--fg)] text-white text-[11px] font-medium whitespace-nowrap
                          opacity-0 group-hover/add:opacity-100 transition-opacity">
           {inLab ? 'In Flavor Lab' : 'Add to Flavor Lab'}
         </span>

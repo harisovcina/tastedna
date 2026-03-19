@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { streamChat } from '../services/chatApi';
 
 export interface ChatMessage {
   id: string;
@@ -27,6 +28,11 @@ interface ChatStore {
   setIsLoading: (v: boolean) => void;
   clearChat: () => void;
   incrementUsage: () => void;
+
+  /** Send the current conversation to the API — stream persists even if components unmount */
+  sendChat: (labContext?: string) => void;
+  /** Abort an in-flight stream */
+  abortChat: () => void;
 }
 
 function getSessionId(): string {
@@ -61,7 +67,10 @@ function nextId(): string {
   return `msg_${Date.now()}_${msgCounter++}`;
 }
 
-export const useChatStore = create<ChatStore>((set) => ({
+/** Module-level abort controller — persists across component mounts/unmounts */
+let activeAbort: AbortController | null = null;
+
+export const useChatStore = create<ChatStore>((set, get) => ({
   messages: [],
   isOpen: false,
   isLoading: false,
@@ -132,4 +141,61 @@ export const useChatStore = create<ChatStore>((set) => ({
       setDailyUsage(next);
       return { aiMessagesUsed: next };
     }),
+
+  sendChat: (labContext?: string) => {
+    const state = get();
+    const chatMessages = state.messages
+      .filter((m) => !m.isStreaming)
+      .map((m) => ({ role: m.role, content: m.content }));
+
+    if (chatMessages.length === 0) return;
+
+    // Inject lab context into the first user message
+    if (labContext) {
+      const firstUserIdx = chatMessages.findIndex((m) => m.role === 'user');
+      if (firstUserIdx >= 0) {
+        chatMessages[firstUserIdx] = {
+          ...chatMessages[firstUserIdx],
+          content: `[Context: ${labContext}]\n\n${chatMessages[firstUserIdx].content}`,
+        };
+      }
+    }
+
+    set({ isLoading: true });
+    get().incrementUsage();
+    const assistantId = get().addAssistantMessage();
+
+    // Abort any in-flight stream
+    activeAbort?.abort();
+    activeAbort = streamChat(chatMessages, state.sessionId, false, {
+      onToken: (token) => {
+        get().appendToken(assistantId, token);
+      },
+      onToolUse: (toolName) => {
+        get().setToolInProgress(toolName);
+      },
+      onDone: () => {
+        get().finalizeMessage(assistantId);
+        set({ isLoading: false, toolInProgress: null });
+        activeAbort = null;
+      },
+      onError: (_code, message) => {
+        const s = get();
+        if (_code === 'RATE_LIMITED') {
+          s.appendToken(assistantId, 'You\'ve reached the daily free message limit. Upgrade to Pro for unlimited AI chat!');
+        } else {
+          s.appendToken(assistantId, `Sorry, something went wrong. Please try again. (${message})`);
+        }
+        s.finalizeMessage(assistantId);
+        set({ isLoading: false, toolInProgress: null });
+        activeAbort = null;
+      },
+    }, labContext);
+  },
+
+  abortChat: () => {
+    activeAbort?.abort();
+    activeAbort = null;
+    set({ isLoading: false, toolInProgress: null });
+  },
 }));

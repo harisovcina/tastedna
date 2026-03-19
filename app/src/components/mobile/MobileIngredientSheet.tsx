@@ -138,7 +138,7 @@ export function MobileIngredientSheet({ ingredientId, onClose, onNavigate }: Pro
           {/* Flavor DNA bar */}
           {sortedFlavors.length > 0 && (
             <div className="mb-5">
-              <div className="text-[10px] font-bold tracking-wider text-[var(--fg-dim)] uppercase mb-2">
+              <div className="text-[11px] font-bold tracking-wider text-[var(--fg-dim)] uppercase mb-2">
                 Flavor Profile
               </div>
               <div className="h-3 flex rounded-full overflow-hidden border border-[var(--border)]">
@@ -155,7 +155,7 @@ export function MobileIngredientSheet({ ingredientId, onClose, onNavigate }: Pro
               </div>
               <div className="flex gap-2 mt-2 flex-wrap">
                 {sortedFlavors.slice(0, 5).map(([flavor]) => (
-                  <span key={flavor} className="inline-flex items-center gap-1 text-[10px] text-[var(--fg-muted)]">
+                  <span key={flavor} className="inline-flex items-center gap-1 text-[11px] text-[var(--fg-muted)]">
                     <span className="w-2 h-2 rounded-full" style={{ backgroundColor: getFlavorColor(flavor) }} />
                     {flavor}
                   </span>
@@ -166,7 +166,7 @@ export function MobileIngredientSheet({ ingredientId, onClose, onNavigate }: Pro
 
           {/* Top pairings */}
           <div className="mb-5">
-            <div className="text-[10px] font-bold tracking-wider text-[var(--fg-dim)] uppercase mb-2">
+            <div className="text-[11px] font-bold tracking-wider text-[var(--fg-dim)] uppercase mb-2">
               Best Pairings
             </div>
             <div className="space-y-1.5">
@@ -189,10 +189,10 @@ export function MobileIngredientSheet({ ingredientId, onClose, onNavigate }: Pro
                         <div className="text-[12px] font-semibold text-[var(--fg)] truncate flex items-center gap-1.5">
                           {other.name}
                           {p.t != null && p.t >= 0.7 && (
-                            <span className="px-1.5 py-0.5 text-[9px] font-semibold rounded bg-amber-100 text-amber-700 shrink-0">Classic</span>
+                            <span className="px-1.5 py-0.5 text-[11px] font-semibold rounded bg-amber-100 text-amber-700 shrink-0">Classic</span>
                           )}
                         </div>
-                        <div className="text-[10px] text-[var(--fg-dim)]">{p.n} shared compounds</div>
+                        <div className="text-[11px] text-[var(--fg-dim)]">{p.n} shared compounds</div>
                       </div>
                       <span className="text-[11px] font-mono text-[var(--fg-muted)]">
                         {Math.round(p.s * 100)}%

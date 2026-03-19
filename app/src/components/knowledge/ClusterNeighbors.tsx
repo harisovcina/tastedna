@@ -61,7 +61,7 @@ export function ClusterNeighbors({ ingredient, onNavigate }: Props) {
               <div className="text-sm font-semibold text-[var(--fg)] truncate">
                 {other.name}
               </div>
-              <div className="text-[10px] text-[var(--fg-muted)] mt-0.5">
+              <div className="text-[11px] text-[var(--fg-muted)] mt-0.5">
                 {other.category}
               </div>
 
@@ -86,7 +86,7 @@ export function ClusterNeighbors({ ingredient, onNavigate }: Props) {
                   {Math.round(overlapScore * 100)}%
                 </span>
                 <span
-                  className="text-[10px] text-[var(--fg-muted)] tabular-nums"
+                  className="text-[11px] text-[var(--fg-muted)] tabular-nums"
                   style={{ fontFamily: "'DM Mono', monospace" }}
                 >
                   {sharedCount} shared

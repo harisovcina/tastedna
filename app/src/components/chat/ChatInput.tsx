@@ -57,6 +57,7 @@ export function ChatInput({ onSend, disabled }: Props) {
       <div className="flex items-end gap-2">
         <textarea
           ref={inputRef}
+          data-chat-input
           value={text}
           onChange={(e) => setText(e.target.value)}
           onKeyDown={handleKeyDown}
@@ -80,7 +81,7 @@ export function ChatInput({ onSend, disabled }: Props) {
         </button>
       </div>
       {!isPro && !atLimit && (
-        <div className="mt-1.5 text-[10px] text-[var(--fg-dim)] text-center">
+        <div className="mt-1.5 text-[11px] text-[var(--fg-dim)] text-center">
           {remaining} of {aiMessagesLimit} free messages left today
         </div>
       )}

@@ -187,7 +187,7 @@ export function HeroSection({ details }: Props) {
               backgroundColor: seg.color,
             }}
           >
-            <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 rounded text-[9px] font-bold text-white whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-30" style={{ backgroundColor: '#374151' }}>
+            <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 rounded text-[11px] font-bold text-white whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-30" style={{ backgroundColor: '#374151' }}>
               {seg.flavor}
             </div>
           </div>

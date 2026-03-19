@@ -135,7 +135,7 @@ function SpecimenCard({
         <div className="text-[13px] font-bold text-white leading-tight truncate">
           {card.ingredient.name}
         </div>
-        <div className="text-[10px] text-white/50 mt-0.5 truncate uppercase tracking-wider">
+        <div className="text-[11px] text-white/50 mt-0.5 truncate uppercase tracking-wider">
           {card.ingredient.category}
         </div>
         <div
@@ -291,13 +291,13 @@ function SearchHit({
         </div>
         <div className="flex items-center gap-1.5 mt-0.5">
           <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: color }} />
-          <span className="text-[10px] text-[var(--fg-dim)] truncate uppercase tracking-wider">
+          <span className="text-[11px] text-[var(--fg-dim)] truncate uppercase tracking-wider">
             {ingredient.category}
           </span>
         </div>
       </div>
       <div
-        className="text-[10px] text-[var(--fg-dim)] tabular-nums shrink-0"
+        className="text-[11px] text-[var(--fg-dim)] tabular-nums shrink-0"
         style={{ fontFamily: "'DM Mono', monospace" }}
       >
         {ingredient.compoundIds.length}c

@@ -131,7 +131,7 @@ export function ChordContainer({ panelOpen = false, onBackgroundClick }: ChordCo
       </div>
 
       <div
-        className="fixed bottom-5 z-30 text-[10px] text-[var(--fg-dim)] font-mono transition-all duration-300 ease-out flex items-center gap-2"
+        className="fixed bottom-5 z-30 text-[11px] text-[var(--fg-dim)] font-mono transition-all duration-300 ease-out flex items-center gap-2"
         style={{ right: panelOpen ? 'calc(400px + 1.25rem)' : '1.25rem' }}
       >
         <span
@@ -144,17 +144,17 @@ export function ChordContainer({ panelOpen = false, onBackgroundClick }: ChordCo
         <div className="flex items-center gap-1.5 text-[var(--fg-dim)] opacity-60">
           <span className="relative group shrink-0 cursor-default">
             <ZoomIn size={11} />
-            <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 rounded-md bg-[var(--fg)] text-white text-[10px] font-medium whitespace-nowrap opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity">Scroll to zoom</span>
+            <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 rounded-md bg-[var(--fg)] text-white text-[11px] font-medium whitespace-nowrap opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity">Scroll to zoom</span>
           </span>
           <span className="w-px h-2.5 bg-current opacity-30" />
           <span className="relative group shrink-0 cursor-default">
             <Hand size={11} />
-            <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 rounded-md bg-[var(--fg)] text-white text-[10px] font-medium whitespace-nowrap opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity">Drag to pan</span>
+            <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 rounded-md bg-[var(--fg)] text-white text-[11px] font-medium whitespace-nowrap opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity">Drag to pan</span>
           </span>
           <span className="w-px h-2.5 bg-current opacity-30" />
           <span className="relative group shrink-0 cursor-default">
             <RotateCcw size={10} />
-            <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 rounded-md bg-[var(--fg)] text-white text-[10px] font-medium whitespace-nowrap opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity">Double-click to reset</span>
+            <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 rounded-md bg-[var(--fg)] text-white text-[11px] font-medium whitespace-nowrap opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity">Double-click to reset</span>
           </span>
         </div>
         <span className="w-px h-3 bg-[var(--fg-dim)] opacity-25" />

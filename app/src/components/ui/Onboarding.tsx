@@ -46,15 +46,15 @@ export function Onboarding() {
       </p>
       <div className="space-y-1.5 text-[11px] text-[var(--fg-muted)] mb-4">
         <div className="flex items-center gap-2">
-          <span className="w-5 h-5 rounded bg-[var(--bg)] border border-[var(--border)] flex items-center justify-center text-[9px]">1</span>
+          <span className="w-5 h-5 rounded bg-[var(--bg)] border border-[var(--border)] flex items-center justify-center text-[11px]">1</span>
           <span>Click an ingredient arc on the ring</span>
         </div>
         <div className="flex items-center gap-2">
-          <span className="w-5 h-5 rounded bg-[var(--bg)] border border-[var(--border)] flex items-center justify-center text-[9px]">2</span>
+          <span className="w-5 h-5 rounded bg-[var(--bg)] border border-[var(--border)] flex items-center justify-center text-[11px]">2</span>
           <span>Switch modes: Harmony, Contrast, or Bridge</span>
         </div>
         <div className="flex items-center gap-2">
-          <span className="w-5 h-5 rounded bg-[var(--bg)] border border-[var(--border)] flex items-center justify-center text-[9px]">3</span>
+          <span className="w-5 h-5 rounded bg-[var(--bg)] border border-[var(--border)] flex items-center justify-center text-[11px]">3</span>
           <span>Use filters to narrow by taste, cuisine, or category</span>
         </div>
       </div>

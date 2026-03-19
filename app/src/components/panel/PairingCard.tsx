@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Sparkles, Repeat2, TrendingUp } from 'lucide-react';
+import { Sparkles, Repeat2, TrendingUp, FlaskConical } from 'lucide-react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import type { PairingDetail, PairingTag } from '../../hooks/useIngredientDetails';
@@ -23,6 +23,8 @@ interface Props {
 export function PairingCard({ detail, index }: Props) {
   const cardRef = useRef<HTMLDivElement>(null);
   const selectIngredient = useFlavorStore((s) => s.selectIngredient);
+  const addToComparison = useFlavorStore((s) => s.addToComparison);
+  const comparisonSet = useFlavorStore((s) => s.comparisonSet);
   const [imgError, setImgError] = useState(false);
 
   const { ingredient, pairing, sharedCompounds, mode } = detail;
@@ -113,9 +115,26 @@ export function PairingCard({ detail, index }: Props) {
         </div>
 
         {/* Shared compounds */}
-        <div className="mt-1 text-[10px] text-[var(--fg-muted)]">
+        <div className="mt-1 text-[11px] text-[var(--fg-muted)]">
           {sharedCompounds.length} shared compounds
         </div>
+      </div>
+
+      {/* Add to Lab */}
+      <div className="relative group/lab shrink-0">
+        <button
+          onClick={(e) => { e.stopPropagation(); addToComparison(ingredient.id); }}
+          className={`w-7 h-7 rounded-md flex items-center justify-center transition-colors ${
+            comparisonSet.has(ingredient.id)
+              ? 'bg-emerald-100 text-emerald-600'
+              : 'text-[var(--fg-dim)] hover:bg-[var(--hover-bg)] hover:text-[var(--fg)]'
+          }`}
+        >
+          <FlaskConical size={13} />
+        </button>
+        <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 px-2 py-1 rounded-md bg-[var(--fg)] text-white text-[11px] font-medium whitespace-nowrap opacity-0 pointer-events-none group-hover/lab:opacity-100 transition-opacity z-50 shadow-lg">
+          {comparisonSet.has(ingredient.id) ? 'In Flavor Lab' : 'Add to Flavor Lab'}
+        </span>
       </div>
 
       {/* Tags */}
@@ -125,7 +144,7 @@ export function PairingCard({ detail, index }: Props) {
             const s = TAG_STYLES[tag];
             const Icon = s.icon;
             return (
-              <span key={tag} className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[9px] font-semibold rounded ${s.bg} ${s.text}`}>
+              <span key={tag} className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[11px] font-semibold rounded ${s.bg} ${s.text}`}>
                 {Icon && <Icon size={8} />}
                 {s.label}
               </span>

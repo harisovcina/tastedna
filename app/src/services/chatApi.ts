@@ -12,6 +12,8 @@ export function streamChat(
   sessionId: string,
   isPro: boolean,
   callbacks: StreamCallbacks,
+  /** Optional context about Flavor Lab ingredients, injected as system context */
+  labContext?: string,
 ): AbortController {
   const controller = new AbortController();
 
@@ -20,7 +22,7 @@ export function streamChat(
       const res = await fetch(`${API_BASE}/api/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages, sessionId, isPro }),
+        body: JSON.stringify({ messages, sessionId, isPro, ...(labContext ? { labContext } : {}) }),
         signal: controller.signal,
       });
 

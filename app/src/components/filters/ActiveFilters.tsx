@@ -23,7 +23,7 @@ export function ActiveFilters() {
       {pills.map((pill) => (
         <span
           key={`${pill.type}-${pill.value}`}
-          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-white/80 border border-[var(--border)] text-[var(--fg)]"
+          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-white/80 border border-[var(--border)] text-[var(--fg)]"
         >
           {pill.color && (
             <span
@@ -43,7 +43,7 @@ export function ActiveFilters() {
       {pills.length > 1 && (
         <button
           onClick={clearFilters}
-          className="text-[10px] text-[var(--fg-muted)] hover:text-[var(--fg)] ml-1"
+          className="text-[11px] text-[var(--fg-muted)] hover:text-[var(--fg)] ml-1"
         >
           Clear all
         </button>

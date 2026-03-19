@@ -114,7 +114,7 @@ export function CuisineAtlas({ details }: Props) {
         <div className="space-y-6">
           {regionGroups.map(([region, items]) => (
             <div key={region}>
-              <div className="text-[10px] font-bold tracking-[0.2em] text-[var(--fg)] uppercase mb-3">
+              <div className="text-[11px] font-bold tracking-[0.2em] text-[var(--fg)] uppercase mb-3">
                 {region}
               </div>
               <div className="grid grid-cols-3 gap-3">
@@ -138,7 +138,7 @@ export function CuisineAtlas({ details }: Props) {
                         {item.topPartners.map((name) => (
                           <span
                             key={name}
-                            className="px-1.5 py-0.5 text-[9px] bg-[var(--bg-panel)] border border-[var(--border-light)] rounded text-[var(--fg-muted)]"
+                            className="px-1.5 py-0.5 text-[11px] bg-[var(--bg-panel)] border border-[var(--border-light)] rounded text-[var(--fg-muted)]"
                           >
                             {name}
                           </span>

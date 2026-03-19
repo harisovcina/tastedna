@@ -66,7 +66,7 @@ export function ChatSuggestions({ onSelect }: Props) {
       <div className="mb-5 space-y-1.5 px-1">
         {ONBOARDING_STEPS.map(({ icon: Icon, label }, i) => (
           <div key={i} className="flex items-center gap-2.5">
-            <span className="w-5 h-5 rounded bg-[var(--hover-bg)] border border-[var(--border-light)] flex items-center justify-center text-[9px] font-semibold text-[var(--fg-muted)] shrink-0">
+            <span className="w-5 h-5 rounded bg-[var(--hover-bg)] border border-[var(--border-light)] flex items-center justify-center text-[11px] font-semibold text-[var(--fg-muted)] shrink-0">
               {i + 1}
             </span>
             <span className="text-[11px] text-[var(--fg-muted)] leading-snug">{label}</span>
@@ -77,7 +77,7 @@ export function ChatSuggestions({ onSelect }: Props) {
       {/* Divider */}
       <div className="flex items-center gap-2 mb-4 px-1">
         <div className="h-px flex-1 bg-[var(--border-light)]" />
-        <span className="text-[10px] text-[var(--fg-dim)] font-medium uppercase tracking-wider">or ask me anything</span>
+        <span className="text-[11px] text-[var(--fg-dim)] font-medium uppercase tracking-wider">or ask me anything</span>
         <div className="h-px flex-1 bg-[var(--border-light)]" />
       </div>
 
@@ -107,7 +107,7 @@ export function ChatSuggestions({ onSelect }: Props) {
       <div className="mt-auto pt-5">
         <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-[var(--hover-bg)] opacity-60">
           <Search size={11} className="text-[var(--fg-dim)] shrink-0" />
-          <p className="text-[10px] text-[var(--fg-dim)] leading-relaxed">
+          <p className="text-[11px] text-[var(--fg-dim)] leading-relaxed">
             <span className="font-medium">Tip:</span> Use the search bar above to jump to any ingredient on the chord diagram
           </p>
         </div>

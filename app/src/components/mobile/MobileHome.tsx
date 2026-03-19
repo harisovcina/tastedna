@@ -37,7 +37,7 @@ function IngredientChip({ ingredient, onClick }: { ingredient: Ingredient; onCli
         <div className="text-[13px] font-semibold text-[var(--fg)] truncate">{ingredient.name}</div>
         <div className="flex items-center gap-1 mt-0.5">
           <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: color }} />
-          <span className="text-[10px] text-[var(--fg-dim)] truncate">{ingredient.category}</span>
+          <span className="text-[11px] text-[var(--fg-dim)] truncate">{ingredient.category}</span>
         </div>
       </div>
     </button>
@@ -131,7 +131,7 @@ export function MobileHome({ onSelectIngredient }: Props) {
           {/* Surprising pairs */}
           {surprisingPairs.length > 0 && (
             <div className="px-5 mb-6" data-m-hero>
-              <div className="text-[10px] font-bold tracking-wider text-[var(--fg-dim)] uppercase mb-2">
+              <div className="text-[11px] font-bold tracking-wider text-[var(--fg-dim)] uppercase mb-2">
                 Surprising pairings
               </div>
               <div className="flex gap-3 overflow-x-auto hide-scrollbar pb-1">
@@ -142,7 +142,7 @@ export function MobileHome({ onSelectIngredient }: Props) {
                     className="shrink-0 w-[160px] p-3 bg-white border border-[var(--border-light)] rounded-xl text-left active:scale-[0.97] transition-transform"
                   >
                     <div className="text-[12px] font-semibold text-[var(--fg)]">{a.name} + {b.name}</div>
-                    <div className="text-[10px] text-[var(--fg-muted)] mt-1">{Math.round(score * 100)}% compound overlap</div>
+                    <div className="text-[11px] text-[var(--fg-muted)] mt-1">{Math.round(score * 100)}% compound overlap</div>
                   </button>
                 ))}
               </div>
@@ -151,7 +151,7 @@ export function MobileHome({ onSelectIngredient }: Props) {
 
           {/* Popular */}
           <div className="px-5" data-m-hero>
-            <div className="text-[10px] font-bold tracking-wider text-[var(--fg-dim)] uppercase mb-2">
+            <div className="text-[11px] font-bold tracking-wider text-[var(--fg-dim)] uppercase mb-2">
               Popular ingredients
             </div>
             <div className="grid grid-cols-1 gap-2">

@@ -478,6 +478,19 @@ export function ChordDiagram({
       })
       .on('click', (_event, d) => onSelect(d.ingredient.id));
 
+    // Labels: clickable + hoverable (same behavior as arcs)
+    g.selectAll<SVGTextElement, ArcDatum>('.labels text')
+      .style('cursor', 'pointer')
+      .on('mouseenter', (_event, d) => {
+        onHover(d.ingredient.id);
+        applyHover(d.ingredient.id);
+      })
+      .on('mouseleave', () => {
+        onHover(null);
+        clearHover();
+      })
+      .on('click', (_event, d) => onSelect(d.ingredient.id));
+
     // Safety net: clear hover when mouse leaves the SVG entirely
     svg.on('mouseleave.hover', () => {
       onHover(null);
@@ -733,6 +746,7 @@ export function ChordDiagram({
       svg.on('.background', null);
       svg.on('.cursor', null);
       g.selectAll('.arcs path').on('mouseenter', null).on('mouseleave', null).on('click', null);
+      g.selectAll('.labels text').on('mouseenter', null).on('mouseleave', null).on('click', null);
       g.selectAll('.group-labels text').on('click', null);
     };
   }, [

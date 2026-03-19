@@ -5,15 +5,20 @@ import {
   X, Blend, Contrast, GitBranch,
   ZoomIn, ZoomOut, Maximize2,
   Sparkles, Plus, Search,
-  FlaskConical, Zap, BarChart3,
-  Atom, Star, ChevronDown,
+  FlaskConical,
+  Star, ChevronDown,
+  Save, FileDown, Lock, Pencil, Check, CheckCircle2, Trash2,
+  MessageSquareText, FolderOpen, ArrowRight, Shuffle,
 } from 'lucide-react';
+import { FlavorLabChat } from './FlavorLabChat';
 import { useFlavorStore } from '../../store/flavorStore';
+import { useBlueprintStore } from '../../store/blueprintStore';
 import { groupColor } from '../../utils/colors';
 import { getFoodGroup } from '../../utils/foodGroups';
 import { getIngredientImageUrl } from '../../utils/ingredientImage';
 import { getTraditionalScore, isClassicPairing } from '../../utils/traditionalPairings';
-import type { Ingredient, Pairing, Compound } from '../../types/flavor';
+import { exportBlueprintPdf } from '../../utils/exportPdf';
+import type { Ingredient, Pairing } from '../../types/flavor';
 
 // ── Types ──
 
@@ -70,14 +75,6 @@ const CLASSIC_STARTERS: [string, string][] = [
   ['lemon', 'fish'],
 ];
 
-const FLAVOR_COLORS: Record<string, string> = {
-  sweet: '#f59e0b', fruity: '#ef4444', green: '#22c55e', floral: '#ec4899',
-  earthy: '#92400e', woody: '#78350f', citrus: '#f97316', smoky: '#6b7280',
-  nutty: '#d97706', spicy: '#dc2626', herbal: '#16a34a', sour: '#eab308',
-  bitter: '#64748b', umami: '#7c3aed', creamy: '#fbbf24', roasted: '#b45309',
-  minty: '#06b6d4', pungent: '#be185d',
-};
-
 // ── Helpers ──
 
 function classifyPairing(score: number): 'harmony' | 'contrast' | 'bridge' {
@@ -111,11 +108,14 @@ export function ComparisonModal({ onClose }: Props) {
   const comparisonSet = useFlavorStore((s) => s.comparisonSet);
   const ingredientMap = useFlavorStore((s) => s.ingredientMap);
   const pairingLookup = useFlavorStore((s) => s.pairingLookup);
-  const compoundMap = useFlavorStore((s) => s.compoundMap);
   const allIngredients = useFlavorStore((s) => s.ingredients);
   const addToComparison = useFlavorStore((s) => s.addToComparison);
   const removeFromComparison = useFlavorStore((s) => s.removeFromComparison);
   const isPro = useFlavorStore((s) => s.isPro);
+  const setComparisonSet = useFlavorStore((s) => s.setComparisonSet);
+  const saveBlueprintToStore = useBlueprintStore((s) => s.saveBlueprint);
+  const blueprints = useBlueprintStore((s) => s.blueprints);
+  const deleteBlueprint = useBlueprintStore((s) => s.deleteBlueprint);
 
   // ── Refs ──
 
@@ -125,19 +125,26 @@ export function ComparisonModal({ onClose }: Props) {
   const svgRef = useRef<SVGSVGElement>(null);
   const zoomRef = useRef<d3.ZoomBehavior<SVGSVGElement, unknown>>();
   const transformRef = useRef(d3.zoomIdentity);
-  const sidebarRef = useRef<HTMLDivElement>(null);
-
   // ── State ──
 
   const [searchQuery, setSearchQuery] = useState('');
   const [searchFocused, setSearchFocused] = useState(false);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const searchWrapperRef = useRef<HTMLDivElement>(null);
+  const remixWrapperRef = useRef<HTMLDivElement>(null);
+
+  const [remixOpen, setRemixOpen] = useState(false);
+  const [blueprintName, setBlueprintName] = useState('');
+  const [isEditingName, setIsEditingName] = useState(false);
+  const [savedId, setSavedId] = useState<string | null>(null);
+  const [isExporting, setIsExporting] = useState(false);
+  const [blueprintMenuOpen, setBlueprintMenuOpen] = useState(false);
+  const nameInputRef = useRef<HTMLInputElement>(null);
+  const blueprintMenuRef = useRef<HTMLDivElement>(null);
 
   const [graphSize, setGraphSize] = useState({ width: 500, height: 500 });
   const [hoveredNode, setHoveredNode] = useState<string | null>(null);
   const [hoveredEdge, setHoveredEdge] = useState<string | null>(null);
-  const [selectedEdge, setSelectedEdge] = useState<string | null>(null);
   const [zoomLevel, setZoomLevel] = useState(100);
 
   // ── Derived: ingredients ──
@@ -196,17 +203,23 @@ export function ComparisonModal({ onClose }: Props) {
     setSearchFocused(false);
   }, [addToComparison]);
 
-  // Close search dropdown on click outside
+  // Close search/remix/blueprint dropdowns on click outside
   useEffect(() => {
-    if (!searchFocused) return;
+    if (!searchFocused && !remixOpen && !blueprintMenuOpen) return;
     const handlePointerDown = (e: PointerEvent) => {
-      if (searchWrapperRef.current && !searchWrapperRef.current.contains(e.target as Node)) {
+      if (searchFocused && searchWrapperRef.current && !searchWrapperRef.current.contains(e.target as Node)) {
         setSearchFocused(false);
+      }
+      if (remixOpen && remixWrapperRef.current && !remixWrapperRef.current.contains(e.target as Node)) {
+        setRemixOpen(false);
+      }
+      if (blueprintMenuOpen && blueprintMenuRef.current && !blueprintMenuRef.current.contains(e.target as Node)) {
+        setBlueprintMenuOpen(false);
       }
     };
     window.addEventListener('pointerdown', handlePointerDown, true);
     return () => window.removeEventListener('pointerdown', handlePointerDown, true);
-  }, [searchFocused]);
+  }, [searchFocused, remixOpen, blueprintMenuOpen]);
 
   // ── Callbacks ──
 
@@ -401,6 +414,50 @@ export function ComparisonModal({ onClose }: Props) {
       .slice(0, 6);
   }, [ingredients, pairingLookup, ingredientMap]);
 
+  // ── Remix shuffle — alternative suggestions pool ──
+
+  const [remixSeed, setRemixSeed] = useState(0);
+
+  /** Alternative suggestions: ingredients that pair with current set, excluding already-shown suggestions */
+  const shuffledSuggestions = useMemo(() => {
+    if (ingredients.length === 0) return [];
+
+    const currentIds = new Set(ingredients.map((i) => i.id));
+    const shownIds = new Set(remixSuggestions.map((s) => s.id));
+
+    // Gather all candidates that connect to at least one current ingredient
+    const candidates: { ingredient: Ingredient; score: number }[] = [];
+    for (const ing of ingredients) {
+      const pairs = pairingLookup.get(ing.id) || [];
+      for (const p of pairs) {
+        const otherId = p.a === ing.id ? p.b : p.a;
+        if (currentIds.has(otherId) || shownIds.has(otherId)) continue;
+        const other = ingredientMap.get(otherId);
+        if (!other) continue;
+        // Dedupe — keep highest score
+        const existing = candidates.find((c) => c.ingredient.id === otherId);
+        if (existing) {
+          existing.score = Math.max(existing.score, p.s);
+        } else {
+          candidates.push({ ingredient: other, score: p.s });
+        }
+      }
+    }
+
+    // Deterministic shuffle based on seed
+    const seeded = candidates.map((c, i) => ({
+      ...c,
+      sort: Math.sin((i + 1) * (remixSeed + 1) * 9301 + 49297) % 1,
+    }));
+    seeded.sort((a, b) => a.sort - b.sort);
+
+    return seeded.slice(0, 6);
+  }, [ingredients, remixSuggestions, pairingLookup, ingredientMap, remixSeed]);
+
+  const handleRemixShuffle = useCallback(() => {
+    setRemixSeed((s) => s + 1);
+  }, []);
+
   // ── Stats ──
 
   const pairingCount = edges.filter((e) => e.type !== 'none').length;
@@ -414,14 +471,6 @@ export function ComparisonModal({ onClose }: Props) {
       { scale: 0.9, opacity: 0, y: 30 },
       { scale: 1, opacity: 1, y: 0, duration: 0.5, ease: 'back.out(1.3)', delay: 0.05 },
     );
-    // Stagger sidebar sections
-    if (sidebarRef.current) {
-      const sections = sidebarRef.current.querySelectorAll('[data-sidebar-section]');
-      gsap.fromTo(sections,
-        { opacity: 0, x: 16 },
-        { opacity: 1, x: 0, duration: 0.4, ease: 'power2.out', stagger: 0.08, delay: 0.3 },
-      );
-    }
   }, []);
 
   useEffect(() => {
@@ -541,35 +590,254 @@ export function ComparisonModal({ onClose }: Props) {
     >
       <div
         ref={modalRef}
-        className="relative bg-[var(--bg-panel)] rounded-2xl flex flex-col overflow-hidden"
+        className="relative bg-[var(--bg-panel)] rounded-2xl flex flex-col"
         style={{ boxShadow: '0 30px 70px -15px rgba(0,0,0,0.25), 0 0 0 1px rgba(0,0,0,0.06)', width: '82vw', height: '82vh', maxWidth: '1400px' }}
       >
-        {/* Accent bar */}
-        <div className="h-[3px] shrink-0" style={{ background: 'linear-gradient(90deg, #e07a5f 0%, #81b29a 50%, #264653 100%)' }} />
-
-        {/* ── Header ── */}
+        {/* ── Header / Blueprint ── */}
         <div className="px-5 sm:px-6 pt-4 pb-3.5 shrink-0 border-b border-[var(--border-light)]">
-          <button
-            onClick={handleClose}
-            aria-label="Close Flavor Lab"
-            className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full text-[var(--fg-dim)] hover:text-[var(--fg)] hover:bg-[var(--hover-bg)] transition-colors z-10"
-          >
-            <X size={16} />
-          </button>
+          {/* Top row: blueprint name dropdown + actions + close */}
+          <div className="flex items-center gap-3 mb-2">
+            {/* Blueprint name — dropdown trigger or inline edit */}
+            <div ref={blueprintMenuRef} className="relative min-w-0">
+              {isEditingName ? (
+                <div className="flex items-center gap-1.5">
+                  <span className="text-[15px] font-medium text-[var(--fg-dim)] leading-tight shrink-0">Blueprint:</span>
+                  <input
+                    ref={nameInputRef}
+                    type="text"
+                    value={blueprintName}
+                    onChange={(e) => setBlueprintName(e.target.value)}
+                    placeholder={ingredients.length >= 2
+                      ? `${ingredients[0].name} + ${ingredients[1].name}${ingredients.length > 2 ? ` + ${ingredients.length - 2} more` : ''}`
+                      : 'Untitled'}
+                    onKeyDown={(e) => { if (e.key === 'Enter' || e.key === 'Escape') setIsEditingName(false); }}
+                    autoFocus
+                    className="min-w-0 w-[260px] bg-white border border-[var(--fg-muted)] rounded-lg px-2.5 py-1 text-[15px] font-bold text-[var(--fg)] placeholder-[var(--fg-dim)] outline-none"
+                  />
+                  <button
+                    onClick={() => setIsEditingName(false)}
+                    className="w-6 h-6 rounded-md bg-[var(--fg)] text-white flex items-center justify-center shrink-0"
+                  >
+                    <Check size={11} />
+                  </button>
+                </div>
+              ) : (
+                <button
+                  onClick={() => setBlueprintMenuOpen(!blueprintMenuOpen)}
+                  className="flex items-center gap-1.5 min-w-0 group px-2 py-1 -mx-2 rounded-lg hover:bg-[var(--hover-bg)] transition-colors"
+                >
+                  <span className="text-[15px] font-medium text-[var(--fg-dim)] leading-tight shrink-0">Blueprint:</span>
+                  <h2 className="text-[15px] font-bold text-[var(--fg)] leading-tight truncate">
+                    {blueprintName || (ingredients.length >= 2
+                      ? `${ingredients[0].name} + ${ingredients[1].name}${ingredients.length > 2 ? ` + ${ingredients.length - 2} more` : ''}`
+                      : 'Untitled')}
+                  </h2>
+                  <ChevronDown
+                    size={14}
+                    className={`text-[var(--fg-dim)] shrink-0 transition-transform ${blueprintMenuOpen ? 'rotate-180' : ''}`}
+                  />
+                </button>
+              )}
 
-          <div className="flex items-baseline gap-3 mb-2">
-            <h2 className="text-[15px] font-bold text-[var(--fg)] leading-tight">
-              Flavor Lab
-            </h2>
-            <span className="text-[10px] text-[var(--fg-dim)] font-mono tabular-nums">
-              {ingredients.length} ingredient{ingredients.length !== 1 ? 's' : ''}
-              {pairingCount > 0 && <> &middot; {pairingCount} pairing{pairingCount !== 1 ? 's' : ''}</>}
-              {connectionSummary.classic > 0 && <> &middot; {connectionSummary.classic} classic</>}
-            </span>
+              {/* Blueprint dropdown menu */}
+              {blueprintMenuOpen && (
+                <div
+                  className="absolute top-full left-0 mt-1.5 w-[340px] bg-white rounded-xl border border-[var(--border)] shadow-xl z-50 overflow-hidden"
+                  style={{ boxShadow: '0 12px 40px rgba(0,0,0,0.12), 0 0 0 1px rgba(0,0,0,0.05)' }}
+                >
+                  {/* Current — rename action */}
+                  <div className="px-3 pt-3 pb-2">
+                    <div className="text-[11px] font-mono uppercase tracking-[0.1em] text-[var(--fg-dim)] mb-2">Current</div>
+                    <button
+                      onClick={() => { setBlueprintMenuOpen(false); setIsEditingName(true); setTimeout(() => nameInputRef.current?.focus(), 0); }}
+                      className="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg hover:bg-[var(--hover-bg)] transition-colors text-left group"
+                    >
+                      <span className="flex-1 text-[12px] font-semibold text-[var(--fg)] truncate">
+                        {blueprintName || (ingredients.length >= 2
+                          ? `${ingredients[0].name} + ${ingredients[1].name}${ingredients.length > 2 ? ` + ${ingredients.length - 2} more` : ''}`
+                          : 'Untitled')}
+                      </span>
+                      <Pencil size={10} className="text-[var(--fg-dim)] opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
+                    </button>
+                  </div>
+
+                  {/* Save current */}
+                  {isPro && ingredients.length >= 2 && (
+                    <div className="px-3 pb-2">
+                      <button
+                        onClick={() => {
+                          const displayName = blueprintName || (ingredients.length >= 2
+                            ? `${ingredients[0].name} + ${ingredients[1].name}${ingredients.length > 2 ? ` + ${ingredients.length - 2} more` : ''}`
+                            : 'Untitled Blueprint');
+                          const bp = saveBlueprintToStore({
+                            name: displayName,
+                            ingredientIds: ingredients.map((i) => i.id),
+                            metadata: { overallHarmony, connectionSummary },
+                          });
+                          setSavedId(bp.id);
+                          setTimeout(() => setSavedId(null), 3000);
+                          setBlueprintMenuOpen(false);
+                        }}
+                        className={`w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-[11px] font-semibold transition-all active:scale-[0.98] ${
+                          savedId ? 'bg-emerald-600 text-white' : 'bg-[var(--fg)] text-white hover:bg-[#111]'
+                        }`}
+                      >
+                        {savedId ? <><CheckCircle2 size={12} /> Saved</> : <><Save size={12} /> Save current blueprint</>}
+                      </button>
+                    </div>
+                  )}
+
+                  {/* Saved blueprints */}
+                  {blueprints.length > 0 && (
+                    <div className="border-t border-[var(--border-light)]">
+                      <div className="px-3 pt-2.5 pb-1">
+                        <div className="text-[11px] font-mono uppercase tracking-[0.1em] text-[var(--fg-dim)]">
+                          Saved ({blueprints.length})
+                        </div>
+                      </div>
+                      <div className="max-h-[200px] overflow-y-auto px-3 pb-2 space-y-0.5 hide-scrollbar">
+                        {blueprints.map((bp) => (
+                          <div
+                            key={bp.id}
+                            className="flex items-center gap-2 px-2.5 py-2 rounded-lg hover:bg-[var(--hover-bg)] transition-colors group cursor-pointer"
+                            onClick={() => {
+                              setComparisonSet(bp.ingredientIds);
+                              setBlueprintName(bp.name);
+                              setBlueprintMenuOpen(false);
+                            }}
+                          >
+                            <div className="flex-1 min-w-0">
+                              <div className="text-[11px] font-semibold text-[var(--fg)] truncate">{bp.name}</div>
+                              <div className="text-[11px] text-[var(--fg-dim)]">
+                                {bp.ingredientIds.length} ingredients &middot; {Math.round(bp.metadata.overallHarmony * 100)}% harmony
+                              </div>
+                            </div>
+                            <button
+                              onClick={(e) => { e.stopPropagation(); deleteBlueprint(bp.id); }}
+                              className="shrink-0 w-5 h-5 rounded flex items-center justify-center text-[var(--fg-dim)] hover:text-red-500 opacity-0 group-hover:opacity-100 transition-all"
+                              aria-label={`Delete ${bp.name}`}
+                            >
+                              <Trash2 size={11} />
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* New blueprint */}
+                  <div className="border-t border-[var(--border-light)] px-3 py-2">
+                    <button
+                      onClick={() => {
+                        setComparisonSet([]);
+                        setBlueprintName('');
+                        setBlueprintMenuOpen(false);
+                      }}
+                      className="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-[11px] font-semibold text-[var(--fg-muted)] border border-dashed border-[var(--border)] hover:bg-[var(--hover-bg)] hover:text-[var(--fg)] transition-colors"
+                    >
+                      <Plus size={12} />
+                      New blueprint
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Save / Export actions */}
+            <div className="flex items-center gap-1.5 shrink-0 ml-auto">
+              {isPro ? (
+                <>
+                <button
+                  onClick={() => {
+                    const displayName = blueprintName || (ingredients.length >= 2
+                      ? `${ingredients[0].name} + ${ingredients[1].name}${ingredients.length > 2 ? ` + ${ingredients.length - 2} more` : ''}`
+                      : 'Untitled Blueprint');
+                    const bp = saveBlueprintToStore({
+                      name: displayName,
+                      ingredientIds: ingredients.map((i) => i.id),
+                      metadata: { overallHarmony, connectionSummary },
+                    });
+                    setSavedId(bp.id);
+                    setTimeout(() => setSavedId(null), 3000);
+                  }}
+                  disabled={ingredients.length < 2}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-semibold transition-all active:scale-[0.97] ${
+                    savedId
+                      ? 'bg-emerald-600 text-white'
+                      : ingredients.length < 2
+                        ? 'bg-[var(--hover-bg)] text-[var(--fg-dim)] cursor-not-allowed'
+                        : 'bg-[var(--fg)] text-white hover:bg-[#111]'
+                  }`}
+                >
+                  {savedId ? <><CheckCircle2 size={12} /> Saved</> : <><Save size={12} /> Save</>}
+                </button>
+                <button
+                  disabled={ingredients.length < 2 || isExporting}
+                  onClick={async () => {
+                    if (!svgRef.current || ingredients.length < 2) return;
+                    setIsExporting(true);
+                    try {
+                      const displayName = blueprintName || (ingredients.length >= 2
+                        ? `${ingredients[0].name} + ${ingredients[1].name}${ingredients.length > 2 ? ` + ${ingredients.length - 2} more` : ''}`
+                        : 'Blueprint');
+                      await exportBlueprintPdf({
+                        blueprintName: displayName,
+                        ingredients,
+                        edges: edges.map(e => ({
+                          fromId: e.fromId,
+                          toId: e.toId,
+                          overlapScore: e.overlapScore,
+                          type: e.type,
+                          isClassic: e.isClassic,
+                          typeLabel: e.typeLabel,
+                        })),
+                        connectionSummary,
+                        overallHarmony,
+                        svgElement: svgRef.current,
+                      });
+                    } catch (err) {
+                      console.error('PDF export failed:', err);
+                    } finally {
+                      setIsExporting(false);
+                    }
+                  }}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-semibold border transition-colors active:scale-[0.97] ${
+                    ingredients.length < 2 || isExporting
+                      ? 'border-[var(--border-light)] text-[var(--fg-dim)] cursor-not-allowed'
+                      : 'border-[var(--border)] text-[var(--fg)] hover:bg-[var(--hover-bg)]'
+                  }`}
+                >
+                  {isExporting ? (
+                    <><span className="w-3 h-3 border-2 border-current border-t-transparent rounded-full animate-spin" /> Exporting…</>
+                  ) : (
+                    <><FileDown size={12} /> PDF</>
+                  )}
+                </button>
+                </>
+              ) : (
+                <div className="relative group/pdf">
+                  <button disabled className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-[var(--hover-bg)] text-[var(--fg-dim)] cursor-not-allowed">
+                    <Lock size={10} /> PDF
+                  </button>
+                  <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 px-2 py-1 rounded-md bg-[var(--fg)] text-white text-[11px] font-medium whitespace-nowrap opacity-0 pointer-events-none group-hover/pdf:opacity-100 transition-opacity z-50 shadow-lg">
+                    Upgrade to Pro to export PDFs
+                  </span>
+                </div>
+              )}
+            </div>
+
+            {/* Close */}
+            <button
+              onClick={handleClose}
+              aria-label="Close Flavor Lab"
+              className="w-8 h-8 flex items-center justify-center rounded-full text-[var(--fg-dim)] hover:text-[var(--fg)] hover:bg-[var(--hover-bg)] transition-colors shrink-0"
+            >
+              <X size={16} />
+            </button>
           </div>
 
-          {/* Ingredient pills + inline search */}
-          <div className="flex flex-wrap gap-1.5">
+          {/* Ingredient pills + inline search + remix dropdown */}
+          <div className="flex flex-wrap items-center gap-1.5">
             {ingredients.map((ing) => {
               const color = groupColor(getFoodGroup(ing.category).groupId);
               return (
@@ -579,7 +847,7 @@ export function ComparisonModal({ onClose }: Props) {
                   style={{ backgroundColor: `${color}12`, borderColor: `${color}30`, color }}
                 >
                   <span
-                    className="w-4 h-4 rounded-full flex items-center justify-center text-[9px] font-bold text-white shrink-0"
+                    className="w-4 h-4 rounded-full flex items-center justify-center text-[11px] font-bold text-white shrink-0"
                     style={{ backgroundColor: color }}
                   >
                     {ing.name[0]?.toUpperCase()}
@@ -640,7 +908,7 @@ export function ComparisonModal({ onClose }: Props) {
                         className="w-full flex items-center gap-2.5 px-3 py-2 text-left hover:bg-[var(--hover-bg)] transition-colors"
                       >
                         <span
-                          className="w-5 h-5 rounded-full flex items-center justify-center text-[9px] font-bold text-white shrink-0"
+                          className="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold text-white shrink-0"
                           style={{ backgroundColor: c }}
                         >
                           {ing.name[0]?.toUpperCase()}
@@ -648,77 +916,19 @@ export function ComparisonModal({ onClose }: Props) {
                         <span className="flex-1 min-w-0 truncate text-[12px] font-medium text-[var(--fg)]">
                           {ing.name}
                         </span>
-                        <span className="text-[10px] text-[var(--fg-dim)] shrink-0">{getFoodGroup(ing.category).groupName}</span>
+                        <span className="text-[11px] text-[var(--fg-dim)] shrink-0">{getFoodGroup(ing.category).groupName}</span>
                       </button>
                     );
                   })}
                 </div>
               )}
             </div>
+
           </div>
         </div>
 
         {/* ── Main content ── */}
-        <div className="flex-1 flex min-h-0 relative">
-
-          {/* ── Pro Paywall Overlay ── */}
-          {!isPro && (
-            <div className="absolute inset-0 z-30 flex items-center justify-center" style={{ backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)', background: 'rgba(255,255,255,0.65)' }}>
-              <div className="max-w-[380px] w-full mx-4 text-center">
-                <div className="mx-auto w-14 h-14 rounded-2xl flex items-center justify-center mb-5" style={{ background: 'linear-gradient(135deg, #92400e, #78350f)', boxShadow: '0 8px 24px rgba(120,53,15,0.25)' }}>
-                  <FlaskConical size={24} className="text-amber-200" />
-                </div>
-
-                <h3 className="text-[20px] font-bold text-[var(--fg)] leading-tight">
-                  Unlock Flavor Lab
-                </h3>
-                <p className="text-[13px] text-[var(--fg-muted)] mt-2 leading-relaxed max-w-[300px] mx-auto">
-                  Explore compound connections, discover classic pairings, and remix your flavor combinations.
-                </p>
-
-                <div className="mt-5 space-y-2.5 text-left max-w-[280px] mx-auto">
-                  <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-[#fef3c7] flex items-center justify-center shrink-0">
-                      <BarChart3 size={15} className="text-amber-800" />
-                    </div>
-                    <div>
-                      <div className="text-[12px] font-semibold text-[var(--fg)]">Interactive pairing graph</div>
-                      <div className="text-[11px] text-[var(--fg-muted)]">Visualize harmony, contrast & bridge connections</div>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-[#fef3c7] flex items-center justify-center shrink-0">
-                      <Atom size={15} className="text-amber-800" />
-                    </div>
-                    <div>
-                      <div className="text-[12px] font-semibold text-[var(--fg)]">Compound DNA analysis</div>
-                      <div className="text-[11px] text-[var(--fg-muted)]">See exactly which compounds create each pairing</div>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-[#fef3c7] flex items-center justify-center shrink-0">
-                      <Sparkles size={15} className="text-amber-800" />
-                    </div>
-                    <div>
-                      <div className="text-[12px] font-semibold text-[var(--fg)]">Smart remix suggestions</div>
-                      <div className="text-[11px] text-[var(--fg-muted)]">AI-powered next-ingredient recommendations</div>
-                    </div>
-                  </div>
-                </div>
-
-                <button
-                  className="mt-6 w-full max-w-[280px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-[13px] font-bold transition-all hover:brightness-95 hover:shadow-lg active:scale-[0.97]"
-                  style={{ background: 'linear-gradient(135deg, #fde68a, #fbbf24)', color: '#78350f', boxShadow: '0 4px 16px rgba(251,191,36,0.35)' }}
-                >
-                  <Zap size={15} />
-                  Upgrade to Pro
-                </button>
-                <p className="mt-2.5 text-[11px] text-[var(--fg-muted)]">
-                  Unlimited flavor exploration
-                </p>
-              </div>
-            </div>
-          )}
+        <div className="flex-1 flex min-h-0 relative overflow-hidden rounded-b-2xl">
 
           {/* ── Graph Area ── */}
           <div
@@ -727,49 +937,171 @@ export function ComparisonModal({ onClose }: Props) {
             style={{ backgroundImage: 'radial-gradient(circle, #d1d5db 1px, transparent 1px)', backgroundSize: '20px 20px' }}
           >
             {!canGraph ? (
-              /* ── Empty state: Classic starters ── */
-              <div className="absolute inset-0 flex flex-col items-center justify-center px-8">
-                <div className="w-14 h-14 rounded-2xl flex items-center justify-center mb-4"
-                  style={{ background: 'linear-gradient(135deg, #e07a5f20, #81b29a20)', border: '1px solid #e5e7eb' }}>
-                  <FlaskConical size={22} className="text-[var(--fg-dim)]" />
-                </div>
-                <h3 className="text-base font-bold text-[var(--fg)] mb-1">Start exploring</h3>
-                <p className="text-[12px] text-[var(--fg-muted)] mb-6 text-center max-w-[280px]">
-                  Add 2+ ingredients above, or start with a classic pairing
-                </p>
-                <div className="grid grid-cols-2 gap-2 w-full max-w-[400px]">
-                  {classicStarterPairs.map(([a, b]) => {
-                    const colorA = groupColor(getFoodGroup(a.category).groupId);
-                    const colorB = groupColor(getFoodGroup(b.category).groupId);
-                    const score = getTraditionalScore(a.name, b.name);
-                    return (
-                      <button
-                        key={`${a.id}-${b.id}`}
-                        onClick={() => { addToComparison(a.id); addToComparison(b.id); }}
-                        className="flex items-center gap-3 p-3 rounded-xl border border-[var(--border-light)] hover:border-[var(--border)] hover:bg-white/80 transition-all text-left group active:scale-[0.98]"
-                      >
-                        <div className="flex -space-x-1.5 shrink-0">
-                          <span className="w-7 h-7 rounded-full border-2 border-white flex items-center justify-center text-[10px] font-bold text-white shadow-sm"
-                            style={{ backgroundColor: colorA }}>
-                            {a.name[0]?.toUpperCase()}
-                          </span>
-                          <span className="w-7 h-7 rounded-full border-2 border-white flex items-center justify-center text-[10px] font-bold text-white shadow-sm"
-                            style={{ backgroundColor: colorB }}>
-                            {b.name[0]?.toUpperCase()}
-                          </span>
+              /* ── Empty state: Onboarding ── */
+              <div className="absolute inset-0 overflow-y-auto hide-scrollbar">
+                <div className="flex flex-col items-center px-8 py-10 min-h-full">
+
+                  {/* Hero */}
+                  <div className="relative mb-8">
+                    <div className="w-16 h-16 rounded-2xl flex items-center justify-center"
+                      style={{
+                        background: 'linear-gradient(135deg, #e07a5f, #81b29a)',
+                        boxShadow: '0 8px 32px rgba(224,122,95,0.25)',
+                      }}>
+                      <FlaskConical size={26} className="text-white" />
+                    </div>
+                    <div className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-white border-2 border-[#81b29a] flex items-center justify-center">
+                      <Sparkles size={9} className="text-[#81b29a]" />
+                    </div>
+                  </div>
+
+                  <h3 className="text-[20px] font-bold text-[var(--fg)] mb-1.5 tracking-tight">Flavor Lab</h3>
+                  <p className="text-[12px] text-[var(--fg-muted)] text-center max-w-[320px] leading-relaxed mb-8">
+                    Discover how ingredients connect through shared flavor compounds.
+                    Add ingredients above, start from a classic pairing, or load a saved blueprint.
+                  </p>
+
+                  {/* Quick-start cards grid */}
+                  <div className="w-full max-w-[520px] space-y-5">
+
+                    {/* Classic pairings */}
+                    <div>
+                      <div className="flex items-center gap-2 mb-2.5">
+                        <Star size={11} className="text-amber-500" />
+                        <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--fg-muted)]">Start with a classic</span>
+                      </div>
+                      <div className="grid grid-cols-2 gap-2">
+                        {classicStarterPairs.map(([a, b]) => {
+                          const colorA = groupColor(getFoodGroup(a.category).groupId);
+                          const colorB = groupColor(getFoodGroup(b.category).groupId);
+                          const score = getTraditionalScore(a.name, b.name);
+                          return (
+                            <button
+                              key={`${a.id}-${b.id}`}
+                              onClick={() => { addToComparison(a.id); addToComparison(b.id); }}
+                              className="flex items-center gap-3 p-3 rounded-xl border border-white/40 bg-white/60 backdrop-blur-sm hover:bg-white/80 hover:border-[var(--border)] transition-all text-left group active:scale-[0.98] shadow-sm"
+                            >
+                              <div className="flex -space-x-1.5 shrink-0">
+                                <span className="w-7 h-7 rounded-full border-2 border-white flex items-center justify-center text-[11px] font-bold text-white shadow-sm"
+                                  style={{ backgroundColor: colorA }}>
+                                  {a.name[0]?.toUpperCase()}
+                                </span>
+                                <span className="w-7 h-7 rounded-full border-2 border-white flex items-center justify-center text-[11px] font-bold text-white shadow-sm"
+                                  style={{ backgroundColor: colorB }}>
+                                  {b.name[0]?.toUpperCase()}
+                                </span>
+                              </div>
+                              <div className="min-w-0 flex-1">
+                                <div className="text-[11px] font-semibold text-[var(--fg)] truncate">
+                                  {a.name} + {b.name}
+                                </div>
+                                <div className="text-[11px] text-[var(--fg-dim)] flex items-center gap-1">
+                                  <Star size={8} className="text-amber-500 fill-amber-500" />
+                                  {score >= 0.95 ? 'Iconic' : score >= 0.85 ? 'Very classic' : 'Classic'}
+                                </div>
+                              </div>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    {/* Saved blueprints */}
+                    {blueprints.length > 0 && (
+                      <div>
+                        <div className="flex items-center gap-2 mb-2.5">
+                          <FolderOpen size={11} className="text-[var(--fg-muted)]" />
+                          <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--fg-muted)]">Your blueprints</span>
                         </div>
-                        <div className="min-w-0 flex-1">
-                          <div className="text-[11px] font-semibold text-[var(--fg)] truncate">
-                            {a.name} + {b.name}
-                          </div>
-                          <div className="text-[9px] text-[var(--fg-dim)] flex items-center gap-1">
-                            <Star size={8} className="text-amber-500 fill-amber-500" />
-                            {score >= 0.95 ? 'Iconic' : score >= 0.85 ? 'Very classic' : 'Classic'}
-                          </div>
+                        <div className="grid grid-cols-2 gap-2">
+                          {blueprints.slice(0, 4).map((bp) => (
+                            <button
+                              key={bp.id}
+                              onClick={() => {
+                                setComparisonSet(bp.ingredientIds);
+                                setBlueprintName(bp.name);
+                              }}
+                              className="flex items-center gap-3 p-3 rounded-xl border border-white/40 bg-white/60 backdrop-blur-sm hover:bg-white/80 hover:border-[var(--border)] transition-all text-left group active:scale-[0.98] shadow-sm"
+                            >
+                              <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
+                                style={{ background: 'linear-gradient(135deg, #26465310, #81b29a10)', border: '1px solid #e5e7eb' }}>
+                                <span className="text-[11px] font-bold text-[var(--fg-muted)]">{bp.ingredientIds.length}</span>
+                              </div>
+                              <div className="min-w-0 flex-1">
+                                <div className="text-[11px] font-semibold text-[var(--fg)] truncate">{bp.name}</div>
+                                <div className="text-[11px] text-[var(--fg-dim)]">
+                                  {Math.round(bp.metadata.overallHarmony * 100)}% harmony
+                                </div>
+                              </div>
+                              <ArrowRight size={10} className="text-[var(--fg-dim)] opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
+                            </button>
+                          ))}
                         </div>
-                      </button>
-                    );
-                  })}
+                      </div>
+                    )}
+
+                    {/* Ask AI */}
+                    <div>
+                      <div className="flex items-center gap-2 mb-2.5">
+                        <MessageSquareText size={11} className="text-[var(--fg-muted)]" />
+                        <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--fg-muted)]">Ask the AI assistant</span>
+                        <ArrowRight size={9} className="text-[var(--fg-dim)]" />
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {[
+                          { q: 'Build a dessert around lavender', color: '#8b5cf6' },
+                          { q: 'What bridges chocolate and chili?', color: '#e07a5f' },
+                          { q: 'Create a bold umami combination', color: '#264653' },
+                          { q: 'Suggest a summer salad pairing', color: '#81b29a' },
+                        ].map(({ q, color }) => (
+                          <button
+                            key={q}
+                            onClick={() => {
+                              // Focus the chat input and pre-fill the question
+                              const chatInput = document.querySelector<HTMLTextAreaElement>('[data-chat-input]');
+                              if (chatInput) {
+                                chatInput.focus();
+                                // Dispatch input event to trigger React state
+                                const nativeInputValueSetter = Object.getOwnPropertyDescriptor(
+                                  window.HTMLTextAreaElement.prototype, 'value',
+                                )?.set;
+                                nativeInputValueSetter?.call(chatInput, q);
+                                chatInput.dispatchEvent(new Event('input', { bubbles: true }));
+                              }
+                            }}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-medium border backdrop-blur-sm transition-all hover:shadow-sm active:scale-[0.98]"
+                            style={{ borderColor: `${color}30`, color, backgroundColor: `${color}12` }}
+                          >
+                            <Sparkles size={9} />
+                            {q}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* How it works */}
+                    <div className="pt-2 border-t border-[var(--border-light)]">
+                      <div className="flex items-center gap-2 mb-3">
+                        <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--fg-dim)]">How it works</span>
+                      </div>
+                      <div className="grid grid-cols-3 gap-3">
+                        {[
+                          { step: '1', title: 'Add ingredients', desc: 'Search above or pick a classic pairing to get started' },
+                          { step: '2', title: 'Explore connections', desc: 'See compound overlaps, harmony scores, and pairing types' },
+                          { step: '3', title: 'Save & export', desc: 'Save blueprints to revisit later, or export as PDF' },
+                        ].map(({ step, title, desc }) => (
+                          <div key={step} className="text-center p-3 rounded-xl bg-white/60 backdrop-blur-sm border border-white/40 shadow-sm">
+                            <div className="w-6 h-6 rounded-full bg-[var(--fg)] text-white text-[11px] font-bold flex items-center justify-center mx-auto mb-2">
+                              {step}
+                            </div>
+                            <div className="text-[11px] font-semibold text-[var(--fg)] mb-0.5">{title}</div>
+                            <div className="text-[11px] text-[var(--fg-dim)] leading-relaxed">{desc}</div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                  </div>
                 </div>
               </div>
             ) : (
@@ -896,6 +1228,183 @@ export function ComparisonModal({ onClose }: Props) {
                   </g>
                 </svg>
 
+                {/* Overlap bar — top-left overlay on graph (always visible) */}
+                <div className="absolute top-3 left-3 z-10 px-3 py-2 rounded-xl bg-white/80 backdrop-blur-sm border border-[var(--border-light)] shadow-sm"
+                  style={{ minWidth: '180px' }}>
+                  {connectionSummary.total > 0 ? (
+                    <>
+                      <div className="flex items-center justify-between mb-1">
+                        <div className="flex items-center gap-2">
+                          <span className="text-[11px] font-mono uppercase tracking-[0.06em] text-[var(--fg-dim)]">Overlap</span>
+                          <div className="flex items-center gap-1.5">
+                            {connectionSummary.harmony > 0 && (
+                              <span className="inline-flex items-center gap-0.5 text-[11px] font-medium" style={{ color: TYPE_STYLES.harmony.color }}>
+                                <span className="w-1 h-1 rounded-full" style={{ backgroundColor: TYPE_STYLES.harmony.color }} />
+                                {connectionSummary.harmony}
+                              </span>
+                            )}
+                            {connectionSummary.bridge > 0 && (
+                              <span className="inline-flex items-center gap-0.5 text-[11px] font-medium" style={{ color: TYPE_STYLES.bridge.color }}>
+                                <span className="w-1 h-1 rounded-full" style={{ backgroundColor: TYPE_STYLES.bridge.color }} />
+                                {connectionSummary.bridge}
+                              </span>
+                            )}
+                            {connectionSummary.contrast > 0 && (
+                              <span className="inline-flex items-center gap-0.5 text-[11px] font-medium" style={{ color: TYPE_STYLES.contrast.color }}>
+                                <span className="w-1 h-1 rounded-full" style={{ backgroundColor: TYPE_STYLES.contrast.color }} />
+                                {connectionSummary.contrast}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                        <span className="text-[11px] font-mono font-bold tabular-nums text-[var(--fg)]">{Math.round(overallHarmony * 100)}%</span>
+                      </div>
+                      <div className="h-1.5 bg-[var(--border-light)] rounded-full overflow-hidden">
+                        <div
+                          className="h-full rounded-full transition-all duration-500"
+                          style={{
+                            width: `${Math.round(overallHarmony * 100)}%`,
+                            background: `linear-gradient(90deg, ${TYPE_STYLES.contrast.color}, ${TYPE_STYLES.bridge.color}, ${TYPE_STYLES.harmony.color})`,
+                          }}
+                        />
+                      </div>
+                    </>
+                  ) : (
+                    <div className="flex items-center gap-2">
+                      <span className="text-[11px] font-mono uppercase tracking-[0.06em] text-[var(--fg-dim)]">Overlap</span>
+                      <span className="text-[11px] text-[var(--fg-dim)]">No pairing data yet</span>
+                    </div>
+                  )}
+                </div>
+
+                {/* Remix — below overlap indicator (always visible) */}
+                <div ref={remixWrapperRef} className="absolute top-[62px] left-3 z-10">
+                  <button
+                    onClick={() => setRemixOpen(!remixOpen)}
+                    className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-[11px] font-bold transition-all shadow-sm ${
+                      remixOpen
+                        ? 'bg-[#e07a5f] text-white shadow-md'
+                        : 'bg-[#e07a5f]/90 text-white hover:bg-[#e07a5f] hover:shadow-md'
+                    }`}
+                  >
+                    <Sparkles size={12} />
+                    Remix
+                    {remixSuggestions.length > 0 && (
+                      <span className="w-4 h-4 rounded-full text-[11px] font-bold flex items-center justify-center"
+                        style={{ background: 'rgba(255,255,255,0.25)' }}>
+                        {remixSuggestions.length}
+                      </span>
+                    )}
+                    <ChevronDown size={11} className={`transition-transform ${remixOpen ? 'rotate-180' : ''}`} />
+                  </button>
+
+                  {remixOpen && (
+                    <div className="absolute top-full left-0 mt-1.5 w-[280px] bg-white rounded-xl border border-[var(--border)] overflow-hidden z-50"
+                      style={{ boxShadow: '0 12px 40px rgba(0,0,0,0.12)' }}>
+                      {remixSuggestions.length > 0 ? (
+                        <>
+                          <div className="px-3 pt-2 pb-1 text-[11px] font-mono uppercase tracking-[0.1em] text-[var(--fg-dim)]">
+                            Suggested next ingredient
+                          </div>
+                          {remixSuggestions.map((sug) => {
+                            const color = groupColor(getFoodGroup(sug.ingredient.category).groupId);
+                            return (
+                              <button
+                                key={sug.id}
+                                onClick={() => { addToComparison(sug.id); setRemixOpen(false); }}
+                                className="flex items-center gap-2.5 w-full px-3 py-2 hover:bg-[var(--hover-bg)] transition-colors text-left"
+                              >
+                                <span
+                                  className="w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-bold text-white shrink-0"
+                                  style={{ backgroundColor: color }}
+                                >
+                                  {sug.ingredient.name[0]?.toUpperCase()}
+                                </span>
+                                <div className="flex-1 min-w-0">
+                                  <div className="text-[11px] font-semibold text-[var(--fg)] truncate">{sug.ingredient.name}</div>
+                                  <div className="text-[11px] text-[var(--fg-muted)] truncate flex items-center gap-1">
+                                    <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: TYPE_STYLES[sug.bestType].color }} />
+                                    {sug.reason}
+                                  </div>
+                                </div>
+                                {sug.classicWith.length > 0 && (
+                                  <Star size={10} className="text-amber-500 fill-amber-500 shrink-0" />
+                                )}
+                                <Plus size={12} className="text-[var(--fg-dim)] shrink-0" />
+                              </button>
+                            );
+                          })}
+                        </>
+                      ) : (
+                        /* Empty state — proactive suggestions */
+                        <div className="px-3 py-3 space-y-2.5">
+                          <div className="text-[11px] font-mono uppercase tracking-[0.1em] text-[var(--fg-dim)]">
+                            No pairing data — try adding
+                          </div>
+                          {['garlic', 'lemon', 'butter', 'basil', 'chocolate'].map((name) => {
+                            const ing = allIngredients.find((i) => i.name.toLowerCase() === name);
+                            if (!ing || comparisonSet.has(ing.id)) return null;
+                            const color = groupColor(getFoodGroup(ing.category).groupId);
+                            return (
+                              <button
+                                key={ing.id}
+                                onClick={() => { addToComparison(ing.id); setRemixOpen(false); }}
+                                className="flex items-center gap-2.5 w-full px-2 py-1.5 rounded-lg hover:bg-[var(--hover-bg)] transition-colors text-left"
+                              >
+                                <span
+                                  className="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold text-white shrink-0"
+                                  style={{ backgroundColor: color }}
+                                >
+                                  {ing.name[0]?.toUpperCase()}
+                                </span>
+                                <span className="text-[11px] font-medium text-[var(--fg)]">{ing.name}</span>
+                                <Plus size={11} className="text-[var(--fg-dim)] shrink-0 ml-auto" />
+                              </button>
+                            );
+                          })}
+                        </div>
+                      )}
+
+                      {/* Shuffle suggestions */}
+                      <div className="border-t border-[var(--border-light)] px-3 py-2">
+                        {shuffledSuggestions.length > 0 && remixSeed > 0 && (
+                          <>
+                            <div className="px-0 pt-0.5 pb-1 text-[11px] font-mono uppercase tracking-[0.1em] text-[var(--fg-dim)]">
+                              More ideas
+                            </div>
+                            {shuffledSuggestions.slice(0, 4).map((sug) => {
+                              const color = groupColor(getFoodGroup(sug.ingredient.category).groupId);
+                              return (
+                                <button
+                                  key={sug.ingredient.id}
+                                  onClick={() => { addToComparison(sug.ingredient.id); setRemixOpen(false); }}
+                                  className="flex items-center gap-2.5 w-full px-2 py-1.5 rounded-lg hover:bg-[var(--hover-bg)] transition-colors text-left"
+                                >
+                                  <span
+                                    className="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold text-white shrink-0"
+                                    style={{ backgroundColor: color }}
+                                  >
+                                    {sug.ingredient.name[0]?.toUpperCase()}
+                                  </span>
+                                  <span className="flex-1 text-[11px] font-medium text-[var(--fg)] truncate">{sug.ingredient.name}</span>
+                                  <Plus size={11} className="text-[var(--fg-dim)] shrink-0" />
+                                </button>
+                              );
+                            })}
+                          </>
+                        )}
+                        <button
+                          onClick={handleRemixShuffle}
+                          className="w-full flex items-center justify-center gap-2 px-3 py-2 mt-1 rounded-lg text-[11px] font-bold text-[#e07a5f] bg-[#e07a5f]/[0.08] hover:bg-[#e07a5f]/[0.14] border border-[#e07a5f]/20 transition-all active:scale-[0.98]"
+                        >
+                          <Shuffle size={13} />
+                          Show different suggestions
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
                 {/* Zoom controls */}
                 <div className="absolute top-3 right-3 flex flex-col gap-1 z-10">
                   <button onClick={handleZoomIn} aria-label="Zoom in" className="w-7 h-7 flex items-center justify-center rounded-lg bg-white/80 backdrop-blur-sm border border-[var(--border-light)] text-[var(--fg-muted)] hover:text-[var(--fg)] hover:bg-white transition-colors shadow-sm">
@@ -907,32 +1416,32 @@ export function ComparisonModal({ onClose }: Props) {
                   <button onClick={handleZoomReset} aria-label="Reset zoom" className="w-7 h-7 flex items-center justify-center rounded-lg bg-white/80 backdrop-blur-sm border border-[var(--border-light)] text-[var(--fg-muted)] hover:text-[var(--fg)] hover:bg-white transition-colors shadow-sm">
                     <Maximize2 size={12} />
                   </button>
-                  <span className="text-[9px] font-mono text-[var(--fg-dim)] text-center mt-0.5 tabular-nums">
+                  <span className="text-[11px] font-mono text-[var(--fg-dim)] text-center mt-0.5 tabular-nums">
                     {zoomLevel}%
                   </span>
                 </div>
 
                 {/* Legend */}
                 <div className="absolute bottom-3 left-3 flex items-center gap-3 px-3 py-2 rounded-xl bg-white/70 backdrop-blur-sm border border-[var(--border-light)] z-20">
-                  <span className="relative group inline-flex items-center gap-1 text-[9px] text-[var(--fg-muted)] cursor-default">
+                  <span className="relative group inline-flex items-center gap-1 text-[11px] text-[var(--fg-muted)] cursor-default">
                     <Blend size={9} style={{ color: TYPE_STYLES.harmony.color }} />
                     <span className="w-3 h-[1.5px] rounded" style={{ backgroundColor: TYPE_STYLES.harmony.color }} />
                     Harmony
-                    <span className="absolute bottom-full left-0 mb-2 px-2.5 py-1.5 rounded-lg bg-[var(--fg)] text-white text-[10px] font-medium leading-snug w-[180px] opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity z-50 shadow-lg">High compound overlap — these ingredients share many flavors</span>
+                    <span className="absolute bottom-full left-0 mb-2 px-2.5 py-1.5 rounded-lg bg-[var(--fg)] text-white text-[11px] font-medium leading-snug w-[180px] opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity z-50 shadow-lg">High compound overlap — these ingredients share many flavors</span>
                   </span>
-                  <span className="relative group inline-flex items-center gap-1 text-[9px] text-[var(--fg-muted)] cursor-default">
+                  <span className="relative group inline-flex items-center gap-1 text-[11px] text-[var(--fg-muted)] cursor-default">
                     <Contrast size={9} style={{ color: TYPE_STYLES.contrast.color }} />
                     <span className="w-3 border-t-[1.5px] border-dashed" style={{ borderColor: TYPE_STYLES.contrast.color }} />
                     Contrast
-                    <span className="absolute bottom-full left-0 mb-2 px-2.5 py-1.5 rounded-lg bg-[var(--fg)] text-white text-[10px] font-medium leading-snug w-[180px] opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity z-50 shadow-lg">Low overlap — complementary flavors that create tension</span>
+                    <span className="absolute bottom-full left-0 mb-2 px-2.5 py-1.5 rounded-lg bg-[var(--fg)] text-white text-[11px] font-medium leading-snug w-[180px] opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity z-50 shadow-lg">Low overlap — complementary flavors that create tension</span>
                   </span>
-                  <span className="relative group inline-flex items-center gap-1 text-[9px] text-[var(--fg-muted)] cursor-default">
+                  <span className="relative group inline-flex items-center gap-1 text-[11px] text-[var(--fg-muted)] cursor-default">
                     <GitBranch size={9} style={{ color: TYPE_STYLES.bridge.color }} />
                     <span className="w-3 border-t-[1.5px] border-dotted" style={{ borderColor: TYPE_STYLES.bridge.color }} />
                     Bridge
-                    <span className="absolute bottom-full left-0 mb-2 px-2.5 py-1.5 rounded-lg bg-[var(--fg)] text-white text-[10px] font-medium leading-snug w-[180px] opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity z-50 shadow-lg">Medium overlap — links two flavor worlds together</span>
+                    <span className="absolute bottom-full left-0 mb-2 px-2.5 py-1.5 rounded-lg bg-[var(--fg)] text-white text-[11px] font-medium leading-snug w-[180px] opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity z-50 shadow-lg">Medium overlap — links two flavor worlds together</span>
                   </span>
-                  <span className="inline-flex items-center gap-1 text-[9px] text-[var(--fg-muted)]">
+                  <span className="inline-flex items-center gap-1 text-[11px] text-[var(--fg-muted)]">
                     <span className="w-2.5 h-2.5 rounded-full bg-amber-400 text-white text-[6px] font-bold flex items-center justify-center leading-none">C</span>
                     Classic
                   </span>
@@ -964,234 +1473,9 @@ export function ComparisonModal({ onClose }: Props) {
             )}
           </div>
 
-          {/* ── Flavor Intelligence Sidebar ── */}
+          {/* ── Sidebar: AI Chat ── */}
           <div className="w-[340px] shrink-0 border-l border-[var(--border-light)] flex flex-col overflow-hidden bg-[var(--bg-panel)]">
-            <div ref={sidebarRef} className="flex-1 overflow-y-auto p-4 space-y-5 hide-scrollbar">
-
-              {/* ── Section: Connections ── */}
-              {canGraph && (
-                <div data-sidebar-section>
-                  <div className="flex items-center gap-2 mb-3">
-                    <div className="w-4 h-[2px] rounded-full" style={{ backgroundColor: '#e07a5f' }} />
-                    <span className="text-[9px] font-mono uppercase tracking-[0.1em] text-[var(--fg-dim)]">
-                      Connections
-                    </span>
-                  </div>
-
-                  {/* Type counts */}
-                  <div className="flex items-center gap-3 mb-3">
-                    {connectionSummary.harmony > 0 && (
-                      <span className="inline-flex items-center gap-1 text-[10px] font-medium" style={{ color: TYPE_STYLES.harmony.color }}>
-                        <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: TYPE_STYLES.harmony.color }} />
-                        {connectionSummary.harmony} harmony
-                      </span>
-                    )}
-                    {connectionSummary.bridge > 0 && (
-                      <span className="inline-flex items-center gap-1 text-[10px] font-medium" style={{ color: TYPE_STYLES.bridge.color }}>
-                        <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: TYPE_STYLES.bridge.color }} />
-                        {connectionSummary.bridge} bridge
-                      </span>
-                    )}
-                    {connectionSummary.contrast > 0 && (
-                      <span className="inline-flex items-center gap-1 text-[10px] font-medium" style={{ color: TYPE_STYLES.contrast.color }}>
-                        <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: TYPE_STYLES.contrast.color }} />
-                        {connectionSummary.contrast} contrast
-                      </span>
-                    )}
-                  </div>
-
-                  {/* Overall harmony bar */}
-                  <div className="mb-4">
-                    <div className="flex items-center justify-between mb-1">
-                      <span className="text-[10px] text-[var(--fg-muted)]">Average overlap</span>
-                      <span className="text-[11px] font-mono font-bold tabular-nums text-[var(--fg)]">{Math.round(overallHarmony * 100)}%</span>
-                    </div>
-                    <div className="h-1.5 bg-[var(--border-light)] rounded-full overflow-hidden">
-                      <div
-                        className="h-full rounded-full transition-all duration-500"
-                        style={{
-                          width: `${Math.round(overallHarmony * 100)}%`,
-                          background: `linear-gradient(90deg, ${TYPE_STYLES.contrast.color}, ${TYPE_STYLES.bridge.color}, ${TYPE_STYLES.harmony.color})`,
-                        }}
-                      />
-                    </div>
-                  </div>
-
-                  {/* Connection rows — each expandable inline */}
-                  <div className="space-y-1">
-                    {edges.filter(e => e.type !== 'none').map((edge) => {
-                      const fromName = ingredientMap.get(edge.fromId)?.name || '';
-                      const toName = ingredientMap.get(edge.toId)?.name || '';
-                      const isOpen = selectedEdge === edge.key;
-
-                      // Compute compound groups inline for the open edge
-                      let compoundData: { flavorGroups: [string, { compounds: Compound[]; count: number }][]; topCompounds: Compound[]; totalShared: number } | null = null;
-                      if (isOpen && edge.pairing) {
-                        const groups = new Map<string, { compounds: Compound[]; count: number }>();
-                        for (const cid of edge.pairing.sharedCompounds) {
-                          const c = compoundMap.get(cid);
-                          if (!c) continue;
-                          const primary = (c.flavorProfile[0] || 'other').toLowerCase();
-                          const group = groups.get(primary) || { compounds: [], count: 0 };
-                          group.compounds.push(c);
-                          group.count++;
-                          groups.set(primary, group);
-                        }
-                        compoundData = {
-                          flavorGroups: [...groups.entries()].sort((a, b) => b[1].count - a[1].count).slice(0, 6),
-                          topCompounds: edge.pairing.sharedCompounds.slice(0, 5).map(cid => compoundMap.get(cid)).filter(Boolean) as Compound[],
-                          totalShared: edge.pairing.sharedCompounds.length,
-                        };
-                      }
-
-                      return (
-                        <div
-                          key={edge.key}
-                          className={`rounded-lg border transition-colors ${
-                            isOpen ? 'border-[var(--border)] bg-[var(--hover-bg)]/50' : 'border-transparent hover:bg-[var(--hover-bg)]/30'
-                          }`}
-                        >
-                          {/* Row header — click to toggle */}
-                          <button
-                            onClick={() => setSelectedEdge(isOpen ? null : edge.key)}
-                            className="flex items-center gap-2 w-full px-2.5 py-2 text-left"
-                          >
-                            <ChevronDown
-                              size={11}
-                              className="shrink-0 text-[var(--fg-dim)] transition-transform duration-200"
-                              style={{ transform: isOpen ? 'rotate(0deg)' : 'rotate(-90deg)' }}
-                            />
-                            <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: edge.color }} />
-                            <span className="text-[11px] font-medium text-[var(--fg)] truncate">{fromName}</span>
-                            <span className="text-[9px] text-[var(--fg-dim)]">&harr;</span>
-                            <span className="text-[11px] font-medium text-[var(--fg)] truncate">{toName}</span>
-                            <span className="ml-auto text-[10px] font-mono tabular-nums text-[var(--fg-muted)] shrink-0">
-                              {Math.round(edge.overlapScore * 100)}%
-                            </span>
-                            {edge.isClassic && (
-                              <Star size={9} className="text-amber-500 fill-amber-500 shrink-0" />
-                            )}
-                          </button>
-
-                          {/* Expanded: compound DNA inline */}
-                          {isOpen && compoundData && (
-                            <div className="px-3 pb-3 pt-0.5">
-                              <div className="text-[10px] text-[var(--fg-muted)] mb-2.5">
-                                {compoundData.totalShared} shared compound{compoundData.totalShared !== 1 ? 's' : ''}
-                              </div>
-
-                              {/* Flavor bars */}
-                              {compoundData.flavorGroups.length > 0 && (
-                                <div className="space-y-1.5 mb-2.5">
-                                  {compoundData.flavorGroups.map(([flavor, { count }]) => {
-                                    const maxCount = compoundData!.flavorGroups[0]?.[1].count || 1;
-                                    const width = Math.max(12, (count / maxCount) * 100);
-                                    const barColor = FLAVOR_COLORS[flavor] || '#9ca3af';
-                                    return (
-                                      <div key={flavor} className="flex items-center gap-2">
-                                        <span className="text-[9px] text-[var(--fg-muted)] w-[44px] text-right shrink-0 truncate">
-                                          {flavor}
-                                        </span>
-                                        <div className="flex-1 h-[4px] bg-[var(--border-light)] rounded-full overflow-hidden">
-                                          <div
-                                            className="h-full rounded-full"
-                                            style={{ width: `${width}%`, backgroundColor: barColor }}
-                                          />
-                                        </div>
-                                        <span className="text-[8px] font-mono text-[var(--fg-dim)] w-3 tabular-nums text-right">{count}</span>
-                                      </div>
-                                    );
-                                  })}
-                                </div>
-                              )}
-
-                              {/* Key compounds */}
-                              {compoundData.topCompounds.length > 0 && (
-                                <div className="flex flex-wrap gap-1 mb-2.5">
-                                  {compoundData.topCompounds.map((c) => (
-                                    <span key={c.id} className="px-1.5 py-px text-[8px] font-medium rounded bg-white text-[var(--fg-muted)] border border-[var(--border-light)]">
-                                      {c.name}
-                                    </span>
-                                  ))}
-                                </div>
-                              )}
-
-                              {/* Why it works */}
-                              <p className="text-[9px] text-[var(--fg-dim)] leading-relaxed">
-                                {edge.type === 'harmony'
-                                  ? `High overlap — these flavors blend seamlessly with ${compoundData.totalShared} shared molecules.`
-                                  : edge.type === 'bridge'
-                                    ? `Moderate overlap bridges two flavor worlds through ${compoundData.totalShared} shared compounds.`
-                                    : `Low overlap creates exciting contrast, sharing just ${compoundData.totalShared} compounds.`
-                                }
-                                {edge.isClassic && ' A time-tested classic pairing.'}
-                              </p>
-                            </div>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
-
-              {/* ── Section: Remix Suggestions ── */}
-              {remixSuggestions.length > 0 && (
-                <div data-sidebar-section className="pt-1">
-                  <div className="flex items-center gap-2 mb-3">
-                    <div className="w-4 h-[2px] rounded-full" style={{ backgroundColor: '#264653' }} />
-                    <span className="text-[9px] font-mono uppercase tracking-[0.1em] text-[var(--fg-dim)]">
-                      Remix
-                    </span>
-                    <span className="text-[9px] text-[var(--fg-dim)] ml-auto">try next</span>
-                  </div>
-
-                  <div className="space-y-1">
-                    {remixSuggestions.map((sug) => {
-                      const color = groupColor(getFoodGroup(sug.ingredient.category).groupId);
-                      return (
-                        <button
-                          key={sug.id}
-                          onClick={() => addToComparison(sug.id)}
-                          className="flex items-center gap-2.5 w-full px-2.5 py-2 rounded-lg border border-[var(--border-light)] hover:border-[var(--border)] hover:bg-[var(--hover-bg)] transition-all text-left active:scale-[0.98]"
-                        >
-                          <span
-                            className="w-6 h-6 rounded-full flex items-center justify-center text-[9px] font-bold text-white shrink-0"
-                            style={{ backgroundColor: color }}
-                          >
-                            {sug.ingredient.name[0]?.toUpperCase()}
-                          </span>
-                          <div className="flex-1 min-w-0">
-                            <div className="text-[11px] font-semibold text-[var(--fg)] truncate">
-                              {sug.ingredient.name}
-                            </div>
-                            <div className="text-[9px] text-[var(--fg-muted)] truncate flex items-center gap-1">
-                              <span className="w-1 h-1 rounded-full shrink-0" style={{ backgroundColor: TYPE_STYLES[sug.bestType].color }} />
-                              {sug.reason}
-                            </div>
-                          </div>
-                          {sug.classicWith.length > 0 && (
-                            <Star size={10} className="text-amber-500 fill-amber-500 shrink-0" />
-                          )}
-                          <Plus size={12} className="text-[var(--fg-dim)] shrink-0" />
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
-
-              {/* ── Empty sidebar state ── */}
-              {!canGraph && (
-                <div data-sidebar-section className="flex flex-col items-center justify-center text-center py-8">
-                  <Atom size={24} className="text-[var(--fg-dim)] mb-3" />
-                  <p className="text-[12px] font-medium text-[var(--fg-muted)] mb-1">Flavor Intelligence</p>
-                  <p className="text-[10px] text-[var(--fg-dim)] max-w-[220px]">
-                    Connection analysis, compound breakdowns, and remix suggestions will appear here once you add 2+ ingredients.
-                  </p>
-                </div>
-              )}
-            </div>
+            <FlavorLabChat ingredients={ingredients} />
           </div>
         </div>
       </div>

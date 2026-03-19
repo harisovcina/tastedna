@@ -234,12 +234,12 @@ export function IngredientPanel({ details, onClose, onOpenKnowledgeBase }: Props
                 <span className="text-[11px] font-bold tracking-wide uppercase text-[var(--fg)]">
                   Harmonies
                 </span>
-                <span className="ml-1.5 text-[10px] text-[var(--fg-dim)] tabular-nums">
+                <span className="ml-1.5 text-[11px] text-[var(--fg-dim)] tabular-nums">
                   {discoverHarmonies.length}
                 </span>
               </div>
             </div>
-            <p className="text-[10px] text-[var(--fg-muted)] mb-2.5 pl-[18px] leading-relaxed">
+            <p className="text-[11px] text-[var(--fg-muted)] mb-2.5 pl-[18px] leading-relaxed">
               Shared chemistry — these ingredients overlap in flavor compounds
             </p>
             <div className="space-y-1.5">
@@ -279,12 +279,12 @@ export function IngredientPanel({ details, onClose, onOpenKnowledgeBase }: Props
                 <span className="text-[11px] font-bold tracking-wide uppercase text-[var(--fg)]">
                   Contrasts
                 </span>
-                <span className="ml-1.5 text-[10px] text-[var(--fg-dim)] tabular-nums">
+                <span className="ml-1.5 text-[11px] text-[var(--fg-dim)] tabular-nums">
                   {discoverContrasts.length}
                 </span>
               </div>
             </div>
-            <p className="text-[10px] text-[var(--fg-muted)] mb-2.5 pl-[18px] leading-relaxed">
+            <p className="text-[11px] text-[var(--fg-muted)] mb-2.5 pl-[18px] leading-relaxed">
               Creative tension — different compound profiles that excite the palate
             </p>
             <div className="space-y-1.5">
@@ -378,7 +378,7 @@ export function IngredientPanel({ details, onClose, onOpenKnowledgeBase }: Props
                 .map((trait) => (
                   <span
                     key={trait}
-                    className="px-1.5 py-px text-[10px] font-medium rounded-md text-[var(--fg-muted)]"
+                    className="px-1.5 py-px text-[11px] font-medium rounded-md text-[var(--fg-muted)]"
                     style={{ backgroundColor: `${color}14`, color: `${color}cc` }}
                   >
                     {trait}
@@ -432,7 +432,7 @@ export function IngredientPanel({ details, onClose, onOpenKnowledgeBase }: Props
                 {tab.label}
               </span>
               <span
-                className={`ml-1.5 text-[10px] font-normal tabular-nums ${
+                className={`ml-1.5 text-[11px] font-normal tabular-nums ${
                   activeTab === tab.id ? 'text-[var(--fg-muted)]' : 'text-[var(--fg-dim)]'
                 }`}
               >

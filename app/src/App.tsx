@@ -185,6 +185,7 @@ function AiChatWidget() {
   const isOpen = useChatStore((s) => s.isOpen);
   const openChat = useChatStore((s) => s.openChat);
   const introAnimDone = useFlavorStore((s) => s.introAnimDone);
+  const flavorLabOpen = useFlavorStore((s) => s.flavorLabOpen);
   const autoOpened = useRef(false);
 
   // Auto-open chat after intro animation completes
@@ -196,7 +197,7 @@ function AiChatWidget() {
     return () => clearTimeout(timer);
   }, [introAnimDone, openChat]);
 
-  if (!introAnimDone) return null;
+  if (!introAnimDone || flavorLabOpen) return null;
 
   return (
     <>
@@ -234,12 +235,22 @@ function DesktopView() {
   const showPaywall = useFlavorStore((s) => s.showPaywall);
   const { details } = useIngredientDetails();
   const [panelOpen, setPanelOpen] = useState(false);
+  const chatIsOpen = useChatStore((s) => s.isOpen);
 
+  // Mutual exclusivity: ingredient panel and chat cannot both be open
   useEffect(() => {
     if (details) {
       setPanelOpen(true);
+      useChatStore.getState().closeChat();
     }
   }, [details]);
+
+  useEffect(() => {
+    if (chatIsOpen && panelOpen) {
+      setPanelOpen(false);
+      clearSelection();
+    }
+  }, [chatIsOpen, panelOpen, clearSelection]);
 
   const handleBackgroundClick = useCallback(() => {
     clearSelection();

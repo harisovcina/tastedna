@@ -113,10 +113,10 @@ export function CompoundsTab({ compounds, ingredient }: Props) {
       {/* Flavor Profile */}
       <div className="px-5">
         <div className="flex items-baseline justify-between mb-3">
-          <span className="text-[10px] font-bold tracking-[0.2em] text-[var(--fg)]">
+          <span className="text-[11px] font-bold tracking-[0.2em] text-[var(--fg)]">
             Flavor Profile
           </span>
-          <span className="text-[10px] text-[var(--fg-muted)]">
+          <span className="text-[11px] text-[var(--fg-muted)]">
             {compounds.length} compounds
           </span>
         </div>
@@ -147,7 +147,7 @@ export function CompoundsTab({ compounds, ingredient }: Props) {
               >
                 {isActive && (
                   <div
-                    className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 rounded text-[9px] font-bold text-white whitespace-nowrap pointer-events-none z-30"
+                    className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 rounded text-[11px] font-bold text-white whitespace-nowrap pointer-events-none z-30"
                     style={{ backgroundColor: '#374151' }}
                   >
                     {seg.flavor}
@@ -181,7 +181,7 @@ export function CompoundsTab({ compounds, ingredient }: Props) {
                     transform: isActive ? 'scale(1.3)' : 'scale(1)',
                   }}
                 />
-                <span className="text-[10px] font-bold w-16 truncate text-[var(--fg)]">
+                <span className="text-[11px] font-bold w-16 truncate text-[var(--fg)]">
                   {flavor}
                 </span>
                 <div className="flex-1 h-[3px] bg-[var(--border-light)] rounded-full overflow-hidden">
@@ -196,7 +196,7 @@ export function CompoundsTab({ compounds, ingredient }: Props) {
                     }}
                   />
                 </div>
-                <span className="text-[10px] tabular-nums text-[var(--fg-muted)] w-4 text-right">
+                <span className="text-[11px] tabular-nums text-[var(--fg-muted)] w-4 text-right">
                   {count}
                 </span>
               </div>
@@ -210,7 +210,7 @@ export function CompoundsTab({ compounds, ingredient }: Props) {
       {/* Compound List */}
       <div className="px-5">
         <div className="flex items-baseline justify-between mb-2">
-          <span className="text-[10px] font-bold tracking-[0.2em] text-[var(--fg)]">
+          <span className="text-[11px] font-bold tracking-[0.2em] text-[var(--fg)]">
             Compounds
           </span>
         </div>
@@ -238,7 +238,7 @@ export function CompoundsTab({ compounds, ingredient }: Props) {
         </div>
 
         {search && (
-          <div className="text-[10px] text-[var(--fg-muted)] mb-2">
+          <div className="text-[11px] text-[var(--fg-muted)] mb-2">
             {filteredCompounds.length} result{filteredCompounds.length !== 1 ? 's' : ''}
           </div>
         )}
@@ -271,13 +271,13 @@ export function CompoundsTab({ compounds, ingredient }: Props) {
                         className="relative group w-3 h-3 rounded-sm border border-black/15"
                         style={{ backgroundColor: getFlavorColor(fp) }}
                       >
-                        <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 px-1.5 py-0.5 rounded bg-[var(--fg)] text-white text-[9px] font-medium whitespace-nowrap opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity z-30">
+                        <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 px-1.5 py-0.5 rounded bg-[var(--fg)] text-white text-[11px] font-medium whitespace-nowrap opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity z-30">
                           {fp}
                         </span>
                       </span>
                     ))}
                     {c.flavorProfile.length > 4 && (
-                      <span className="text-[9px] font-bold text-[var(--fg-dim)] self-center ml-0.5">
+                      <span className="text-[11px] font-bold text-[var(--fg-dim)] self-center ml-0.5">
                         +{c.flavorProfile.length - 4}
                       </span>
                     )}
@@ -296,7 +296,7 @@ export function CompoundsTab({ compounds, ingredient }: Props) {
                     {c.flavorProfile.slice(0, 2).map((fp) => (
                       <span
                         key={fp}
-                        className="px-1.5 py-px rounded text-[9px] font-medium"
+                        className="px-1.5 py-px rounded text-[11px] font-medium"
                         style={{ backgroundColor: `${getFlavorColor(fp)}18`, color: getFlavorColor(fp) }}
                       >
                         {fp}
@@ -318,7 +318,7 @@ export function CompoundsTab({ compounds, ingredient }: Props) {
                       {c.flavorProfile.map((fp) => (
                         <span
                           key={fp}
-                          className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-medium"
+                          className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[11px] font-medium"
                           style={{ backgroundColor: `${getFlavorColor(fp)}18`, color: getFlavorColor(fp) }}
                         >
                           <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: getFlavorColor(fp) }} />
@@ -328,7 +328,7 @@ export function CompoundsTab({ compounds, ingredient }: Props) {
                     </div>
 
                     <div className="border-t border-[var(--border-light)] pt-2.5">
-                      <div className="text-[9px] font-bold tracking-[0.15em] text-[var(--fg-muted)] uppercase mb-2">
+                      <div className="text-[11px] font-bold tracking-[0.15em] text-[var(--fg-muted)] uppercase mb-2">
                         Also found in
                       </div>
                       {shared.length > 0 ? (
@@ -348,14 +348,14 @@ export function CompoundsTab({ compounds, ingredient }: Props) {
                               <span className="flex-1 min-w-0 text-[11px] font-medium text-[var(--fg)] truncate">
                                 {ing.name}
                               </span>
-                              <span className="text-[9px] text-[var(--fg-dim)] tabular-nums shrink-0">
+                              <span className="text-[11px] text-[var(--fg-dim)] tabular-nums shrink-0">
                                 {compoundCount} shared
                               </span>
                             </button>
                           ))}
                         </div>
                       ) : (
-                        <span className="text-[10px] text-[var(--fg-dim)]">Unique to this ingredient</span>
+                        <span className="text-[11px] text-[var(--fg-dim)]">Unique to this ingredient</span>
                       )}
                     </div>
                   </div>

@@ -2,8 +2,6 @@ import { useRef, useEffect, useCallback } from 'react';
 import gsap from 'gsap';
 import { X, Loader2 } from 'lucide-react';
 import { useChatStore } from '../../store/chatStore';
-import { useFlavorStore } from '../../store/flavorStore';
-import { streamChat } from '../../services/chatApi';
 import { ChatMessage } from './ChatMessage';
 import { ChatInput } from './ChatInput';
 import { ChatSuggestions } from './ChatSuggestions';
@@ -20,7 +18,6 @@ const TOOL_LABELS: Record<string, string> = {
 export function ChatPanel() {
   const panelRef = useRef<HTMLDivElement>(null);
   const messagesRef = useRef<HTMLDivElement>(null);
-  const abortRef = useRef<AbortController | null>(null);
   const tlRef = useRef<gsap.core.Timeline | null>(null);
 
   const isOpen = useChatStore((s) => s.isOpen);
@@ -29,8 +26,6 @@ export function ChatPanel() {
   const toolInProgress = useChatStore((s) => s.toolInProgress);
   const closeChat = useChatStore((s) => s.closeChat);
   const clearChat = useChatStore((s) => s.clearChat);
-  const isPro = useFlavorStore((s) => s.isPro);
-  const sessionId = useChatStore((s) => s.sessionId);
 
   // Animate open/close
   useEffect(() => {
@@ -68,9 +63,8 @@ export function ChatPanel() {
     const lastMsg = messages[messages.length - 1];
     if (lastMsg.role === 'user' && lastSentRef.current !== lastMsg.id) {
       lastSentRef.current = lastMsg.id;
-      sendToApi();
+      useChatStore.getState().sendChat();
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen, messages]);
 
   // Close on escape
@@ -83,58 +77,9 @@ export function ChatPanel() {
     return () => window.removeEventListener('keydown', handler);
   }, [isOpen, closeChat]);
 
-  // Abort on unmount
-  useEffect(() => {
-    return () => {
-      abortRef.current?.abort();
-    };
-  }, []);
-
-  const sendToApi = useCallback(() => {
-    const store = useChatStore.getState();
-    const chatMessages = store.messages
-      .filter((m) => !m.isStreaming)
-      .map((m) => ({ role: m.role, content: m.content }));
-
-    if (chatMessages.length === 0) return;
-
-    store.setIsLoading(true);
-    store.incrementUsage();
-    const assistantId = store.addAssistantMessage();
-
-    abortRef.current?.abort();
-    abortRef.current = streamChat(chatMessages, sessionId, isPro, {
-      onToken: (token) => {
-        useChatStore.getState().appendToken(assistantId, token);
-      },
-      onToolUse: (toolName) => {
-        useChatStore.getState().setToolInProgress(toolName);
-      },
-      onDone: () => {
-        const s = useChatStore.getState();
-        s.finalizeMessage(assistantId);
-        s.setIsLoading(false);
-        s.setToolInProgress(null);
-      },
-      onError: (code, message) => {
-        const s = useChatStore.getState();
-        if (code === 'RATE_LIMITED') {
-          s.appendToken(assistantId, 'You\'ve reached the daily free message limit. Upgrade to Pro for unlimited AI chat!');
-        } else {
-          s.appendToken(assistantId, `Sorry, something went wrong. Please try again. (${message})`);
-        }
-        s.finalizeMessage(assistantId);
-        s.setIsLoading(false);
-        s.setToolInProgress(null);
-      },
-    });
-  }, [sessionId, isPro]);
-
   const handleSend = useCallback(
     (content: string) => {
-      const store = useChatStore.getState();
-      store.addUserMessage(content);
-      // sendToApi will be triggered by the useEffect watching messages
+      useChatStore.getState().addUserMessage(content);
     },
     [],
   );

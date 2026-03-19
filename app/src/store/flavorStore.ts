@@ -34,6 +34,7 @@ interface FlavorStore {
   addToComparison: (id: string) => void;
   removeFromComparison: (id: string) => void;
   clearComparison: () => void;
+  setComparisonSet: (ids: string[]) => void;
 
   // Intro animation
   introAnimDone: boolean;
@@ -45,6 +46,10 @@ interface FlavorStore {
   showPaywall: boolean;
   setShowPaywall: (v: boolean) => void;
   recordView: () => void;
+
+  // Flavor Lab modal state (used to hide floating chat when lab is open)
+  flavorLabOpen: boolean;
+  setFlavorLabOpen: (v: boolean) => void;
 
   // Pro toggle (temporary, remove when real auth is in place)
   isPro: boolean;
@@ -118,6 +123,8 @@ export const useFlavorStore = create<FlavorStore>((set, get) => ({
 
   clearComparison: () => set({ comparisonSet: new Set() }),
 
+  setComparisonSet: (ids) => set({ comparisonSet: new Set(ids) }),
+
   // Intro animation
   introAnimDone: false,
   setIntroAnimDone: () => set({ introAnimDone: true }),
@@ -143,6 +150,10 @@ export const useFlavorStore = create<FlavorStore>((set, get) => ({
       } catch {}
       return { freeViewsUsed: next };
     }),
+
+  // Flavor Lab modal
+  flavorLabOpen: false,
+  setFlavorLabOpen: (v) => set({ flavorLabOpen: v }),
 
   // Pro toggle (temporary)
   isPro: false,

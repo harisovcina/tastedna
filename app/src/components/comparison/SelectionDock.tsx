@@ -1,4 +1,4 @@
-import { useRef, useEffect, useState } from 'react';
+import { useRef, useEffect } from 'react';
 import gsap from 'gsap';
 import { X, ArrowRight, FlaskConical, Plus } from 'lucide-react';
 import { createPortal } from 'react-dom';
@@ -10,27 +10,12 @@ import { ComparisonModal } from './ComparisonModal';
 
 const MAX_AVATARS = 4;
 
-function ProBadge({ className = '' }: { className?: string }) {
-  return (
-    <span
-      className={`inline-flex items-center px-1.5 py-px text-[9px] font-bold tracking-wider uppercase rounded-md ${className}`}
-      style={{
-        background: 'linear-gradient(135deg, #fde68a, #fcd34d)',
-        color: '#92400e',
-        letterSpacing: '0.06em',
-        lineHeight: '1.4',
-      }}
-    >
-      Pro
-    </span>
-  );
-}
-
 export function SelectionDock() {
   const comparisonSet = useFlavorStore((s) => s.comparisonSet);
   const ingredientMap = useFlavorStore((s) => s.ingredientMap);
   const clearComparison = useFlavorStore((s) => s.clearComparison);
-  const [modalOpen, setModalOpen] = useState(false);
+  const modalOpen = useFlavorStore((s) => s.flavorLabOpen);
+  const setModalOpen = useFlavorStore((s) => s.setFlavorLabOpen);
   const dockRef = useRef<HTMLDivElement>(null);
   const prevCount = useRef(0);
 
@@ -71,40 +56,47 @@ export function SelectionDock() {
   // ── Empty state ──
   if (ingredients.length === 0) {
     return (
-      <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50">
-        <div
-          className="flex items-center gap-2.5 pl-3 pr-4 py-2.5 rounded-2xl border border-white/20 cursor-default select-none"
-          style={{
-            background: 'rgba(255,255,255,0.60)',
-            backdropFilter: 'blur(20px) saturate(1.6)',
-            WebkitBackdropFilter: 'blur(20px) saturate(1.6)',
-            boxShadow: '0 4px 24px rgba(0,0,0,0.08), 0 0 0 1px rgba(0,0,0,0.03)',
-          }}
-        >
-          <div className="w-8 h-8 rounded-full bg-[var(--fg)]/[0.06] flex items-center justify-center">
-            <FlaskConical size={15} className="text-[var(--fg-muted)]" />
-          </div>
+      <>
+        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50">
+          <button
+            onClick={() => setModalOpen(true)}
+            className="flex items-center gap-2.5 pl-3 pr-4 py-2.5 rounded-2xl border border-white/20 select-none transition-all hover:shadow-lg active:scale-[0.98]"
+            style={{
+              background: 'rgba(255,255,255,0.60)',
+              backdropFilter: 'blur(20px) saturate(1.6)',
+              WebkitBackdropFilter: 'blur(20px) saturate(1.6)',
+              boxShadow: '0 4px 24px rgba(0,0,0,0.08), 0 0 0 1px rgba(0,0,0,0.03)',
+            }}
+          >
+            <div className="w-8 h-8 rounded-full bg-[var(--fg)]/[0.06] flex items-center justify-center">
+              <FlaskConical size={15} className="text-[var(--fg-muted)]" />
+            </div>
 
-          <div className="min-w-0">
-            <div className="flex items-center gap-1.5">
-              <span className="text-[12px] font-semibold text-[var(--fg)] leading-tight">
-                Flavor Lab
-              </span>
-              <ProBadge />
+            <div className="min-w-0 text-left">
+              <div className="flex items-center gap-1.5">
+                <span className="text-[12px] font-semibold text-[var(--fg)] leading-tight">
+                  Flavor Lab
+                </span>
+              </div>
+              <div className="text-[11px] text-[var(--fg-muted)] leading-tight mt-0.5">
+                Open to explore, create, or load a blueprint
+              </div>
             </div>
-            <div className="text-[10px] text-[var(--fg-muted)] leading-tight mt-0.5">
-              Select an ingredient, then tap <Plus size={9} className="inline -mt-px" /> <span className="font-medium">Add to Lab</span>
-            </div>
-          </div>
+            <ArrowRight size={12} className="text-[var(--fg-dim)] shrink-0" />
+          </button>
         </div>
-      </div>
+
+        {modalOpen && createPortal(
+          <ComparisonModal onClose={() => setModalOpen(false)} />,
+          document.body,
+        )}
+      </>
     );
   }
 
   // ── Populated state ──
   const visibleIngredients = ingredients.slice(0, MAX_AVATARS);
   const overflow = ingredients.length - MAX_AVATARS;
-  const canCompare = ingredients.length >= 2;
 
   return (
     <>
@@ -137,7 +129,7 @@ export function SelectionDock() {
               );
             })}
             {overflow > 0 && (
-              <div className="w-8 h-8 rounded-full border-2 border-white bg-[#f3f4f6] flex items-center justify-center text-[10px] font-bold text-[#6b7280] shadow-sm">
+              <div className="w-8 h-8 rounded-full border-2 border-white bg-[#f3f4f6] flex items-center justify-center text-[11px] font-bold text-[#6b7280] shadow-sm">
                 +{overflow}
               </div>
             )}
@@ -145,18 +137,10 @@ export function SelectionDock() {
 
           {/* Open Lab CTA */}
           <button
-            onClick={() => canCompare && setModalOpen(true)}
-            disabled={!canCompare}
-            aria-disabled={!canCompare}
-            aria-label={canCompare ? 'Open Flavor Lab' : 'Select at least 2 ingredients to open Flavor Lab'}
-            className={`shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[11px] font-bold transition-all ${
-              canCompare
-                ? 'bg-[var(--fg)] text-white hover:opacity-90 active:scale-[0.97]'
-                : 'bg-[var(--hover-bg)] text-[var(--fg-dim)] cursor-not-allowed'
-            }`}
+            onClick={() => setModalOpen(true)}
+            className="shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[11px] font-bold transition-all bg-[var(--fg)] text-white hover:opacity-90 active:scale-[0.97]"
           >
             Flavor Lab
-            <ProBadge className="ml-0.5" />
             <ArrowRight size={12} />
           </button>
 

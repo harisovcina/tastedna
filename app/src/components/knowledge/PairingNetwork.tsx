@@ -96,7 +96,7 @@ function PairingRow({
             style={{ width: `${pct}%`, backgroundColor: '#e5e7eb' }}
           />
         </div>
-        <div className="mt-1 text-[10px] text-[var(--fg-muted)]">
+        <div className="mt-1 text-[11px] text-[var(--fg-muted)]">
           {sharedCompounds.length} shared compounds
         </div>
       </div>
@@ -108,7 +108,7 @@ function PairingRow({
             const s = TAG_STYLES[tag];
             const Icon = s.icon;
             return (
-              <span key={tag} className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[9px] font-semibold rounded ${s.bg} ${s.text}`}>
+              <span key={tag} className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[11px] font-semibold rounded ${s.bg} ${s.text}`}>
                 {Icon && <Icon size={8} />}
                 {s.label}
               </span>
@@ -151,7 +151,7 @@ export function PairingNetwork({ classic, discover, ingredient, onNavigate }: Pr
       <div className="grid grid-cols-2 gap-6">
         {/* Classic */}
         <div>
-          <div className="text-[10px] font-bold tracking-[0.2em] text-[var(--fg)] uppercase mb-3">
+          <div className="text-[11px] font-bold tracking-[0.2em] text-[var(--fg)] uppercase mb-3">
             Classic
           </div>
           <div className="space-y-2">
@@ -173,10 +173,10 @@ export function PairingNetwork({ classic, discover, ingredient, onNavigate }: Pr
             <div className="mb-4">
               <div className="flex items-center gap-1.5 mb-3">
                 <div className="w-[3px] h-3.5 rounded-full bg-amber-400" />
-                <div className="text-[10px] font-bold tracking-[0.2em] text-[var(--fg)] uppercase">
+                <div className="text-[11px] font-bold tracking-[0.2em] text-[var(--fg)] uppercase">
                   Harmonies
                 </div>
-                <span className="text-[9px] text-[var(--fg-dim)] ml-auto tabular-nums">{discoverHarmonies.length}</span>
+                <span className="text-[11px] text-[var(--fg-dim)] ml-auto tabular-nums">{discoverHarmonies.length}</span>
               </div>
               <div className="space-y-2">
                 {discoverHarmonies.map((d) => (
@@ -191,10 +191,10 @@ export function PairingNetwork({ classic, discover, ingredient, onNavigate }: Pr
             <div>
               <div className="flex items-center gap-1.5 mb-3">
                 <div className="w-[3px] h-3.5 rounded-full bg-indigo-400" />
-                <div className="text-[10px] font-bold tracking-[0.2em] text-[var(--fg)] uppercase">
+                <div className="text-[11px] font-bold tracking-[0.2em] text-[var(--fg)] uppercase">
                   Contrasts
                 </div>
-                <span className="text-[9px] text-[var(--fg-dim)] ml-auto tabular-nums">{discoverContrasts.length}</span>
+                <span className="text-[11px] text-[var(--fg-dim)] ml-auto tabular-nums">{discoverContrasts.length}</span>
               </div>
               <div className="space-y-2">
                 {discoverContrasts.map((d) => (

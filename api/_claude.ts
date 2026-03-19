@@ -140,23 +140,32 @@ export async function streamChatResponse(
 
   try {
     while (toolRounds < MAX_TOOL_ROUNDS) {
-      const response = await client.messages.create({
+      // Stream tokens in real-time so the client sees incremental output
+      const stream = client.messages.stream({
         model: 'claude-sonnet-4-20250514',
         max_tokens: 1024,
         system: SYSTEM_PROMPT,
         messages: anthropicMessages,
         tools: toolDefinitions,
-      }, { timeout: 60000 });
+      });
 
-      for (const block of response.content) {
-        if (block.type === 'text' && block.text) {
-          const text = toolRounds > 0 ? '\n\n' + block.text : block.text;
-          onToken(text);
+      // Prepend separator between tool rounds so text doesn't mash together
+      let needsSeparator = toolRounds > 0;
+
+      stream.on('text', (text) => {
+        if (needsSeparator) {
+          onToken('\n\n');
+          needsSeparator = false;
         }
-      }
+        onToken(text);
+      });
+
+      // Wait for the full message to resolve (needed for tool use handling)
+      const response = await stream.finalMessage();
 
       if (response.stop_reason !== 'tool_use') break;
 
+      // Build assistant content for the conversation history
       const assistantContent: Anthropic.ContentBlockParam[] = [];
       for (const block of response.content) {
         if (block.type === 'text') {
@@ -173,6 +182,7 @@ export async function streamChatResponse(
 
       anthropicMessages.push({ role: 'assistant', content: assistantContent });
 
+      // Execute tool calls and collect results
       const toolResults: Anthropic.ToolResultBlockParam[] = [];
       for (const block of response.content) {
         if (block.type === 'tool_use') {
