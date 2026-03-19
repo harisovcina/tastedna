@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState, useMemo, useCallback } from 'react';
 import * as d3 from 'd3';
-import gsap from 'gsap';
 import {
   X, Blend, Contrast, GitBranch,
   ZoomIn, ZoomOut, Maximize2,
@@ -225,8 +224,9 @@ export function ComparisonModal({ onClose }: Props) {
 
   const handleClose = useCallback(() => {
     if (!overlayRef.current || !modalRef.current) { onClose(); return; }
-    gsap.to(modalRef.current, { scale: 0.94, opacity: 0, y: 20, duration: 0.2, ease: 'power2.in' });
-    gsap.to(overlayRef.current, { opacity: 0, duration: 0.25, ease: 'power2.in', onComplete: onClose });
+    overlayRef.current.style.opacity = '0';
+    modalRef.current.style.opacity = '0';
+    setTimeout(onClose, 200);
   }, [onClose]);
 
   const removeIngredient = useCallback((id: string) => {
@@ -465,11 +465,11 @@ export function ComparisonModal({ onClose }: Props) {
   // ── Effects ──
 
   useEffect(() => {
-    if (!overlayRef.current || !modalRef.current) return;
-    gsap.to(overlayRef.current, { opacity: 1, duration: 0.25, ease: 'power2.out' });
-    gsap.to(modalRef.current,
-      { scale: 1, opacity: 1, y: 0, duration: 0.35, ease: 'power3.out', delay: 0.05 },
-    );
+    // Trigger fade-in on next frame so the CSS transition picks up
+    requestAnimationFrame(() => {
+      if (overlayRef.current) overlayRef.current.style.opacity = '1';
+      if (modalRef.current) modalRef.current.style.opacity = '1';
+    });
   }, []);
 
   useEffect(() => {
@@ -584,13 +584,13 @@ export function ComparisonModal({ onClose }: Props) {
       aria-modal="true"
       aria-label="Flavor Lab"
       className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6"
-      style={{ backgroundColor: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)', opacity: 0 }}
+      style={{ backgroundColor: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)', opacity: 0, transition: 'opacity 0.2s ease' }}
       onClick={(e) => { if (e.target === e.currentTarget) handleClose(); }}
     >
       <div
         ref={modalRef}
         className="relative bg-[var(--bg-panel)] rounded-2xl flex flex-col"
-        style={{ boxShadow: '0 30px 70px -15px rgba(0,0,0,0.25), 0 0 0 1px rgba(0,0,0,0.06)', width: '82vw', height: '82vh', maxWidth: '1400px', opacity: 0, transform: 'scale(0.9) translateY(30px)' }}
+        style={{ boxShadow: '0 30px 70px -15px rgba(0,0,0,0.25), 0 0 0 1px rgba(0,0,0,0.06)', width: '82vw', height: '82vh', maxWidth: '1400px', opacity: 0, transition: 'opacity 0.2s ease' }}
       >
         {/* ── Header / Blueprint ── */}
         <div className="px-5 sm:px-6 pt-4 pb-3.5 shrink-0 border-b border-[var(--border-light)]">
