@@ -41,7 +41,7 @@ export async function streamChatResponse(
       // Use non-streaming for tool rounds, streaming only for the final text response
       const response = await client.messages.create({
         model: 'claude-sonnet-4-20250514',
-        max_tokens: 1024,
+        max_tokens: 1500,
         system: SYSTEM_PROMPT,
         messages: anthropicMessages,
         tools: toolDefinitions,
