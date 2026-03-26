@@ -17,6 +17,7 @@ interface FlavorStore {
   idToSlug: Map<string, string>;
   isLoading: boolean;
   selectedIngredients: Set<string>;
+  ingredientHistory: string[];
   hoveredIngredient: string | null;
   selectedCompound: string | null;
   chordThreshold: number;
@@ -62,6 +63,7 @@ interface FlavorStore {
 
   loadData: () => Promise<void>;
   selectIngredient: (id: string | null) => void;
+  goBackIngredient: () => void;
   toggleIngredientSelection: (id: string) => void;
   clearSelection: () => void;
   setHoveredIngredient: (id: string | null) => void;
@@ -95,6 +97,7 @@ export const useFlavorStore = create<FlavorStore>((set, get) => ({
   idToSlug: new Map(),
   isLoading: true,
   selectedIngredients: new Set<string>(),
+  ingredientHistory: [],
   hoveredIngredient: null,
   selectedCompound: null,
   chordThreshold: 0.15,
@@ -294,7 +297,19 @@ export const useFlavorStore = create<FlavorStore>((set, get) => ({
   selectIngredient: (id) =>
     set((state) => {
       if (!id) return { selectedIngredients: new Set<string>(), selectedCompound: null };
-      if (state.isPro) return { selectedIngredients: new Set([id]), selectedCompound: null };
+
+      // Push current selection to history (if there is one and it's different)
+      const currentId = state.selectedIngredients.values().next().value;
+      const history = [...state.ingredientHistory];
+      if (currentId && currentId !== id) {
+        // Keep last 50 entries, avoid consecutive duplicates
+        if (history[history.length - 1] !== currentId) {
+          history.push(currentId);
+          if (history.length > 50) history.shift();
+        }
+      }
+
+      if (state.isPro) return { selectedIngredients: new Set([id]), selectedCompound: null, ingredientHistory: history };
       if (state.freeViewsUsed >= state.freeViewsLimit) {
         return { showPaywall: true };
       }
@@ -302,7 +317,15 @@ export const useFlavorStore = create<FlavorStore>((set, get) => ({
       try {
         localStorage.setItem('tastedna_views', JSON.stringify({ count: next, date: new Date().toDateString() }));
       } catch {}
-      return { selectedIngredients: new Set([id]), selectedCompound: null, freeViewsUsed: next };
+      return { selectedIngredients: new Set([id]), selectedCompound: null, freeViewsUsed: next, ingredientHistory: history };
+    }),
+
+  goBackIngredient: () =>
+    set((state) => {
+      if (state.ingredientHistory.length === 0) return state;
+      const history = [...state.ingredientHistory];
+      const prevId = history.pop()!;
+      return { selectedIngredients: new Set([prevId]), selectedCompound: null, ingredientHistory: history };
     }),
 
   toggleIngredientSelection: (id) =>

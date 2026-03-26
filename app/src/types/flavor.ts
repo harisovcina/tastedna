@@ -46,6 +46,9 @@ export interface Ingredient {
   cuisines: string[];
   season: string[] | null;
 
+  // Recipe popularity (from RecipeNLG, null if no data)
+  recipePopularity: { count: number; score: number; rank: number } | null;
+
   // Relationships
   pairingCount: number;
   topPairings: string[];
@@ -70,6 +73,9 @@ export interface Pairing {
   overlapScore: number;
   cuisineFrequency: Record<string, number>;
   traditionalScore?: number; // 0-1 composite score
+  recipeCooccurrence?: number; // 0-1 normalized PMI from RecipeNLG
+  recipeCount?: number; // raw co-occurrence count
+  source?: 'compound' | 'recipe'; // how this pairing was discovered
 }
 
 /** Lightweight pairing entry for chord diagram rendering (no compound arrays) */
@@ -79,6 +85,7 @@ export interface PairingIndexEntry {
   s: number;  // overlapScore
   n: number;  // sharedCompounds count
   t?: number; // traditionalScore
+  r?: number; // recipeCooccurrence
 }
 
 export type ConnectionMode = 'harmony' | 'contrast' | 'bridge' | 'aroma' | 'all';

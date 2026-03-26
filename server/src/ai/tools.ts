@@ -4,7 +4,7 @@ export const toolDefinitions: Anthropic.Tool[] = [
   {
     name: 'lookup_ingredient',
     description:
-      'Look up an ingredient by name (fuzzy match). Returns id, name, category, foodGroup, flavorProfile, compoundCount, pairingCount, cuisines, and description.',
+      'Look up an ingredient by name (fuzzy match). Returns id, name, category, foodGroup, flavorProfile, compoundCount, pairingCount, cuisines, description, and recipe popularity data (how many recipes it appears in, its popularity rank among 936 ingredients).',
     input_schema: {
       type: 'object' as const,
       properties: {
@@ -16,13 +16,17 @@ export const toolDefinitions: Anthropic.Tool[] = [
   {
     name: 'get_top_pairings',
     description:
-      'Get the top pairings for an ingredient by its ID. Returns pairing partners with overlap scores and connection types.',
+      'Get the top pairings for an ingredient by its ID. Returns pairing partners with overlap scores, recipe co-occurrence data (how many recipes contain both ingredients, PMI score), connection types, and source (compound-based or recipe-backed).',
     input_schema: {
       type: 'object' as const,
       properties: {
         ingredientId: { type: 'string', description: 'Ingredient ID (e.g. "ingr_42")' },
         limit: { type: 'number', description: 'Max results (default 10)' },
-        sortBy: { type: 'string', enum: ['overlap', 'traditional'], description: 'Sort by overlap score or traditional/cultural score' },
+        sortBy: {
+          type: 'string',
+          enum: ['culinary', 'overlap', 'recipe', 'surprising'],
+          description: 'Sort by: "culinary" (unified score, default), "overlap" (compound similarity), "recipe" (recipe co-occurrence count), "surprising" (high overlap + low recipe evidence — undiscovered gems)',
+        },
       },
       required: ['ingredientId'],
     },
@@ -30,7 +34,7 @@ export const toolDefinitions: Anthropic.Tool[] = [
   {
     name: 'compare_ingredients',
     description:
-      'Compare two ingredients — shows their direct overlap, shared compounds, and shared pairing partners.',
+      'Compare two ingredients — shows their direct overlap, shared compounds, shared pairing partners, recipe co-occurrence data (how often they appear together in recipes), and whether this is a compound-backed or recipe-backed pairing.',
     input_schema: {
       type: 'object' as const,
       properties: {
@@ -56,7 +60,7 @@ export const toolDefinitions: Anthropic.Tool[] = [
   {
     name: 'search_by_criteria',
     description:
-      'Search ingredients by cuisine, flavor profile, category, or dietary restriction. Returns up to 10 matches.',
+      'Search ingredients by cuisine, flavor profile, category, or dietary restriction. Returns up to 10 matches with recipe popularity data.',
     input_schema: {
       type: 'object' as const,
       properties: {
@@ -77,6 +81,18 @@ export const toolDefinitions: Anthropic.Tool[] = [
         nameOrId: { type: 'string', description: 'Compound name or ID (e.g. "linalool", "vanillin")' },
       },
       required: ['nameOrId'],
+    },
+  },
+  {
+    name: 'discover_mysteries',
+    description:
+      'Find the most interesting "culinary mysteries" — pairings where recipe evidence is strong but compound overlap is weak. These are pairings that WORK in practice but chemistry alone cannot explain. Use this to find pairings driven by textural contrast, flavor balance, umami synergy, Maillard bridging, or cultural wisdom. Returns pairs sorted by the gap between recipe evidence and compound overlap.',
+    input_schema: {
+      type: 'object' as const,
+      properties: {
+        ingredientId: { type: 'string', description: 'Optional: limit to mysteries involving this ingredient. If omitted, returns global mysteries.' },
+        limit: { type: 'number', description: 'Max results (default 10)' },
+      },
     },
   },
 ];

@@ -30,6 +30,7 @@ export interface Ingredient {
   chordPosition: number;
   clusterId: number;
   clusterLabel: string;
+  recipePopularity: { count: number; score: number; rank: number } | null;
 }
 
 export interface Compound {
@@ -45,6 +46,9 @@ export interface Pairing {
   overlapScore: number;
   cuisineFrequency: Record<string, number>;
   traditionalScore?: number;
+  recipeCooccurrence?: number;
+  recipeCount?: number;
+  source?: 'compound' | 'recipe';
 }
 
 export interface ChatMessage {

@@ -1,11 +1,12 @@
 import { useRef, useMemo, useState } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
-import { Search, X, ChevronDown } from 'lucide-react';
+import { Search, X, ChevronDown, Fingerprint, Sparkles, Layers, Globe } from 'lucide-react';
 import type { Compound, Ingredient } from '../../types/flavor';
 import { getFlavorColor } from '../../utils/flavorColors';
 import { useFlavorStore } from '../../store/flavorStore';
 import { getIngredientImageUrl } from '../../utils/ingredientImage';
+import { getFoodGroup } from '../../utils/foodGroups';
 
 gsap.registerPlugin(useGSAP);
 
@@ -15,11 +16,38 @@ interface Props {
   ingredient: Ingredient;
 }
 
+// ── Compound Insight types ──────────────────────────────────────
+
+type Rarity = 'signature' | 'distinctive' | 'common' | 'universal';
+
+interface FlavorBridge {
+  ingredient: Ingredient;
+  sharedNotes: string[];
+  recipeCount: number;
+}
+
+interface CompoundInsight {
+  rarity: Rarity;
+  ingredientCount: number;
+  role: string;
+  bridges: FlavorBridge[];
+}
+
+const RARITY_STYLES: Record<Rarity, { bg: string; text: string; label: string; icon: typeof Fingerprint }> = {
+  signature:   { bg: 'bg-violet-100',  text: 'text-violet-700',  label: 'Signature',   icon: Fingerprint },
+  distinctive: { bg: 'bg-amber-100',   text: 'text-amber-700',   label: 'Distinctive', icon: Sparkles },
+  common:      { bg: 'bg-sky-100',     text: 'text-sky-700',     label: 'Common',      icon: Layers },
+  universal:   { bg: 'bg-gray-100',    text: 'text-gray-500',    label: 'Universal',   icon: Globe },
+};
+
+// ── Component ───────────────────────────────────────────────────
+
 export function CompoundsTab({ compounds, ingredient }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const dnaRef = useRef<HTMLDivElement>(null);
   const selectIngredient = useFlavorStore((s) => s.selectIngredient);
   const allIngredients = useFlavorStore((s) => s.ingredients);
+  const pairingLookup = useFlavorStore((s) => s.pairingLookup);
 
   const [hoveredFlavor, setHoveredFlavor] = useState<string | null>(null);
   const [search, setSearch] = useState('');
@@ -61,29 +89,127 @@ export function CompoundsTab({ compounds, ingredient }: Props) {
     );
   }, [compounds, search]);
 
-  // Find ingredients sharing a compound (cached per expansion)
-  const getSharedIngredients = useMemo(() => {
-    const cache = new Map<string, { ingredient: Ingredient; compoundCount: number }[]>();
-    return (compoundId: string) => {
-      if (cache.has(compoundId)) return cache.get(compoundId)!;
-      const result: { ingredient: Ingredient; compoundCount: number }[] = [];
-      for (const ing of allIngredients) {
-        if (ing.id === ingredient.id) continue;
-        if (ing.compoundIds.includes(compoundId)) {
-          // Count how many compounds this ingredient shares with the current one
-          let shared = 0;
-          for (const cid of ing.compoundIds) {
-            if (ingredient.compoundIds.includes(cid)) shared++;
-          }
-          result.push({ ingredient: ing, compoundCount: shared });
-        }
-        if (result.length >= 10) break;
+  // Pre-build: how many ingredients contain each compound + index
+  const { compoundIngredientCount, compoundToIngredients } = useMemo(() => {
+    const countMap = new Map<string, number>();
+    const ingrMap = new Map<string, Ingredient[]>();
+    for (const ing of allIngredients) {
+      for (const cid of ing.compoundIds) {
+        countMap.set(cid, (countMap.get(cid) ?? 0) + 1);
+        if (!ingrMap.has(cid)) ingrMap.set(cid, []);
+        ingrMap.get(cid)!.push(ing);
       }
-      result.sort((a, b) => b.compoundCount - a.compoundCount);
-      cache.set(compoundId, result);
-      return result;
+    }
+    return { compoundIngredientCount: countMap, compoundToIngredients: ingrMap };
+  }, [allIngredients]);
+
+  // Pre-build: recipe co-occurrence lookup for current ingredient
+  const recipeCoocMap = useMemo(() => {
+    const map = new Map<string, number>();
+    const entries = pairingLookup.get(ingredient.id) ?? [];
+    for (const e of entries) {
+      const otherId = e.a === ingredient.id ? e.b : e.a;
+      if (e.r && e.r > 0) map.set(otherId, e.r);
+    }
+    return map;
+  }, [pairingLookup, ingredient.id]);
+
+  const selfFoodGroup = getFoodGroup(ingredient.category).groupId;
+  const selfTopProfile = new Set(ingredient.flavorProfile.slice(0, 3));
+  const selfCompoundSet = useMemo(() => new Set(ingredient.compoundIds), [ingredient]);
+
+  // Get rich compound insights (cached)
+  const getCompoundInsight = useMemo(() => {
+    const cache = new Map<string, CompoundInsight>();
+    const compoundMap = useFlavorStore.getState().compoundMap;
+
+    return (compoundId: string): CompoundInsight => {
+      if (cache.has(compoundId)) return cache.get(compoundId)!;
+
+      const compound = compoundMap.get(compoundId);
+      const ingrCount = compoundIngredientCount.get(compoundId) ?? 0;
+      const allWithCompound = compoundToIngredients.get(compoundId) ?? [];
+
+      // Rarity
+      let rarity: Rarity;
+      if (ingrCount <= 5) rarity = 'signature';
+      else if (ingrCount <= 19) rarity = 'distinctive';
+      else if (ingrCount <= 99) rarity = 'common';
+      else rarity = 'universal';
+
+      // Role generation
+      const compoundNotes = new Set((compound?.flavorProfile ?? []).map((n) => n.toLowerCase()));
+      const matchedNotes = [...compoundNotes].filter((n) => selfTopProfile.has(n));
+      const uniqueNotes = [...compoundNotes].filter((n) => !selfTopProfile.has(n));
+
+      let role: string;
+      if (ingrCount <= 1) {
+        const noteStr = compound?.flavorProfile.slice(0, 2).join(' & ') ?? 'unique';
+        role = `Exclusive to ${ingredient.name} — defines its ${noteStr} identity`;
+      } else if (ingrCount <= 5) {
+        const noteStr = compound?.flavorProfile.slice(0, 2).join(' & ') ?? '';
+        role = `Signature molecule — one of the compounds that makes ${ingredient.name} taste like ${ingredient.name}${noteStr ? ` (${noteStr})` : ''}`;
+      } else if (uniqueNotes.length > 0 && matchedNotes.length === 0) {
+        role = `Adds hidden ${uniqueNotes.slice(0, 2).join(' & ')} depth beneath the dominant profile`;
+      } else if (matchedNotes.length > 0) {
+        role = `Key contributor to the ${matchedNotes.slice(0, 2).join(' & ')} character`;
+      } else {
+        role = `Background compound — part of the broader flavor foundation`;
+      }
+
+      // Bridge selection: find interesting ingredients that share this compound
+      const candidates: { ing: Ingredient; score: number; sharedNotes: string[] }[] = [];
+
+      for (const ing of allWithCompound) {
+        if (ing.id === ingredient.id) continue;
+        // Exclude same food group
+        if (getFoodGroup(ing.category).groupId === selfFoodGroup) continue;
+
+        // Shared flavor notes between this compound and the other ingredient's profile
+        const otherProfile = new Set(ing.flavorProfile.map((n) => n.toLowerCase()));
+        const sharedNotes = [...compoundNotes].filter((n) => otherProfile.has(n));
+
+        // Score: rarity bonus × recipe co-occurrence bonus
+        const rarityBonus = 1 / Math.max(Math.log2(ingrCount), 1);
+        const recipeCooc = recipeCoocMap.get(ing.id) ?? 0;
+        const score = rarityBonus * (recipeCooc + 0.05) + (sharedNotes.length * 0.1);
+
+        candidates.push({ ing, score, sharedNotes });
+      }
+
+      candidates.sort((a, b) => b.score - a.score);
+
+      // Diversify: max 1 per food group
+      const bridges: FlavorBridge[] = [];
+      const seenGroups = new Set<string>();
+      const maxBridges = rarity === 'signature' || rarity === 'distinctive' ? 6 : 5;
+
+      for (const c of candidates) {
+        const fg = getFoodGroup(c.ing.category).groupId;
+        if (seenGroups.has(fg)) continue;
+        seenGroups.add(fg);
+
+        // Get recipe count from pairing lookup
+        const pairEntries = pairingLookup.get(ingredient.id) ?? [];
+        const pairEntry = pairEntries.find((e) =>
+          (e.a === ingredient.id && e.b === c.ing.id) ||
+          (e.b === ingredient.id && e.a === c.ing.id)
+        );
+
+        bridges.push({
+          ingredient: c.ing,
+          sharedNotes: c.sharedNotes,
+          recipeCount: pairEntry?.r ? Math.round(pairEntry.r * 10000) : 0,
+        });
+
+        if (bridges.length >= maxBridges) break;
+      }
+
+      const insight: CompoundInsight = { rarity, ingredientCount: ingrCount, role, bridges };
+      cache.set(compoundId, insight);
+      return insight;
     };
-  }, [allIngredients, ingredient]);
+  }, [compoundIngredientCount, compoundToIngredients, recipeCoocMap, selfFoodGroup, selfTopProfile, selfCompoundSet, ingredient, pairingLookup]);
 
   useGSAP(() => {
     if (!containerRef.current) return;
@@ -246,7 +372,7 @@ export function CompoundsTab({ compounds, ingredient }: Props) {
         <div className="space-y-1.5">
           {filteredCompounds.map((c) => {
             const isExpanded = expandedId === c.id;
-            const shared = isExpanded ? getSharedIngredients(c.id) : [];
+            const insight = isExpanded ? getCompoundInsight(c.id) : null;
 
             return (
               <div
@@ -310,56 +436,129 @@ export function CompoundsTab({ compounds, ingredient }: Props) {
                   />
                 </div>
 
-                {/* Expanded: shared ingredients */}
-                {isExpanded && (
-                  <div className="px-2.5 pb-2.5">
-                    {/* All flavor notes */}
-                    <div className="flex flex-wrap gap-1 mb-3">
-                      {c.flavorProfile.map((fp) => (
-                        <span
-                          key={fp}
-                          className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[11px] font-medium"
-                          style={{ backgroundColor: `${getFlavorColor(fp)}18`, color: getFlavorColor(fp) }}
-                        >
-                          <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: getFlavorColor(fp) }} />
-                          {fp}
-                        </span>
-                      ))}
-                    </div>
+                {/* ── Expanded: compound insights ── */}
+                {isExpanded && insight && (() => {
+                  const rs = RARITY_STYLES[insight.rarity];
+                  const RarityIcon = rs.icon;
+                  const primaryColor = c.flavorProfile[0] ? getFlavorColor(c.flavorProfile[0]) : '#6b7280';
+                  return (
+                    <div className="mx-2 mb-3 rounded-xl overflow-hidden border border-[var(--border-light)]"
+                      style={{ background: `linear-gradient(135deg, ${primaryColor}06 0%, transparent 60%)` }}
+                    >
+                      {/* Top section: rarity + role */}
+                      <div className="px-3.5 pt-3.5 pb-3">
+                        {/* Rarity + count row */}
+                        <div className="flex items-center justify-between mb-2.5">
+                          <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-extrabold tracking-wide ${rs.bg} ${rs.text}`}>
+                            <RarityIcon size={11} strokeWidth={2.5} />
+                            {rs.label}
+                          </span>
+                          <span className="text-[10px] font-medium text-[var(--fg-dim)] tabular-nums">
+                            {insight.ingredientCount === 1
+                              ? 'Only here'
+                              : `${insight.ingredientCount} ingredient${insight.ingredientCount !== 1 ? 's' : ''}`}
+                          </span>
+                        </div>
 
-                    <div className="border-t border-[var(--border-light)] pt-2.5">
-                      <div className="text-[11px] font-bold tracking-[0.15em] text-[var(--fg-muted)] uppercase mb-2">
-                        Also found in
+                        {/* Role — the star of the card */}
+                        <p className="text-[12px] leading-[1.5] text-[var(--fg)] font-medium">
+                          {insight.role}
+                        </p>
                       </div>
-                      {shared.length > 0 ? (
-                        <div className="space-y-1">
-                          {shared.map(({ ingredient: ing, compoundCount }) => (
+
+                      {/* Flavor notes strip */}
+                      <div className="px-3.5 pb-3">
+                        <div className="flex flex-wrap gap-1.5">
+                          {c.flavorProfile.map((fp) => {
+                            const col = getFlavorColor(fp);
+                            return (
+                              <span
+                                key={fp}
+                                className="inline-flex items-center gap-1 px-2 py-[3px] rounded-full text-[10px] font-semibold border"
+                                style={{
+                                  backgroundColor: `${col}10`,
+                                  borderColor: `${col}30`,
+                                  color: col,
+                                }}
+                              >
+                                <span className="w-[5px] h-[5px] rounded-full" style={{ backgroundColor: col }} />
+                                {fp}
+                              </span>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      {/* Divider with label */}
+                      {insight.bridges.length > 0 && (
+                        <div className="mx-3.5 flex items-center gap-2.5">
+                          <div className="flex-1 h-px bg-[var(--border-light)]" />
+                          <span className="text-[9px] font-bold tracking-[0.2em] uppercase text-[var(--fg-dim)]">
+                            {insight.rarity === 'signature' ? 'Rare link' : 'Bridges to'}
+                          </span>
+                          <div className="flex-1 h-px bg-[var(--border-light)]" />
+                        </div>
+                      )}
+
+                      {/* Flavor bridges */}
+                      {insight.bridges.length > 0 ? (
+                        <div className="px-2 pt-2.5 pb-2 space-y-[2px]">
+                          {insight.bridges.map(({ ingredient: ing, sharedNotes, recipeCount }) => (
                             <button
                               key={ing.id}
                               onClick={(e) => { e.stopPropagation(); selectIngredient(ing.id); }}
-                              className="w-full flex items-center gap-2 px-2 py-1.5 rounded-md hover:bg-[var(--hover-bg)] transition-colors text-left"
+                              className="w-full flex items-center gap-2.5 px-2 py-2 rounded-lg hover:bg-[var(--fg)]/[0.04] active:scale-[0.98] transition-all text-left group"
                             >
-                              <img
-                                src={getIngredientImageUrl(ing.name)}
-                                alt={ing.name}
-                                className="w-6 h-6 rounded-md object-cover shrink-0 border border-[var(--border-light)]"
-                                onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
-                              />
-                              <span className="flex-1 min-w-0 text-[11px] font-medium text-[var(--fg)] truncate">
-                                {ing.name}
-                              </span>
-                              <span className="text-[11px] text-[var(--fg-dim)] tabular-nums shrink-0">
-                                {compoundCount} shared
-                              </span>
+                              <div className="relative shrink-0">
+                                <img
+                                  src={getIngredientImageUrl(ing.name)}
+                                  alt={ing.name}
+                                  className="w-8 h-8 rounded-[10px] object-cover border border-[var(--border-light)] group-hover:border-[var(--border)] transition-colors"
+                                  onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
+                                />
+                                {/* Tiny connection dot */}
+                                <span
+                                  className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full border-2 border-[var(--bg)]"
+                                  style={{ backgroundColor: primaryColor }}
+                                />
+                              </div>
+                              <div className="flex-1 min-w-0">
+                                <span className="text-[11px] font-bold text-[var(--fg)] truncate block leading-tight group-hover:text-[var(--fg)] transition-colors">
+                                  {ing.name}
+                                </span>
+                                <span className="text-[9px] text-[var(--fg-dim)] leading-tight block mt-px">
+                                  {sharedNotes.length > 0
+                                    ? `Shared ${sharedNotes.slice(0, 2).join(' · ')} character`
+                                    : ing.foodGroup}
+                                </span>
+                              </div>
+                              {recipeCount > 0 && (
+                                <span className="text-[9px] font-semibold tabular-nums shrink-0 px-2 py-[3px] rounded-full bg-[var(--hover-bg)] text-[var(--fg-muted)]">
+                                  {recipeCount > 1000 ? `${(recipeCount / 1000).toFixed(1)}k` : recipeCount}
+                                </span>
+                              )}
+                              {/* Arrow hint on hover */}
+                              <svg
+                                width="10" height="10" viewBox="0 0 10 10"
+                                className="shrink-0 text-[var(--fg-dim)] opacity-0 group-hover:opacity-60 transition-opacity -ml-1"
+                              >
+                                <path d="M3 1l4 4-4 4" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                              </svg>
                             </button>
                           ))}
                         </div>
                       ) : (
-                        <span className="text-[11px] text-[var(--fg-dim)]">Unique to this ingredient</span>
+                        <div className="px-3.5 py-4 text-center">
+                          <p className="text-[11px] text-[var(--fg-dim)] italic leading-relaxed">
+                            {insight.ingredientCount <= 1
+                              ? `Exclusive to ${ingredient.name} — this molecule exists nowhere else in our database`
+                              : 'No cross-category bridges for this compound'}
+                          </p>
+                        </div>
                       )}
                     </div>
-                  </div>
-                )}
+                  );
+                })()}
               </div>
             );
           })}

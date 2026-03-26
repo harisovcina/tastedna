@@ -73,13 +73,13 @@ const toolDefinitions: Anthropic.Tool[] = [
   },
   {
     name: 'get_top_pairings',
-    description: 'Get the top pairings for an ingredient by its ID. Returns pairing partners with overlap scores and connection types.',
+    description: 'Get the top pairings for an ingredient by its ID. Returns pairing partners with overlap scores, recipe co-occurrence data, and connection types.',
     input_schema: {
       type: 'object' as const,
       properties: {
         ingredientId: { type: 'string', description: 'Ingredient ID (e.g. "ingr_42")' },
         limit: { type: 'number', description: 'Max results (default 10)' },
-        sortBy: { type: 'string', enum: ['overlap', 'traditional'], description: 'Sort by overlap score or traditional/cultural score' },
+        sortBy: { type: 'string', enum: ['culinary', 'overlap', 'recipe', 'surprising'], description: 'Sort by: "culinary" (unified score), "overlap" (compound similarity), "recipe" (recipe co-occurrence), "surprising" (undiscovered gems)' },
       },
       required: ['ingredientId'],
     },
@@ -130,6 +130,17 @@ const toolDefinitions: Anthropic.Tool[] = [
         nameOrId: { type: 'string', description: 'Compound name or ID (e.g. "linalool", "vanillin")' },
       },
       required: ['nameOrId'],
+    },
+  },
+  {
+    name: 'discover_mysteries',
+    description: 'Find pairings where recipe evidence is strong but compound overlap is weak — culinary mysteries that chemistry alone cannot explain.',
+    input_schema: {
+      type: 'object' as const,
+      properties: {
+        ingredientId: { type: 'string', description: 'Optional: limit to mysteries involving this ingredient' },
+        limit: { type: 'number', description: 'Max results (default 10)' },
+      },
     },
   },
 ];

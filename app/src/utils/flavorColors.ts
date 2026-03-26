@@ -25,6 +25,14 @@ export const FLAVOR_COLORS: Record<string, string> = {
   tropical: '#f472b6',
   rose: '#fb7185',
   balsam: '#d97706',
+  savory: '#b91c1c',
+  marine: '#0e7490',
+  caramel: '#d97706',
+  vanilla: '#fde68a',
+  vegetal: '#65a30d',
+  funky: '#78716c',
+  berry: '#be185d',
+  alcoholic: '#7c3aed',
 };
 
 export function getFlavorColor(profile: string): string {

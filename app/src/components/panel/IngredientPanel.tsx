@@ -1,42 +1,38 @@
 import { useRef, useState, useEffect, useCallback, useMemo } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
-import { BookOpen, FlaskConical, Check } from 'lucide-react';
-import type { IngredientDetails, PairingDetail } from '../../hooks/useIngredientDetails';
+import { BookOpen, FlaskConical, Check, ChevronDown, ArrowLeft } from 'lucide-react';
+import type { IngredientDetails, PairingDetail, PairingTag } from '../../hooks/useIngredientDetails';
 import { groupColor } from '../../utils/colors';
 import { getFoodGroup } from '../../utils/foodGroups';
 import { useFlavorStore } from '../../store/flavorStore';
 import { PairingCard } from './PairingCard';
 import { CompoundsTab } from './CompoundsTab';
+import { CompareView } from './CompareView';
 
 gsap.registerPlugin(useGSAP);
 
-type TabId = 'compounds' | 'classic' | 'discover';
+type TabId = 'pairings' | 'compounds';
+type SortBy = 'culinary' | 'overlap' | 'popularity' | 'surprising';
+
+const SORT_OPTIONS: { value: SortBy; label: string }[] = [
+  { value: 'culinary', label: 'Best Match' },
+  { value: 'overlap', label: 'Compound Overlap' },
+  { value: 'popularity', label: 'Most Popular' },
+  { value: 'surprising', label: 'Most Surprising' },
+];
+
+const FILTER_TAGS: { value: PairingTag | 'all'; label: string; color: string }[] = [
+  { value: 'all', label: 'All', color: 'bg-gray-100 text-gray-700' },
+  { value: 'classic', label: 'Classic', color: 'bg-amber-100 text-amber-700' },
+  { value: 'crowd-favorite', label: 'Crowd Fav', color: 'bg-rose-100 text-rose-700' },
+  { value: 'surprising', label: 'Surprising', color: 'bg-violet-100 text-violet-700' },
+];
 
 interface Props {
   details: IngredientDetails;
   onClose: () => void;
   onOpenKnowledgeBase: () => void;
-}
-
-/** Inline Venn icon for section headers — overlapping circles represent shared/separate chemistry */
-function VennIcon({ variant }: { variant: 'harmony' | 'contrast' }) {
-  if (variant === 'harmony') {
-    // Two heavily overlapping circles
-    return (
-      <svg width="20" height="14" viewBox="0 0 20 14" className="shrink-0">
-        <circle cx="7" cy="7" r="6" fill="#f59e0b" opacity={0.35} />
-        <circle cx="13" cy="7" r="6" fill="#f59e0b" opacity={0.35} />
-      </svg>
-    );
-  }
-  // Two barely-touching circles
-  return (
-    <svg width="22" height="14" viewBox="0 0 22 14" className="shrink-0">
-      <circle cx="6" cy="7" r="5.5" fill="#6366f1" opacity={0.3} />
-      <circle cx="16" cy="7" r="5.5" fill="#6366f1" opacity={0.3} />
-    </svg>
-  );
 }
 
 export function IngredientPanel({ details, onClose, onOpenKnowledgeBase }: Props) {
@@ -45,44 +41,82 @@ export function IngredientPanel({ details, onClose, onOpenKnowledgeBase }: Props
   const tabContentRef = useRef<HTMLDivElement>(null);
   const tabBarRef = useRef<HTMLDivElement>(null);
   const clearSelection = useFlavorStore((s) => s.clearSelection);
+  const goBack = useFlavorStore((s) => s.goBackIngredient);
+  const historyLength = useFlavorStore((s) => s.ingredientHistory.length);
   const comparisonSet = useFlavorStore((s) => s.comparisonSet);
   const addToComparison = useFlavorStore((s) => s.addToComparison);
   const removeFromComparison = useFlavorStore((s) => s.removeFromComparison);
   const [imgError, setImgError] = useState(false);
   const [isExiting, setIsExiting] = useState(false);
-  const [activeTab, setActiveTab] = useState<TabId>('classic');
+  const [activeTab, setActiveTab] = useState<TabId>('pairings');
   const [visibleCount, setVisibleCount] = useState(20);
+  const [sortBy, setSortBy] = useState<SortBy>('culinary');
+  const [filterTag, setFilterTag] = useState<PairingTag | 'all'>('all');
+  const [showSortDropdown, setShowSortDropdown] = useState(false);
+  const [compareTargetId, setCompareTargetId] = useState<string | null>(null);
+  const ingredientMapStore = useFlavorStore((s) => s.ingredientMap);
   const isInitialMount = useRef(true);
   const ingredientSwitchRef = useRef(false);
 
-  const { ingredient, imageUrl, compounds, classic, discover } = details;
+  const { ingredient, imageUrl, compounds, pairings } = details;
   const color = groupColor(getFoodGroup(ingredient.category).groupId);
   const isInComparison = comparisonSet.has(ingredient.id);
 
-  // Split discover pairings into harmony + contrast sections
-  const { discoverHarmonies, discoverContrasts } = useMemo(() => {
-    const harmonies: PairingDetail[] = [];
-    const contrasts: PairingDetail[] = [];
-    for (const d of discover) {
-      if (d.mode === 'harmony') harmonies.push(d);
-      else contrasts.push(d);
+  // Sort + filter pairings
+  const filteredPairings = useMemo(() => {
+    let items = filterTag === 'all'
+      ? pairings
+      : pairings.filter((d) => d.tags.includes(filterTag));
+
+    const sorted = [...items];
+    switch (sortBy) {
+      case 'culinary':
+        sorted.sort((a, b) => b.culinaryScore - a.culinaryScore);
+        break;
+      case 'overlap':
+        sorted.sort((a, b) => b.pairing.overlapScore - a.pairing.overlapScore);
+        break;
+      case 'popularity':
+        sorted.sort((a, b) => (b.pairing.recipeCount ?? 0) - (a.pairing.recipeCount ?? 0));
+        break;
+      case 'surprising':
+        // High overlap + low recipe evidence = most surprising
+        sorted.sort((a, b) => {
+          const scoreA = a.pairing.overlapScore * (1 - (a.pairing.recipeCooccurrence ?? 0));
+          const scoreB = b.pairing.overlapScore * (1 - (b.pairing.recipeCooccurrence ?? 0));
+          return scoreB - scoreA;
+        });
+        break;
     }
-    return { discoverHarmonies: harmonies, discoverContrasts: contrasts };
-  }, [discover]);
+    return sorted;
+  }, [pairings, sortBy, filterTag]);
+
+  // Count tags for filter pills
+  const tagCounts = useMemo(() => {
+    const counts: Record<string, number> = { all: pairings.length };
+    for (const d of pairings) {
+      for (const t of d.tags) {
+        counts[t] = (counts[t] ?? 0) + 1;
+      }
+    }
+    return counts;
+  }, [pairings]);
 
   const tabs: { id: TabId; label: string; count: number }[] = [
-    { id: 'classic', label: 'Classic', count: classic.length },
-    { id: 'discover', label: 'Discover', count: discover.length },
+    { id: 'pairings', label: 'Pairings', count: pairings.length },
     { id: 'compounds', label: 'Compounds', count: compounds.length },
   ];
 
-  // Reset state when ingredient changes — auto-switch to discover if classic is empty
+  // Reset state when ingredient changes
   useEffect(() => {
     ingredientSwitchRef.current = true;
     setImgError(false);
-    setActiveTab(classic.length > 0 ? 'classic' : 'discover');
+    setActiveTab('pairings');
     setVisibleCount(20);
-  }, [ingredient.id, classic.length]);
+    setSortBy('culinary');
+    setFilterTag('all');
+    setCompareTargetId(null);
+  }, [ingredient.id]);
 
   // Reset visible count when tab changes
   useEffect(() => {
@@ -180,6 +214,7 @@ export function IngredientPanel({ details, onClose, onOpenKnowledgeBase }: Props
               key={d.ingredient.id}
               detail={d}
               index={i}
+              onCompare={(id) => setCompareTargetId(id)}
             />
           ))}
           {visibleCount < items.length && (
@@ -208,135 +243,43 @@ export function IngredientPanel({ details, onClose, onOpenKnowledgeBase }: Props
     </div>
   );
 
-  /** Renders Discover tab — two inline sections (Harmonies + Contrasts) with visual headers */
-  const renderDiscoverTab = () => {
-    if (discover.length === 0) {
-      return renderPairingList(
-        [],
-        'No discover pairings',
-        'All known pairings for this ingredient are in the Classic tab'
-      );
-    }
-
-    // Running index for stagger animation across both sections
-    let cardIndex = 0;
-
-    return (
-      <div className="px-5 space-y-4">
-        {/* ── Harmonies section ── */}
-        {discoverHarmonies.length > 0 && (
-          <div>
-            {/* Section header — warm amber accent */}
-            <div className="flex items-center gap-2 mb-2.5 pl-0.5">
-              <div className="w-[3px] h-4 rounded-full bg-amber-400" />
-              <VennIcon variant="harmony" />
-              <div className="flex-1 min-w-0">
-                <span className="text-[11px] font-bold tracking-wide uppercase text-[var(--fg)]">
-                  Harmonies
-                </span>
-                <span className="ml-1.5 text-[11px] text-[var(--fg-dim)] tabular-nums">
-                  {discoverHarmonies.length}
-                </span>
-              </div>
-            </div>
-            <p className="text-[11px] text-[var(--fg-muted)] mb-2.5 pl-[18px] leading-relaxed">
-              Shared chemistry — these ingredients overlap in flavor compounds
-            </p>
-            <div className="space-y-1.5">
-              {discoverHarmonies.slice(0, visibleCount).map((d) => {
-                const idx = cardIndex++;
-                return (
-                  <PairingCard
-                    key={d.ingredient.id}
-                    detail={d}
-                    index={idx}
-                  />
-                );
-              })}
-            </div>
-          </div>
-        )}
-
-        {/* ── Divider between sections ── */}
-        {discoverHarmonies.length > 0 && discoverContrasts.length > 0 && (
-          <div className="flex items-center gap-3 py-1">
-            <div className="flex-1 h-px bg-[var(--border-light)]" />
-            <svg width="16" height="10" viewBox="0 0 16 10" className="text-[var(--fg-dim)] shrink-0">
-              <path d="M1 5h4M11 5h4M6 1l2 4-2 4M10 1L8 5l2 4" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" fill="none" opacity="0.5" />
-            </svg>
-            <div className="flex-1 h-px bg-[var(--border-light)]" />
-          </div>
-        )}
-
-        {/* ── Contrasts section ── */}
-        {discoverContrasts.length > 0 && (
-          <div>
-            {/* Section header — cool indigo accent */}
-            <div className="flex items-center gap-2 mb-2.5 pl-0.5">
-              <div className="w-[3px] h-4 rounded-full bg-indigo-400" />
-              <VennIcon variant="contrast" />
-              <div className="flex-1 min-w-0">
-                <span className="text-[11px] font-bold tracking-wide uppercase text-[var(--fg)]">
-                  Contrasts
-                </span>
-                <span className="ml-1.5 text-[11px] text-[var(--fg-dim)] tabular-nums">
-                  {discoverContrasts.length}
-                </span>
-              </div>
-            </div>
-            <p className="text-[11px] text-[var(--fg-muted)] mb-2.5 pl-[18px] leading-relaxed">
-              Creative tension — different compound profiles that excite the palate
-            </p>
-            <div className="space-y-1.5">
-              {discoverContrasts.slice(0, Math.max(0, visibleCount - discoverHarmonies.length)).map((d) => {
-                const idx = cardIndex++;
-                return (
-                  <PairingCard
-                    key={d.ingredient.id}
-                    detail={d}
-                    index={idx}
-                  />
-                );
-              })}
-            </div>
-          </div>
-        )}
-
-        {/* Show more button across both sections */}
-        {visibleCount < discover.length && (
-          <button
-            onClick={() => setVisibleCount((c) => c + 20)}
-            className="w-full py-2.5 text-xs font-medium text-[var(--fg-muted)] hover:text-[var(--fg)] border border-[var(--border-light)] hover:border-[var(--border)] rounded-lg transition-colors"
-          >
-            Show more ({discover.length - visibleCount} remaining)
-          </button>
-        )}
-      </div>
-    );
-  };
-
   return (
     <div
       ref={panelRef}
       className="absolute right-0 top-0 bottom-0 w-[400px] bg-[var(--bg-panel)] border-l border-[var(--border-light)] flex flex-col z-40 overflow-hidden"
     >
-      {/* Close button */}
-      <button
-        onClick={handleClose}
-        aria-label="Close ingredient panel"
-        className="absolute top-3 right-3 z-20 w-8 h-8 flex items-center justify-center bg-[var(--bg)] border border-[var(--border)] rounded-full text-[var(--fg-muted)] hover:text-[var(--fg)] hover:bg-[var(--hover-bg)] transition-colors"
-      >
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-          <path d="M1 1L13 13M13 1L1 13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-        </svg>
-      </button>
-
       {/* ── Header ── */}
-      <div className="p-5 pb-4">
-        {/* Top row: image + meta */}
-        <div className="flex items-start gap-3.5">
+      <div className="px-4 pt-3 pb-4">
+        {/* Nav row: back + close */}
+        <div className="flex items-center justify-between mb-3">
+          <button
+            onClick={goBack}
+            disabled={historyLength === 0}
+            aria-label="Go back"
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-semibold rounded-lg transition-colors ${
+              historyLength > 0
+                ? 'text-[var(--fg-muted)] hover:text-[var(--fg)] hover:bg-[var(--hover-bg)] cursor-pointer'
+                : 'text-[var(--fg-dim)]/30 cursor-default'
+            }`}
+          >
+            <ArrowLeft size={13} />
+            Back
+          </button>
+          <button
+            onClick={handleClose}
+            aria-label="Close"
+            className="w-7 h-7 flex items-center justify-center rounded-full text-[var(--fg-dim)] hover:text-[var(--fg)] hover:bg-[var(--hover-bg)] transition-colors"
+          >
+            <svg width="12" height="12" viewBox="0 0 14 14" fill="none">
+              <path d="M1 1L13 13M13 1L1 13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+            </svg>
+          </button>
+        </div>
+
+        {/* Ingredient info */}
+        <div className="flex items-center gap-3.5">
           <div
-            className="w-[72px] h-[72px] overflow-hidden shrink-0 rounded-2xl shadow-sm"
+            className="w-[64px] h-[64px] overflow-hidden shrink-0 rounded-2xl shadow-sm"
             style={{ border: `2px solid ${color}20` }}
           >
             {!imgError ? (
@@ -356,29 +299,30 @@ export function IngredientPanel({ details, onClose, onOpenKnowledgeBase }: Props
             )}
           </div>
 
-          <div className="flex-1 min-w-0 py-0.5">
-            <h2 className="text-[20px] font-bold text-[var(--fg)] truncate leading-tight">
+          <div className="flex-1 min-w-0">
+            <h2 className="text-[18px] font-bold text-[var(--fg)] truncate leading-tight">
               {ingredient.name}
             </h2>
-            <div className="flex items-center gap-1.5 mt-1">
+            <div className="flex items-center gap-1.5 mt-0.5">
               <span
                 className="w-2 h-2 rounded-full shrink-0"
                 style={{ backgroundColor: color }}
               />
-              <span className="text-[12px] text-[var(--fg-muted)] font-medium">
+              <span className="text-[11px] text-[var(--fg-muted)] font-medium">
                 {ingredient.category}
               </span>
             </div>
-            <div className="flex flex-wrap gap-1 mt-2">
+            <div className="flex flex-wrap gap-1 mt-1.5">
               {(ingredient.clusterLabel ?? '')
                 .split('(')[0]
                 .split(',')
                 .map((t) => t.trim())
                 .filter(Boolean)
+                .slice(0, 3)
                 .map((trait) => (
                   <span
                     key={trait}
-                    className="px-1.5 py-px text-[11px] font-medium rounded-md text-[var(--fg-muted)]"
+                    className="px-1.5 py-px text-[10px] font-medium rounded-md"
                     style={{ backgroundColor: `${color}14`, color: `${color}cc` }}
                   >
                     {trait}
@@ -389,10 +333,10 @@ export function IngredientPanel({ details, onClose, onOpenKnowledgeBase }: Props
         </div>
 
         {/* Action buttons */}
-        <div className="mt-4 flex items-center gap-2">
+        <div className="mt-3 flex items-center gap-2">
           <button
             onClick={() => isInComparison ? removeFromComparison(ingredient.id) : addToComparison(ingredient.id)}
-            className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-[12px] font-bold rounded-xl transition-all active:scale-[0.97] hover:brightness-110 hover:shadow-md"
+            className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2 text-[12px] font-bold rounded-xl transition-all active:scale-[0.97] hover:brightness-110 hover:shadow-md"
             style={
               isInComparison
                 ? { backgroundColor: `${color}18`, color, border: `1.5px solid ${color}40` }
@@ -400,11 +344,11 @@ export function IngredientPanel({ details, onClose, onOpenKnowledgeBase }: Props
             }
           >
             {isInComparison ? <Check size={14} strokeWidth={2.5} /> : <FlaskConical size={14} />}
-            {isInComparison ? 'Added to Lab' : 'Add to Flavor Lab'}
+            {isInComparison ? 'In Lab' : 'Add to Lab'}
           </button>
           <button
             onClick={onOpenKnowledgeBase}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 text-[12px] font-semibold rounded-xl border border-[var(--border)] text-[var(--fg-muted)] hover:text-[var(--fg)] hover:border-[var(--fg-dim)] hover:bg-[var(--hover-bg)] transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-[12px] font-semibold rounded-xl border border-[var(--border)] text-[var(--fg-muted)] hover:text-[var(--fg)] hover:border-[var(--fg-dim)] hover:bg-[var(--hover-bg)] transition-colors"
           >
             <BookOpen size={13} />
             Deep Dive
@@ -457,17 +401,86 @@ export function IngredientPanel({ details, onClose, onOpenKnowledgeBase }: Props
 
       {/* ── Tab Content ── */}
       <div ref={tabContentRef} className="flex-1 overflow-y-auto overflow-x-hidden pt-4 pb-6">
-        {activeTab === 'compounds' && (
+        {/* Compare view — takes over when active */}
+        {compareTargetId && (() => {
+          const compareIngredient = ingredientMapStore.get(compareTargetId);
+          if (!compareIngredient) return null;
+          return (
+            <CompareView
+              ingredientA={ingredient}
+              ingredientB={compareIngredient}
+              onBack={() => setCompareTargetId(null)}
+            />
+          );
+        })()}
+
+        {!compareTargetId && activeTab === 'compounds' && (
           <CompoundsTab compounds={compounds} accentColor={color} ingredient={ingredient} />
         )}
 
-        {activeTab === 'classic' && renderPairingList(
-          classic,
-          'No classic pairings',
-          'Check the Discover tab for science-backed pairing suggestions'
-        )}
+        {!compareTargetId && activeTab === 'pairings' && (
+          <div>
+            {/* Sort + Filter controls */}
+            <div className="px-5 mb-3 space-y-2.5">
+              {/* Sort dropdown */}
+              <div className="relative">
+                <button
+                  onClick={() => setShowSortDropdown(!showSortDropdown)}
+                  className="flex items-center gap-1.5 text-[11px] font-semibold text-[var(--fg-muted)] hover:text-[var(--fg)] transition-colors"
+                >
+                  Sort: {SORT_OPTIONS.find((o) => o.value === sortBy)?.label}
+                  <ChevronDown size={12} className={`transition-transform ${showSortDropdown ? 'rotate-180' : ''}`} />
+                </button>
+                {showSortDropdown && (
+                  <div className="absolute top-full left-0 mt-1 bg-[var(--bg)] border border-[var(--border)] rounded-lg shadow-lg z-50 py-1 min-w-[160px]">
+                    {SORT_OPTIONS.map((opt) => (
+                      <button
+                        key={opt.value}
+                        onClick={() => { setSortBy(opt.value); setShowSortDropdown(false); setVisibleCount(20); }}
+                        className={`w-full text-left px-3 py-1.5 text-[12px] transition-colors ${
+                          sortBy === opt.value
+                            ? 'font-semibold text-[var(--fg)] bg-[var(--hover-bg)]'
+                            : 'text-[var(--fg-muted)] hover:bg-[var(--hover-bg)] hover:text-[var(--fg)]'
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
 
-        {activeTab === 'discover' && renderDiscoverTab()}
+              {/* Filter tag pills */}
+              <div className="flex flex-wrap gap-1.5">
+                {FILTER_TAGS.map((ft) => {
+                  const count = tagCounts[ft.value] ?? 0;
+                  if (ft.value !== 'all' && count === 0) return null;
+                  const isActive = filterTag === ft.value;
+                  return (
+                    <button
+                      key={ft.value}
+                      onClick={() => { setFilterTag(ft.value); setVisibleCount(20); }}
+                      className={`inline-flex items-center gap-1 px-2 py-1 text-[11px] font-semibold rounded-md transition-all ${
+                        isActive
+                          ? `${ft.color} ring-1 ring-current/20`
+                          : 'bg-[var(--hover-bg)] text-[var(--fg-dim)] hover:text-[var(--fg-muted)]'
+                      }`}
+                    >
+                      {ft.label}
+                      <span className="text-[10px] opacity-70 tabular-nums">{count}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {renderPairingList(
+              filteredPairings,
+              'No pairings found',
+              'Try a different filter or sort option'
+            )}
+          </div>
+        )}
       </div>
     </div>
   );

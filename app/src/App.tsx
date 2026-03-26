@@ -186,6 +186,7 @@ function AiChatWidget() {
   const openChat = useChatStore((s) => s.openChat);
   const introAnimDone = useFlavorStore((s) => s.introAnimDone);
   const flavorLabOpen = useFlavorStore((s) => s.flavorLabOpen);
+  const hasSelection = useFlavorStore((s) => s.selectedIngredients.size > 0);
   const autoOpened = useRef(false);
 
   // Auto-open chat after intro animation completes
@@ -199,20 +200,23 @@ function AiChatWidget() {
 
   if (!introAnimDone || flavorLabOpen) return null;
 
+  // When ingredient panel is open, collapse to a small transparent pill
+  const collapsed = hasSelection && !isOpen;
+
   return (
     <>
-      {/* Floating button — always visible */}
+      {/* Floating button */}
       {!isOpen && (
         <button
           onClick={() => openChat()}
-          className="fixed bottom-14 right-14 z-[150] w-14 h-14 rounded-2xl
-                     bg-gradient-to-br from-amber-500 to-orange-600 text-white
-                     flex items-center justify-center shadow-lg shadow-amber-500/25
-                     hover:shadow-xl hover:shadow-amber-500/30 hover:scale-105
-                     active:scale-95 transition-all animate-fade-in"
+          className={`fixed z-[150] flex items-center justify-center transition-all duration-300 ease-out ${
+            collapsed
+              ? 'bottom-5 right-5 w-10 h-10 rounded-xl bg-amber-500/40 text-white/70 shadow-md backdrop-blur-sm hover:bg-amber-500/80 hover:text-white hover:w-14 hover:h-14 hover:rounded-2xl hover:shadow-lg'
+              : 'bottom-14 right-14 w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 text-white shadow-lg shadow-amber-500/25 hover:shadow-xl hover:shadow-amber-500/30 hover:scale-105'
+          } active:scale-95 animate-fade-in`}
           aria-label="Open AI chat"
         >
-          <ChefHat size={24} />
+          <ChefHat size={collapsed ? 16 : 24} className="transition-all duration-300" />
         </button>
       )}
 

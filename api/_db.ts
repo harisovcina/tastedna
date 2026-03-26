@@ -31,6 +31,7 @@ export interface Ingredient {
   chordPosition: number;
   clusterId: number;
   clusterLabel: string;
+  recipePopularity: { count: number; score: number; rank: number } | null;
 }
 
 export interface Compound {
@@ -46,6 +47,9 @@ export interface Pairing {
   overlapScore: number;
   cuisineFrequency: Record<string, number>;
   traditionalScore?: number;
+  recipeCooccurrence?: number;
+  recipeCount?: number;
+  source?: 'compound' | 'recipe';
 }
 
 export interface FlavorDatabase {
@@ -114,16 +118,31 @@ export function lookupIngredient(db: FlavorDatabase, name: string): Ingredient |
   return null;
 }
 
+function culinaryScore(p: Pairing): number {
+  const overlap = p.overlapScore;
+  const recipe = p.recipeCooccurrence ?? 0;
+  const traditional = p.traditionalScore ?? 0;
+  const cuisineTotal = Object.values(p.cuisineFrequency).reduce((s, v) => s + v, 0);
+  const cuisineNorm = Math.min(cuisineTotal / 100, 1);
+  return overlap * 0.25 + recipe * 0.30 + cuisineNorm * 0.20 + traditional * 0.25;
+}
+
 export function getTopPairings(
   db: FlavorDatabase,
   ingredientId: string,
   limit = 10,
-  sortBy: 'overlap' | 'traditional' = 'overlap',
+  sortBy: 'culinary' | 'overlap' | 'recipe' | 'traditional' | 'surprising' = 'culinary',
 ) {
   const pairings = db.pairingIndex.get(ingredientId) || [];
   const sorted = [...pairings].sort((a, b) => {
-    if (sortBy === 'traditional') return (b.traditionalScore ?? b.overlapScore) - (a.traditionalScore ?? a.overlapScore);
-    return b.overlapScore - a.overlapScore;
+    switch (sortBy) {
+      case 'overlap': return b.overlapScore - a.overlapScore;
+      case 'recipe': return (b.recipeCount ?? 0) - (a.recipeCount ?? 0);
+      case 'traditional': return (b.traditionalScore ?? b.overlapScore) - (a.traditionalScore ?? a.overlapScore);
+      case 'surprising':
+        return (b.overlapScore * (1 - (b.recipeCooccurrence ?? 0))) - (a.overlapScore * (1 - (a.recipeCooccurrence ?? 0)));
+      default: return culinaryScore(b) - culinaryScore(a);
+    }
   });
   return sorted.slice(0, limit).map((p) => {
     const otherId = p.ingredientA === ingredientId ? p.ingredientB : p.ingredientA;
@@ -136,6 +155,10 @@ export function getTopPairings(
       overlapScore: Math.round(p.overlapScore * 100),
       sharedCompoundCount: p.sharedCompounds.length,
       connectionType: p.overlapScore >= 0.3 ? 'harmony' : p.overlapScore < 0.15 ? 'contrast' : 'bridge',
+      recipeCooccurrence: p.recipeCooccurrence ?? 0,
+      recipeCount: p.recipeCount ?? 0,
+      source: p.source ?? 'compound',
+      culinaryScore: Math.round(culinaryScore(p) * 100),
     };
   });
 }
@@ -278,6 +301,7 @@ export function executeToolCall(
         cuisines: ing.cuisines.slice(0, 8),
         description: ing.description,
         dietary: ing.dietary,
+        recipePopularity: ing.recipePopularity,
       });
     }
     case 'get_top_pairings': {
@@ -285,7 +309,7 @@ export function executeToolCall(
         db,
         input.ingredientId as string,
         (input.limit as number) || 10,
-        (input.sortBy as 'overlap' | 'traditional') || 'overlap',
+        (input.sortBy as 'culinary' | 'overlap' | 'recipe' | 'surprising') || 'culinary',
       );
       return JSON.stringify(results);
     }
@@ -311,6 +335,34 @@ export function executeToolCall(
       const result = getCompoundInfo(db, input.nameOrId as string);
       if (!result) return JSON.stringify({ error: `No compound found matching "${input.nameOrId}"` });
       return JSON.stringify(result);
+    }
+    case 'discover_mysteries': {
+      const pairingsToScan = input.ingredientId
+        ? (db.pairingIndex.get(input.ingredientId as string) || [])
+        : db.pairings;
+      const limit = (input.limit as number) || 10;
+      const seen = new Set<string>();
+      const candidates: any[] = [];
+      for (const p of pairingsToScan) {
+        const rc = p.recipeCooccurrence ?? 0;
+        if (rc <= 0.05 || p.overlapScore >= 0.25) continue;
+        const key = [p.ingredientA, p.ingredientB].sort().join('|');
+        if (seen.has(key)) continue;
+        seen.add(key);
+        const ingA = db.ingredientMap.get(p.ingredientA);
+        const ingB = db.ingredientMap.get(p.ingredientB);
+        if (!ingA || !ingB) continue;
+        candidates.push({
+          idA: p.ingredientA, nameA: ingA.name,
+          idB: p.ingredientB, nameB: ingB.name,
+          overlapScore: Math.round(p.overlapScore * 100),
+          recipeCooccurrence: Math.round(rc * 1000) / 1000,
+          recipeCount: p.recipeCount ?? 0,
+          mysteryGap: Math.round((rc - p.overlapScore) * 100),
+        });
+      }
+      candidates.sort((a: any, b: any) => b.mysteryGap - a.mysteryGap);
+      return JSON.stringify({ mysteries: candidates.slice(0, limit), totalFound: candidates.length });
     }
     default:
       return JSON.stringify({ error: `Unknown tool: ${toolName}` });

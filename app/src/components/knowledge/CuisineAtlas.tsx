@@ -37,8 +37,7 @@ interface Props {
 
 export function CuisineAtlas({ details }: Props) {
   const sectionRef = useRef<HTMLDivElement>(null);
-  const { ingredient, classic, discover } = details;
-  const allPairings = [...classic, ...discover];
+  const { ingredient, pairings: allPairings } = details;
 
   // Build cuisine data: frequency + top partners per cuisine
   const cuisineData = useMemo(() => {

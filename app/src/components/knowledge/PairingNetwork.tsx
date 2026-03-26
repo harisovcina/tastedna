@@ -18,8 +18,7 @@ const TAG_STYLES: Record<PairingTag, { bg: string; text: string; label: string; 
 gsap.registerPlugin(useGSAP);
 
 interface Props {
-  classic: PairingDetail[];
-  discover: PairingDetail[];
+  pairings: PairingDetail[];
   ingredient: Ingredient;
   onNavigate?: (id: string) => void;
 }
@@ -131,13 +130,12 @@ function PairingRow({
   );
 }
 
-export function PairingNetwork({ classic, discover, ingredient, onNavigate }: Props) {
+export function PairingNetwork({ pairings, ingredient, onNavigate }: Props) {
   const sectionRef = useRef<HTMLDivElement>(null);
   const selfColor = groupColor(getFoodGroup(ingredient.category).groupId);
 
-  const topClassic = classic.slice(0, 20);
-  const discoverHarmonies = discover.filter((d) => d.mode === 'harmony').slice(0, 10);
-  const discoverContrasts = discover.filter((d) => d.mode === 'contrast').slice(0, 10);
+  const harmonies = pairings.filter((d) => d.mode === 'harmony').slice(0, 15);
+  const contrasts = pairings.filter((d) => d.mode === 'contrast').slice(0, 15);
 
   return (
     <div ref={sectionRef} data-reveal-section className="px-8 py-6">
@@ -145,70 +143,50 @@ export function PairingNetwork({ classic, discover, ingredient, onNavigate }: Pr
         Pairing Network
       </h3>
       <p data-section-header className="text-sm text-[var(--fg-muted)] mb-6">
-        Top pairings by culinary tradition and compound overlap
+        Top pairings ranked by culinary score
       </p>
 
       <div className="grid grid-cols-2 gap-6">
-        {/* Classic */}
+        {/* Harmonies */}
         <div>
-          <div className="text-[11px] font-bold tracking-[0.2em] text-[var(--fg)] uppercase mb-3">
-            Classic
+          <div className="flex items-center gap-1.5 mb-3">
+            <div className="w-[3px] h-3.5 rounded-full bg-amber-400" />
+            <div className="text-[11px] font-bold tracking-[0.2em] text-[var(--fg)] uppercase">
+              Harmonies
+            </div>
+            <span className="text-[11px] text-[var(--fg-dim)] ml-auto tabular-nums">{harmonies.length}</span>
           </div>
           <div className="space-y-2">
-            {topClassic.map((d) => (
+            {harmonies.map((d) => (
               <PairingRow key={d.ingredient.id} detail={d} selfColor={selfColor} onNavigate={onNavigate} />
             ))}
-            {topClassic.length === 0 && (
+            {harmonies.length === 0 && (
               <div className="text-center py-6 text-[var(--fg-dim)] text-sm">
-                No classic pairings found
+                No harmony pairings found
               </div>
             )}
           </div>
         </div>
 
-        {/* Discover — split into Harmonies + Contrasts */}
+        {/* Contrasts */}
         <div>
-          {/* Harmonies subsection */}
-          {discoverHarmonies.length > 0 && (
-            <div className="mb-4">
-              <div className="flex items-center gap-1.5 mb-3">
-                <div className="w-[3px] h-3.5 rounded-full bg-amber-400" />
-                <div className="text-[11px] font-bold tracking-[0.2em] text-[var(--fg)] uppercase">
-                  Harmonies
-                </div>
-                <span className="text-[11px] text-[var(--fg-dim)] ml-auto tabular-nums">{discoverHarmonies.length}</span>
-              </div>
-              <div className="space-y-2">
-                {discoverHarmonies.map((d) => (
-                  <PairingRow key={d.ingredient.id} detail={d} selfColor={selfColor} onNavigate={onNavigate} />
-                ))}
-              </div>
+          <div className="flex items-center gap-1.5 mb-3">
+            <div className="w-[3px] h-3.5 rounded-full bg-indigo-400" />
+            <div className="text-[11px] font-bold tracking-[0.2em] text-[var(--fg)] uppercase">
+              Contrasts
             </div>
-          )}
-
-          {/* Contrasts subsection */}
-          {discoverContrasts.length > 0 && (
-            <div>
-              <div className="flex items-center gap-1.5 mb-3">
-                <div className="w-[3px] h-3.5 rounded-full bg-indigo-400" />
-                <div className="text-[11px] font-bold tracking-[0.2em] text-[var(--fg)] uppercase">
-                  Contrasts
-                </div>
-                <span className="text-[11px] text-[var(--fg-dim)] ml-auto tabular-nums">{discoverContrasts.length}</span>
+            <span className="text-[11px] text-[var(--fg-dim)] ml-auto tabular-nums">{contrasts.length}</span>
+          </div>
+          <div className="space-y-2">
+            {contrasts.map((d) => (
+              <PairingRow key={d.ingredient.id} detail={d} selfColor={selfColor} onNavigate={onNavigate} />
+            ))}
+            {contrasts.length === 0 && (
+              <div className="text-center py-6 text-[var(--fg-dim)] text-sm">
+                No contrast pairings found
               </div>
-              <div className="space-y-2">
-                {discoverContrasts.map((d) => (
-                  <PairingRow key={d.ingredient.id} detail={d} selfColor={selfColor} onNavigate={onNavigate} />
-                ))}
-              </div>
-            </div>
-          )}
-
-          {discoverHarmonies.length === 0 && discoverContrasts.length === 0 && (
-            <div className="text-center py-6 text-[var(--fg-dim)] text-sm">
-              No discover pairings found
-            </div>
-          )}
+            )}
+          </div>
         </div>
       </div>
     </div>

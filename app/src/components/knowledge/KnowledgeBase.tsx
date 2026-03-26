@@ -155,8 +155,7 @@ function KBDetailPage({ onClose }: { onClose: () => void }) {
             <div ref={tabContentRef}>
               {activeTab === 'pairings' && (
                 <PairingNetwork
-                  classic={details.classic}
-                  discover={details.discover}
+                  pairings={details.pairings}
                   ingredient={details.ingredient}
                   onNavigate={handleNavigate}
                 />

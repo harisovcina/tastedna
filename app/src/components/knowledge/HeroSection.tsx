@@ -21,11 +21,11 @@ export function HeroSection({ details }: Props) {
   const navigate = useNavigate();
   const selectIngredient = useFlavorStore((s) => s.selectIngredient);
 
-  const { ingredient, imageUrl, compounds, classic, discover } = details;
+  const { ingredient, imageUrl, compounds, pairings } = details;
   const foodGroup = getFoodGroup(ingredient.category);
   const color = groupColor(foodGroup.groupId);
 
-  const totalPairings = classic.length + discover.length;
+  const totalPairings = pairings.length;
   const traits = ingredient.clusterLabel
     ? ingredient.clusterLabel.split('(')[0].split(',').map((t) => t.trim()).filter(Boolean)
     : [];
@@ -41,10 +41,9 @@ export function HeroSection({ details }: Props) {
 
   // Avg overlap across all pairings
   const avgOverlap = useMemo(() => {
-    const all = [...classic, ...discover];
-    if (all.length === 0) return 0;
-    return all.reduce((sum, d) => sum + d.pairing.overlapScore, 0) / all.length;
-  }, [classic, discover]);
+    if (pairings.length === 0) return 0;
+    return pairings.reduce((sum, d) => sum + d.pairing.overlapScore, 0) / pairings.length;
+  }, [pairings]);
 
   // DNA bar segments
   const dnaSegments = useMemo(() => {

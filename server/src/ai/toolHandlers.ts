@@ -6,6 +6,7 @@ import {
   findBridges,
   searchByCriteria,
   getCompoundInfo,
+  discoverMysteries,
 } from '../data/queries.js';
 
 export function executeToolCall(
@@ -28,6 +29,7 @@ export function executeToolCall(
         cuisines: ing.cuisines.slice(0, 8),
         description: ing.description,
         dietary: ing.dietary,
+        recipePopularity: ing.recipePopularity,
       });
     }
 
@@ -36,7 +38,7 @@ export function executeToolCall(
         db,
         input.ingredientId as string,
         (input.limit as number) || 10,
-        (input.sortBy as 'overlap' | 'traditional') || 'overlap',
+        (input.sortBy as 'culinary' | 'overlap' | 'recipe' | 'surprising') || 'culinary',
       );
       return JSON.stringify(results);
     }
@@ -65,6 +67,15 @@ export function executeToolCall(
     case 'get_compound_info': {
       const result = getCompoundInfo(db, input.nameOrId as string);
       if (!result) return JSON.stringify({ error: `No compound found matching "${input.nameOrId}"` });
+      return JSON.stringify(result);
+    }
+
+    case 'discover_mysteries': {
+      const result = discoverMysteries(
+        db,
+        input.ingredientId as string | undefined,
+        (input.limit as number) || 10,
+      );
       return JSON.stringify(result);
     }
 

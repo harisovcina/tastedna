@@ -5,7 +5,7 @@ import { getFoodGroup } from '../utils/foodGroups';
 import { getIngredientImageUrl } from '../utils/ingredientImage';
 import { getTraditionalScore } from '../utils/traditionalPairings';
 
-export type PairingTag = 'classic' | 'popular' | 'surprising' | 'substitute';
+export type PairingTag = 'classic' | 'popular' | 'surprising' | 'substitute' | 'crowd-favorite';
 export type PairingMode = 'harmony' | 'contrast';
 
 export interface PairingDetail {
@@ -15,14 +15,15 @@ export interface PairingDetail {
   tags: PairingTag[];
   /** Whether this pairing is a harmony (high overlap) or contrast (low overlap) */
   mode: PairingMode;
+  /** Unified culinary score (0-1) used for default sorting */
+  culinaryScore: number;
 }
 
 export interface IngredientDetails {
   ingredient: Ingredient;
   imageUrl: string;
   compounds: Compound[];
-  classic: PairingDetail[];
-  discover: PairingDetail[];
+  pairings: PairingDetail[];
 }
 
 /**
@@ -89,8 +90,7 @@ export function useIngredientDetails(): { details: IngredientDetails | null; isL
       return (compoundFreq.get(a.id) || 0) - (compoundFreq.get(b.id) || 0);
     });
 
-    const classic: PairingDetail[] = [];
-    const discover: PairingDetail[] = [];
+    const allPairings: PairingDetail[] = [];
 
     if (pairings) {
       // Compute max cuisine frequency for normalization
@@ -145,20 +145,32 @@ export function useIngredientDetails(): { details: IngredientDetails | null; isL
         const cuisineFreq = totalCuisineFreq(p);
         const cuisineFreqNorm = maxCuisineFreq > 0 ? cuisineFreq / maxCuisineFreq : 0;
 
-        // Culinary score: weighted blend of traditional, cuisine frequency, and compound overlap
-        const culinaryScore = (tScore * 0.5) + (cuisineFreqNorm * 0.3) + (p.overlapScore * 0.2);
+        // Culinary score: unified 4-signal blend
+        const recipeCooc = p.recipeCooccurrence ?? 0;
+        const culinaryScore = (p.overlapScore * 0.25) + (recipeCooc * 0.30) + (cuisineFreqNorm * 0.20) + (tScore * 0.25);
 
         const tags: PairingTag[] = [];
+        const recipeSignal = p.recipeCooccurrence ?? 0;
+        const hasRecipeEvidence = p.source === 'recipe' || recipeSignal >= 0.1;
+        const hasTraditionalEvidence = tScore >= 0.5;
+        const hasCuisineEvidence = cuisineFreq >= cuisineQ75;
 
-        // Classic tab: has traditional score >= 0.5 OR top-quartile cuisine frequency
-        const isClassicCandidate = tScore >= 0.5 || cuisineFreq >= cuisineQ75;
+        // Classic = proven in practice (traditional, cuisine, OR recipe-backed)
+        // Discover = science says try this (compound overlap but little real-world evidence)
+        const isClassicCandidate = hasTraditionalEvidence || hasCuisineEvidence || hasRecipeEvidence;
 
         if (tScore >= 0.7) tags.push('classic');
-        if (tScore < 0.5 && cuisineFreq >= cuisineQ75) tags.push('popular');
+        if (hasRecipeEvidence && !hasTraditionalEvidence) tags.push('crowd-favorite');
+        if (!hasRecipeEvidence && hasCuisineEvidence) tags.push('popular');
         if (sameCategory && p.overlapScore >= 0.8) tags.push('substitute');
 
         // Harmony vs contrast: above median overlap = harmony, below = contrast
         const mode: PairingMode = p.overlapScore >= medianOverlap ? 'harmony' : 'contrast';
+
+        // Tag surprising: high compound overlap but little recipe/traditional evidence
+        if (!isClassicCandidate && p.overlapScore >= 0.4) {
+          tags.push('surprising');
+        }
 
         const detail: PairingDetail = {
           ingredient: other,
@@ -166,41 +178,21 @@ export function useIngredientDetails(): { details: IngredientDetails | null; isL
           sharedCompounds: shared,
           tags,
           mode,
+          culinaryScore,
         };
 
-        // Attach culinaryScore for sorting (stored on the pairing object temporarily)
-        (detail as any)._culinaryScore = culinaryScore;
-
-        if (isClassicCandidate) {
-          classic.push(detail);
-        } else {
-          discover.push(detail);
-        }
+        allPairings.push(detail);
       }
 
-      // Sort Classic by culinary score descending
-      classic.sort((a, b) => ((b as any)._culinaryScore ?? 0) - ((a as any)._culinaryScore ?? 0));
-
-      // Sort Discover by overlap score descending (science angle)
-      discover.sort((a, b) => b.pairing.overlapScore - a.pairing.overlapScore);
-
-      // Tag top 3 surprising pairings in Discover
-      let surprisingCount = 0;
-      for (const d of discover) {
-        if (surprisingCount >= 3) break;
-        if (d.pairing.overlapScore >= 0.5 && !d.tags.includes('substitute')) {
-          d.tags.push('surprising');
-          surprisingCount++;
-        }
-      }
+      // Default sort: culinary score descending
+      allPairings.sort((a, b) => b.culinaryScore - a.culinaryScore);
     }
 
     return {
       ingredient,
       imageUrl,
       compounds,
-      classic,
-      discover,
+      pairings: allPairings,
     };
   }, [selectedId, ingredientMap, compoundMap, allIngredients, pairings]);
 

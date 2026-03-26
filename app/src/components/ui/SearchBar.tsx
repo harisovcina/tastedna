@@ -407,8 +407,9 @@ function buildPairingResultFromApi(
 
     const tScore = getTraditionalScore(ing.name, other.name);
 
-    // Blended culinary score: traditional knowledge + compound overlap
-    const culinaryScore = (tScore * 0.6) + (p.overlapScore * 0.4);
+    // Unified culinary score: compound overlap + recipe co-occurrence + cuisine freq + traditional
+    const recipeCooc = p.recipeCooccurrence ?? 0;
+    const culinaryScore = (p.overlapScore * 0.25) + (recipeCooc * 0.30) + (tScore * 0.25);
 
     scored.push({ ingredient: other, culinaryScore, sharedCount: p.sharedCompounds.length });
   }
