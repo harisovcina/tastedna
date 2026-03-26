@@ -2,26 +2,23 @@ import { useRef, useEffect, useState, useCallback } from 'react';
 import { Routes, Route, useParams, useNavigate } from 'react-router-dom';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Dna, GitFork, ChefHat } from 'lucide-react';
 import { useIngredientDetailsById } from '../../hooks/useIngredientDetailsById';
 import { useFlavorStore } from '../../store/flavorStore';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
-import { HeroSection } from './HeroSection';
-import { FlavorGenome } from './FlavorGenome';
-import { CompoundLibrary } from './CompoundLibrary';
-import { PairingNetwork } from './PairingNetwork';
-import { ClusterNeighbors } from './ClusterNeighbors';
+import { ProfileTab } from './ProfileTab';
+import { ConnectionsTab } from './ConnectionsTab';
+import { KitchenTab } from './KitchenTab';
 import { KnowledgeHome } from './KnowledgeHome';
 
 gsap.registerPlugin(useGSAP);
 
-type KBTabId = 'pairings' | 'flavors' | 'compounds' | 'neighbors';
+type KBTabId = 'profile' | 'connections' | 'kitchen';
 
-const KB_TABS: { id: KBTabId; label: string }[] = [
-  { id: 'pairings', label: 'Pairings' },
-  { id: 'flavors', label: 'Flavors' },
-  { id: 'compounds', label: 'Compounds' },
-  { id: 'neighbors', label: 'Neighbors' },
+const KB_TABS: { id: KBTabId; label: string; icon: typeof Dna }[] = [
+  { id: 'profile', label: 'Profile', icon: Dna },
+  { id: 'connections', label: 'Connections', icon: GitFork },
+  { id: 'kitchen', label: 'Kitchen', icon: ChefHat },
 ];
 
 /* ── Detail view (ingredient page with tabs) ── */
@@ -38,14 +35,14 @@ function KBDetailPage({ onClose }: { onClose: () => void }) {
   const idToSlug = useFlavorStore((s) => s.idToSlug);
 
   const viewingId = slug ? slugMap.get(slug) ?? null : null;
-  const { details, isLoadingPairings: _isLoadingPairings } = useIngredientDetailsById(viewingId);
-  const [activeTab, setActiveTab] = useState<KBTabId>('pairings');
+  const { details } = useIngredientDetailsById(viewingId);
+  const [activeTab, setActiveTab] = useState<KBTabId>('profile');
 
   useScrollReveal(scrollRef);
 
   // Reset tab + scroll when slug changes
   useEffect(() => {
-    setActiveTab('pairings');
+    setActiveTab('profile');
     if (scrollRef.current) scrollRef.current.scrollTop = 0;
   }, [slug]);
 
@@ -75,7 +72,7 @@ function KBDetailPage({ onClose }: { onClose: () => void }) {
   useEffect(() => {
     if (!tabContentRef.current || !viewingId) return;
     gsap.fromTo(tabContentRef.current,
-      { opacity: 0, y: 8 },
+      { opacity: 0, y: 10 },
       { opacity: 1, y: 0, duration: 0.3, ease: 'power2.out' },
     );
   }, [activeTab, viewingId]);
@@ -122,27 +119,30 @@ function KBDetailPage({ onClose }: { onClose: () => void }) {
       {details ? (
         <div ref={scrollRef} className="flex-1 overflow-y-auto overflow-x-hidden hide-scrollbar">
           <div className="max-w-4xl mx-auto pb-16">
-            <HeroSection details={details} />
-
-            <div className="px-8 mt-2 mb-2">
+            {/* Tab bar */}
+            <div className="px-8 mt-4 mb-2">
               <div className="border-b border-[var(--border-light)]">
                 <div ref={tabBarRef} className="flex relative">
-                  {KB_TABS.map((tab) => (
-                    <button
-                      key={tab.id}
-                      data-kb-tab={tab.id}
-                      onClick={() => setActiveTab(tab.id)}
-                      className={`flex-1 py-3 text-center transition-colors relative ${
-                        activeTab === tab.id
-                          ? 'text-[var(--fg)]'
-                          : 'text-[var(--fg-dim)] hover:text-[var(--fg-muted)]'
-                      }`}
-                    >
-                      <span className="text-[11px] font-semibold tracking-wide uppercase">
-                        {tab.label}
-                      </span>
-                    </button>
-                  ))}
+                  {KB_TABS.map((tab) => {
+                    const Icon = tab.icon;
+                    return (
+                      <button
+                        key={tab.id}
+                        data-kb-tab={tab.id}
+                        onClick={() => setActiveTab(tab.id)}
+                        className={`flex-1 py-3 flex items-center justify-center gap-2 transition-colors relative ${
+                          activeTab === tab.id
+                            ? 'text-[var(--fg)]'
+                            : 'text-[var(--fg-dim)] hover:text-[var(--fg-muted)]'
+                        }`}
+                      >
+                        <Icon size={14} strokeWidth={activeTab === tab.id ? 2.5 : 1.5} />
+                        <span className="text-[11px] font-semibold tracking-wide uppercase">
+                          {tab.label}
+                        </span>
+                      </button>
+                    );
+                  })}
                   <div
                     ref={tabIndicatorRef}
                     className="absolute bottom-0 h-[2px] rounded-full"
@@ -152,17 +152,29 @@ function KBDetailPage({ onClose }: { onClose: () => void }) {
               </div>
             </div>
 
+            {/* Tab content */}
             <div ref={tabContentRef}>
-              {activeTab === 'pairings' && (
-                <PairingNetwork
-                  pairings={details.pairings}
+              {activeTab === 'profile' && (
+                <ProfileTab
                   ingredient={details.ingredient}
+                  imageUrl={details.imageUrl}
+                  compounds={details.compounds}
+                />
+              )}
+              {activeTab === 'connections' && (
+                <ConnectionsTab
+                  ingredient={details.ingredient}
+                  pairings={details.pairings}
                   onNavigate={handleNavigate}
                 />
               )}
-              {activeTab === 'flavors' && <FlavorGenome compounds={details.compounds} />}
-              {activeTab === 'compounds' && <CompoundLibrary compounds={details.compounds} ingredient={details.ingredient} />}
-              {activeTab === 'neighbors' && <ClusterNeighbors ingredient={details.ingredient} onNavigate={handleNavigate} />}
+              {activeTab === 'kitchen' && (
+                <KitchenTab
+                  ingredient={details.ingredient}
+                  pairings={details.pairings}
+                  onNavigate={handleNavigate}
+                />
+              )}
             </div>
           </div>
         </div>

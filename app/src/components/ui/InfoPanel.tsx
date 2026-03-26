@@ -2,53 +2,51 @@ import { useState, useRef, useEffect } from 'react';
 import { HelpCircle, X } from 'lucide-react';
 import gsap from 'gsap';
 
-type TabId = 'data' | 'science' | 'diagram' | 'limits';
+type TabId = 'about' | 'scoring' | 'features' | 'limits';
 
 const TABS: { id: TabId; label: string }[] = [
-  { id: 'data', label: 'Data' },
-  { id: 'science', label: 'Science' },
-  { id: 'diagram', label: 'Diagram' },
+  { id: 'about', label: 'About' },
+  { id: 'scoring', label: 'Scoring' },
+  { id: 'features', label: 'Features' },
   { id: 'limits', label: 'Limits' },
 ];
 
 const TAB_CONTENT: Record<TabId, { title: string; blocks: string[] }> = {
-  data: {
-    title: 'Where the data comes from',
+  about: {
+    title: 'What powers TasteDNA',
     blocks: [
-      'Two open datasets power everything here.',
-      'FlavorDB is a database of 935 food ingredients and 1,788 volatile flavor compounds identified through gas chromatography. Each ingredient maps to a set of PubChem compound IDs. Each compound has a human-labeled flavor profile (sweet, smoky, citrus, etc). FlavorDB was built by researchers at IIT Delhi.',
-      'FlavorNet is a recipe-level dataset of 1,530 ingredients scraped from major recipe sites. It tracks which ingredients appear together in real dishes, giving us co-occurrence data that complements the chemical analysis.',
-      'We fuzzy-match FlavorDB ingredients to FlavorNet using exact name matching, synonym resolution, and token-sorted Levenshtein distance (85% threshold). About 39% of FlavorDB ingredients find a FlavorNet match — these get recipe co-occurrence data. The rest keep their compound profiles.',
+      'TasteDNA combines flavor chemistry with real-world cooking data to help you understand why ingredients work together \u2014 and discover new pairings you\u2019d never think to try.',
+      '936 ingredients, 1,788 volatile flavor compounds from FlavorDB (gas chromatography data from IIT Delhi), and cuisine co-occurrence data from FlavorNet.',
+      'On top of that, we analyzed 2.2 million recipes from RecipeNLG to extract ingredient popularity, co-occurrence patterns, and PMI scores (Pointwise Mutual Information) that reveal which pairings appear together more than random chance would predict.',
+      'The result: every pairing is backed by both molecular science AND real-world recipe evidence.',
     ],
   },
-  science: {
-    title: 'How pairings are calculated',
+  scoring: {
+    title: 'How pairings are scored',
     blocks: [
-      'Two ingredients are "paired" when they share volatile compounds. The score between any two ingredients is a Jaccard similarity coefficient: the number of shared compounds divided by the total unique compounds across both. A score of 1.0 means identical compound profiles; 0.01 means almost nothing in common.',
-      'Pairs need at least 3 shared compounds to be included. This isn\u2019t arbitrary \u2014 below 3, the overlaps are usually ubiquitous molecules (like water-soluble acids) that don\u2019t meaningfully predict flavor compatibility.',
-      'Complementary pairings share many compounds (high overlap score). The food pairing hypothesis suggests these taste harmonious together. Think lemon + orange.',
-      'Contrasting pairings share very few compounds (low overlap score). These create interesting contrast on the palate. Think chocolate + blue cheese.',
-      'Ingredients are grouped into 12 clusters using hierarchical agglomerative clustering (Ward\u2019s method) on the Jaccard distance matrix. The cluster labels are generated from the top 3 flavor profiles and the dominant food category within each cluster.',
+      'Each pairing gets a unified culinary score from four signals: compound overlap (25%), recipe co-occurrence (30%), cuisine frequency (20%), and traditional/expert curation (25%).',
+      'Compound overlap is a Jaccard coefficient \u2014 shared compounds divided by total unique compounds. Recipe co-occurrence uses normalized PMI from 2.2M recipes, which corrects for ingredient popularity (garlic appears everywhere, so garlic+onion needs to appear together MORE than chance to score high).',
+      'Pairings are tagged automatically: "Classic" (expert-curated), "Crowd Favorite" (strong recipe evidence), "Surprising" (high compound overlap but rarely cooked together), or "Popular" (high cuisine frequency).',
+      'The flavor profile for each ingredient uses a weighted taxonomy that groups 598 raw compound descriptors into meaningful categories (savory, umami, roasted, citrus, etc.) \u2014 with rare descriptors weighted higher than common ones like "sweet" or "green".',
     ],
   },
-  diagram: {
-    title: 'Reading the chord diagram',
+  features: {
+    title: 'What you can do',
     blocks: [
-      'Each arc on the outer ring is one ingredient. All arcs span the same angle so labels stay readable. Arc height (how far it extends inward) reflects how many pairings that ingredient has \u2014 taller arcs have more connections.',
-      'Arcs are colored by food group (fruit, dairy, spice, meat, etc) and positioned by flavor similarity. Ingredients that cluster near each other on the ring have similar compound profiles.',
-      'Ribbons connecting two arcs represent shared compounds. Thicker, more opaque ribbons mean stronger chemical overlap. When nothing is selected, only pairs above a 0.3 overlap threshold are shown to avoid visual noise.',
-      'Click any arc to select it. The diagram zooms in and highlights all connections for that ingredient. The side panel shows detailed pairing data, compound breakdown, and flavor profile.',
-      'Scroll to zoom, drag to pan, double-click to reset the view.',
+      'Chord diagram \u2014 Click any ingredient arc to see all its connections. Ribbons show compound overlap strength. Scroll to zoom, drag to pan.',
+      'Ingredient panel \u2014 Sort pairings by Best Match, Compound Overlap, Most Popular, or Most Surprising. Filter by tags. Click the compare button to see a bipartite flavor graph between two ingredients.',
+      'Flavor Lab \u2014 Add ingredients to the lab to see how they connect as a group. Visualize harmony, contrast, and bridge relationships. Export blueprints as PDFs.',
+      'Knowledge Base \u2014 Deep dive into any ingredient\u2019s full profile, connections, and kitchen intelligence. See recipe popularity rankings, culinary mysteries, cuisine atlas, compound rarity, and more.',
+      'AI Chef \u2014 Ask the AI about pairings, techniques, or plating ideas. It has access to all the compound and recipe data through live tools.',
     ],
   },
   limits: {
     title: 'What this doesn\u2019t tell you',
     blocks: [
-      'Shared volatile compounds are a useful signal, not the whole story. Flavor perception depends on concentration, temperature, texture, cooking method, and individual biology. Two ingredients can share 50 compounds and still taste terrible together if the ratios are wrong.',
-      'The compound data comes from gas chromatography of raw ingredients. Cooking transforms compounds \u2014 the Maillard reaction alone creates hundreds of new volatiles. The data here reflects raw chemical profiles, not what happens in a pan.',
-      'FlavorDB covers 935 ingredients. That\u2019s broad but not exhaustive. Many regional ingredients, fermented foods, and prepared products are missing.',
-      'Recipe co-occurrence data depends on datasets that skew toward English-language sources. Representation is uneven across regions.',
-      'This is a research tool, not a recipe generator. Use the pairings as starting points for experimentation, not as rules.',
+      'Flavor chemistry is a signal, not the whole story. Texture, temperature, cooking method, concentration, and personal biology all matter. Two ingredients can share compounds and still not work on a plate.',
+      'Compound data reflects raw ingredients. Cooking creates new compounds (Maillard reaction, caramelization) that aren\u2019t captured here.',
+      'Recipe data comes from RecipeNLG (2.2M English-language recipes). There\u2019s a bias toward Western cuisines. Some brilliant regional pairings may be underrepresented.',
+      'Use this as a starting point for experimentation, not a rulebook. The best dishes come from understanding why something works, then breaking the rules intentionally.',
     ],
   },
 };
