@@ -1,6 +1,5 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState } from 'react';
 import { HelpCircle, X } from 'lucide-react';
-import gsap from 'gsap';
 
 type TabId = 'about' | 'scoring' | 'features' | 'limits';
 
@@ -15,7 +14,7 @@ const TAB_CONTENT: Record<TabId, { title: string; blocks: string[] }> = {
   about: {
     title: 'What powers TasteDNA',
     blocks: [
-      'TasteDNA combines flavor chemistry with real-world cooking data to help you understand why ingredients work together \u2014 and discover new pairings you\u2019d never think to try.',
+      'TasteDNA combines flavor chemistry with real-world cooking data to help you understand why ingredients work together — and discover new pairings you\u2019d never think to try.',
       '936 ingredients, 1,788 volatile flavor compounds from FlavorDB (gas chromatography data from IIT Delhi), and cuisine co-occurrence data from FlavorNet.',
       'On top of that, we analyzed 2.2 million recipes from RecipeNLG to extract ingredient popularity, co-occurrence patterns, and PMI scores (Pointwise Mutual Information) that reveal which pairings appear together more than random chance would predict.',
       'The result: every pairing is backed by both molecular science AND real-world recipe evidence.',
@@ -25,19 +24,21 @@ const TAB_CONTENT: Record<TabId, { title: string; blocks: string[] }> = {
     title: 'How pairings are scored',
     blocks: [
       'Each pairing gets a unified culinary score from four signals: compound overlap (25%), recipe co-occurrence (30%), cuisine frequency (20%), and traditional/expert curation (25%).',
-      'Compound overlap is a Jaccard coefficient \u2014 shared compounds divided by total unique compounds. Recipe co-occurrence uses normalized PMI from 2.2M recipes, which corrects for ingredient popularity (garlic appears everywhere, so garlic+onion needs to appear together MORE than chance to score high).',
-      'Pairings are tagged automatically: "Classic" (expert-curated), "Crowd Favorite" (strong recipe evidence), "Surprising" (high compound overlap but rarely cooked together), or "Popular" (high cuisine frequency).',
-      'The flavor profile for each ingredient uses a weighted taxonomy that groups 598 raw compound descriptors into meaningful categories (savory, umami, roasted, citrus, etc.) \u2014 with rare descriptors weighted higher than common ones like "sweet" or "green".',
+      'Compound overlap is a Jaccard coefficient — shared compounds divided by total unique compounds. Recipe co-occurrence uses normalized PMI from 2.2M recipes, which corrects for ingredient popularity (garlic appears everywhere, so garlic+onion needs to appear together MORE than chance to score high).',
+      'Pairings are tagged automatically: "Classic" (expert-curated traditional pairings), "Crowd Fav" (strong recipe evidence without traditional recognition), "Surprising" (high compound overlap but rarely cooked together), or "Substitute" (same category, very high compound overlap).',
+      'The progress bar on each card shows relative strength within the current view — in "Science says" it reflects compound overlap, in "Chefs say" it shows recipe count relative to the top pairing.',
+      'When both data layers agree (e.g. high compound overlap AND strong recipe evidence), you\u2019ll see a green checkmark with "Science confirms" or "Chefs agree" on the card.',
     ],
   },
   features: {
     title: 'What you can do',
     blocks: [
-      'Chord diagram \u2014 Click any ingredient arc to see all its connections. Ribbons show compound overlap strength. Scroll to zoom, drag to pan.',
-      'Ingredient panel \u2014 Sort pairings by Best Match, Compound Overlap, Most Popular, or Most Surprising. Filter by tags. Click the compare button to see a bipartite flavor graph between two ingredients.',
-      'Flavor Lab \u2014 Add ingredients to the lab to see how they connect as a group. Visualize harmony, contrast, and bridge relationships. Export blueprints as PDFs.',
-      'Knowledge Base \u2014 Deep dive into any ingredient\u2019s full profile, connections, and kitchen intelligence. See recipe popularity rankings, culinary mysteries, cuisine atlas, compound rarity, and more.',
-      'AI Chef \u2014 Ask the AI about pairings, techniques, or plating ideas. It has access to all the compound and recipe data through live tools.',
+      'Two pairing views — "Science says" ranks by shared flavor compounds (molecular overlap). "Chefs say" ranks by how often ingredients appear together in 2.2M real recipes. Same pairings, different lens.',
+      'Filter tags — Narrow pairings to Classic (expert-curated), Crowd Fav (recipe-backed), or Surprising (high chemistry, low recipe evidence) combos.',
+      'Chord diagram — Click any ingredient arc to see all its connections. Ribbons show compound overlap strength. Scroll to zoom, drag to pan.',
+      'Flavor Lab — Add ingredients to the lab (flask button on pairing cards) to see how they connect as a group. Visualize harmony, contrast, and bridge relationships.',
+      'Knowledge Base — Deep dive into any ingredient\u2019s full profile: compound library, connection map, recipe rankings, and cuisine atlas.',
+      'AI Chef — Ask the AI about pairings, techniques, or plating ideas. It has access to all compound and recipe data through live tools.',
     ],
   },
   limits: {
@@ -53,35 +54,7 @@ const TAB_CONTENT: Record<TabId, { title: string; blocks: string[] }> = {
 
 export function InfoPanel() {
   const [isOpen, setIsOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState<TabId>('data');
-  const panelRef = useRef<HTMLDivElement>(null);
-  const contentRef = useRef<HTMLDivElement>(null);
-
-  // Panel entrance animation
-  useEffect(() => {
-    if (!panelRef.current || !isOpen) return;
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
-    const tween = gsap.fromTo(
-      panelRef.current,
-      { opacity: 0, y: 20, scale: 0.95 },
-      { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: 'back.out(1.7)' }
-    );
-    return () => { tween.kill(); };
-  }, [isOpen]);
-
-  // Tab content transition
-  useEffect(() => {
-    if (!contentRef.current || !isOpen) return;
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
-    const tween = gsap.fromTo(
-      contentRef.current,
-      { opacity: 0, y: 6 },
-      { opacity: 1, y: 0, duration: 0.25, ease: 'power2.out' }
-    );
-    return () => { tween.kill(); };
-  }, [activeTab, isOpen]);
+  const [activeTab, setActiveTab] = useState<TabId>('about');
 
   const content = TAB_CONTENT[activeTab];
 
@@ -103,12 +76,12 @@ export function InfoPanel() {
       {/* Panel */}
       {isOpen && (
         <div
-          ref={panelRef}
           role="dialog"
           aria-label="About TasteDNA"
           className="fixed top-18 right-5 z-50 w-[min(380px,calc(100vw-40px))] max-h-[70vh] flex flex-col
                      bg-white/80 backdrop-blur-xl border border-[var(--border)]
-                     rounded-xl shadow-lg overflow-hidden"
+                     rounded-xl shadow-lg overflow-hidden
+                     animate-[info-panel-in_0.25s_ease-out]"
         >
           {/* Tab bar */}
           <div className="flex border-b border-[var(--border-light)] shrink-0" role="tablist">
@@ -130,7 +103,7 @@ export function InfoPanel() {
           </div>
 
           {/* Content */}
-          <div ref={contentRef} className="flex-1 overflow-y-auto p-5" role="tabpanel">
+          <div className="flex-1 overflow-y-auto p-5" role="tabpanel">
             <h3 className="text-sm font-bold text-[var(--fg)] mb-3">
               {content.title}
             </h3>

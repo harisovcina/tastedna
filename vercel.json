@@ -6,6 +6,7 @@
     { "source": "/api/pairings/between", "destination": "/api/pairings/between" },
     { "source": "/api/pairings/:ingredientId", "destination": "/api/pairings/[ingredientId]" },
     { "source": "/api/chat", "destination": "/api/chat" },
+    { "source": "/api/generate-title", "destination": "/api/generate-title" },
     { "source": "/api/health", "destination": "/api/health" },
     { "source": "/((?!api/|data/).*)", "destination": "/index.html" }
   ],

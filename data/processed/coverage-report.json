@@ -1,0 +1,2644 @@
+{
+  "total_recipes": 2231142,
+  "total_tokens": 18921250,
+  "matched": 14401673,
+  "match_rate": 76.1,
+  "unmatched_unique": 193663,
+  "tier1": [
+    [
+      "mayonnaise",
+      93147
+    ],
+    [
+      "all-purpose",
+      44167
+    ],
+    [
+      "white sugar",
+      43581
+    ],
+    [
+      "soda",
+      43373
+    ],
+    [
+      "bread crumbs",
+      37512
+    ],
+    [
+      "cream of mushroom soup",
+      36288
+    ],
+    [
+      "egg yolks",
+      35012
+    ],
+    [
+      "extra-virgin olive oil",
+      34786
+    ],
+    [
+      "egg whites",
+      34747
+    ],
+    [
+      "cream of chicken soup",
+      33513
+    ],
+    [
+      "oleo",
+      26873
+    ],
+    [
+      "yeast",
+      26255
+    ],
+    [
+      "garlic salt",
+      20702
+    ],
+    [
+      "white vinegar",
+      18642
+    ],
+    [
+      "breadcrumbs",
+      18367
+    ],
+    [
+      "stalks celery",
+      17668
+    ],
+    [
+      "black beans",
+      17073
+    ],
+    [
+      "cider vinegar",
+      17040
+    ],
+    [
+      "black olives",
+      16874
+    ],
+    [
+      "pineapple juice",
+      16661
+    ],
+    [
+      "dry mustard",
+      15990
+    ],
+    [
+      "green chilies",
+      15968
+    ],
+    [
+      "salsa",
+      15843
+    ],
+    [
+      "noodles",
+      15836
+    ],
+    [
+      "cream of tartar",
+      14544
+    ],
+    [
+      "catsup",
+      14000
+    ],
+    [
+      "flour tortillas",
+      13936
+    ],
+    [
+      "beef broth",
+      13400
+    ],
+    [
+      "tomato soup",
+      13220
+    ],
+    [
+      "salad oil",
+      13192
+    ],
+    [
+      "italian seasoning",
+      13114
+    ],
+    [
+      "velveeta cheese",
+      12908
+    ],
+    [
+      "graham cracker crumbs",
+      12684
+    ],
+    [
+      "semi-sweet chocolate chips",
+      12510
+    ],
+    [
+      "egg yolk",
+      12411
+    ],
+    [
+      "onion soup",
+      12212
+    ],
+    [
+      "light corn syrup",
+      11880
+    ],
+    [
+      "tabasco sauce",
+      11625
+    ],
+    [
+      "lean ground beef",
+      11433
+    ],
+    [
+      "vanilla ice cream",
+      11084
+    ],
+    [
+      "active dry yeast",
+      10778
+    ],
+    [
+      "barbecue sauce",
+      10684
+    ],
+    [
+      "parsley flakes",
+      10466
+    ]
+  ],
+  "tier2": [
+    [
+      "cream of celery soup",
+      9722
+    ],
+    [
+      "mushroom soup",
+      9583
+    ],
+    [
+      "cherry pie filling",
+      9329
+    ],
+    [
+      "whipped cream",
+      9003
+    ],
+    [
+      "corn tortillas",
+      9002
+    ],
+    [
+      "corn syrup",
+      8878
+    ],
+    [
+      "whole kernel corn",
+      8687
+    ],
+    [
+      "american cheese",
+      8635
+    ],
+    [
+      "italian dressing",
+      8589
+    ],
+    [
+      "maraschino cherries",
+      8581
+    ],
+    [
+      "tomato juice",
+      8561
+    ],
+    [
+      "egg noodles",
+      8537
+    ],
+    [
+      "condensed cream",
+      8533
+    ],
+    [
+      "dill weed",
+      8470
+    ],
+    [
+      "chili sauce",
+      8317
+    ],
+    [
+      "shell",
+      8157
+    ],
+    [
+      "apple juice",
+      8101
+    ],
+    [
+      "vegetable broth",
+      8053
+    ],
+    [
+      "applesauce",
+      7900
+    ],
+    [
+      "red",
+      7706
+    ],
+    [
+      "flaked coconut",
+      7629
+    ],
+    [
+      "lemon rind",
+      7600
+    ],
+    [
+      "pinto beans",
+      7529
+    ],
+    [
+      "vegetable stock",
+      7471
+    ],
+    [
+      "vanilla pudding",
+      7285
+    ],
+    [
+      "celery salt",
+      7184
+    ],
+    [
+      "spaghetti sauce",
+      7151
+    ],
+    [
+      "yellow cake",
+      7085
+    ],
+    [
+      "buns",
+      6808
+    ],
+    [
+      "yellow cake mix",
+      6573
+    ],
+    [
+      "crescent rolls",
+      6474
+    ],
+    [
+      "vanilla wafers",
+      6455
+    ],
+    [
+      "plain yogurt",
+      6393
+    ],
+    [
+      "ginger ale",
+      6340
+    ],
+    [
+      "pepperoni",
+      6293
+    ],
+    [
+      "hearts",
+      6248
+    ],
+    [
+      "elbow macaroni",
+      6228
+    ],
+    [
+      "green olives",
+      6168
+    ],
+    [
+      "ground chuck",
+      6077
+    ],
+    [
+      "miracle",
+      6004
+    ],
+    [
+      "curry",
+      5956
+    ],
+    [
+      "unflavored gelatin",
+      5948
+    ],
+    [
+      "light cream",
+      5926
+    ],
+    [
+      "apple cider",
+      5891
+    ],
+    [
+      "graham crackers",
+      5815
+    ],
+    [
+      "lasagna noodles",
+      5674
+    ],
+    [
+      "cold milk",
+      5671
+    ],
+    [
+      "philadelphia cream cheese",
+      5670
+    ],
+    [
+      "vegetable shortening",
+      5544
+    ],
+    [
+      "corn flakes",
+      5524
+    ],
+    [
+      "rice krispies",
+      5522
+    ],
+    [
+      "pumpkin pie spice",
+      5510
+    ],
+    [
+      "cranberry sauce",
+      5483
+    ],
+    [
+      "poultry seasoning",
+      5453
+    ],
+    [
+      "orange rind",
+      5439
+    ],
+    [
+      "pecan halves",
+      5397
+    ],
+    [
+      "mixed vegetables",
+      5377
+    ],
+    [
+      "cumin seeds",
+      5365
+    ],
+    [
+      "head lettuce",
+      5352
+    ],
+    [
+      "graham cracker crust",
+      5322
+    ],
+    [
+      "crabmeat",
+      5262
+    ],
+    [
+      "white chocolate",
+      5257
+    ],
+    [
+      "bittersweet chocolate",
+      5238
+    ],
+    [
+      "sauerkraut",
+      5227
+    ],
+    [
+      "baking potatoes",
+      5107
+    ],
+    [
+      "vegetables",
+      5082
+    ],
+    [
+      "beef stock",
+      5067
+    ],
+    [
+      "hot pepper",
+      5046
+    ],
+    [
+      "broccoli florets",
+      5025
+    ],
+    [
+      "cracker crumbs",
+      5018
+    ],
+    [
+      "yellow cornmeal",
+      5015
+    ],
+    [
+      "confectioners",
+      5004
+    ],
+    [
+      "pork sausage",
+      4954
+    ],
+    [
+      "liquid smoke",
+      4932
+    ],
+    [
+      "garam masala",
+      4905
+    ],
+    [
+      "sweet red pepper",
+      4841
+    ],
+    [
+      "black peppercorns",
+      4825
+    ],
+    [
+      "strawberry jello",
+      4727
+    ],
+    [
+      "mayo",
+      4695
+    ],
+    [
+      "lemon pepper",
+      4656
+    ],
+    [
+      "yellow squash",
+      4650
+    ],
+    [
+      "onion salt",
+      4635
+    ],
+    [
+      "cereal",
+      4600
+    ],
+    [
+      "chocolate cake",
+      4563
+    ],
+    [
+      "ingredients",
+      4562
+    ],
+    [
+      "flat leaf parsley",
+      4528
+    ],
+    [
+      "pumpkin puree",
+      4518
+    ],
+    [
+      "bean sprouts",
+      4515
+    ],
+    [
+      "pizza sauce",
+      4515
+    ],
+    [
+      "gingerroot",
+      4478
+    ],
+    [
+      "cold butter",
+      4476
+    ],
+    [
+      "crab meat",
+      4411
+    ],
+    [
+      "chocolate syrup",
+      4334
+    ],
+    [
+      "vanilla instant pudding",
+      4312
+    ],
+    [
+      "green chiles",
+      4271
+    ],
+    [
+      "wesson oil",
+      4270
+    ],
+    [
+      "pie shell",
+      4241
+    ],
+    [
+      "cinnamon sticks",
+      4234
+    ],
+    [
+      "coloring",
+      4229
+    ],
+    [
+      "shredded monterey jack cheese",
+      4168
+    ],
+    [
+      "butterscotch chips",
+      4093
+    ],
+    [
+      "greek yogurt",
+      4087
+    ],
+    [
+      "spaghetti",
+      4067
+    ],
+    [
+      "shiitake mushrooms",
+      3996
+    ],
+    [
+      "fruit cocktail",
+      3982
+    ],
+    [
+      "pretzels",
+      3953
+    ],
+    [
+      "lemon peel",
+      3935
+    ],
+    [
+      "unsweetened applesauce",
+      3931
+    ],
+    [
+      "egg white",
+      3914
+    ],
+    [
+      "lemon wedges",
+      3911
+    ],
+    [
+      "cranberry juice",
+      3904
+    ],
+    [
+      "cookies",
+      3886
+    ],
+    [
+      "baking pwdr",
+      3882
+    ],
+    [
+      "linguine",
+      3879
+    ],
+    [
+      "grape tomatoes",
+      3841
+    ],
+    [
+      "dark rum",
+      3829
+    ],
+    [
+      "caramels",
+      3797
+    ],
+    [
+      "italian salad dressing",
+      3773
+    ],
+    [
+      "pepper sauce",
+      3770
+    ],
+    [
+      "sweet milk",
+      3726
+    ],
+    [
+      "celery stalks",
+      3709
+    ],
+    [
+      "rolls",
+      3696
+    ],
+    [
+      "taco seasoning",
+      3688
+    ],
+    [
+      "pimiento",
+      3681
+    ],
+    [
+      "freshly squeezed lemon juice",
+      3666
+    ],
+    [
+      "jalapeno peppers",
+      3652
+    ],
+    [
+      "chiles",
+      3651
+    ],
+    [
+      "coarse salt",
+      3649
+    ],
+    [
+      "cubes",
+      3647
+    ],
+    [
+      "italian parsley",
+      3644
+    ],
+    [
+      "orange marmalade",
+      3628
+    ],
+    [
+      "vanilla flavoring",
+      3622
+    ],
+    [
+      "croutons",
+      3606
+    ],
+    [
+      "corn kernels",
+      3575
+    ],
+    [
+      "jalapeno pepper",
+      3573
+    ],
+    [
+      "sherry vinegar",
+      3573
+    ],
+    [
+      "peppercorns",
+      3527
+    ],
+    [
+      "picante sauce",
+      3513
+    ],
+    [
+      "instant vanilla pudding",
+      3508
+    ],
+    [
+      "fennel seeds",
+      3507
+    ],
+    [
+      "egg substitute",
+      3483
+    ],
+    [
+      "apricot preserves",
+      3441
+    ],
+    [
+      "coriander seeds",
+      3435
+    ],
+    [
+      "mint leaves",
+      3429
+    ],
+    [
+      "sharp cheese",
+      3426
+    ],
+    [
+      "ro-tel tomatoes",
+      3421
+    ],
+    [
+      "onion soup mix",
+      3416
+    ],
+    [
+      "hot water",
+      3402
+    ],
+    [
+      "bacon bits",
+      3382
+    ],
+    [
+      "bran",
+      3356
+    ],
+    [
+      "cajun seasoning",
+      3351
+    ],
+    [
+      "enchilada sauce",
+      3338
+    ],
+    [
+      "green peas",
+      3334
+    ],
+    [
+      "snow peas",
+      3314
+    ],
+    [
+      "meal",
+      3308
+    ],
+    [
+      "pecan",
+      3290
+    ],
+    [
+      "sour milk",
+      3263
+    ],
+    [
+      "white flour",
+      3237
+    ],
+    [
+      "cream-style",
+      3228
+    ],
+    [
+      "lemon extract",
+      3226
+    ],
+    [
+      "frozen whipped topping",
+      3213
+    ],
+    [
+      "tapioca",
+      3180
+    ],
+    [
+      "green cabbage",
+      3175
+    ],
+    [
+      "thin",
+      3156
+    ],
+    [
+      "head cabbage",
+      3119
+    ],
+    [
+      "creme fraiche",
+      3118
+    ],
+    [
+      "worcestershire",
+      3108
+    ],
+    [
+      "herbs",
+      3097
+    ],
+    [
+      "white",
+      3079
+    ],
+    [
+      "vegetable",
+      3076
+    ],
+    [
+      "button mushrooms",
+      3072
+    ],
+    [
+      "mustard seeds",
+      3065
+    ],
+    [
+      "penne pasta",
+      3056
+    ],
+    [
+      "taco sauce",
+      3053
+    ],
+    [
+      "tequila",
+      3045
+    ],
+    [
+      "chicken breast halves",
+      3043
+    ],
+    [
+      "red cabbage",
+      3041
+    ],
+    [
+      "white beans",
+      3026
+    ],
+    [
+      "onion flakes",
+      3020
+    ],
+    [
+      "baguette",
+      3013
+    ],
+    [
+      "accent",
+      3008
+    ],
+    [
+      "marshmallow cream",
+      2992
+    ],
+    [
+      "unsweetened chocolate",
+      2988
+    ],
+    [
+      "club soda",
+      2973
+    ],
+    [
+      "wine vinegar",
+      2966
+    ],
+    [
+      "frozen lemonade",
+      2957
+    ],
+    [
+      "milk chocolate chips",
+      2957
+    ],
+    [
+      "lemon jello",
+      2951
+    ],
+    [
+      "center",
+      2944
+    ],
+    [
+      "cannellini beans",
+      2936
+    ],
+    [
+      "cream-style corn",
+      2932
+    ],
+    [
+      "vegetable cooking spray",
+      2930
+    ],
+    [
+      "pasta sauce",
+      2927
+    ],
+    [
+      "marshmallow creme",
+      2924
+    ],
+    [
+      "chocolate pudding",
+      2899
+    ],
+    [
+      "flat-leaf parsley",
+      2873
+    ],
+    [
+      "mascarpone cheese",
+      2860
+    ],
+    [
+      "simple syrup",
+      2853
+    ],
+    [
+      "baby carrots",
+      2828
+    ],
+    [
+      "weight cream cheese",
+      2814
+    ],
+    [
+      "germ",
+      2781
+    ],
+    [
+      "white chocolate chips",
+      2780
+    ],
+    [
+      "taco seasoning mix",
+      2777
+    ],
+    [
+      "slivered almonds",
+      2770
+    ],
+    [
+      "green",
+      2763
+    ],
+    [
+      "cold unsalted butter",
+      2744
+    ],
+    [
+      "cheddar cheese soup",
+      2721
+    ],
+    [
+      "chicken bouillon",
+      2715
+    ],
+    [
+      "baking cocoa",
+      2711
+    ],
+    [
+      "italian bread",
+      2679
+    ],
+    [
+      "stuffing mix",
+      2676
+    ],
+    [
+      "white cake",
+      2669
+    ],
+    [
+      "cracked black pepper",
+      2661
+    ],
+    [
+      "crunchy peanut butter",
+      2647
+    ],
+    [
+      "pork shoulder",
+      2636
+    ],
+    [
+      "caraway seeds",
+      2623
+    ],
+    [
+      "prunes",
+      2622
+    ],
+    [
+      "ginger root",
+      2617
+    ],
+    [
+      "sunflower oil",
+      2612
+    ],
+    [
+      "liqueur",
+      2584
+    ],
+    [
+      "marinara sauce",
+      2566
+    ],
+    [
+      "oreo cookies",
+      2563
+    ],
+    [
+      "muffins",
+      2561
+    ],
+    [
+      "turkey breast",
+      2514
+    ],
+    [
+      "pastry shell",
+      2498
+    ],
+    [
+      "handful",
+      2476
+    ],
+    [
+      "sherry wine",
+      2470
+    ],
+    [
+      "fruit",
+      2465
+    ],
+    [
+      "chicken bouillon cubes",
+      2449
+    ],
+    [
+      "mustard powder",
+      2444
+    ],
+    [
+      "orange juice concentrate",
+      2440
+    ],
+    [
+      "yellow pepper",
+      2431
+    ],
+    [
+      "orange jello",
+      2428
+    ],
+    [
+      "fresh italian parsley",
+      2416
+    ],
+    [
+      "caraway seed",
+      2406
+    ],
+    [
+      "fennel bulb",
+      2402
+    ],
+    [
+      "regular",
+      2398
+    ],
+    [
+      "light mayonnaise",
+      2394
+    ],
+    [
+      "nonfat yogurt",
+      2363
+    ],
+    [
+      "whole wheat bread",
+      2362
+    ],
+    [
+      "semi-sweet chocolate",
+      2361
+    ],
+    [
+      "pimientos",
+      2349
+    ],
+    [
+      "orange peel",
+      2348
+    ],
+    [
+      "flat-leaf",
+      2340
+    ],
+    [
+      "kernel corn",
+      2337
+    ],
+    [
+      "green tomatoes",
+      2329
+    ],
+    [
+      "pet milk",
+      2326
+    ],
+    [
+      "cornflour",
+      2325
+    ],
+    [
+      "candied cherries",
+      2321
+    ],
+    [
+      "vanilla yogurt",
+      2301
+    ],
+    [
+      "gold potatoes",
+      2290
+    ],
+    [
+      "biscuit mix",
+      2268
+    ],
+    [
+      "semisweet chocolate",
+      2268
+    ],
+    [
+      "maple",
+      2258
+    ],
+    [
+      "brussels",
+      2235
+    ],
+    [
+      "crisco oil",
+      2231
+    ],
+    [
+      "powdered milk",
+      2224
+    ],
+    [
+      "red chili pepper",
+      2222
+    ],
+    [
+      "grapeseed oil",
+      2218
+    ],
+    [
+      "cornflakes",
+      2210
+    ],
+    [
+      "low-fat milk",
+      2200
+    ],
+    [
+      "nonfat milk",
+      2198
+    ],
+    [
+      "bay seasoning",
+      2193
+    ],
+    [
+      "white corn syrup",
+      2189
+    ],
+    [
+      "chile powder",
+      2158
+    ],
+    [
+      "beef bouillon",
+      2152
+    ],
+    [
+      "chili beans",
+      2148
+    ],
+    [
+      "brown mustard",
+      2144
+    ],
+    [
+      "fryer",
+      2137
+    ],
+    [
+      "grand marnier",
+      2130
+    ],
+    [
+      "warm milk",
+      2125
+    ],
+    [
+      "clam juice",
+      2117
+    ],
+    [
+      "kahlua",
+      2113
+    ],
+    [
+      "lime wedges",
+      2112
+    ],
+    [
+      "packet",
+      2107
+    ],
+    [
+      "graham cracker pie crust",
+      2099
+    ],
+    [
+      "crushed ice",
+      2069
+    ],
+    [
+      "chili pepper",
+      2068
+    ],
+    [
+      "lump crabmeat",
+      2058
+    ],
+    [
+      "tart apples",
+      2057
+    ],
+    [
+      "sesame seed",
+      2054
+    ],
+    [
+      "frozen hash browns",
+      2048
+    ],
+    [
+      "whole wheat pastry flour",
+      2041
+    ],
+    [
+      "polenta",
+      2020
+    ],
+    [
+      "steak sauce",
+      2016
+    ],
+    [
+      "corn muffin",
+      1992
+    ],
+    [
+      "rice flour",
+      1975
+    ],
+    [
+      "vinaigrette",
+      1969
+    ],
+    [
+      "salmon fillet",
+      1965
+    ],
+    [
+      "pineapple tidbits",
+      1953
+    ],
+    [
+      "splenda sugar substitute",
+      1952
+    ],
+    [
+      "light sour cream",
+      1944
+    ],
+    [
+      "bitters",
+      1941
+    ],
+    [
+      "lime jello",
+      1917
+    ],
+    [
+      "espresso powder",
+      1908
+    ],
+    [
+      "black",
+      1887
+    ],
+    [
+      "salad greens",
+      1885
+    ],
+    [
+      "sprinkles",
+      1882
+    ],
+    [
+      "instant coffee",
+      1874
+    ],
+    [
+      "green chili peppers",
+      1869
+    ],
+    [
+      "red chilies",
+      1866
+    ],
+    [
+      "nectar",
+      1853
+    ],
+    [
+      "chunky peanut butter",
+      1849
+    ],
+    [
+      "purple onion",
+      1848
+    ],
+    [
+      "steak",
+      1837
+    ],
+    [
+      "lemon slices",
+      1828
+    ],
+    [
+      "hot pepper sauce",
+      1822
+    ],
+    [
+      "freshly squeezed lime juice",
+      1819
+    ],
+    [
+      "red curry",
+      1799
+    ],
+    [
+      "layer",
+      1793
+    ],
+    [
+      "white karo syrup",
+      1782
+    ],
+    [
+      "pearl barley",
+      1776
+    ],
+    [
+      "beef tenderloin",
+      1775
+    ],
+    [
+      "red beans",
+      1773
+    ],
+    [
+      "rice wine",
+      1771
+    ],
+    [
+      "cumin powder",
+      1770
+    ],
+    [
+      "chocolate cake mix",
+      1759
+    ],
+    [
+      "white cake mix",
+      1753
+    ],
+    [
+      "white mushrooms",
+      1751
+    ],
+    [
+      "long-grain rice",
+      1744
+    ],
+    [
+      "salami",
+      1743
+    ],
+    [
+      "creole seasoning",
+      1743
+    ],
+    [
+      "kielbasa",
+      1742
+    ],
+    [
+      "crusty bread",
+      1739
+    ],
+    [
+      "ramen noodles",
+      1738
+    ],
+    [
+      "pickles",
+      1737
+    ],
+    [
+      "pesto sauce",
+      1735
+    ],
+    [
+      "sweet chili sauce",
+      1727
+    ],
+    [
+      "fresh gingerroot",
+      1716
+    ],
+    [
+      "smooth peanut butter",
+      1711
+    ],
+    [
+      "chunky salsa",
+      1699
+    ],
+    [
+      "coffee granules",
+      1697
+    ],
+    [
+      "soymilk",
+      1694
+    ],
+    [
+      "sweet",
+      1687
+    ],
+    [
+      "corned beef",
+      1672
+    ],
+    [
+      "baby arugula",
+      1672
+    ],
+    [
+      "whiskey",
+      1671
+    ],
+    [
+      "sweet basil",
+      1670
+    ],
+    [
+      "cooking oats",
+      1668
+    ],
+    [
+      "seasoning",
+      1662
+    ],
+    [
+      "cremini mushrooms",
+      1658
+    ],
+    [
+      "coconut flakes",
+      1656
+    ],
+    [
+      "beef brisket",
+      1652
+    ],
+    [
+      "red chili powder",
+      1650
+    ],
+    [
+      "dill pickles",
+      1648
+    ],
+    [
+      "doritos",
+      1648
+    ],
+    [
+      "deli",
+      1639
+    ],
+    [
+      "swiss chard",
+      1637
+    ],
+    [
+      "apple pie filling",
+      1634
+    ],
+    [
+      "penne",
+      1626
+    ],
+    [
+      "low-fat",
+      1623
+    ],
+    [
+      "ground round",
+      1612
+    ],
+    [
+      "pesto",
+      1612
+    ],
+    [
+      "fennel seed",
+      1602
+    ],
+    [
+      "corn bread",
+      1599
+    ],
+    [
+      "dutch",
+      1594
+    ],
+    [
+      "beef stew meat",
+      1586
+    ],
+    [
+      "sweet pickle",
+      1581
+    ],
+    [
+      "squash",
+      1579
+    ],
+    [
+      "orange liqueur",
+      1571
+    ],
+    [
+      "golden raisin",
+      1570
+    ],
+    [
+      "ready",
+      1565
+    ],
+    [
+      "lemon flavoring",
+      1562
+    ],
+    [
+      "triple sec",
+      1560
+    ],
+    [
+      "ranch dressing",
+      1560
+    ],
+    [
+      "generous",
+      1558
+    ],
+    [
+      "light rum",
+      1558
+    ],
+    [
+      "xanthan gum",
+      1558
+    ],
+    [
+      "preserves",
+      1557
+    ],
+    [
+      "pasta shells",
+      1550
+    ],
+    [
+      "roll",
+      1545
+    ],
+    [
+      "almond flavoring",
+      1545
+    ],
+    [
+      "katakuriko",
+      1542
+    ],
+    [
+      "turbinado sugar",
+      1540
+    ],
+    [
+      "hot sausage",
+      1536
+    ],
+    [
+      "paraffin",
+      1535
+    ],
+    [
+      "red grapes",
+      1535
+    ],
+    [
+      "angel",
+      1534
+    ],
+    [
+      "green grapes",
+      1532
+    ],
+    [
+      "veal",
+      1531
+    ],
+    [
+      "veg-all",
+      1528
+    ],
+    [
+      "gouda cheese",
+      1526
+    ],
+    [
+      "green chili",
+      1520
+    ],
+    [
+      "orzo pasta",
+      1519
+    ],
+    [
+      "orange slices",
+      1519
+    ],
+    [
+      "blueberry pie filling",
+      1518
+    ],
+    [
+      "firm tofu",
+      1518
+    ],
+    [
+      "chops",
+      1517
+    ],
+    [
+      "trout",
+      1512
+    ],
+    [
+      "almond flour",
+      1509
+    ],
+    [
+      "parsley sprigs",
+      1495
+    ],
+    [
+      "rice noodles",
+      1491
+    ],
+    [
+      "coriander powder",
+      1490
+    ],
+    [
+      "low-fat buttermilk",
+      1485
+    ],
+    [
+      "baby spinach leaves",
+      1480
+    ],
+    [
+      "cream of chicken",
+      1478
+    ],
+    [
+      "candied pineapple",
+      1476
+    ],
+    [
+      "marsala wine",
+      1468
+    ],
+    [
+      "blanched almonds",
+      1465
+    ],
+    [
+      "pork loin chops",
+      1464
+    ],
+    [
+      "mushroom stems",
+      1462
+    ],
+    [
+      "seasoning salt",
+      1461
+    ],
+    [
+      "cooking apples",
+      1448
+    ],
+    [
+      "pancake mix",
+      1448
+    ],
+    [
+      "fresh fruit",
+      1446
+    ],
+    [
+      "tomato ketchup",
+      1446
+    ],
+    [
+      "grenadine",
+      1445
+    ],
+    [
+      "fresh breadcrumbs",
+      1445
+    ],
+    [
+      "turmeric powder",
+      1442
+    ],
+    [
+      "hamburg",
+      1440
+    ],
+    [
+      "cream of coconut",
+      1440
+    ],
+    [
+      "strawberry gelatin",
+      1437
+    ],
+    [
+      "red chili",
+      1437
+    ],
+    [
+      "dill pickle",
+      1435
+    ],
+    [
+      "celery stalk",
+      1435
+    ],
+    [
+      "nutritional yeast",
+      1435
+    ],
+    [
+      "tater",
+      1431
+    ],
+    [
+      "salt pork",
+      1427
+    ],
+    [
+      "porcini mushrooms",
+      1426
+    ],
+    [
+      "caramel sauce",
+      1425
+    ],
+    [
+      "walnut halves",
+      1425
+    ],
+    [
+      "light cream cheese",
+      1418
+    ],
+    [
+      "dark sesame oil",
+      1417
+    ],
+    [
+      "pomegranate juice",
+      1417
+    ],
+    [
+      "sweet red peppers",
+      1416
+    ],
+    [
+      "caramel ice cream topping",
+      1413
+    ],
+    [
+      "great northern beans",
+      1412
+    ],
+    [
+      "saffron threads",
+      1398
+    ],
+    [
+      "instant rice",
+      1396
+    ],
+    [
+      "chile",
+      1386
+    ],
+    [
+      "low-fat sour cream",
+      1385
+    ],
+    [
+      "choice",
+      1384
+    ],
+    [
+      "fresh herbs",
+      1382
+    ],
+    [
+      "choy",
+      1376
+    ],
+    [
+      "nutella",
+      1376
+    ],
+    [
+      "celery seeds",
+      1373
+    ],
+    [
+      "maraschino cherry",
+      1372
+    ],
+    [
+      "alfredo sauce",
+      1372
+    ],
+    [
+      "long-grain white rice",
+      1369
+    ],
+    [
+      "guacamole",
+      1365
+    ],
+    [
+      "white balsamic vinegar",
+      1360
+    ],
+    [
+      "grated monterey",
+      1355
+    ],
+    [
+      "frozen green peas",
+      1349
+    ],
+    [
+      "white syrup",
+      1347
+    ],
+    [
+      "light coconut milk",
+      1345
+    ],
+    [
+      "philadelphia",
+      1344
+    ],
+    [
+      "pomegranate seeds",
+      1341
+    ],
+    [
+      "rotini pasta",
+      1340
+    ],
+    [
+      "fettuccine",
+      1340
+    ],
+    [
+      "frozen hash brown potatoes",
+      1338
+    ],
+    [
+      "containers",
+      1335
+    ],
+    [
+      "espresso",
+      1335
+    ],
+    [
+      "chicken bouillon granules",
+      1333
+    ],
+    [
+      "white fish",
+      1329
+    ],
+    [
+      "white potatoes",
+      1327
+    ],
+    [
+      "cream of mushroom",
+      1323
+    ],
+    [
+      "sweet butter",
+      1321
+    ],
+    [
+      "tamari",
+      1315
+    ],
+    [
+      "sweet red bell peppers",
+      1314
+    ],
+    [
+      "vanilla essence",
+      1313
+    ],
+    [
+      "grape jelly",
+      1310
+    ],
+    [
+      "paper",
+      1307
+    ],
+    [
+      "baking mix",
+      1303
+    ],
+    [
+      "summer",
+      1301
+    ],
+    [
+      "apricot nectar",
+      1297
+    ],
+    [
+      "ground sirloin",
+      1296
+    ],
+    [
+      "vermicelli",
+      1295
+    ],
+    [
+      "cinnamon sugar",
+      1295
+    ],
+    [
+      "vegetable soup",
+      1289
+    ],
+    [
+      "hot peppers",
+      1288
+    ],
+    [
+      "sweet corn",
+      1286
+    ],
+    [
+      "cardamom pods",
+      1286
+    ],
+    [
+      "phyllo",
+      1284
+    ],
+    [
+      "angel food cake",
+      1281
+    ],
+    [
+      "dark molasses",
+      1280
+    ],
+    [
+      "tarragon vinegar",
+      1279
+    ],
+    [
+      "colby cheese",
+      1279
+    ],
+    [
+      "only",
+      1268
+    ],
+    [
+      "hominy",
+      1267
+    ],
+    [
+      "sriracha sauce",
+      1265
+    ],
+    [
+      "freshly squeezed orange juice",
+      1264
+    ],
+    [
+      "fresh basil leaf",
+      1259
+    ],
+    [
+      "kosher",
+      1259
+    ],
+    [
+      "mint sprigs",
+      1258
+    ],
+    [
+      "mashed sweet potatoes",
+      1255
+    ],
+    [
+      "mixed greens",
+      1255
+    ],
+    [
+      "golden syrup",
+      1254
+    ],
+    [
+      "cherry jello",
+      1253
+    ],
+    [
+      "head cauliflower",
+      1250
+    ],
+    [
+      "cane sugar",
+      1248
+    ],
+    [
+      "fresh coarse ground black pepper",
+      1246
+    ],
+    [
+      "red lentils",
+      1245
+    ],
+    [
+      "lemonade",
+      1243
+    ],
+    [
+      "bbq sauce",
+      1242
+    ],
+    [
+      "cornbread mix",
+      1237
+    ],
+    [
+      "evoo",
+      1236
+    ],
+    [
+      "sweet pickles",
+      1230
+    ],
+    [
+      "fresh spinach leaves",
+      1228
+    ],
+    [
+      "jumbo shrimp",
+      1227
+    ],
+    [
+      "sugar snap peas",
+      1226
+    ],
+    [
+      "grits",
+      1220
+    ],
+    [
+      "golden brown sugar",
+      1220
+    ],
+    [
+      "hash browns",
+      1218
+    ],
+    [
+      "navy beans",
+      1218
+    ],
+    [
+      "cream of potato soup",
+      1212
+    ],
+    [
+      "beef roast",
+      1212
+    ],
+    [
+      "coconut flour",
+      1207
+    ],
+    [
+      "mashed ripe bananas",
+      1206
+    ],
+    [
+      "unsweetened coconut milk",
+      1201
+    ],
+    [
+      "italian bread crumbs",
+      1200
+    ],
+    [
+      "bisquick baking mix",
+      1199
+    ],
+    [
+      "egg beaters",
+      1197
+    ],
+    [
+      "red chile",
+      1193
+    ],
+    [
+      "vanilla sugar",
+      1191
+    ],
+    [
+      "queso fresco",
+      1189
+    ],
+    [
+      "sprouts",
+      1187
+    ],
+    [
+      "walnut oil",
+      1185
+    ],
+    [
+      "browns",
+      1184
+    ],
+    [
+      "sweet pickle relish",
+      1180
+    ],
+    [
+      "celery soup",
+      1178
+    ],
+    [
+      "semi-sweet chocolate morsels",
+      1178
+    ],
+    [
+      "cinnamon stick",
+      1176
+    ],
+    [
+      "beef consomme",
+      1175
+    ],
+    [
+      "virgin olive oil",
+      1173
+    ],
+    [
+      "blend cheese",
+      1173
+    ],
+    [
+      "cooking sherry",
+      1172
+    ],
+    [
+      "potato starch",
+      1170
+    ],
+    [
+      "red snapper",
+      1167
+    ],
+    [
+      "instant chocolate pudding",
+      1163
+    ],
+    [
+      "pork roast",
+      1159
+    ],
+    [
+      "gorgonzola cheese",
+      1158
+    ],
+    [
+      "chocolate instant pudding",
+      1155
+    ],
+    [
+      "silken",
+      1154
+    ],
+    [
+      "hot milk",
+      1153
+    ],
+    [
+      "quick-cooking oats",
+      1153
+    ],
+    [
+      "chicken livers",
+      1152
+    ],
+    [
+      "rye flour",
+      1150
+    ],
+    [
+      "clove of garlic",
+      1150
+    ],
+    [
+      "thin spaghetti",
+      1148
+    ],
+    [
+      "pickle relish",
+      1147
+    ],
+    [
+      "vegetable oil cooking spray",
+      1145
+    ],
+    [
+      "orange extract",
+      1144
+    ],
+    [
+      "fish stock",
+      1140
+    ],
+    [
+      "freshly cracked black pepper",
+      1137
+    ],
+    [
+      "poupon",
+      1137
+    ],
+    [
+      "instant tea",
+      1136
+    ],
+    [
+      "your choice",
+      1136
+    ],
+    [
+      "mein noodles",
+      1134
+    ],
+    [
+      "italian",
+      1133
+    ],
+    [
+      "granny smith apples",
+      1128
+    ],
+    [
+      "low-fat mayonnaise",
+      1127
+    ],
+    [
+      "buttered bread crumbs",
+      1123
+    ],
+    [
+      "orange sherbet",
+      1123
+    ],
+    [
+      "pickling salt",
+      1122
+    ],
+    [
+      "hot red pepper",
+      1121
+    ],
+    [
+      "orange bell pepper",
+      1119
+    ],
+    [
+      "italian seasoned breadcrumbs",
+      1116
+    ],
+    [
+      "beef chuck",
+      1112
+    ],
+    [
+      "portobello mushrooms",
+      1109
+    ],
+    [
+      "coriander seed",
+      1108
+    ],
+    [
+      "asiago cheese",
+      1108
+    ],
+    [
+      "light olive oil",
+      1107
+    ],
+    [
+      "almond paste",
+      1103
+    ],
+    [
+      "broccoli flowerets",
+      1102
+    ],
+    [
+      "oyster crackers",
+      1102
+    ],
+    [
+      "baking chocolate",
+      1096
+    ],
+    [
+      "tenderloin",
+      1094
+    ],
+    [
+      "black walnuts",
+      1091
+    ],
+    [
+      "bread cubes",
+      1088
+    ],
+    [
+      "pie shells",
+      1087
+    ],
+    [
+      "whole black peppercorns",
+      1087
+    ],
+    [
+      "raspberry jello",
+      1084
+    ],
+    [
+      "red chili peppers",
+      1083
+    ],
+    [
+      "liquid",
+      1082
+    ],
+    [
+      "sweet italian sausage",
+      1081
+    ],
+    [
+      "lemon cake mix",
+      1080
+    ],
+    [
+      "sirloin",
+      1080
+    ],
+    [
+      "chili peppers",
+      1079
+    ],
+    [
+      "white rum",
+      1078
+    ],
+    [
+      "extra lean ground beef",
+      1077
+    ],
+    [
+      "sherry wine vinegar",
+      1077
+    ],
+    [
+      "jack cheese",
+      1075
+    ],
+    [
+      "chocolate frosting",
+      1075
+    ],
+    [
+      "ground veal",
+      1074
+    ],
+    [
+      "ladyfingers",
+      1071
+    ],
+    [
+      "pickling spice",
+      1068
+    ],
+    [
+      "cocktail sauce",
+      1068
+    ],
+    [
+      "frozen lemonade concentrate",
+      1067
+    ],
+    [
+      "mixed salad greens",
+      1063
+    ],
+    [
+      "lemon jell-o",
+      1061
+    ],
+    [
+      "stewing beef",
+      1060
+    ],
+    [
+      "nonfat dry milk",
+      1056
+    ],
+    [
+      "deli ham",
+      1056
+    ],
+    [
+      "fontina cheese",
+      1056
+    ],
+    [
+      "anchovy paste",
+      1054
+    ],
+    [
+      "alum",
+      1053
+    ],
+    [
+      "chicken tenders",
+      1052
+    ],
+    [
+      "carnation milk",
+      1051
+    ],
+    [
+      "fat",
+      1048
+    ],
+    [
+      "chicken soup",
+      1042
+    ],
+    [
+      "safflower oil",
+      1040
+    ],
+    [
+      "spanish onion",
+      1038
+    ],
+    [
+      "milliliters",
+      1033
+    ],
+    [
+      "eggnog",
+      1032
+    ],
+    [
+      "batter",
+      1032
+    ],
+    [
+      "cranberry juice cocktail",
+      1030
+    ],
+    [
+      "collard greens",
+      1027
+    ],
+    [
+      "butterscotch",
+      1026
+    ],
+    [
+      "apple juice concentrate",
+      1022
+    ],
+    [
+      "nonfat sour cream",
+      1020
+    ],
+    [
+      "concentrate",
+      1017
+    ],
+    [
+      "gorgonzola",
+      1012
+    ],
+    [
+      "cr\u00e8me fra\u00eeche",
+      1008
+    ],
+    [
+      "sweet chocolate",
+      1002
+    ],
+    [
+      "celery root",
+      1000
+    ]
+  ],
+  "tier3_count": 3120
+}

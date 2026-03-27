@@ -638,6 +638,10 @@ for p in pairings:
     r = p.get("recipeCooccurrence")
     if r and r > 0:
         entry["r"] = round(r, 4)
+    # Include raw recipe count
+    rc = p.get("recipeCount")
+    if rc and rc > 0:
+        entry["rc"] = rc
     pairing_index_out.append(entry)
 
 pairing_index_path = PROCESSED / "pairing-index.json"

@@ -1,6 +1,8 @@
-import { useRef, useEffect, useCallback, useMemo } from 'react';
+import { useRef, useEffect, useCallback, useMemo, useState } from 'react';
 import { Loader2, Sparkles } from 'lucide-react';
 import { useChatStore } from '../../store/chatStore';
+import { useFlavorStore } from '../../store/flavorStore';
+import { generateBlueprintTitle } from '../../services/chatApi';
 import { ChatMessage } from '../chat/ChatMessage';
 import { ChatInput } from '../chat/ChatInput';
 import type { Ingredient } from '../../types/flavor';
@@ -122,6 +124,31 @@ export function FlavorLabChat({ ingredients }: Props) {
     [],
   );
 
+  // Show "name this blueprint" prompt after enough conversation + ingredients
+  const assistantMessages = messages.filter((m) => m.role === 'assistant' && !m.isStreaming);
+  const showNamePrompt = ingredients.length >= 2 && assistantMessages.length >= 2;
+  const [isNaming, setIsNaming] = useState(false);
+  const [namedOnce, setNamedOnce] = useState(false);
+
+  const handleNameBlueprint = useCallback(async () => {
+    if (isNaming) return;
+    setIsNaming(true);
+    try {
+      const title = await generateBlueprintTitle(ingredients.map((i) => i.name));
+      if (title) {
+        // Set the blueprint name in the parent ComparisonModal via the store isn't directly possible,
+        // so we'll send it as a chat message from the assistant
+        const store = useChatStore.getState();
+        const id = store.addAssistantMessage();
+        store.appendToken(id, `How about calling this blueprint **"${title}"**? You can edit the name anytime in the header above.`);
+        store.finalizeMessage(id);
+        setNamedOnce(true);
+      }
+    } finally {
+      setIsNaming(false);
+    }
+  }, [ingredients, isNaming]);
+
   return (
     <div className="flex flex-col h-full">
       {messages.length === 0 ? (
@@ -136,6 +163,21 @@ export function FlavorLabChat({ ingredients }: Props) {
               <Loader2 size={11} className="animate-spin" />
               {TOOL_LABELS[toolInProgress] || 'Searching flavor data...'}
             </div>
+          )}
+          {/* Name suggestion — appears once after conversation builds up */}
+          {showNamePrompt && !isLoading && !namedOnce && (
+            <button
+              onClick={handleNameBlueprint}
+              disabled={isNaming}
+              className="flex items-center gap-2 px-3 py-2 rounded-xl text-[11px] font-medium text-amber-700 bg-amber-50 border border-amber-200/60 hover:bg-amber-100 active:scale-[0.98] transition-all ml-8"
+            >
+              {isNaming ? (
+                <Loader2 size={12} className="animate-spin text-amber-600" />
+              ) : (
+                <Sparkles size={12} className="text-amber-600" />
+              )}
+              Name this blueprint
+            </button>
           )}
         </div>
       )}

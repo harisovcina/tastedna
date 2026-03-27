@@ -1,7 +1,5 @@
-import { useRef, useState, useEffect, useCallback, useMemo } from 'react';
-import gsap from 'gsap';
-import { useGSAP } from '@gsap/react';
-import { BookOpen, FlaskConical, Check, ChevronDown, ArrowLeft } from 'lucide-react';
+import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
+import { BookOpen, FlaskConical, Check, ArrowLeft } from 'lucide-react';
 import type { IngredientDetails, PairingDetail, PairingTag } from '../../hooks/useIngredientDetails';
 import { groupColor } from '../../utils/colors';
 import { getFoodGroup } from '../../utils/foodGroups';
@@ -10,17 +8,7 @@ import { PairingCard } from './PairingCard';
 import { CompoundsTab } from './CompoundsTab';
 import { CompareView } from './CompareView';
 
-gsap.registerPlugin(useGSAP);
-
-type TabId = 'pairings' | 'compounds';
-type SortBy = 'culinary' | 'overlap' | 'popularity' | 'surprising';
-
-const SORT_OPTIONS: { value: SortBy; label: string }[] = [
-  { value: 'culinary', label: 'Best Match' },
-  { value: 'overlap', label: 'Compound Overlap' },
-  { value: 'popularity', label: 'Most Popular' },
-  { value: 'surprising', label: 'Most Surprising' },
-];
+type TabId = 'science' | 'chefs' | 'compounds';
 
 const FILTER_TAGS: { value: PairingTag | 'all'; label: string; color: string }[] = [
   { value: 'all', label: 'All', color: 'bg-gray-100 text-gray-700' },
@@ -36,60 +24,42 @@ interface Props {
 }
 
 export function IngredientPanel({ details, onClose, onOpenKnowledgeBase }: Props) {
-  const panelRef = useRef<HTMLDivElement>(null);
-  const tabIndicatorRef = useRef<HTMLDivElement>(null);
-  const tabContentRef = useRef<HTMLDivElement>(null);
   const tabBarRef = useRef<HTMLDivElement>(null);
+  const tabIndicatorRef = useRef<HTMLDivElement>(null);
   const clearSelection = useFlavorStore((s) => s.clearSelection);
   const goBack = useFlavorStore((s) => s.goBackIngredient);
   const historyLength = useFlavorStore((s) => s.ingredientHistory.length);
   const comparisonSet = useFlavorStore((s) => s.comparisonSet);
   const addToComparison = useFlavorStore((s) => s.addToComparison);
   const removeFromComparison = useFlavorStore((s) => s.removeFromComparison);
-  const [imgError, setImgError] = useState(false);
-  const [isExiting, setIsExiting] = useState(false);
-  const [activeTab, setActiveTab] = useState<TabId>('pairings');
-  const [visibleCount, setVisibleCount] = useState(20);
-  const [sortBy, setSortBy] = useState<SortBy>('culinary');
-  const [filterTag, setFilterTag] = useState<PairingTag | 'all'>('all');
-  const [showSortDropdown, setShowSortDropdown] = useState(false);
-  const [compareTargetId, setCompareTargetId] = useState<string | null>(null);
   const ingredientMapStore = useFlavorStore((s) => s.ingredientMap);
-  const isInitialMount = useRef(true);
-  const ingredientSwitchRef = useRef(false);
+  const [imgError, setImgError] = useState(false);
+  const [activeTab, setActiveTab] = useState<TabId>('science');
+  const [visibleCount, setVisibleCount] = useState(20);
+  const [filterTag, setFilterTag] = useState<PairingTag | 'all'>('all');
+  const [compareTargetId, setCompareTargetId] = useState<string | null>(null);
 
   const { ingredient, imageUrl, compounds, pairings } = details;
   const color = groupColor(getFoodGroup(ingredient.category).groupId);
   const isInComparison = comparisonSet.has(ingredient.id);
 
-  // Sort + filter pairings
+  const mode = activeTab === 'chefs' ? 'chefs' : 'science';
+  const isPairingTab = activeTab === 'science' || activeTab === 'chefs';
+
+  // Filter + sort pairings: tab determines sort order, filterTag narrows list
   const filteredPairings = useMemo(() => {
-    let items = filterTag === 'all'
+    const items = filterTag === 'all'
       ? pairings
       : pairings.filter((d) => d.tags.includes(filterTag));
 
     const sorted = [...items];
-    switch (sortBy) {
-      case 'culinary':
-        sorted.sort((a, b) => b.culinaryScore - a.culinaryScore);
-        break;
-      case 'overlap':
-        sorted.sort((a, b) => b.pairing.overlapScore - a.pairing.overlapScore);
-        break;
-      case 'popularity':
-        sorted.sort((a, b) => (b.pairing.recipeCount ?? 0) - (a.pairing.recipeCount ?? 0));
-        break;
-      case 'surprising':
-        // High overlap + low recipe evidence = most surprising
-        sorted.sort((a, b) => {
-          const scoreA = a.pairing.overlapScore * (1 - (a.pairing.recipeCooccurrence ?? 0));
-          const scoreB = b.pairing.overlapScore * (1 - (b.pairing.recipeCooccurrence ?? 0));
-          return scoreB - scoreA;
-        });
-        break;
+    if (activeTab === 'chefs') {
+      sorted.sort((a, b) => (b.pairing.recipeCount ?? 0) - (a.pairing.recipeCount ?? 0));
+    } else {
+      sorted.sort((a, b) => b.pairing.overlapScore - a.pairing.overlapScore);
     }
     return sorted;
-  }, [pairings, sortBy, filterTag]);
+  }, [pairings, activeTab, filterTag]);
 
   // Count tags for filter pills
   const tagCounts = useMemo(() => {
@@ -103,117 +73,57 @@ export function IngredientPanel({ details, onClose, onOpenKnowledgeBase }: Props
   }, [pairings]);
 
   const tabs: { id: TabId; label: string; count: number }[] = [
-    { id: 'pairings', label: 'Pairings', count: pairings.length },
+    { id: 'science', label: 'Science says', count: pairings.length },
+    { id: 'chefs', label: 'Chefs say', count: pairings.length },
     { id: 'compounds', label: 'Compounds', count: compounds.length },
   ];
 
   // Reset state when ingredient changes
   useEffect(() => {
-    ingredientSwitchRef.current = true;
     setImgError(false);
-    setActiveTab('pairings');
+    setActiveTab('science');
     setVisibleCount(20);
-    setSortBy('culinary');
     setFilterTag('all');
     setCompareTargetId(null);
   }, [ingredient.id]);
 
-  // Reset visible count when tab changes
+  // Reset visible count on tab/mode/sort change
   useEffect(() => {
     setVisibleCount(20);
-  }, [activeTab]);
+  }, [activeTab, filterTag]);
 
-  // Slide-in animation — first mount only (respects reduced motion)
-  useGSAP(() => {
-    if (!panelRef.current) return;
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
-    gsap.from(panelRef.current, {
-      x: 400,
-      ease: 'back.out(1.7)',
-      duration: 0.4,
-    });
-  }, { scope: panelRef });
-
-  // Subtle content refresh on ingredient switch
-  useEffect(() => {
-    if (isInitialMount.current) {
-      isInitialMount.current = false;
-      return;
-    }
-    if (!panelRef.current) return;
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
-    const sections = panelRef.current.querySelectorAll(':scope > div');
-    const tween = gsap.fromTo(sections,
-      { opacity: 0, y: 8 },
-      { opacity: 1, y: 0, duration: 0.25, ease: 'power2.out', stagger: 0.04 }
-    );
-    return () => { tween.kill(); };
-  }, [ingredient.id]);
-
-  // Tab indicator animation
+  // Tab indicator positioning
   const updateIndicator = useCallback(() => {
     if (!tabBarRef.current || !tabIndicatorRef.current) return;
     const activeBtn = tabBarRef.current.querySelector(
       `[data-tab="${activeTab}"]`
     ) as HTMLElement | null;
     if (!activeBtn) return;
-
-    gsap.to(tabIndicatorRef.current, {
-      x: activeBtn.offsetLeft,
-      width: activeBtn.offsetWidth,
-      duration: 0.35,
-      ease: 'power3.out',
-    });
+    tabIndicatorRef.current.style.left = `${activeBtn.offsetLeft}px`;
+    tabIndicatorRef.current.style.width = `${activeBtn.offsetWidth}px`;
   }, [activeTab]);
 
   useEffect(() => {
     updateIndicator();
   }, [updateIndicator]);
 
-  // Tab content transition (skip when caused by ingredient switch)
-  useEffect(() => {
-    if (ingredientSwitchRef.current) {
-      ingredientSwitchRef.current = false;
-      return;
-    }
-    if (!tabContentRef.current) return;
-    gsap.fromTo(
-      tabContentRef.current,
-      { opacity: 0, y: 8 },
-      { opacity: 1, y: 0, duration: 0.3, ease: 'power2.out' }
-    );
-  }, [activeTab]);
-
   const handleClose = () => {
-    if (isExiting) return;
-    setIsExiting(true);
-    if (!panelRef.current) {
-      clearSelection();
-      onClose();
-      return;
-    }
-    gsap.to(panelRef.current, {
-      x: 400,
-      ease: 'power2.in',
-      duration: 0.25,
-      onComplete: () => {
-        clearSelection();
-        onClose();
-      },
-    });
+    clearSelection();
+    onClose();
   };
 
-  const renderPairingList = (items: PairingDetail[], emptyTitle: string, emptyDesc: string) => (
+  const renderPairingList = (items: PairingDetail[], emptyTitle: string, emptyDesc: string) => {
+    const maxRc = items.reduce((max, d) => Math.max(max, d.pairing.recipeCount ?? 0), 0);
+    return (
     <div className="px-5 space-y-1.5">
       {items.length > 0 ? (
         <>
-          {items.slice(0, visibleCount).map((d, i) => (
+          {items.slice(0, visibleCount).map((d) => (
             <PairingCard
               key={d.ingredient.id}
               detail={d}
-              index={i}
+              mode={mode}
+              maxRecipeCount={maxRc}
               onCompare={(id) => setCompareTargetId(id)}
             />
           ))}
@@ -242,11 +152,11 @@ export function IngredientPanel({ details, onClose, onOpenKnowledgeBase }: Props
       )}
     </div>
   );
+  };
 
   return (
     <div
-      ref={panelRef}
-      className="absolute right-0 top-0 bottom-0 w-[400px] bg-[var(--bg-panel)] border-l border-[var(--border-light)] flex flex-col z-40 overflow-hidden"
+      className="absolute right-0 top-0 bottom-0 w-[400px] bg-[var(--bg-panel)] border-l border-[var(--border-light)] flex flex-col z-40 overflow-hidden animate-[slide-in-right_0.3s_ease-out]"
     >
       {/* ── Header ── */}
       <div className="px-4 pt-3 pb-4">
@@ -356,6 +266,74 @@ export function IngredientPanel({ details, onClose, onOpenKnowledgeBase }: Props
         </div>
       </div>
 
+      {/* ── Low-data decoding card ── */}
+      {compounds.length < 5 && (
+        <div className="mx-4 mb-3 rounded-xl overflow-hidden bg-white border border-[var(--border-light)]">
+          <div className="flex items-center gap-4 px-4 py-4">
+            {/* Mini illustration */}
+            <div className="shrink-0">
+              <svg width="80" height="80" viewBox="0 0 160 160" fill="none">
+                <circle cx="80" cy="80" r="65" stroke={color} strokeWidth="0.8" strokeDasharray="5 4" opacity="0.2" />
+                <circle cx="80" cy="80" r="45" stroke={color} strokeWidth="0.6" strokeDasharray="3 3" opacity="0.12" />
+                <path d="M80 15 A65 65 0 0 1 138 52" stroke={color} strokeWidth="2.5" fill="none" opacity="0.7" strokeLinecap="round" />
+                <path d="M138 52 A65 65 0 0 1 128 125" stroke={color} strokeWidth="1" strokeDasharray="4 5" fill="none" opacity="0.15" />
+                <path d="M128 125 A65 65 0 0 1 55 142" stroke={color} strokeWidth="2" fill="none" opacity="0.5" strokeLinecap="round" />
+                <path d="M55 142 A65 65 0 0 1 18 72" stroke={color} strokeWidth="1" strokeDasharray="4 5" fill="none" opacity="0.12" />
+                <path d="M18 72 A65 65 0 0 1 80 15" stroke={color} strokeWidth="1.5" fill="none" opacity="0.35" strokeLinecap="round" />
+                <circle cx="80" cy="80" r="20" stroke={color} strokeWidth="1" fill={color} fillOpacity="0.06" opacity="0.4" />
+                <circle cx="80" cy="80" r="20" stroke={color} strokeWidth="0.5" fill="none" style={{ animation: 'flavor-ping 3s ease-in-out infinite', transformOrigin: '80px 80px' }} />
+                <circle cx="80" cy="15" r="3.5" fill={color} opacity="0.8" />
+                <circle cx="55" cy="142" r="3" fill={color} opacity="0.6" />
+                <circle cx="80" cy="80" r="4" fill={color} opacity="0.6" />
+                <line x1="80" y1="80" x2="80" y2="19" stroke={color} strokeWidth="0.8" opacity="0.5" />
+                <line x1="80" y1="80" x2="57" y2="139" stroke={color} strokeWidth="0.7" opacity="0.35" />
+                <line
+                  x1="80" y1="80" x2="80" y2="12"
+                  stroke={color} strokeWidth="1" opacity="0.5" strokeLinecap="round"
+                  style={{ animation: 'flavor-scan 8s linear infinite', transformOrigin: '80px 80px' }}
+                />
+                <line
+                  x1="80" y1="80" x2="80" y2="18"
+                  stroke={color} strokeWidth="4" opacity="0.08" strokeLinecap="round"
+                  style={{ animation: 'flavor-scan 8s linear infinite', transformOrigin: '80px 80px' }}
+                />
+              </svg>
+            </div>
+
+            {/* Text */}
+            <div className="flex-1 min-w-0">
+              <span
+                className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[9px] font-bold tracking-widest uppercase mb-2"
+                style={{ backgroundColor: color + '18', color }}
+              >
+                <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ backgroundColor: color }} />
+                Decoding
+              </span>
+              <p className="text-[13px] font-bold text-[var(--fg)] leading-snug">
+                {compounds.length === 0
+                  ? 'Flavor DNA not yet sequenced'
+                  : `${compounds.length} of ~30 compounds decoded`}
+              </p>
+              <p className="text-[11px] text-[var(--fg-muted)] mt-1 leading-relaxed">
+                Early signals — experiments worth trying.
+              </p>
+              {/* Progress */}
+              <div className="mt-2.5 max-w-[140px]">
+                <div className="h-1 rounded-full overflow-hidden" style={{ backgroundColor: color + '15' }}>
+                  <div
+                    className="h-full rounded-full animate-pulse"
+                    style={{
+                      width: `${Math.max(compounds.length * 12, 4)}%`,
+                      background: `linear-gradient(90deg, ${color}, ${color}80)`,
+                    }}
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* ── Tab Bar ── */}
       <div className="px-5 relative">
         <div ref={tabBarRef} className="flex relative" role="tablist">
@@ -388,10 +366,8 @@ export function IngredientPanel({ details, onClose, onOpenKnowledgeBase }: Props
           {/* Sliding indicator */}
           <div
             ref={tabIndicatorRef}
-            className="absolute bottom-0 h-[2px] rounded-full"
-            style={{
-              background: '#374151',
-            }}
+            className="absolute bottom-0 h-[2px] rounded-full transition-all duration-300 ease-out"
+            style={{ background: '#374151' }}
           />
         </div>
 
@@ -400,7 +376,7 @@ export function IngredientPanel({ details, onClose, onOpenKnowledgeBase }: Props
       </div>
 
       {/* ── Tab Content ── */}
-      <div ref={tabContentRef} className="flex-1 overflow-y-auto overflow-x-hidden pt-4 pb-6">
+      <div className="flex-1 overflow-y-auto overflow-x-hidden pt-4 pb-6">
         {/* Compare view — takes over when active */}
         {compareTargetId && (() => {
           const compareIngredient = ingredientMapStore.get(compareTargetId);
@@ -418,39 +394,10 @@ export function IngredientPanel({ details, onClose, onOpenKnowledgeBase }: Props
           <CompoundsTab compounds={compounds} accentColor={color} ingredient={ingredient} />
         )}
 
-        {!compareTargetId && activeTab === 'pairings' && (
+        {!compareTargetId && isPairingTab && (
           <div>
-            {/* Sort + Filter controls */}
-            <div className="px-5 mb-3 space-y-2.5">
-              {/* Sort dropdown */}
-              <div className="relative">
-                <button
-                  onClick={() => setShowSortDropdown(!showSortDropdown)}
-                  className="flex items-center gap-1.5 text-[11px] font-semibold text-[var(--fg-muted)] hover:text-[var(--fg)] transition-colors"
-                >
-                  Sort: {SORT_OPTIONS.find((o) => o.value === sortBy)?.label}
-                  <ChevronDown size={12} className={`transition-transform ${showSortDropdown ? 'rotate-180' : ''}`} />
-                </button>
-                {showSortDropdown && (
-                  <div className="absolute top-full left-0 mt-1 bg-[var(--bg)] border border-[var(--border)] rounded-lg shadow-lg z-50 py-1 min-w-[160px]">
-                    {SORT_OPTIONS.map((opt) => (
-                      <button
-                        key={opt.value}
-                        onClick={() => { setSortBy(opt.value); setShowSortDropdown(false); setVisibleCount(20); }}
-                        className={`w-full text-left px-3 py-1.5 text-[12px] transition-colors ${
-                          sortBy === opt.value
-                            ? 'font-semibold text-[var(--fg)] bg-[var(--hover-bg)]'
-                            : 'text-[var(--fg-muted)] hover:bg-[var(--hover-bg)] hover:text-[var(--fg)]'
-                        }`}
-                      >
-                        {opt.label}
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              {/* Filter tag pills */}
+            {/* Filter tag pills */}
+            <div className="px-5 mb-3">
               <div className="flex flex-wrap gap-1.5">
                 {FILTER_TAGS.map((ft) => {
                   const count = tagCounts[ft.value] ?? 0;
@@ -477,7 +424,7 @@ export function IngredientPanel({ details, onClose, onOpenKnowledgeBase }: Props
             {renderPairingList(
               filteredPairings,
               'No pairings found',
-              'Try a different filter or sort option'
+              'Try a different filter or switch tabs'
             )}
           </div>
         )}

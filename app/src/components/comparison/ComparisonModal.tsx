@@ -7,9 +7,11 @@ import {
   FlaskConical,
   Star, ChevronDown,
   Save, FileDown, Lock, Pencil, Check, CheckCircle2, Trash2,
-  MessageSquareText, FolderOpen, ArrowRight, Shuffle,
+  MessageSquareText, FolderOpen, ArrowRight, Shuffle, Loader2,
 } from 'lucide-react';
 import { FlavorLabChat } from './FlavorLabChat';
+import { generateBlueprintTitle } from '../../services/chatApi';
+import { useBreakpoint } from '../../hooks/useBreakpoint';
 import { useFlavorStore } from '../../store/flavorStore';
 import { useBlueprintStore } from '../../store/blueprintStore';
 import { groupColor } from '../../utils/colors';
@@ -115,6 +117,8 @@ export function ComparisonModal({ onClose }: Props) {
   const saveBlueprintToStore = useBlueprintStore((s) => s.saveBlueprint);
   const blueprints = useBlueprintStore((s) => s.blueprints);
   const deleteBlueprint = useBlueprintStore((s) => s.deleteBlueprint);
+  const bp = useBreakpoint();
+  const isMobile = bp === 'mobile';
 
   // ── Refs ──
 
@@ -138,6 +142,7 @@ export function ComparisonModal({ onClose }: Props) {
   const [savedId, setSavedId] = useState<string | null>(null);
   const [isExporting, setIsExporting] = useState(false);
   const [blueprintMenuOpen, setBlueprintMenuOpen] = useState(false);
+  const [isGeneratingTitle, setIsGeneratingTitle] = useState(false);
   const nameInputRef = useRef<HTMLInputElement>(null);
   const blueprintMenuRef = useRef<HTMLDivElement>(null);
 
@@ -232,6 +237,17 @@ export function ComparisonModal({ onClose }: Props) {
   const removeIngredient = useCallback((id: string) => {
     removeFromComparison(id);
   }, [removeFromComparison]);
+
+  const handleGenerateTitle = useCallback(async () => {
+    if (ingredients.length < 1 || isGeneratingTitle) return;
+    setIsGeneratingTitle(true);
+    try {
+      const title = await generateBlueprintTitle(ingredients.map((i) => i.name));
+      if (title) setBlueprintName(title);
+    } finally {
+      setIsGeneratingTitle(false);
+    }
+  }, [ingredients, isGeneratingTitle]);
 
   // ── Node layout ──
 
@@ -583,14 +599,21 @@ export function ComparisonModal({ onClose }: Props) {
       role="dialog"
       aria-modal="true"
       aria-label="Flavor Lab"
-      className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6"
+      className={`fixed inset-0 z-[100] flex items-center justify-center ${isMobile ? 'p-0' : 'p-4 sm:p-6'}`}
       style={{ backgroundColor: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)', opacity: 0, transition: 'opacity 0.2s ease' }}
       onClick={(e) => { if (e.target === e.currentTarget) handleClose(); }}
     >
       <div
         ref={modalRef}
-        className="relative bg-[var(--bg-panel)] rounded-2xl flex flex-col"
-        style={{ boxShadow: '0 30px 70px -15px rgba(0,0,0,0.25), 0 0 0 1px rgba(0,0,0,0.06)', width: '82vw', height: '82vh', maxWidth: '1400px', opacity: 0, transition: 'opacity 0.2s ease' }}
+        className={`relative bg-[var(--bg-panel)] flex flex-col ${isMobile ? 'rounded-none' : 'rounded-2xl'}`}
+        style={{
+          boxShadow: isMobile ? 'none' : '0 30px 70px -15px rgba(0,0,0,0.25), 0 0 0 1px rgba(0,0,0,0.06)',
+          width: isMobile ? '100vw' : '82vw',
+          height: isMobile ? '100vh' : '82vh',
+          maxWidth: isMobile ? undefined : '1400px',
+          opacity: 0,
+          transition: 'opacity 0.2s ease',
+        }}
       >
         {/* ── Header / Blueprint ── */}
         <div className="px-5 sm:px-6 pt-4 pb-3.5 shrink-0 border-b border-[var(--border-light)]">
@@ -742,6 +765,22 @@ export function ComparisonModal({ onClose }: Props) {
               )}
             </div>
 
+            {/* Generate title button */}
+            {ingredients.length >= 1 && (
+              <button
+                onClick={handleGenerateTitle}
+                disabled={isGeneratingTitle}
+                title="Generate a creative title"
+                className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 text-[var(--fg-dim)] hover:text-amber-600 hover:bg-amber-50 transition-colors disabled:opacity-50"
+              >
+                {isGeneratingTitle ? (
+                  <Loader2 size={14} className="animate-spin" />
+                ) : (
+                  <Sparkles size={14} />
+                )}
+              </button>
+            )}
+
             {/* Save / Export actions */}
             <div className="flex items-center gap-1.5 shrink-0 ml-auto">
               {isPro ? (
@@ -842,21 +881,18 @@ export function ComparisonModal({ onClose }: Props) {
               return (
                 <span
                   key={ing.id}
-                  className="inline-flex items-center gap-1.5 pl-1 pr-2 py-0.5 rounded-full text-[11px] font-semibold border transition-colors"
-                  style={{ backgroundColor: `${color}12`, borderColor: `${color}30`, color }}
+                  className="inline-flex items-center gap-1.5 pl-2.5 pr-2 py-0.5 rounded-full text-[12px] font-semibold bg-[var(--hover-bg)] border border-[var(--border-light)] text-[var(--fg)] transition-colors"
                 >
                   <span
-                    className="w-4 h-4 rounded-full flex items-center justify-center text-[11px] font-bold text-white shrink-0"
+                    className="w-1.5 h-1.5 rounded-full shrink-0"
                     style={{ backgroundColor: color }}
-                  >
-                    {ing.name[0]?.toUpperCase()}
-                  </span>
+                  />
                   {ing.name}
                   <button
                     onClick={() => removeIngredient(ing.id)}
-                    className="ml-0.5 w-3.5 h-3.5 flex items-center justify-center rounded-full hover:bg-black/10 transition-colors"
+                    className="w-4 h-4 flex items-center justify-center rounded-full hover:bg-black/10 transition-colors text-[var(--fg-dim)]"
                   >
-                    <X size={8} />
+                    <X size={10} />
                   </button>
                 </span>
               );
@@ -1472,10 +1508,12 @@ export function ComparisonModal({ onClose }: Props) {
             )}
           </div>
 
-          {/* ── Sidebar: AI Chat ── */}
-          <div className="w-[340px] shrink-0 border-l border-[var(--border-light)] flex flex-col overflow-hidden bg-[var(--bg-panel)]">
-            <FlavorLabChat ingredients={ingredients} />
-          </div>
+          {/* ── Sidebar: AI Chat (hidden on mobile — use the floating chat instead) ── */}
+          {!isMobile && (
+            <div className="w-[340px] shrink-0 border-l border-[var(--border-light)] flex flex-col overflow-hidden bg-[var(--bg-panel)]">
+              <FlavorLabChat ingredients={ingredients} />
+            </div>
+          )}
         </div>
       </div>
     </div>

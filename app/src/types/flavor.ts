@@ -85,7 +85,8 @@ export interface PairingIndexEntry {
   s: number;  // overlapScore
   n: number;  // sharedCompounds count
   t?: number; // traditionalScore
-  r?: number; // recipeCooccurrence
+  r?: number; // recipeCooccurrence (normalized PMI)
+  rc?: number; // recipeCount (raw co-occurrence count)
 }
 
 export type ConnectionMode = 'harmony' | 'contrast' | 'bridge' | 'aroma' | 'all';

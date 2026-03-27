@@ -109,6 +109,32 @@ a, summary, select, label[for] {
   }
 }
 
+/* Flavor scan sweep for decoding illustration */
+@keyframes info-panel-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes slide-in-right {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+@keyframes flavor-scan {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes flavor-ping {
+  0%, 100% { opacity: 0.15; r: 20; }
+  50% { opacity: 0.35; r: 24; }
+}
+
+/* Safe area insets for modern iPhones (notch / dynamic island / home indicator) */
+.safe-area-top {
+  padding-top: env(safe-area-inset-top);
+}
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
 /* Node delete button — red on hover */
 .node-delete-btn {
   transition: transform 0.15s ease;

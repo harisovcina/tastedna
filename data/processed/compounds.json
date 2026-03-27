@@ -21,6 +21,13 @@
     "flavorProfile": []
   },
   {
+    "id": "1004",
+    "name": "Phosphoric acid",
+    "flavorProfile": [
+      "bland"
+    ]
+  },
+  {
     "id": "101010",
     "name": "2-Methyl-4-propyl-1,3-oxathiane",
     "flavorProfile": [
@@ -63,7 +70,13 @@
     "name": "Globulol",
     "flavorProfile": [
       "floral",
-      "rose"
+      "fruity",
+      "green",
+      "herbal",
+      "minty",
+      "rose",
+      "sweet",
+      "tropical"
     ]
   },
   {
@@ -1145,8 +1158,11 @@
     "id": "1140",
     "name": "toluene",
     "flavorProfile": [
+      "fruity",
       "paint",
-      "sweet"
+      "sour",
+      "sweet",
+      "tart"
     ]
   },
   {
@@ -1284,6 +1300,13 @@
       "rose",
       "sweet",
       "weak"
+    ]
+  },
+  {
+    "id": "1153",
+    "name": "L-Tyrosine",
+    "flavorProfile": [
+      "odorless"
     ]
   },
   {
@@ -1537,6 +1560,7 @@
     "name": "(-)-Borneol",
     "flavorProfile": [
       "camphor",
+      "earthy",
       "pine",
       "woody"
     ]
@@ -1568,7 +1592,26 @@
   {
     "id": "12041",
     "name": "Ethyl Pyruvate",
-    "flavorProfile": []
+    "flavorProfile": [
+      "caramel",
+      "citrus",
+      "earthy",
+      "ether",
+      "fatty",
+      "floral",
+      "fruity",
+      "green",
+      "herbaceous",
+      "meaty",
+      "nutty",
+      "rum",
+      "sharp",
+      "spicy",
+      "sweet",
+      "vegetable",
+      "wine_like",
+      "woody"
+    ]
   },
   {
     "id": "12044",
@@ -1599,6 +1642,7 @@
     "flavorProfile": [
       "almond",
       "burnt sugar",
+      "burntsugar",
       "caramel",
       "maple",
       "spice"
@@ -1938,9 +1982,12 @@
     "name": "2-Pentenal, (Z)-",
     "flavorProfile": [
       "apple",
+      "fruit",
+      "fruity",
       "green",
       "orange",
       "pungent",
+      "strawberry",
       "tomato"
     ]
   },
@@ -2258,6 +2305,7 @@
       "green",
       "nutty",
       "roasted meat",
+      "roastedmeat",
       "tomato",
       "vegetable"
     ]
@@ -2308,6 +2356,7 @@
       "dairy",
       "fresh",
       "fruity",
+      "milk",
       "oily",
       "peach",
       "plum",
@@ -2404,6 +2453,7 @@
       "green",
       "herbal",
       "hot milk",
+      "hotmilk",
       "soap",
       "soapy",
       "sweet",
@@ -2779,6 +2829,13 @@
     ]
   },
   {
+    "id": "145742",
+    "name": "L-Proline",
+    "flavorProfile": [
+      "odorless"
+    ]
+  },
+  {
     "id": "146586",
     "name": "Prenylthiol",
     "flavorProfile": [
@@ -2924,7 +2981,10 @@
     "name": "Capsaicin",
     "flavorProfile": [
       "herbal",
+      "hot",
       "mild",
+      "pungent",
+      "spicy",
       "warm"
     ]
   },
@@ -2973,7 +3033,11 @@
     "id": "1549040",
     "name": "cis-Anethole",
     "flavorProfile": [
-      "anise"
+      "anise",
+      "balsam",
+      "licorice",
+      "mimosa",
+      "sweet"
     ]
   },
   {
@@ -3057,7 +3121,20 @@
   {
     "id": "1550890",
     "name": "Cinnamyl cinnamate",
-    "flavorProfile": []
+    "flavorProfile": [
+      "almond",
+      "balsam",
+      "berry",
+      "carnation",
+      "cassia",
+      "cinnamon",
+      "cinnamyl",
+      "floral",
+      "honey",
+      "jasmine",
+      "rose",
+      "sweet"
+    ]
   },
   {
     "id": "15558051",
@@ -3523,14 +3600,28 @@
   {
     "id": "17100",
     "name": "alpha-TERPINEOL",
-    "flavorProfile": []
+    "flavorProfile": [
+      "anise",
+      "citrus",
+      "floral",
+      "lilac",
+      "mint",
+      "oil",
+      "pine",
+      "terpene",
+      "woody"
+    ]
   },
   {
     "id": "1711944",
     "name": "UNII-3KCT4WMT7E",
     "flavorProfile": [
+      "creamy",
       "ether",
-      "flower"
+      "floral",
+      "flower",
+      "fruity",
+      "wine"
     ]
   },
   {
@@ -3577,6 +3668,7 @@
       "herbaceous",
       "magnolia",
       "meaty",
+      "metallic",
       "nutty",
       "rose",
       "spicy",
@@ -3613,6 +3705,7 @@
     "flavorProfile": [
       "apple",
       "apple peel",
+      "applepeel",
       "fruity",
       "green",
       "soapy",
@@ -3639,10 +3732,14 @@
     "id": "176",
     "name": "acetic acid",
     "flavorProfile": [
+      "bacon",
+      "phenolic",
       "pungent",
       "sharp",
+      "smoke",
       "sour",
-      "vinegar"
+      "vinegar",
+      "woody"
     ]
   },
   {
@@ -3819,6 +3916,7 @@
     "flavorProfile": [
       "beef",
       "cooked potato",
+      "cookedpotato",
       "creamy",
       "earthy",
       "fishy",
@@ -3987,6 +4085,7 @@
       "fruity",
       "green",
       "green bean",
+      "greenbean",
       "metallic",
       "vegetable"
     ]
@@ -4332,6 +4431,13 @@
     ]
   },
   {
+    "id": "222",
+    "name": "Ammonia",
+    "flavorProfile": [
+      "ammoniacal"
+    ]
+  },
+  {
     "id": "22201",
     "name": "2,3-Dimethylpyrazine",
     "flavorProfile": [
@@ -4346,6 +4452,7 @@
       "nutty",
       "peanut",
       "peanut butter",
+      "peanutbutter",
       "walnut"
     ]
   },
@@ -4353,8 +4460,10 @@
     "id": "22227",
     "name": "d-Dihydrocarvone",
     "flavorProfile": [
+      "herb",
       "herbal",
-      "minty"
+      "minty",
+      "warm"
     ]
   },
   {
@@ -4383,8 +4492,14 @@
     "flavorProfile": [
       "alcohol",
       "camphor",
+      "earthy",
       "fenchyl",
-      "musty"
+      "floral",
+      "flower",
+      "green",
+      "herbal",
+      "musty",
+      "wood"
     ]
   },
   {
@@ -4394,6 +4509,7 @@
       "camphor",
       "citric",
       "citrus",
+      "fresh",
       "herbal",
       "lemon",
       "orange",
@@ -4490,6 +4606,7 @@
     "name": "Hexyl Hexanoate",
     "flavorProfile": [
       "apple peel",
+      "applepeel",
       "cut grass",
       "fresh",
       "fruity",
@@ -4673,12 +4790,21 @@
     ]
   },
   {
+    "id": "239",
+    "name": "3-Aminopropanoic acid",
+    "flavorProfile": [
+      "odorless",
+      "sweet"
+    ]
+  },
+  {
     "id": "240",
     "name": "benzaldehyde",
     "flavorProfile": [
       "almond",
       "bitter",
       "burnt sugar",
+      "burntsugar",
       "cherry",
       "sharp",
       "strong",
@@ -5086,6 +5212,7 @@
       "nutty",
       "peanut",
       "peanut butter",
+      "peanutbutter",
       "roasted",
       "wood",
       "woody"
@@ -5155,8 +5282,11 @@
       "camphor",
       "camphoraceous",
       "deep",
+      "fresh",
+      "green",
       "herbal",
       "menthol",
+      "minty",
       "peppermint",
       "raspberry"
     ]
@@ -5305,6 +5435,7 @@
       "eucalyptus",
       "herbal",
       "mint",
+      "minty",
       "pepper",
       "sweet"
     ]
@@ -5318,11 +5449,18 @@
     "id": "27866",
     "name": "Rose oxide",
     "flavorProfile": [
+      "cortex",
+      "floral",
+      "flower",
       "fresh",
       "geranium",
       "green",
+      "metallic",
+      "powdery",
       "red rose",
-      "spicy"
+      "rose",
+      "spicy",
+      "sweet"
     ]
   },
   {
@@ -5344,6 +5482,13 @@
       "fishy",
       "fruity",
       "mushroom"
+    ]
+  },
+  {
+    "id": "280",
+    "name": "Carbon dioxide",
+    "flavorProfile": [
+      "odorless"
     ]
   },
   {
@@ -5444,13 +5589,19 @@
     "id": "28930",
     "name": "alpha-Fenchene",
     "flavorProfile": [
-      "camphor"
+      "camphor",
+      "citrus",
+      "woody"
     ]
   },
   {
     "id": "29025",
     "name": "Verbenone",
-    "flavorProfile": []
+    "flavorProfile": [
+      "camphor",
+      "celery",
+      "menthol"
+    ]
   },
   {
     "id": "2969",
@@ -5555,7 +5706,8 @@
       "herb",
       "herbal",
       "spicy",
-      "weak spice"
+      "weak spice",
+      "weakspice"
     ]
   },
   {
@@ -5636,6 +5788,7 @@
     "name": "Vanillylacetone",
     "flavorProfile": [
       "animal",
+      "cedar",
       "clove",
       "ginger",
       "phenolic",
@@ -5820,8 +5973,10 @@
       "medicinal",
       "medicine",
       "roast beef",
+      "roastbeef",
       "roasted nut",
       "roasted nuts",
+      "roastednut",
       "woody"
     ]
   },
@@ -5831,12 +5986,14 @@
     "flavorProfile": [
       "balsam",
       "balsamic",
+      "herbal",
       "must",
       "peppery",
       "plastic",
       "spice",
       "spicy",
-      "terpene"
+      "terpene",
+      "woody"
     ]
   },
   {
@@ -5863,6 +6020,7 @@
     "name": "Ethyl caproate",
     "flavorProfile": [
       "apple peel",
+      "applepeel",
       "banana",
       "fruit",
       "fruity",
@@ -5961,6 +6119,7 @@
       "fatty",
       "fishy",
       "fresh",
+      "fruity",
       "grapefruit",
       "green",
       "lime",
@@ -6074,11 +6233,14 @@
     "id": "323",
     "name": "coumarin",
     "flavorProfile": [
+      "almond",
       "bitter",
       "green",
+      "hay",
       "new mown hay",
       "sweet",
-      "tonka"
+      "tonka",
+      "vanilla"
     ]
   },
   {
@@ -6113,6 +6275,7 @@
       "galbanum",
       "green",
       "green pepper",
+      "greenpepper",
       "pea",
       "pepper",
       "spice"
@@ -6215,7 +6378,11 @@
   {
     "id": "3321360",
     "name": "3-Methylcyclohexane-1,2-dione",
-    "flavorProfile": []
+    "flavorProfile": [
+      "burnt",
+      "coffee",
+      "sugar"
+    ]
   },
   {
     "id": "335",
@@ -6531,7 +6698,15 @@
   {
     "id": "429065",
     "name": "Ethyl Crotonate",
-    "flavorProfile": []
+    "flavorProfile": [
+      "alliaceous",
+      "caramel",
+      "chemical",
+      "diffusive",
+      "pungent",
+      "rum",
+      "sweet"
+    ]
   },
   {
     "id": "43263",
@@ -6592,10 +6767,13 @@
     "id": "439570",
     "name": "(-)-Carvone",
     "flavorProfile": [
+      "bread",
+      "caraway",
       "herbal",
       "mint",
       "minty",
       "spearmint",
+      "spice",
       "sweet"
     ]
   },
@@ -6603,12 +6781,20 @@
     "id": "440917",
     "name": "D-Limonene",
     "flavorProfile": [
+      "balsam",
+      "camphoraceous",
       "citrus",
       "fresh",
+      "green",
+      "herbal",
       "lemon",
       "mint",
       "orange",
-      "sweet"
+      "peppery",
+      "pine",
+      "sweet",
+      "terpene",
+      "woody"
     ]
   },
   {
@@ -6819,10 +7005,19 @@
     ]
   },
   {
+    "id": "444305",
+    "name": "Tartaric acid",
+    "flavorProfile": [
+      "caramellic",
+      "very mild"
+    ]
+  },
+  {
     "id": "444539",
     "name": "Cinnamic Acid",
     "flavorProfile": [
       "balsam",
+      "cinnamon",
       "honey",
       "storax",
       "sweet"
@@ -7022,6 +7217,13 @@
     ]
   },
   {
+    "id": "51",
+    "name": "2-Oxopentanedioic acid",
+    "flavorProfile": [
+      "odorless"
+    ]
+  },
+  {
     "id": "513197",
     "name": "Isoxanthohumol",
     "flavorProfile": [
@@ -7075,6 +7277,7 @@
     "name": "3-Mercaptohexyl acetate",
     "flavorProfile": [
       "box tree",
+      "boxtree",
       "floral",
       "fruity",
       "passion fruit",
@@ -7311,7 +7514,10 @@
   {
     "id": "520440",
     "name": "1-p-Menthen-9-al",
-    "flavorProfile": []
+    "flavorProfile": [
+      "herbal",
+      "spicy"
+    ]
   },
   {
     "id": "520455",
@@ -7328,6 +7534,7 @@
     "name": "3-Mercapto-3-methyl-1-butanol",
     "flavorProfile": [
       "meat broth",
+      "meatbroth",
       "roasted",
       "spicy",
       "sweet",
@@ -7354,7 +7561,16 @@
   {
     "id": "521238",
     "name": "3-Octyl acetate",
-    "flavorProfile": []
+    "flavorProfile": [
+      "apple",
+      "bergamot",
+      "fresh",
+      "grapefruit",
+      "green",
+      "mint",
+      "rose",
+      "woody"
+    ]
   },
   {
     "id": "521246",
@@ -7586,6 +7802,7 @@
       "onion",
       "roasted",
       "roasted meat",
+      "roastedmeat",
       "scallion",
       "sulfury"
     ]
@@ -7774,6 +7991,22 @@
     ]
   },
   {
+    "id": "5280934",
+    "name": "alpha-Linolenic acid",
+    "flavorProfile": [
+      "bitter",
+      "faint",
+      "fatty"
+    ]
+  },
+  {
+    "id": "5280961",
+    "name": "Genistein",
+    "flavorProfile": [
+      "bitter"
+    ]
+  },
+  {
     "id": "5281",
     "name": "stearic acid",
     "flavorProfile": [
@@ -7814,13 +8047,18 @@
     "id": "5281167",
     "name": "(Z)-Hex-3-en-1-ol",
     "flavorProfile": [
+      "bitter",
       "cut grass",
+      "earthy",
+      "fatty",
       "foliage",
       "fresh",
       "grass",
       "green",
       "herbal",
+      "intensely",
       "leafy",
+      "moss",
       "oily",
       "vegetable"
     ]
@@ -7916,7 +8154,9 @@
   {
     "id": "5281535",
     "name": "beta-Sinensal",
-    "flavorProfile": []
+    "flavorProfile": [
+      "sweet"
+    ]
   },
   {
     "id": "5281544",
@@ -8026,7 +8266,16 @@
   {
     "id": "5281929",
     "name": "Methyl jasmonate",
-    "flavorProfile": []
+    "flavorProfile": [
+      "floral",
+      "fresh",
+      "jasmine",
+      "magnolia",
+      "melon",
+      "oily",
+      "petal",
+      "waxy"
+    ]
   },
   {
     "id": "5282108",
@@ -8068,7 +8317,15 @@
   {
     "id": "5282707",
     "name": "trans-2-Hexenoic acid",
-    "flavorProfile": []
+    "flavorProfile": [
+      "fat",
+      "fruity",
+      "herbal",
+      "must",
+      "powerful",
+      "sweet",
+      "warm"
+    ]
   },
   {
     "id": "5282708",
@@ -8097,7 +8354,17 @@
   {
     "id": "5282726",
     "name": "4-Decenoic acid",
-    "flavorProfile": []
+    "flavorProfile": [
+      "fruity"
+    ]
+  },
+  {
+    "id": "5282798",
+    "name": "(Z,Z)-9,12-Octadecadienoic acid",
+    "flavorProfile": [
+      "faint",
+      "fatty"
+    ]
   },
   {
     "id": "5282800",
@@ -8122,8 +8389,16 @@
     "id": "5283321",
     "name": "trans,trans-2,4-Heptadienal",
     "flavorProfile": [
+      "aldehydic",
+      "cake",
       "cinnamon",
-      "hazelnut"
+      "fat",
+      "fatty",
+      "green",
+      "hazelnut",
+      "nut",
+      "oily",
+      "vegetable"
     ]
   },
   {
@@ -8400,6 +8675,7 @@
       "cinnamic",
       "green",
       "hyacinth",
+      "oil",
       "powdery",
       "spicy",
       "sweet"
@@ -8428,6 +8704,7 @@
     "name": "beta-cis-farnesene",
     "flavorProfile": [
       "citrus",
+      "green",
       "sweet",
       "wood",
       "woody"
@@ -8519,6 +8796,15 @@
     ]
   },
   {
+    "id": "5319879",
+    "name": "Glyceryl monooleate",
+    "flavorProfile": [
+      "bland",
+      "fatty",
+      "waxy"
+    ]
+  },
+  {
     "id": "5320250",
     "name": "(Z)-Beta-Ocimene",
     "flavorProfile": [
@@ -8549,14 +8835,19 @@
       "fruity",
       "green",
       "nutty",
-      "pungent"
+      "pungent",
+      "strong"
     ]
   },
   {
     "id": "5322111",
     "name": "Caryophyllene",
     "flavorProfile": [
+      "clove",
+      "dry",
+      "spice",
       "spicy",
+      "sweet",
       "wood",
       "woody"
     ]
@@ -8744,6 +9035,14 @@
     "flavorProfile": []
   },
   {
+    "id": "5352808",
+    "name": "(3Z,6Z)-3,6-Nonadienal",
+    "flavorProfile": [
+      "fat",
+      "soap"
+    ]
+  },
+  {
     "id": "5352830",
     "name": "4-DECENYL ACETATE (Z)",
     "flavorProfile": [
@@ -8825,7 +9124,9 @@
       "fat",
       "fatty",
       "green",
+      "melon",
       "orris",
+      "paper",
       "waxy"
     ]
   },
@@ -8955,7 +9256,14 @@
   {
     "id": "5362661",
     "name": "2-Isopropyl-5-methyl-2-hexenal",
-    "flavorProfile": []
+    "flavorProfile": [
+      "blueberry",
+      "green",
+      "herbal",
+      "lavender",
+      "tomato",
+      "woody"
+    ]
   },
   {
     "id": "5362696",
@@ -9019,8 +9327,11 @@
     "id": "5362819",
     "name": "methyl (Z)-3-hexenoate",
     "flavorProfile": [
+      "earthy",
       "floral",
-      "fruity"
+      "fruity",
+      "slightly fruity",
+      "sweet"
     ]
   },
   {
@@ -9056,6 +9367,7 @@
     "flavorProfile": [
       "blueberry",
       "crushed bug",
+      "crushedbug",
       "earthy",
       "hay",
       "herbal",
@@ -9279,6 +9591,7 @@
       "ethereal",
       "fruity",
       "green",
+      "mushroom",
       "plastic",
       "rubber"
     ]
@@ -9383,17 +9696,37 @@
   {
     "id": "5365850",
     "name": "Geranyl valerate",
-    "flavorProfile": []
+    "flavorProfile": [
+      "fruit",
+      "fruity",
+      "pineapple",
+      "rose"
+    ]
   },
   {
     "id": "5365891",
     "name": "2-Octen-4-one",
-    "flavorProfile": []
+    "flavorProfile": [
+      "fruit",
+      "jam preserves",
+      "metallic",
+      "mushroom",
+      "tropical",
+      "yeast"
+    ]
   },
   {
     "id": "5365909",
     "name": "2-Methyl-2-Pentenoic Acid",
-    "flavorProfile": []
+    "flavorProfile": [
+      "acid",
+      "dry",
+      "fruity",
+      "jam",
+      "strawberry",
+      "sweaty",
+      "woody"
+    ]
   },
   {
     "id": "5365982",
@@ -9415,10 +9748,14 @@
     "id": "5365991",
     "name": "Neryl isobutyrate",
     "flavorProfile": [
+      "apricot",
+      "floral",
       "fresh",
       "fruity",
       "green",
+      "peach",
       "raspberry",
+      "rose",
       "strawberry",
       "sweet"
     ]
@@ -9438,6 +9775,7 @@
     "name": "Damascenone",
     "flavorProfile": [
       "apple",
+      "apple.rose",
       "honey",
       "rose",
       "smoky",
@@ -9462,13 +9800,27 @@
   {
     "id": "5366244",
     "name": "Phytol",
-    "flavorProfile": []
+    "flavorProfile": [
+      "balsam",
+      "delicate",
+      "floral",
+      "flower",
+      "powdery",
+      "waxy"
+    ]
   },
   {
     "id": "5366264",
     "name": "Hotrienol",
     "flavorProfile": [
-      "mouldy"
+      "fennel",
+      "ginger",
+      "hyacinth",
+      "mouldy",
+      "myrcene",
+      "ocimene",
+      "sweet",
+      "tropical"
     ]
   },
   {
@@ -9823,12 +10175,22 @@
   {
     "id": "54670067",
     "name": "l-ascorbic acid",
-    "flavorProfile": []
+    "flavorProfile": [
+      "grassy",
+      "very mild"
+    ]
   },
   {
     "id": "5484202",
     "name": "Stigmast-4-en-3-one",
     "flavorProfile": []
+  },
+  {
+    "id": "5497103",
+    "name": "Phosphatidylcholine",
+    "flavorProfile": [
+      "bland"
+    ]
   },
   {
     "id": "551084",
@@ -10045,7 +10407,20 @@
   {
     "id": "5916154",
     "name": "4-Methyl-2-Pentenal",
-    "flavorProfile": []
+    "flavorProfile": [
+      "aldehydic",
+      "apple",
+      "cognac",
+      "green",
+      "woody"
+    ]
+  },
+  {
+    "id": "5950",
+    "name": "L-Alanine",
+    "flavorProfile": [
+      "odorless"
+    ]
   },
   {
     "id": "595928",
@@ -10087,7 +10462,9 @@
   {
     "id": "5986428",
     "name": "2,4-Pentadienal",
-    "flavorProfile": []
+    "flavorProfile": [
+      "fruity"
+    ]
   },
   {
     "id": "602",
@@ -10100,9 +10477,28 @@
     "id": "6028462",
     "name": "Angelaldehyde",
     "flavorProfile": [
+      "anisic",
+      "ethereal",
       "fruit",
+      "fruity",
       "green",
+      "nutty",
+      "pungent",
       "strong"
+    ]
+  },
+  {
+    "id": "6037",
+    "name": "Folic acid",
+    "flavorProfile": [
+      "odorless"
+    ]
+  },
+  {
+    "id": "6047",
+    "name": "L-DOPA",
+    "flavorProfile": [
+      "odorless"
     ]
   },
   {
@@ -10154,7 +10550,13 @@
   {
     "id": "60968",
     "name": "Bornyl Isovalerate",
-    "flavorProfile": []
+    "flavorProfile": [
+      "camphor",
+      "earth",
+      "green",
+      "herb",
+      "valerian"
+    ]
   },
   {
     "id": "60979",
@@ -10679,7 +11081,14 @@
   {
     "id": "61209",
     "name": "3-Methylcyclopentane-1,2-dione",
-    "flavorProfile": []
+    "flavorProfile": [
+      "caramel",
+      "coffee",
+      "maple",
+      "sugar",
+      "sweet",
+      "woody"
+    ]
   },
   {
     "id": "61229",
@@ -10747,7 +11156,13 @@
   {
     "id": "61262",
     "name": "Myrtenyl acetate",
-    "flavorProfile": []
+    "flavorProfile": [
+      "citrus",
+      "fresh",
+      "fruity",
+      "herbal",
+      "sweet"
+    ]
   },
   {
     "id": "61270",
@@ -10903,7 +11318,8 @@
     "name": "d-Piperitone",
     "flavorProfile": [
       "minty",
-      "peppermint"
+      "peppermint",
+      "pungent"
     ]
   },
   {
@@ -11341,7 +11757,10 @@
   {
     "id": "61840",
     "name": "4-Ethyloctanoic acid",
-    "flavorProfile": []
+    "flavorProfile": [
+      "floral",
+      "fruity"
+    ]
   },
   {
     "id": "61845",
@@ -11555,6 +11974,7 @@
       "beef",
       "chicken",
       "meat",
+      "onion",
       "roasted",
       "sulfurous"
     ]
@@ -11767,6 +12187,7 @@
     "name": "4-Vinylphenol",
     "flavorProfile": [
       "almond shell",
+      "almondshell",
       "chemical",
       "medical",
       "phenolic",
@@ -11858,6 +12279,13 @@
     "flavorProfile": []
   },
   {
+    "id": "6267",
+    "name": "L-Asparagine",
+    "flavorProfile": [
+      "odorless"
+    ]
+  },
+  {
     "id": "62725",
     "name": "2-Isobutylthiazole",
     "flavorProfile": [
@@ -11868,6 +12296,7 @@
       "privet",
       "tomato",
       "tomato leaf",
+      "tomatoleaf",
       "vegetable",
       "wasabi"
     ]
@@ -11901,6 +12330,7 @@
       "celery",
       "coffee",
       "cotton candy",
+      "cottoncandy",
       "extremely sweet",
       "fennel",
       "maple",
@@ -11930,7 +12360,11 @@
       "celery",
       "coconut",
       "coumarin",
+      "flower",
+      "lactone",
       "nutty",
+      "spice",
+      "spicy",
       "toasted",
       "tonka"
     ]
@@ -12065,7 +12499,12 @@
   {
     "id": "637195",
     "name": "Phytyl acetate",
-    "flavorProfile": []
+    "flavorProfile": [
+      "balsam",
+      "fruity",
+      "mild",
+      "waxy"
+    ]
   },
   {
     "id": "637511",
@@ -12110,9 +12549,12 @@
     "flavorProfile": [
       "anise",
       "balsam",
+      "clove",
       "licorice",
       "mimosa",
-      "sweet"
+      "spicy",
+      "sweet",
+      "warm"
     ]
   },
   {
@@ -12180,7 +12622,11 @@
   {
     "id": "637796",
     "name": "Isosafrole",
-    "flavorProfile": []
+    "flavorProfile": [
+      "spice",
+      "sweet",
+      "warm"
+    ]
   },
   {
     "id": "637920",
@@ -12337,7 +12783,11 @@
   {
     "id": "642039",
     "name": "4-Methyl-2-pentenoic acid",
-    "flavorProfile": []
+    "flavorProfile": [
+      "black tea",
+      "fatty",
+      "fruity"
+    ]
   },
   {
     "id": "6421281",
@@ -12357,11 +12807,22 @@
     "id": "6427087",
     "name": "2E,4Z-Decadienal",
     "flavorProfile": [
+      "citrus",
+      "cucumber",
       "fat",
       "fatty",
+      "fresh",
       "fried",
       "geranium",
       "green",
+      "meat",
+      "melon",
+      "nut",
+      "oily",
+      "orange",
+      "pumpkin",
+      "sweet",
+      "wax",
       "waxy"
     ]
   },
@@ -12438,6 +12899,7 @@
       "leaf",
       "nutty",
       "violet",
+      "watermelon",
       "wax"
     ]
   },
@@ -12501,7 +12963,12 @@
     "name": "cis-Cinnamaldehyde",
     "flavorProfile": [
       "cinnamon",
-      "spicy"
+      "clove",
+      "red hots",
+      "spice",
+      "spicy",
+      "sweet",
+      "warm"
     ]
   },
   {
@@ -12521,12 +12988,19 @@
   {
     "id": "6430180",
     "name": "(Z)-4-Dodecenal",
-    "flavorProfile": []
+    "flavorProfile": [
+      "aldehydic",
+      "citrus",
+      "fruity"
+    ]
   },
   {
     "id": "6430188",
     "name": "(Z)-8-Tetradecenal",
-    "flavorProfile": []
+    "flavorProfile": [
+      "citrus",
+      "fruity"
+    ]
   },
   {
     "id": "6430738",
@@ -12550,7 +13024,13 @@
   {
     "id": "6430759",
     "name": "2-trans-6-cis-Dodecadienal",
-    "flavorProfile": []
+    "flavorProfile": [
+      "citrus",
+      "deep",
+      "mandarin",
+      "melon",
+      "orange"
+    ]
   },
   {
     "id": "6430833",
@@ -12622,7 +13102,10 @@
     "id": "6432469",
     "name": "Isomenthone",
     "flavorProfile": [
-      "minty"
+      "cool",
+      "minty",
+      "peppermint",
+      "sweet"
     ]
   },
   {
@@ -12816,6 +13299,16 @@
     "flavorProfile": [
       "grassy",
       "very mild"
+    ]
+  },
+  {
+    "id": "644160",
+    "name": "D-Xylose",
+    "flavorProfile": [
+      "caramel",
+      "smoky",
+      "sweet",
+      "woody"
     ]
   },
   {
@@ -13030,6 +13523,7 @@
       "floral",
       "flower",
       "green",
+      "herbal",
       "lavender",
       "lemon",
       "orange",
@@ -13050,8 +13544,12 @@
     "id": "65575",
     "name": "Cedrol",
     "flavorProfile": [
+      "cedar",
       "cedarwood",
       "dry",
+      "fresh",
+      "pencil",
+      "red cedar",
       "soft",
       "sweet",
       "woody"
@@ -13099,6 +13597,7 @@
     "name": "2-Butanol",
     "flavorProfile": [
       "apricot",
+      "odorless",
       "oily",
       "sweet",
       "wine"
@@ -13173,7 +13672,10 @@
     "flavorProfile": [
       "camphor",
       "fir needle",
+      "green",
       "herbal",
+      "pepper",
+      "pungent",
       "woody"
     ]
   },
@@ -13244,10 +13746,14 @@
     "id": "67179",
     "name": "(+)-Linalool",
     "flavorProfile": [
+      "deep",
       "floral",
+      "fresh",
       "lavender",
+      "natural",
       "petitgrain",
-      "sweet"
+      "sweet",
+      "woody"
     ]
   },
   {
@@ -13511,12 +14017,19 @@
     "id": "6986",
     "name": "2-Isopropyl-5-methylcyclohexanone",
     "flavorProfile": [
+      "bitter",
+      "camphor",
+      "camphoraceous",
       "cool",
+      "deep",
       "fresh",
       "green",
+      "herbal",
+      "menthol",
       "mint",
       "minty",
       "peppermint",
+      "raspberry",
       "sweet"
     ]
   },
@@ -13677,6 +14190,15 @@
     ]
   },
   {
+    "id": "70678558",
+    "name": "alpha-Copaene",
+    "flavorProfile": [
+      "spice",
+      "wood",
+      "woody"
+    ]
+  },
+  {
     "id": "7095",
     "name": "Biphenyl",
     "flavorProfile": [
@@ -13726,7 +14248,9 @@
     "id": "7136",
     "name": "Acetyleugenol",
     "flavorProfile": [
+      "balsam",
       "carnation",
+      "cinnamon",
       "clove",
       "floral",
       "fresh",
@@ -13789,6 +14313,7 @@
     "name": "Methyl Benzoate",
     "flavorProfile": [
       "almond",
+      "balsam",
       "cananga",
       "floral",
       "herb",
@@ -13806,6 +14331,15 @@
       "herbal",
       "tobacco",
       "warm"
+    ]
+  },
+  {
+    "id": "7153",
+    "name": "PubChem_7153",
+    "flavorProfile": [
+      "smoky",
+      "clove",
+      "spicy"
     ]
   },
   {
@@ -13890,6 +14424,13 @@
   {
     "id": "72277",
     "name": "(-)-Epigallocatechin",
+    "flavorProfile": [
+      "bitter"
+    ]
+  },
+  {
+    "id": "72281",
+    "name": "Hesperetin",
     "flavorProfile": [
       "bitter"
     ]
@@ -14154,11 +14695,31 @@
     ]
   },
   {
+    "id": "738",
+    "name": "Levoglutamide",
+    "flavorProfile": [
+      "cocoa",
+      "custard",
+      "mild",
+      "milky",
+      "oily"
+    ]
+  },
+  {
     "id": "7393",
     "name": "4-tert-Butylphenol",
     "flavorProfile": [
       "leather",
       "oakmoss"
+    ]
+  },
+  {
+    "id": "7405",
+    "name": "L-5-Oxo-2-pyrrolidinecarboxylic acid",
+    "flavorProfile": [
+      "ethereal",
+      "mild",
+      "sweet"
     ]
   },
   {
@@ -14187,6 +14748,15 @@
       "must",
       "pungent",
       "sweet"
+    ]
+  },
+  {
+    "id": "7414",
+    "name": "PubChem_7414",
+    "flavorProfile": [
+      "smoky",
+      "phenolic",
+      "medicinal"
     ]
   },
   {
@@ -14251,11 +14821,14 @@
     "name": "Gamma-Terpinene",
     "flavorProfile": [
       "bitter",
+      "citrus",
+      "floral",
       "gasoline",
       "herbal",
       "lemon",
       "lime",
       "oily",
+      "sweet",
       "terpene",
       "tropical",
       "turpentine",
@@ -14272,6 +14845,7 @@
       "herbal",
       "lemon",
       "medicinal",
+      "sweet",
       "terpene",
       "woody"
     ]
@@ -14280,9 +14854,12 @@
     "id": "7463",
     "name": "P-Cymene",
     "flavorProfile": [
+      "balsam",
+      "camphor",
       "citrus",
       "fresh",
       "gasoline",
+      "green",
       "solvent",
       "spice",
       "terpene",
@@ -14297,6 +14874,15 @@
       "spicy",
       "warm",
       "woody"
+    ]
+  },
+  {
+    "id": "7466",
+    "name": "PubChem_7466",
+    "flavorProfile": [
+      "camphor",
+      "herbal",
+      "sweet"
     ]
   },
   {
@@ -14334,6 +14920,13 @@
       "faint",
       "putrid",
       "sweet"
+    ]
+  },
+  {
+    "id": "750",
+    "name": "Glycine",
+    "flavorProfile": [
+      "odorless"
     ]
   },
   {
@@ -14434,6 +15027,7 @@
     "name": "(R)-(+)-Citronellal",
     "flavorProfile": [
       "citrus",
+      "clean",
       "fresh",
       "herbal"
     ]
@@ -14539,6 +15133,18 @@
       "fruity",
       "honey",
       "wine"
+    ]
+  },
+  {
+    "id": "7644",
+    "name": "PubChem_7644",
+    "flavorProfile": [
+      "balsam",
+      "citrus",
+      "herbal",
+      "peppery",
+      "terpene",
+      "woody"
     ]
   },
   {
@@ -15003,7 +15609,12 @@
   {
     "id": "778574",
     "name": "Isobutyl cinnamate",
-    "flavorProfile": []
+    "flavorProfile": [
+      "balsam",
+      "fruity",
+      "labdanum",
+      "sweet"
+    ]
   },
   {
     "id": "7792",
@@ -15017,6 +15628,15 @@
       "musty",
       "soapy",
       "waxy"
+    ]
+  },
+  {
+    "id": "7793",
+    "name": "PubChem_7793",
+    "flavorProfile": [
+      "herbaceous",
+      "warm",
+      "woody"
     ]
   },
   {
@@ -15144,7 +15764,9 @@
   {
     "id": "78151",
     "name": "sec-Butyl isothiocyanate",
-    "flavorProfile": []
+    "flavorProfile": [
+      "green"
+    ]
   },
   {
     "id": "78152",
@@ -15373,6 +15995,14 @@
     ]
   },
   {
+    "id": "791",
+    "name": "(\u00b1)-erythro-Isoleucine",
+    "flavorProfile": [
+      "bitter",
+      "odorless"
+    ]
+  },
+  {
     "id": "79105",
     "name": "3,3-Dimethylcyclohexanol",
     "flavorProfile": []
@@ -15439,8 +16069,10 @@
       "cocoa",
       "coffee",
       "roast beef",
+      "roastbeef",
       "roasted nut",
-      "roasted nuts"
+      "roasted nuts",
+      "roastednut"
     ]
   },
   {
@@ -16127,6 +16759,7 @@
       "citrus",
       "floral",
       "orange peel",
+      "orangepeel",
       "soap",
       "sweet",
       "tallow",
@@ -16315,7 +16948,16 @@
   {
     "id": "82227",
     "name": "7785-70-8",
-    "flavorProfile": []
+    "flavorProfile": [
+      "fresh",
+      "harsh",
+      "minty",
+      "pine",
+      "resinous",
+      "sharp",
+      "terpene",
+      "warm"
+    ]
   },
   {
     "id": "82229",
@@ -16533,7 +17175,9 @@
     "id": "8468",
     "name": "Vanillic acid",
     "flavorProfile": [
+      "almond",
       "bean",
+      "cherry",
       "creamy",
       "dairy",
       "milky",
@@ -16569,6 +17213,7 @@
     "flavorProfile": [
       "acetophenone",
       "bitter almond",
+      "bitteralmond",
       "cherry",
       "coumarin",
       "hawthorn",
@@ -16613,12 +17258,22 @@
     "flavorProfile": [
       "cooked",
       "cooked potato",
+      "cookedpotato",
       "fruity",
       "nut",
       "potato",
       "roasted",
       "roasted nut",
+      "roastednut",
       "tropical"
+    ]
+  },
+  {
+    "id": "857",
+    "name": "L-Leucine",
+    "flavorProfile": [
+      "bitter",
+      "odorless"
     ]
   },
   {
@@ -16635,6 +17290,13 @@
       "caramel",
       "ester",
       "fruity"
+    ]
+  },
+  {
+    "id": "8582",
+    "name": "Inosinic acid",
+    "flavorProfile": [
+      "odorless"
     ]
   },
   {
@@ -16691,7 +17353,12 @@
   {
     "id": "86608",
     "name": "alpha-Bergamotene",
-    "flavorProfile": []
+    "flavorProfile": [
+      "tea",
+      "warm",
+      "wood",
+      "woody"
+    ]
   },
   {
     "id": "86609",
@@ -16857,6 +17524,7 @@
       "apricot",
       "bitter",
       "boiled vegetable",
+      "boiledvegetable",
       "cherry",
       "floral",
       "fresh",
@@ -16903,6 +17571,7 @@
       "alcohol",
       "anise",
       "fennel",
+      "floral",
       "green",
       "herbal",
       "licorice",
@@ -16929,6 +17598,7 @@
     "flavorProfile": [
       "blackcurrant",
       "box tree",
+      "boxtree",
       "cat-urine",
       "meaty",
       "sulfurous"
@@ -16970,6 +17640,7 @@
       "citrus",
       "floral",
       "geranium",
+      "green",
       "leather",
       "rose",
       "rose bud",
@@ -17264,7 +17935,10 @@
     "id": "91496",
     "name": "Limonene 1,2-epoxide",
     "flavorProfile": [
-      "fruit"
+      "citrus",
+      "fresh",
+      "fruit",
+      "green"
     ]
   },
   {
@@ -17413,6 +18087,13 @@
       "onion",
       "strong",
       "sulfurous"
+    ]
+  },
+  {
+    "id": "936",
+    "name": "Nicotinamide",
+    "flavorProfile": [
+      "odorless"
     ]
   },
   {
@@ -17601,6 +18282,13 @@
     ]
   },
   {
+    "id": "984",
+    "name": "palmitaldehyde",
+    "flavorProfile": [
+      "cardboard"
+    ]
+  },
+  {
     "id": "98497",
     "name": "Campholenic aldehyde",
     "flavorProfile": [
@@ -17622,7 +18310,19 @@
   {
     "id": "9855795",
     "name": "Valencene",
-    "flavorProfile": []
+    "flavorProfile": [
+      "asprin",
+      "citrus",
+      "dry",
+      "fresh",
+      "grapefruit",
+      "green",
+      "oil",
+      "oily",
+      "orange",
+      "sweet",
+      "woody"
+    ]
   },
   {
     "id": "9862",

@@ -309,15 +309,7 @@ export const useFlavorStore = create<FlavorStore>((set, get) => ({
         }
       }
 
-      if (state.isPro) return { selectedIngredients: new Set([id]), selectedCompound: null, ingredientHistory: history };
-      if (state.freeViewsUsed >= state.freeViewsLimit) {
-        return { showPaywall: true };
-      }
-      const next = state.freeViewsUsed + 1;
-      try {
-        localStorage.setItem('tastedna_views', JSON.stringify({ count: next, date: new Date().toDateString() }));
-      } catch {}
-      return { selectedIngredients: new Set([id]), selectedCompound: null, freeViewsUsed: next, ingredientHistory: history };
+      return { selectedIngredients: new Set([id]), selectedCompound: null, ingredientHistory: history };
     }),
 
   goBackIngredient: () =>

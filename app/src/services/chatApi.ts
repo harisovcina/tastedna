@@ -1,5 +1,17 @@
 import { API_BASE } from '../config';
 
+/** Generate a creative blueprint title from ingredient names */
+export async function generateBlueprintTitle(ingredientNames: string[]): Promise<string> {
+  const res = await fetch(`${API_BASE}/api/generate-title`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ingredientNames }),
+  });
+  if (!res.ok) return '';
+  const data = await res.json();
+  return data.title || '';
+}
+
 interface StreamCallbacks {
   onToken: (token: string) => void;
   onToolUse: (toolName: string) => void;

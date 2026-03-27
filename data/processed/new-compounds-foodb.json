@@ -1,0 +1,1693 @@
+[
+  {
+    "id": "foodb_3337",
+    "name": "Octanoic acid",
+    "flavorProfile": [
+      "sweat",
+      "cheese",
+      "fatty",
+      "waxy",
+      "rancid",
+      "oily",
+      "vegetable",
+      "cheesy"
+    ]
+  },
+  {
+    "id": "foodb_12570",
+    "name": "L-Aspartic acid",
+    "flavorProfile": [
+      "odorless"
+    ]
+  },
+  {
+    "id": "foodb_556",
+    "name": "L-Alanine",
+    "flavorProfile": [
+      "odorless"
+    ]
+  },
+  {
+    "id": "foodb_2100",
+    "name": "Caffeine",
+    "flavorProfile": [
+      "odorless",
+      "bitter"
+    ]
+  },
+  {
+    "id": "foodb_570",
+    "name": "L-Proline",
+    "flavorProfile": [
+      "odorless"
+    ]
+  },
+  {
+    "id": "foodb_13900",
+    "name": "Hexanoic acid",
+    "flavorProfile": [
+      "sweat",
+      "cheese",
+      "sour",
+      "fatty"
+    ]
+  },
+  {
+    "id": "foodb_11859",
+    "name": "L-Histidine",
+    "flavorProfile": [
+      "odorless",
+      "bitter"
+    ]
+  },
+  {
+    "id": "foodb_12400",
+    "name": "L-Isoleucine",
+    "flavorProfile": [
+      "odorless",
+      "bitter"
+    ]
+  },
+  {
+    "id": "foodb_1946",
+    "name": "L-Leucine",
+    "flavorProfile": [
+      "odorless",
+      "bitter"
+    ]
+  },
+  {
+    "id": "foodb_14507",
+    "name": "Folic acid",
+    "flavorProfile": [
+      "odorless"
+    ]
+  },
+  {
+    "id": "foodb_446",
+    "name": "L-Tyrosine",
+    "flavorProfile": [
+      "odorless"
+    ]
+  },
+  {
+    "id": "foodb_13248",
+    "name": "(\u00b1)-Phenylalanine",
+    "flavorProfile": [
+      "odorless"
+    ]
+  },
+  {
+    "id": "foodb_3011",
+    "name": "Dodecanoic acid",
+    "flavorProfile": [
+      "metal",
+      "mild",
+      "fatty",
+      "coconut",
+      "bay oil"
+    ]
+  },
+  {
+    "id": "foodb_1224",
+    "name": "L-Ascorbic acid",
+    "flavorProfile": [
+      "very mild",
+      "grassy"
+    ]
+  },
+  {
+    "id": "foodb_455",
+    "name": "Theobromine",
+    "flavorProfile": [
+      "bitter"
+    ]
+  },
+  {
+    "id": "foodb_12743",
+    "name": "(\u00b1)-Valine",
+    "flavorProfile": [
+      "odorless"
+    ]
+  },
+  {
+    "id": "foodb_2257",
+    "name": "Arginine",
+    "flavorProfile": [
+      "faint"
+    ]
+  },
+  {
+    "id": "foodb_474",
+    "name": "L-Lysine",
+    "flavorProfile": [
+      "odorless"
+    ]
+  },
+  {
+    "id": "foodb_484",
+    "name": "Glycine",
+    "flavorProfile": [
+      "odorless"
+    ]
+  },
+  {
+    "id": "foodb_8425",
+    "name": "Thiamine",
+    "flavorProfile": [
+      "bitter"
+    ]
+  },
+  {
+    "id": "foodb_753",
+    "name": "Ethanol",
+    "flavorProfile": [
+      "sweet",
+      "strong",
+      "alcoholic",
+      "ethereal",
+      "medical"
+    ]
+  },
+  {
+    "id": "foodb_12538",
+    "name": "L-Glutamic acid",
+    "flavorProfile": [
+      "mild",
+      "yeast",
+      "baked",
+      "bread"
+    ]
+  },
+  {
+    "id": "foodb_12030",
+    "name": "Decanoic acid",
+    "flavorProfile": [
+      "rancid",
+      "fat",
+      "unpleasant",
+      "sour",
+      "fatty",
+      "citrus"
+    ]
+  },
+  {
+    "id": "foodb_9021",
+    "name": "Betaine",
+    "flavorProfile": [
+      "bland"
+    ]
+  },
+  {
+    "id": "foodb_12531",
+    "name": "D-Fructose",
+    "flavorProfile": [
+      "odorless"
+    ]
+  },
+  {
+    "id": "foodb_9779",
+    "name": "(\u00b1)-Menthone",
+    "flavorProfile": [
+      "fresh",
+      "green",
+      "minty"
+    ]
+  },
+  {
+    "id": "foodb_567",
+    "name": "L-DOPA",
+    "flavorProfile": [
+      "odorless"
+    ]
+  },
+  {
+    "id": "foodb_604",
+    "name": "Isorhamnetin",
+    "flavorProfile": [
+      "bitter"
+    ]
+  },
+  {
+    "id": "foodb_633",
+    "name": "Kaempferol",
+    "flavorProfile": [
+      "bitter"
+    ]
+  },
+  {
+    "id": "foodb_655",
+    "name": "Liquiritigenin",
+    "flavorProfile": [
+      "bitter"
+    ]
+  },
+  {
+    "id": "foodb_678",
+    "name": "(S)-Naringenin",
+    "flavorProfile": [
+      "bitter"
+    ]
+  },
+  {
+    "id": "foodb_756",
+    "name": "Glycerol",
+    "flavorProfile": [
+      "odorless"
+    ]
+  },
+  {
+    "id": "foodb_787",
+    "name": "L-Asparagine",
+    "flavorProfile": [
+      "odorless"
+    ]
+  },
+  {
+    "id": "foodb_17407",
+    "name": "7-Methyl-3-methylene-1,6-octadiene",
+    "flavorProfile": [
+      "balsamic",
+      "must",
+      "spice",
+      "peppery",
+      "terpene",
+      "spicy",
+      "balsam",
+      "plastic"
+    ]
+  },
+  {
+    "id": "foodb_1044",
+    "name": "L-Malic acid",
+    "flavorProfile": [
+      "odorless"
+    ]
+  },
+  {
+    "id": "foodb_1465",
+    "name": "trans-beta-Ocimene",
+    "flavorProfile": [
+      "sweet",
+      "herb",
+      "herbal"
+    ]
+  },
+  {
+    "id": "foodb_1477",
+    "name": "Glutaric acid",
+    "flavorProfile": [
+      "odorless"
+    ]
+  },
+  {
+    "id": "foodb_1931",
+    "name": "Succinic acid",
+    "flavorProfile": [
+      "sour",
+      "odorless"
+    ]
+  },
+  {
+    "id": "foodb_2066",
+    "name": "Glucobrassicin",
+    "flavorProfile": [
+      "bitter"
+    ]
+  },
+  {
+    "id": "foodb_2253",
+    "name": "3-Aminopropanoic acid",
+    "flavorProfile": [
+      "sweet",
+      "odorless"
+    ]
+  },
+  {
+    "id": "foodb_2728",
+    "name": "Isoeugenol",
+    "flavorProfile": [
+      "flower",
+      "sweet",
+      "spicy",
+      "clove",
+      "woody",
+      "carnation",
+      "floral"
+    ]
+  },
+  {
+    "id": "foodb_19148",
+    "name": "Phosphatidylcholine",
+    "flavorProfile": [
+      "bland"
+    ]
+  },
+  {
+    "id": "foodb_2798",
+    "name": "Apigenin",
+    "flavorProfile": [
+      "bitter"
+    ]
+  },
+  {
+    "id": "foodb_3166",
+    "name": "(3Z,6Z)-3,6-Nonadienal",
+    "flavorProfile": [
+      "fat",
+      "soap"
+    ]
+  },
+  {
+    "id": "foodb_3272",
+    "name": "2-Methylpropanal",
+    "flavorProfile": [
+      "pungent",
+      "malt",
+      "green",
+      "fresh",
+      "aldehydic",
+      "floral"
+    ]
+  },
+  {
+    "id": "foodb_3294",
+    "name": "D-Lactic acid",
+    "flavorProfile": [
+      "odorless",
+      "acidic"
+    ]
+  },
+  {
+    "id": "foodb_3362",
+    "name": "2-Oxopentanedioic acid",
+    "flavorProfile": [
+      "odorless"
+    ]
+  },
+  {
+    "id": "foodb_3379",
+    "name": "Butanal",
+    "flavorProfile": [
+      "pungent",
+      "green",
+      "vegetable",
+      "herbaceous",
+      "creamy",
+      "fatty",
+      "spicy",
+      "floral",
+      "chocolate",
+      "citrus",
+      "woody",
+      "meaty",
+      "wine_like",
+      "earthy",
+      "apple",
+      "fruity",
+      "pear",
+      "nutty",
+      "cocoa",
+      "musty",
+      "malty",
+      "bready"
+    ]
+  },
+  {
+    "id": "foodb_19934",
+    "name": "cis-3-Hexenyl acetate",
+    "flavorProfile": [
+      "green",
+      "banana",
+      "fresh",
+      "sweet",
+      "fruity",
+      "apple",
+      "grassy"
+    ]
+  },
+  {
+    "id": "foodb_3909",
+    "name": "Ammonia",
+    "flavorProfile": [
+      "ammoniacal"
+    ]
+  },
+  {
+    "id": "foodb_22064",
+    "name": "Inosinic acid",
+    "flavorProfile": [
+      "odorless"
+    ]
+  },
+  {
+    "id": "foodb_6330",
+    "name": "(+)-Mentha-1,8-diene",
+    "flavorProfile": [
+      "citrus",
+      "mint"
+    ]
+  },
+  {
+    "id": "foodb_8069",
+    "name": "Hexanal",
+    "flavorProfile": [
+      "grass",
+      "tallow",
+      "fat",
+      "fresh",
+      "green",
+      "fatty",
+      "aldehydic",
+      "leafy",
+      "fruity",
+      "sweaty"
+    ]
+  },
+  {
+    "id": "foodb_8086",
+    "name": "(Z)-3-Hexenal",
+    "flavorProfile": [
+      "leaf",
+      "green",
+      "fatty",
+      "grassy",
+      "weedy",
+      "fruity",
+      "apple"
+    ]
+  },
+  {
+    "id": "foodb_8125",
+    "name": "Methanol",
+    "flavorProfile": [
+      "alcoholic"
+    ]
+  },
+  {
+    "id": "foodb_8135",
+    "name": "3-Methyl-2-butenal",
+    "flavorProfile": [
+      "sweet",
+      "fruity",
+      "pungent",
+      "brown",
+      "nutty",
+      "almond",
+      "cherry"
+    ]
+  },
+  {
+    "id": "foodb_9515",
+    "name": "Glyceryl monooleate",
+    "flavorProfile": [
+      "bland",
+      "fatty",
+      "waxy"
+    ]
+  },
+  {
+    "id": "foodb_8740",
+    "name": "Benzoic acid",
+    "flavorProfile": [
+      "urine",
+      "faint",
+      "balsam"
+    ]
+  },
+  {
+    "id": "foodb_8746",
+    "name": "Benzyl alcohol",
+    "flavorProfile": [
+      "sweet",
+      "flower",
+      "berry",
+      "cherry",
+      "grapefruit",
+      "walnut",
+      "floral",
+      "rose",
+      "phenolic",
+      "balsamic"
+    ]
+  },
+  {
+    "id": "foodb_11679",
+    "name": "D-Glucitol",
+    "flavorProfile": [
+      "sweet",
+      "odorless",
+      "caramel"
+    ]
+  },
+  {
+    "id": "foodb_11889",
+    "name": "Methanethiol",
+    "flavorProfile": [
+      "sulfur",
+      "gasoline",
+      "garlic",
+      "decomposing cabbage"
+    ]
+  },
+  {
+    "id": "foodb_11907",
+    "name": "Quercetin",
+    "flavorProfile": [
+      "bitter"
+    ]
+  },
+  {
+    "id": "foodb_12011",
+    "name": "Indole",
+    "flavorProfile": [
+      "mothball",
+      "burnt",
+      "jasmine",
+      "honey",
+      "fishy",
+      "animal",
+      "floral",
+      "moth ball",
+      "fecal",
+      "naphthelene"
+    ]
+  },
+  {
+    "id": "foodb_12044",
+    "name": "1-Hydroxy-2-propanone",
+    "flavorProfile": [
+      "pungent",
+      "sweet",
+      "caramellic",
+      "ethereal"
+    ]
+  },
+  {
+    "id": "foodb_12086",
+    "name": "Propanal",
+    "flavorProfile": [
+      "solvent",
+      "pungent",
+      "earthy",
+      "alcohol",
+      "wine",
+      "whiskey",
+      "cocoa",
+      "nutty"
+    ]
+  },
+  {
+    "id": "foodb_8298",
+    "name": "Acetaldehyde",
+    "flavorProfile": [
+      "pungent",
+      "ether",
+      "whiskey",
+      "ethereal",
+      "aldehydic",
+      "fruity"
+    ]
+  },
+  {
+    "id": "foodb_12174",
+    "name": "Eugenol",
+    "flavorProfile": [
+      "clove",
+      "honey",
+      "cinnamon",
+      "sweet",
+      "spicy",
+      "woody"
+    ]
+  },
+  {
+    "id": "foodb_12241",
+    "name": "Phenylacetaldehyde",
+    "flavorProfile": [
+      "hawthorne",
+      "honey",
+      "sweet",
+      "hyacinth",
+      "grapefruit",
+      "peanut",
+      "green",
+      "floral",
+      "clover",
+      "cocoa",
+      "bitter"
+    ]
+  },
+  {
+    "id": "foodb_12253",
+    "name": "3-Methyl-2-oxobutanoic acid",
+    "flavorProfile": [
+      "fruity"
+    ]
+  },
+  {
+    "id": "foodb_8305",
+    "name": "Aconitic acid",
+    "flavorProfile": [
+      "very mild",
+      "nutty",
+      "musty"
+    ]
+  },
+  {
+    "id": "foodb_12465",
+    "name": "alpha-Linolenic acid",
+    "flavorProfile": [
+      "faint",
+      "fatty",
+      "bitter"
+    ]
+  },
+  {
+    "id": "foodb_12488",
+    "name": "Nicotinamide",
+    "flavorProfile": [
+      "odorless"
+    ]
+  },
+  {
+    "id": "foodb_12681",
+    "name": "L-Cysteine",
+    "flavorProfile": [
+      "sulfury"
+    ]
+  },
+  {
+    "id": "foodb_12807",
+    "name": "Formic acid",
+    "flavorProfile": [
+      "pungent",
+      "vinegar",
+      "formyl"
+    ]
+  },
+  {
+    "id": "foodb_12847",
+    "name": "Benzyl benzoate",
+    "flavorProfile": [
+      "balsamic",
+      "oil",
+      "herb",
+      "cheese",
+      "cherry",
+      "pineapple",
+      "strawberry",
+      "almond",
+      "faint",
+      "sweet",
+      "balsam",
+      "oily",
+      "herbal"
+    ]
+  },
+  {
+    "id": "foodb_13258",
+    "name": "Luteolin",
+    "flavorProfile": [
+      "bitter"
+    ]
+  },
+  {
+    "id": "foodb_13383",
+    "name": "Phosphoric acid",
+    "flavorProfile": [
+      "bland"
+    ]
+  },
+  {
+    "id": "foodb_13762",
+    "name": "(\u00b1)-Myrtenol",
+    "flavorProfile": [
+      "woody",
+      "pine",
+      "balsam",
+      "sweet",
+      "mint",
+      "medical"
+    ]
+  },
+  {
+    "id": "foodb_14087",
+    "name": "Carbon dioxide",
+    "flavorProfile": [
+      "odorless"
+    ]
+  },
+  {
+    "id": "foodb_14476",
+    "name": "Pinocarveol",
+    "flavorProfile": [
+      "herbal",
+      "camphor",
+      "woody",
+      "pine",
+      "balsam"
+    ]
+  },
+  {
+    "id": "foodb_14503",
+    "name": "(+)-Neomenthol",
+    "flavorProfile": [
+      "camphoraceous",
+      "mentholic",
+      "minty",
+      "sweet"
+    ]
+  },
+  {
+    "id": "foodb_14518",
+    "name": "Farnesal",
+    "flavorProfile": [
+      "floral",
+      "minty"
+    ]
+  },
+  {
+    "id": "foodb_14664",
+    "name": "Benzaldehyde",
+    "flavorProfile": [
+      "almond",
+      "burnt sugar",
+      "cherry",
+      "strong",
+      "sharp",
+      "sweet",
+      "bitter",
+      "burntsugar"
+    ]
+  },
+  {
+    "id": "foodb_31233",
+    "name": "oleate",
+    "flavorProfile": [
+      "fat"
+    ]
+  },
+  {
+    "id": "foodb_14898",
+    "name": "(3E,6E)-alpha-Farnesene",
+    "flavorProfile": [
+      "wood",
+      "sweet",
+      "lavender",
+      "lime",
+      "citrus",
+      "herbal",
+      "bergamot",
+      "myrrh",
+      "neroli",
+      "green"
+    ]
+  },
+  {
+    "id": "foodb_14944",
+    "name": "L-Linalool",
+    "flavorProfile": [
+      "fresh",
+      "floral",
+      "woody",
+      "natural",
+      "deep",
+      "lavender"
+    ]
+  },
+  {
+    "id": "foodb_15467",
+    "name": "(-)-beta-Pinene",
+    "flavorProfile": [
+      "dry",
+      "woody",
+      "fresh",
+      "pine",
+      "hay",
+      "green",
+      "resinous"
+    ]
+  },
+  {
+    "id": "foodb_15473",
+    "name": "beta-Ionone",
+    "flavorProfile": [
+      "seaweed",
+      "violet",
+      "flower",
+      "raspberry",
+      "orange",
+      "jam",
+      "dry",
+      "powdery",
+      "floral",
+      "woody",
+      "orris"
+    ]
+  },
+  {
+    "id": "foodb_16342",
+    "name": "Isoliquiritigenin",
+    "flavorProfile": [
+      "bitter"
+    ]
+  },
+  {
+    "id": "foodb_17121",
+    "name": "Epicatechin 3-gallate",
+    "flavorProfile": [
+      "bitter"
+    ]
+  },
+  {
+    "id": "foodb_838",
+    "name": "Vanillin",
+    "flavorProfile": [
+      "vanilla",
+      "sweet",
+      "creamy",
+      "chocolate"
+    ]
+  },
+  {
+    "id": "foodb_887",
+    "name": "Cinnamyl alcohol",
+    "flavorProfile": [
+      "oil",
+      "hyacinth",
+      "sweet",
+      "balsam",
+      "spicy",
+      "green",
+      "powdery",
+      "cinnamic",
+      "bitter"
+    ]
+  },
+  {
+    "id": "foodb_888",
+    "name": "trans-Cinnamyl alcohol",
+    "flavorProfile": [
+      "sweet",
+      "balsam",
+      "hyacinth",
+      "spicy",
+      "green",
+      "powdery",
+      "cinnamic"
+    ]
+  },
+  {
+    "id": "foodb_1126",
+    "name": "L-Sorbose",
+    "flavorProfile": [
+      "bitter"
+    ]
+  },
+  {
+    "id": "foodb_1136",
+    "name": "D-Xylose",
+    "flavorProfile": [
+      "smoky",
+      "woody",
+      "sweet",
+      "caramel"
+    ]
+  },
+  {
+    "id": "foodb_1176",
+    "name": "Isodulcitol",
+    "flavorProfile": [
+      "odorless"
+    ]
+  },
+  {
+    "id": "foodb_1293",
+    "name": "(E)-3-Hexen-1-ol",
+    "flavorProfile": [
+      "moss",
+      "fresh",
+      "intensely",
+      "green",
+      "bitter",
+      "earthy",
+      "fatty"
+    ]
+  },
+  {
+    "id": "foodb_17707",
+    "name": "Epigallocatechin",
+    "flavorProfile": [
+      "bitter"
+    ]
+  },
+  {
+    "id": "foodb_17712",
+    "name": "Gallocatechin",
+    "flavorProfile": [
+      "bitter"
+    ]
+  },
+  {
+    "id": "foodb_1982",
+    "name": "D-Mannitol",
+    "flavorProfile": [
+      "odorless"
+    ]
+  },
+  {
+    "id": "foodb_2571",
+    "name": "Catechin",
+    "flavorProfile": [
+      "bitter"
+    ]
+  },
+  {
+    "id": "foodb_2594",
+    "name": "trans-p-Coumaric acid",
+    "flavorProfile": [
+      "balsamic",
+      "balsam"
+    ]
+  },
+  {
+    "id": "foodb_2608",
+    "name": "Daidzein",
+    "flavorProfile": [
+      "bitter"
+    ]
+  },
+  {
+    "id": "foodb_2677",
+    "name": "Hesperetin",
+    "flavorProfile": [
+      "bitter"
+    ]
+  },
+  {
+    "id": "foodb_2931",
+    "name": "2-Hexen-1-ol",
+    "flavorProfile": [
+      "fruity",
+      "green",
+      "leafy"
+    ]
+  },
+  {
+    "id": "foodb_3100",
+    "name": "Glycerol tributanoate",
+    "flavorProfile": [
+      "cheese",
+      "waxy",
+      "creamy",
+      "fatty",
+      "bitter"
+    ]
+  },
+  {
+    "id": "foodb_3241",
+    "name": "Ethyl acetate",
+    "flavorProfile": [
+      "pineapple",
+      "anise",
+      "balsam",
+      "ethereal",
+      "fruity",
+      "sweet",
+      "weedy",
+      "green"
+    ]
+  },
+  {
+    "id": "foodb_3275",
+    "name": "2-Methyl-1-propanol",
+    "flavorProfile": [
+      "wine",
+      "solvent",
+      "bitter",
+      "ether"
+    ]
+  },
+  {
+    "id": "foodb_3286",
+    "name": "3-Methylbutanal",
+    "flavorProfile": [
+      "malt",
+      "sour",
+      "ethereal",
+      "aldehydic",
+      "chocolate",
+      "peach",
+      "fatty"
+    ]
+  },
+  {
+    "id": "foodb_3307",
+    "name": "Nonanoic acid",
+    "flavorProfile": [
+      "green",
+      "fat",
+      "waxy",
+      "dirty",
+      "cheese",
+      "cultured dairy"
+    ]
+  },
+  {
+    "id": "foodb_3340",
+    "name": "Octanal",
+    "flavorProfile": [
+      "fat",
+      "soap",
+      "lemon",
+      "green",
+      "aldehydic",
+      "waxy",
+      "citrus",
+      "orange peel",
+      "fatty"
+    ]
+  },
+  {
+    "id": "foodb_3482",
+    "name": "Cyclopentanone",
+    "flavorProfile": [
+      "minty"
+    ]
+  },
+  {
+    "id": "foodb_3969",
+    "name": "Nicotine",
+    "flavorProfile": [
+      "bitter"
+    ]
+  },
+  {
+    "id": "foodb_4344",
+    "name": "3-Pentanone",
+    "flavorProfile": [
+      "ether",
+      "ethereal",
+      "acetone"
+    ]
+  },
+  {
+    "id": "foodb_5583",
+    "name": "Isoflavones",
+    "flavorProfile": [
+      "bitter"
+    ]
+  },
+  {
+    "id": "foodb_8049",
+    "name": "Heptanal",
+    "flavorProfile": [
+      "fat",
+      "citrus",
+      "rancid",
+      "fresh",
+      "aldehydic",
+      "fatty",
+      "green",
+      "herbal",
+      "wine-lee",
+      "ozone"
+    ]
+  },
+  {
+    "id": "foodb_8052",
+    "name": "Heptanoic acid",
+    "flavorProfile": [
+      "cheese",
+      "sour",
+      "rancid",
+      "cheesy",
+      "sweat"
+    ]
+  },
+  {
+    "id": "foodb_8128",
+    "name": "2-Methylbutanal",
+    "flavorProfile": [
+      "cocoa",
+      "almond",
+      "musty",
+      "coffee",
+      "nutty"
+    ]
+  },
+  {
+    "id": "foodb_8131",
+    "name": "(S)-2-Methyl-1-butanol",
+    "flavorProfile": [
+      "malt"
+    ]
+  },
+  {
+    "id": "foodb_8132",
+    "name": "Isopentyl alcohol",
+    "flavorProfile": [
+      "whiskey",
+      "malt",
+      "burnt",
+      "fusel",
+      "oil",
+      "alcoholic",
+      "fruity",
+      "banana"
+    ]
+  },
+  {
+    "id": "foodb_8244",
+    "name": "1-Penten-3-one",
+    "flavorProfile": [
+      "fish",
+      "pungent",
+      "peppery",
+      "mustard",
+      "garlic",
+      "onion"
+    ]
+  },
+  {
+    "id": "foodb_8272",
+    "name": "3-Phenylpropanoic acid",
+    "flavorProfile": [
+      "balsamic",
+      "sweet",
+      "fatty",
+      "rose",
+      "musk",
+      "cinnamon"
+    ]
+  },
+  {
+    "id": "foodb_8293",
+    "name": "3,4-Dihydro-2H-pyrrole",
+    "flavorProfile": [
+      "ammoniacal",
+      "shrimp"
+    ]
+  },
+  {
+    "id": "foodb_8302",
+    "name": "Acetone",
+    "flavorProfile": [
+      "apple",
+      "solvent",
+      "ethereal",
+      "pear"
+    ]
+  },
+  {
+    "id": "foodb_8307",
+    "name": "(Z)-Aconitic acid",
+    "flavorProfile": [
+      "bland"
+    ]
+  },
+  {
+    "id": "foodb_8308",
+    "name": "2-Propenal",
+    "flavorProfile": [
+      "almond",
+      "cherry"
+    ]
+  },
+  {
+    "id": "foodb_8313",
+    "name": "Allyl alcohol",
+    "flavorProfile": [
+      "pungent",
+      "mustard"
+    ]
+  },
+  {
+    "id": "foodb_8380",
+    "name": "3-(Methylthio)-1-propanol",
+    "flavorProfile": [
+      "sweet",
+      "potato",
+      "sulfurous",
+      "onion",
+      "soup",
+      "vegetable"
+    ]
+  },
+  {
+    "id": "foodb_8417",
+    "name": "Thiamine hydrochloride",
+    "flavorProfile": [
+      "sour",
+      "mild",
+      "bitter"
+    ]
+  },
+  {
+    "id": "foodb_8542",
+    "name": "3-(Methylthio)propanal",
+    "flavorProfile": [
+      "cooked potato",
+      "beef",
+      "peanut",
+      "fishy",
+      "musty",
+      "potato",
+      "tomato",
+      "earthy",
+      "vegetable",
+      "creamy",
+      "cookedpotato"
+    ]
+  },
+  {
+    "id": "foodb_10035",
+    "name": "Pentadecanoic acid",
+    "flavorProfile": [
+      "waxy"
+    ]
+  },
+  {
+    "id": "foodb_10506",
+    "name": "4-Hydroxybenzaldehyde",
+    "flavorProfile": [
+      "sweet",
+      "nutty",
+      "almond",
+      "balsam",
+      "woody"
+    ]
+  },
+  {
+    "id": "foodb_10510",
+    "name": "4-Hydroxybenzoic acid",
+    "flavorProfile": [
+      "phenolic",
+      "nutty"
+    ]
+  },
+  {
+    "id": "foodb_10559",
+    "name": "trans-Sinapic acid",
+    "flavorProfile": [
+      "odorless"
+    ]
+  },
+  {
+    "id": "foodb_10582",
+    "name": "2-Phenylethylamine",
+    "flavorProfile": [
+      "ammoniacal",
+      "fishy"
+    ]
+  },
+  {
+    "id": "foodb_11812",
+    "name": "Linamarin",
+    "flavorProfile": [
+      "bitter"
+    ]
+  },
+  {
+    "id": "foodb_11831",
+    "name": "Genistein",
+    "flavorProfile": [
+      "bitter"
+    ]
+  },
+  {
+    "id": "foodb_11863",
+    "name": "Homofureanol",
+    "flavorProfile": [
+      "caramel",
+      "sweet",
+      "candy",
+      "butterscotch"
+    ]
+  },
+  {
+    "id": "foodb_11933",
+    "name": "2,3-Butanedione",
+    "flavorProfile": [
+      "butter",
+      "oily",
+      "strong",
+      "sweet",
+      "creamy",
+      "pungent",
+      "caramel"
+    ]
+  },
+  {
+    "id": "foodb_12063",
+    "name": "3,4-Dihydroxybenzaldehyde",
+    "flavorProfile": [
+      "dry",
+      "medical",
+      "bitter",
+      "almond"
+    ]
+  },
+  {
+    "id": "foodb_12126",
+    "name": "(\u00b1)-erythro-Isoleucine",
+    "flavorProfile": [
+      "odorless"
+    ]
+  },
+  {
+    "id": "foodb_12155",
+    "name": "2-Phenylethanol",
+    "flavorProfile": [
+      "honey",
+      "spice",
+      "rose",
+      "lilac",
+      "floral",
+      "rose dried",
+      "rose flower",
+      "rose water",
+      "bitter"
+    ]
+  },
+  {
+    "id": "foodb_12156",
+    "name": "2-Phenylethyl acetate",
+    "flavorProfile": [
+      "rose",
+      "honey",
+      "tobacco",
+      "floral",
+      "sweet",
+      "fruity",
+      "tropical"
+    ]
+  },
+  {
+    "id": "foodb_12201",
+    "name": "Methyl benzoate",
+    "flavorProfile": [
+      "prune",
+      "lettuce",
+      "herb",
+      "sweet",
+      "phenolic",
+      "wintergreen",
+      "almond",
+      "floral",
+      "cananga"
+    ]
+  },
+  {
+    "id": "foodb_12224",
+    "name": "Genistin",
+    "flavorProfile": [
+      "bitter"
+    ]
+  },
+  {
+    "id": "foodb_12228",
+    "name": "Daidzin",
+    "flavorProfile": [
+      "bitter"
+    ]
+  },
+  {
+    "id": "foodb_12406",
+    "name": "(E)-Isoeugenol",
+    "flavorProfile": [
+      "flower",
+      "clove",
+      "sweet",
+      "spicy",
+      "carnation",
+      "phenolic",
+      "floral"
+    ]
+  },
+  {
+    "id": "foodb_12763",
+    "name": "(Z,Z)-9,12-Octadecadienoic acid",
+    "flavorProfile": [
+      "faint",
+      "fatty"
+    ]
+  },
+  {
+    "id": "foodb_12861",
+    "name": "Oleic acid",
+    "flavorProfile": [
+      "fat",
+      "faint",
+      "fatty",
+      "waxy",
+      "lard",
+      "fried"
+    ]
+  },
+  {
+    "id": "foodb_13570",
+    "name": "Limonene",
+    "flavorProfile": [
+      "lemon",
+      "orange"
+    ]
+  },
+  {
+    "id": "foodb_13578",
+    "name": "Neral",
+    "flavorProfile": [
+      "lemon",
+      "sweet",
+      "citral",
+      "lemon peel"
+    ]
+  },
+  {
+    "id": "foodb_13705",
+    "name": "Geranial",
+    "flavorProfile": [
+      "lemon",
+      "mint",
+      "citrus"
+    ]
+  },
+  {
+    "id": "foodb_13713",
+    "name": "(+)-1(10),4-Cadinadiene",
+    "flavorProfile": [
+      "thyme",
+      "medicine",
+      "wood",
+      "herbal",
+      "woody",
+      "dry"
+    ]
+  },
+  {
+    "id": "foodb_13795",
+    "name": "Geraniol",
+    "flavorProfile": [
+      "rose",
+      "geranium",
+      "sweet",
+      "floral",
+      "fruity",
+      "waxy",
+      "citrus"
+    ]
+  },
+  {
+    "id": "foodb_13803",
+    "name": "(-)-Menthone",
+    "flavorProfile": [
+      "raspberry",
+      "camphoraceous",
+      "deep",
+      "menthol",
+      "peppermint",
+      "herbal",
+      "camphor",
+      "bitter"
+    ]
+  },
+  {
+    "id": "foodb_30238",
+    "name": "(+)-taxifolin",
+    "flavorProfile": [
+      "bitter"
+    ]
+  },
+  {
+    "id": "foodb_13901",
+    "name": "4-Hexen-3-one",
+    "flavorProfile": [
+      "pungent",
+      "ethereal",
+      "spicy",
+      "green",
+      "tropical",
+      "metallic"
+    ]
+  },
+  {
+    "id": "foodb_30675",
+    "name": "4-methyl-5-(\u03b2-hydroxyethyl)thiazole",
+    "flavorProfile": [
+      "sulfur"
+    ]
+  },
+  {
+    "id": "foodb_14327",
+    "name": "alpha-Carene",
+    "flavorProfile": [
+      "lemon",
+      "resin",
+      "sweet",
+      "citrus"
+    ]
+  },
+  {
+    "id": "foodb_30866",
+    "name": "butan-2-one",
+    "flavorProfile": [
+      "ether"
+    ]
+  },
+  {
+    "id": "foodb_14509",
+    "name": "L-5-Oxo-2-pyrrolidinecarboxylic acid",
+    "flavorProfile": [
+      "mild",
+      "sweet",
+      "ethereal"
+    ]
+  },
+  {
+    "id": "foodb_14519",
+    "name": "(2E,6E)-Farnesol",
+    "flavorProfile": [
+      "muguet",
+      "clove",
+      "anise",
+      "balsam",
+      "orange",
+      "grapefruit",
+      "pear",
+      "mild",
+      "floral",
+      "sweet",
+      "lily",
+      "waxy"
+    ]
+  },
+  {
+    "id": "foodb_30905",
+    "name": "coumarin",
+    "flavorProfile": [
+      "bitter",
+      "green",
+      "sweet"
+    ]
+  },
+  {
+    "id": "foodb_31067",
+    "name": "hexan-3-one",
+    "flavorProfile": [
+      "ether",
+      "grape"
+    ]
+  },
+  {
+    "id": "foodb_31071",
+    "name": "hydrogen cyanide",
+    "flavorProfile": [
+      "bitter"
+    ]
+  },
+  {
+    "id": "foodb_31194",
+    "name": "n-butanoate",
+    "flavorProfile": [
+      "rancid",
+      "cheese",
+      "sweat"
+    ]
+  },
+  {
+    "id": "foodb_31195",
+    "name": "n-butanol",
+    "flavorProfile": [
+      "medicine",
+      "fruit"
+    ]
+  },
+  {
+    "id": "foodb_31207",
+    "name": "n-propanol",
+    "flavorProfile": [
+      "alcohol",
+      "pungent"
+    ]
+  },
+  {
+    "id": "foodb_31246",
+    "name": "palmitaldehyde",
+    "flavorProfile": [
+      "cardboard"
+    ]
+  },
+  {
+    "id": "foodb_31263",
+    "name": "phenylacetate",
+    "flavorProfile": [
+      "honey",
+      "flower"
+    ]
+  },
+  {
+    "id": "foodb_31295",
+    "name": "propanoate",
+    "flavorProfile": [
+      "pungent",
+      "rancid",
+      "soy"
+    ]
+  },
+  {
+    "id": "foodb_15498",
+    "name": "Methyl jasmonate",
+    "flavorProfile": [
+      "jasmine",
+      "melon",
+      "floral",
+      "fresh",
+      "petal",
+      "magnolia",
+      "oily",
+      "waxy"
+    ]
+  },
+  {
+    "id": "foodb_15557",
+    "name": "Phloretin",
+    "flavorProfile": [
+      "odorless"
+    ]
+  },
+  {
+    "id": "foodb_15558",
+    "name": "Phlorizin",
+    "flavorProfile": [
+      "bitter"
+    ]
+  },
+  {
+    "id": "foodb_16140",
+    "name": "Maltodextrin",
+    "flavorProfile": [
+      "odorless"
+    ]
+  }
+]
