@@ -18,7 +18,7 @@ const SUGGESTIONS = [
   },
   {
     icon: ChefHat,
-    text: 'Build a dessert around lavender',
+    text: 'What pairs well with lavender?',
     color: '#e11d48',
   },
 ];

@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { FlaskConical, GitCompareArrows, Check } from 'lucide-react';
 import type { PairingDetail } from '../../hooks/useIngredientDetails';
 import { useFlavorStore } from '../../store/flavorStore';
 import { groupColor } from '../../utils/colors';
 import { getFoodGroup } from '../../utils/foodGroups';
 import { getIngredientImageUrl } from '../../utils/ingredientImage';
+import { getOverlapContext } from '../../utils/categoryBaselines';
 
 interface Props {
   detail: PairingDetail;
@@ -12,16 +13,38 @@ interface Props {
   /** Max recipe count across the visible list — used to scale bar in chefs mode */
   maxRecipeCount?: number;
   onCompare?: (ingredientId: string) => void;
+  /** Category of the selected ingredient (for baseline context) */
+  selectedCategory?: string;
 }
 
-export function PairingCard({ detail, mode, maxRecipeCount = 1, onCompare }: Props) {
+export function PairingCard({ detail, mode, maxRecipeCount = 1, onCompare, selectedCategory }: Props) {
   const selectIngredient = useFlavorStore((s) => s.selectIngredient);
   const addToComparison = useFlavorStore((s) => s.addToComparison);
   const removeFromComparison = useFlavorStore((s) => s.removeFromComparison);
   const comparisonSet = useFlavorStore((s) => s.comparisonSet);
   const [imgError, setImgError] = useState(false);
+  const [contextLabel, setContextLabel] = useState<string | null>(null);
 
   const { ingredient, pairing } = detail;
+
+  // Load contextual label for compound overlap (only in science mode)
+  useEffect(() => {
+    if (mode !== 'science' || !selectedCategory) {
+      setContextLabel(null);
+      return;
+    }
+
+    const fetchContext = async () => {
+      const label = await getOverlapContext(
+        pairing.overlapScore,
+        selectedCategory,
+        ingredient.category
+      );
+      setContextLabel(label);
+    };
+
+    fetchContext();
+  }, [mode, pairing.overlapScore, selectedCategory, ingredient.category]);
   const inLab = comparisonSet.has(ingredient.id);
   const imageUrl = getIngredientImageUrl(ingredient.name);
   const color = groupColor(getFoodGroup(ingredient.category).groupId);
@@ -132,22 +155,29 @@ export function PairingCard({ detail, mode, maxRecipeCount = 1, onCompare }: Pro
           />
         </div>
 
-        <div className="flex items-center gap-1 mt-1 text-[11px] font-normal text-[var(--fg-dim)]">
-          <span>
-            {isChefs
-              ? (recipeCount > 0 ? `In ${recipeCount.toLocaleString()} recipes` : 'No recipe data')
-              : `${detail.sharedCompounds.length} shared compounds`}
-          </span>
-          {crossConfirmed && (
-            <>
-              <span>·</span>
-              <span className="w-3.5 h-3.5 rounded-full bg-emerald-500 flex items-center justify-center shrink-0">
-                <Check size={8} strokeWidth={3} className="text-white" />
-              </span>
-              <span className="font-semibold text-[var(--fg)]">
-                {isChefs ? 'Science confirms' : 'Chefs agree'}
-              </span>
-            </>
+        <div className="flex flex-col gap-0.5 mt-1">
+          <div className="flex items-center gap-1 text-[11px] font-normal text-[var(--fg-dim)]">
+            <span>
+              {isChefs
+                ? (recipeCount > 0 ? `In ${recipeCount.toLocaleString()} recipes` : 'No recipe data')
+                : `${detail.sharedCompounds.length} shared compounds`}
+            </span>
+            {crossConfirmed && (
+              <>
+                <span>·</span>
+                <span className="w-3.5 h-3.5 rounded-full bg-emerald-500 flex items-center justify-center shrink-0">
+                  <Check size={8} strokeWidth={3} className="text-white" />
+                </span>
+                <span className="font-semibold text-[var(--fg)]">
+                  {isChefs ? 'Science confirms' : 'Chefs agree'}
+                </span>
+              </>
+            )}
+          </div>
+          {contextLabel && (
+            <span className="text-[10px] text-[var(--fg-muted)] italic">
+              {contextLabel}
+            </span>
           )}
         </div>
       </div>

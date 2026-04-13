@@ -125,6 +125,7 @@ export function IngredientPanel({ details, onClose, onOpenKnowledgeBase }: Props
               mode={mode}
               maxRecipeCount={maxRc}
               onCompare={(id) => setCompareTargetId(id)}
+              selectedCategory={ingredient.category}
             />
           ))}
           {visibleCount < items.length && (

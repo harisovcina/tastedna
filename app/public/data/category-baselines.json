@@ -1,0 +1,8537 @@
+{
+  "beverage alcoholic:beverage alcoholic": {
+    "categories": [
+      "beverage alcoholic",
+      "beverage alcoholic"
+    ],
+    "pairingCount": 751,
+    "mean": 0.3207,
+    "median": 0.2331,
+    "stdev": 0.263,
+    "percentiles": {
+      "p25": 0.1505,
+      "p75": 0.3492,
+      "p90": 0.8
+    }
+  },
+  "fruit:fruit": {
+    "categories": [
+      "fruit",
+      "fruit"
+    ],
+    "pairingCount": 2570,
+    "mean": 0.4741,
+    "median": 0.464,
+    "stdev": 0.2866,
+    "percentiles": {
+      "p25": 0.3191,
+      "p75": 0.6691,
+      "p90": 0.8932
+    }
+  },
+  "cereal:herb": {
+    "categories": [
+      "cereal",
+      "herb"
+    ],
+    "pairingCount": 1058,
+    "mean": 0.569,
+    "median": 0.5855,
+    "stdev": 0.3379,
+    "percentiles": {
+      "p25": 0.3908,
+      "p75": 0.9118,
+      "p90": 0.9789
+    }
+  },
+  "herb:legume": {
+    "categories": [
+      "herb",
+      "legume"
+    ],
+    "pairingCount": 1058,
+    "mean": 0.6452,
+    "median": 0.6407,
+    "stdev": 0.2804,
+    "percentiles": {
+      "p25": 0.4512,
+      "p75": 0.9208,
+      "p90": 0.9789
+    }
+  },
+  "herb:plant": {
+    "categories": [
+      "herb",
+      "plant"
+    ],
+    "pairingCount": 2008,
+    "mean": 0.6763,
+    "median": 0.748,
+    "stdev": 0.2884,
+    "percentiles": {
+      "p25": 0.4745,
+      "p75": 0.9495,
+      "p90": 0.9892
+    }
+  },
+  "berry:herb": {
+    "categories": [
+      "berry",
+      "herb"
+    ],
+    "pairingCount": 2064,
+    "mean": 0.648,
+    "median": 0.6461,
+    "stdev": 0.2607,
+    "percentiles": {
+      "p25": 0.4725,
+      "p75": 0.8932,
+      "p90": 0.9787
+    }
+  },
+  "fruit:herb": {
+    "categories": [
+      "fruit",
+      "herb"
+    ],
+    "pairingCount": 3487,
+    "mean": 0.541,
+    "median": 0.5183,
+    "stdev": 0.2703,
+    "percentiles": {
+      "p25": 0.3909,
+      "p75": 0.744,
+      "p90": 0.93
+    }
+  },
+  "herb:vegetable root": {
+    "categories": [
+      "herb",
+      "vegetable root"
+    ],
+    "pairingCount": 403,
+    "mean": 0.6416,
+    "median": 0.6596,
+    "stdev": 0.2112,
+    "percentiles": {
+      "p25": 0.4925,
+      "p75": 0.8142,
+      "p90": 0.8942
+    }
+  },
+  "herb:vegetable": {
+    "categories": [
+      "herb",
+      "vegetable"
+    ],
+    "pairingCount": 1285,
+    "mean": 0.5732,
+    "median": 0.586,
+    "stdev": 0.2765,
+    "percentiles": {
+      "p25": 0.4344,
+      "p75": 0.7769,
+      "p90": 0.94
+    }
+  },
+  "herb:herb": {
+    "categories": [
+      "herb",
+      "herb"
+    ],
+    "pairingCount": 1266,
+    "mean": 0.5917,
+    "median": 0.5813,
+    "stdev": 0.2604,
+    "percentiles": {
+      "p25": 0.4524,
+      "p75": 0.7815,
+      "p90": 0.9588
+    }
+  },
+  "herb:meat": {
+    "categories": [
+      "herb",
+      "meat"
+    ],
+    "pairingCount": 738,
+    "mean": 0.0919,
+    "median": 0.0412,
+    "stdev": 0.189,
+    "percentiles": {
+      "p25": 0.0319,
+      "p75": 0.056,
+      "p90": 0.0803
+    }
+  },
+  "beverage:herb": {
+    "categories": [
+      "beverage",
+      "herb"
+    ],
+    "pairingCount": 298,
+    "mean": 0.1673,
+    "median": 0.0521,
+    "stdev": 0.2808,
+    "percentiles": {
+      "p25": 0.0369,
+      "p75": 0.0706,
+      "p90": 0.748
+    }
+  },
+  "berry:berry": {
+    "categories": [
+      "berry",
+      "berry"
+    ],
+    "pairingCount": 830,
+    "mean": 0.7099,
+    "median": 0.752,
+    "stdev": 0.2622,
+    "percentiles": {
+      "p25": 0.5412,
+      "p75": 0.9684,
+      "p90": 0.9892
+    }
+  },
+  "berry:cabbage": {
+    "categories": [
+      "berry",
+      "cabbage"
+    ],
+    "pairingCount": 656,
+    "mean": 0.7394,
+    "median": 0.744,
+    "stdev": 0.2145,
+    "percentiles": {
+      "p25": 0.6078,
+      "p75": 0.9583,
+      "p90": 0.9892
+    }
+  },
+  "cereal:legume": {
+    "categories": [
+      "cereal",
+      "legume"
+    ],
+    "pairingCount": 469,
+    "mean": 0.6042,
+    "median": 0.6596,
+    "stdev": 0.3789,
+    "percentiles": {
+      "p25": 0.0857,
+      "p75": 0.9688,
+      "p90": 0.9894
+    }
+  },
+  "cereal:plant": {
+    "categories": [
+      "cereal",
+      "plant"
+    ],
+    "pairingCount": 869,
+    "mean": 0.6425,
+    "median": 0.8393,
+    "stdev": 0.3911,
+    "percentiles": {
+      "p25": 0.0889,
+      "p75": 0.9789,
+      "p90": 0.9894
+    }
+  },
+  "berry:cereal": {
+    "categories": [
+      "berry",
+      "cereal"
+    ],
+    "pairingCount": 865,
+    "mean": 0.6286,
+    "median": 0.736,
+    "stdev": 0.3521,
+    "percentiles": {
+      "p25": 0.3696,
+      "p75": 0.9684,
+      "p90": 0.9892
+    }
+  },
+  "cereal:fruit": {
+    "categories": [
+      "cereal",
+      "fruit"
+    ],
+    "pairingCount": 1512,
+    "mean": 0.5062,
+    "median": 0.4974,
+    "stdev": 0.3413,
+    "percentiles": {
+      "p25": 0.0898,
+      "p75": 0.8519,
+      "p90": 0.9787
+    }
+  },
+  "cereal:vegetable root": {
+    "categories": [
+      "cereal",
+      "vegetable root"
+    ],
+    "pairingCount": 177,
+    "mean": 0.5895,
+    "median": 0.7121,
+    "stdev": 0.3275,
+    "percentiles": {
+      "p25": 0.4626,
+      "p75": 0.8319,
+      "p90": 0.9038
+    }
+  },
+  "cereal:vegetable": {
+    "categories": [
+      "cereal",
+      "vegetable"
+    ],
+    "pairingCount": 598,
+    "mean": 0.5155,
+    "median": 0.5508,
+    "stdev": 0.3569,
+    "percentiles": {
+      "p25": 0.0769,
+      "p75": 0.8532,
+      "p90": 0.9787
+    }
+  },
+  "cereal:cereal": {
+    "categories": [
+      "cereal",
+      "cereal"
+    ],
+    "pairingCount": 244,
+    "mean": 0.4927,
+    "median": 0.5254,
+    "stdev": 0.4063,
+    "percentiles": {
+      "p25": 0.0636,
+      "p75": 0.9787,
+      "p90": 0.9894
+    }
+  },
+  "cereal:meat": {
+    "categories": [
+      "cereal",
+      "meat"
+    ],
+    "pairingCount": 625,
+    "mean": 0.1756,
+    "median": 0.0519,
+    "stdev": 0.2579,
+    "percentiles": {
+      "p25": 0.0319,
+      "p75": 0.1361,
+      "p90": 0.6
+    }
+  },
+  "beverage:cereal": {
+    "categories": [
+      "beverage",
+      "cereal"
+    ],
+    "pairingCount": 208,
+    "mean": 0.2139,
+    "median": 0.0622,
+    "stdev": 0.2939,
+    "percentiles": {
+      "p25": 0.0421,
+      "p75": 0.2174,
+      "p90": 0.75
+    }
+  },
+  "cabbage:plant": {
+    "categories": [
+      "cabbage",
+      "plant"
+    ],
+    "pairingCount": 634,
+    "mean": 0.7822,
+    "median": 0.8087,
+    "stdev": 0.237,
+    "percentiles": {
+      "p25": 0.6866,
+      "p75": 0.9789,
+      "p90": 0.9895
+    }
+  },
+  "cabbage:fruit": {
+    "categories": [
+      "cabbage",
+      "fruit"
+    ],
+    "pairingCount": 1110,
+    "mean": 0.6125,
+    "median": 0.6327,
+    "stdev": 0.262,
+    "percentiles": {
+      "p25": 0.44,
+      "p75": 0.8103,
+      "p90": 0.9688
+    }
+  },
+  "cabbage:cereal": {
+    "categories": [
+      "cabbage",
+      "cereal"
+    ],
+    "pairingCount": 358,
+    "mean": 0.6175,
+    "median": 0.7084,
+    "stdev": 0.3546,
+    "percentiles": {
+      "p25": 0.4534,
+      "p75": 0.9684,
+      "p90": 0.9894
+    }
+  },
+  "cabbage:cabbage": {
+    "categories": [
+      "cabbage",
+      "cabbage"
+    ],
+    "pairingCount": 120,
+    "mean": 0.7815,
+    "median": 0.752,
+    "stdev": 0.1441,
+    "percentiles": {
+      "p25": 0.6711,
+      "p75": 0.93,
+      "p90": 0.9894
+    }
+  },
+  "cabbage:fungus": {
+    "categories": [
+      "cabbage",
+      "fungus"
+    ],
+    "pairingCount": 160,
+    "mean": 0.7309,
+    "median": 0.8026,
+    "stdev": 0.2958,
+    "percentiles": {
+      "p25": 0.6549,
+      "p75": 0.9789,
+      "p90": 1.0
+    }
+  },
+  "cabbage:nut": {
+    "categories": [
+      "cabbage",
+      "nut"
+    ],
+    "pairingCount": 336,
+    "mean": 0.7286,
+    "median": 0.7593,
+    "stdev": 0.2272,
+    "percentiles": {
+      "p25": 0.6323,
+      "p75": 0.9057,
+      "p90": 0.9894
+    }
+  },
+  "additive:cabbage": {
+    "categories": [
+      "additive",
+      "cabbage"
+    ],
+    "pairingCount": 232,
+    "mean": 0.1518,
+    "median": 0.0377,
+    "stdev": 0.2901,
+    "percentiles": {
+      "p25": 0.0319,
+      "p75": 0.049,
+      "p90": 0.744
+    }
+  },
+  "cabbage:vegetable tuber": {
+    "categories": [
+      "cabbage",
+      "vegetable tuber"
+    ],
+    "pairingCount": 144,
+    "mean": 0.8033,
+    "median": 0.8436,
+    "stdev": 0.2021,
+    "percentiles": {
+      "p25": 0.694,
+      "p75": 0.9789,
+      "p90": 1.0
+    }
+  },
+  "cabbage:fish": {
+    "categories": [
+      "cabbage",
+      "fish"
+    ],
+    "pairingCount": 460,
+    "mean": 0.1801,
+    "median": 0.0348,
+    "stdev": 0.3193,
+    "percentiles": {
+      "p25": 0.0316,
+      "p75": 0.0472,
+      "p90": 0.8261
+    }
+  },
+  "cabbage:plant derivative": {
+    "categories": [
+      "cabbage",
+      "plant derivative"
+    ],
+    "pairingCount": 193,
+    "mean": 0.2579,
+    "median": 0.0811,
+    "stdev": 0.3369,
+    "percentiles": {
+      "p25": 0.0532,
+      "p75": 0.1474,
+      "p90": 0.8482
+    }
+  },
+  "cabbage:flower": {
+    "categories": [
+      "cabbage",
+      "flower"
+    ],
+    "pairingCount": 113,
+    "mean": 0.5789,
+    "median": 0.6786,
+    "stdev": 0.3658,
+    "percentiles": {
+      "p25": 0.0594,
+      "p75": 0.9118,
+      "p90": 0.9789
+    }
+  },
+  "cabbage:vegetable": {
+    "categories": [
+      "cabbage",
+      "vegetable"
+    ],
+    "pairingCount": 413,
+    "mean": 0.6506,
+    "median": 0.694,
+    "stdev": 0.266,
+    "percentiles": {
+      "p25": 0.5083,
+      "p75": 0.8532,
+      "p90": 0.9688
+    }
+  },
+  "cabbage:legume": {
+    "categories": [
+      "cabbage",
+      "legume"
+    ],
+    "pairingCount": 336,
+    "mean": 0.7456,
+    "median": 0.7881,
+    "stdev": 0.2393,
+    "percentiles": {
+      "p25": 0.5511,
+      "p75": 0.9588,
+      "p90": 0.9892
+    }
+  },
+  "cabbage:herb": {
+    "categories": [
+      "cabbage",
+      "herb"
+    ],
+    "pairingCount": 802,
+    "mean": 0.6722,
+    "median": 0.6678,
+    "stdev": 0.231,
+    "percentiles": {
+      "p25": 0.5169,
+      "p75": 0.8364,
+      "p90": 0.9787
+    }
+  },
+  "cabbage:seafood": {
+    "categories": [
+      "cabbage",
+      "seafood"
+    ],
+    "pairingCount": 271,
+    "mean": 0.3373,
+    "median": 0.0746,
+    "stdev": 0.3868,
+    "percentiles": {
+      "p25": 0.0504,
+      "p75": 0.744,
+      "p90": 0.9688
+    }
+  },
+  "cabbage:gourd": {
+    "categories": [
+      "cabbage",
+      "gourd"
+    ],
+    "pairingCount": 128,
+    "mean": 0.7931,
+    "median": 0.7815,
+    "stdev": 0.1448,
+    "percentiles": {
+      "p25": 0.694,
+      "p75": 0.9485,
+      "p90": 0.9894
+    }
+  },
+  "legume:plant": {
+    "categories": [
+      "legume",
+      "plant"
+    ],
+    "pairingCount": 832,
+    "mean": 0.7591,
+    "median": 0.9223,
+    "stdev": 0.3018,
+    "percentiles": {
+      "p25": 0.5345,
+      "p75": 0.9789,
+      "p90": 0.9895
+    }
+  },
+  "berry:legume": {
+    "categories": [
+      "berry",
+      "legume"
+    ],
+    "pairingCount": 869,
+    "mean": 0.7116,
+    "median": 0.8051,
+    "stdev": 0.2812,
+    "percentiles": {
+      "p25": 0.5225,
+      "p75": 0.9684,
+      "p90": 0.9892
+    }
+  },
+  "legume:legume": {
+    "categories": [
+      "legume",
+      "legume"
+    ],
+    "pairingCount": 213,
+    "mean": 0.7162,
+    "median": 0.9029,
+    "stdev": 0.3001,
+    "percentiles": {
+      "p25": 0.5251,
+      "p75": 0.9684,
+      "p90": 0.9892
+    }
+  },
+  "fruit:legume": {
+    "categories": [
+      "fruit",
+      "legume"
+    ],
+    "pairingCount": 1482,
+    "mean": 0.588,
+    "median": 0.5559,
+    "stdev": 0.2971,
+    "percentiles": {
+      "p25": 0.4133,
+      "p75": 0.8785,
+      "p90": 0.9787
+    }
+  },
+  "legume:vegetable root": {
+    "categories": [
+      "legume",
+      "vegetable root"
+    ],
+    "pairingCount": 168,
+    "mean": 0.7013,
+    "median": 0.7815,
+    "stdev": 0.2182,
+    "percentiles": {
+      "p25": 0.5312,
+      "p75": 0.8762,
+      "p90": 0.9065
+    }
+  },
+  "legume:vegetable": {
+    "categories": [
+      "legume",
+      "vegetable"
+    ],
+    "pairingCount": 552,
+    "mean": 0.6224,
+    "median": 0.6937,
+    "stdev": 0.3056,
+    "percentiles": {
+      "p25": 0.4545,
+      "p75": 0.8942,
+      "p90": 0.9787
+    }
+  },
+  "legume:meat": {
+    "categories": [
+      "legume",
+      "meat"
+    ],
+    "pairingCount": 473,
+    "mean": 0.0804,
+    "median": 0.0385,
+    "stdev": 0.1729,
+    "percentiles": {
+      "p25": 0.0319,
+      "p75": 0.0511,
+      "p90": 0.0909
+    }
+  },
+  "beverage:legume": {
+    "categories": [
+      "beverage",
+      "legume"
+    ],
+    "pairingCount": 157,
+    "mean": 0.1561,
+    "median": 0.05,
+    "stdev": 0.2836,
+    "percentiles": {
+      "p25": 0.0323,
+      "p75": 0.068,
+      "p90": 0.8932
+    }
+  },
+  "berry:plant": {
+    "categories": [
+      "berry",
+      "plant"
+    ],
+    "pairingCount": 1644,
+    "mean": 0.7472,
+    "median": 0.8598,
+    "stdev": 0.287,
+    "percentiles": {
+      "p25": 0.5935,
+      "p75": 0.9787,
+      "p90": 0.9892
+    }
+  },
+  "fruit:plant": {
+    "categories": [
+      "fruit",
+      "plant"
+    ],
+    "pairingCount": 2739,
+    "mean": 0.6194,
+    "median": 0.6395,
+    "stdev": 0.3043,
+    "percentiles": {
+      "p25": 0.4189,
+      "p75": 0.9118,
+      "p90": 0.9892
+    }
+  },
+  "plant:vegetable root": {
+    "categories": [
+      "plant",
+      "vegetable root"
+    ],
+    "pairingCount": 314,
+    "mean": 0.7389,
+    "median": 0.8142,
+    "stdev": 0.2097,
+    "percentiles": {
+      "p25": 0.697,
+      "p75": 0.8846,
+      "p90": 0.9135
+    }
+  },
+  "plant:vegetable": {
+    "categories": [
+      "plant",
+      "vegetable"
+    ],
+    "pairingCount": 1005,
+    "mean": 0.6645,
+    "median": 0.7381,
+    "stdev": 0.3028,
+    "percentiles": {
+      "p25": 0.4828,
+      "p75": 0.9109,
+      "p90": 0.9892
+    }
+  },
+  "plant:plant": {
+    "categories": [
+      "plant",
+      "plant"
+    ],
+    "pairingCount": 778,
+    "mean": 0.7893,
+    "median": 0.9684,
+    "stdev": 0.3144,
+    "percentiles": {
+      "p25": 0.7686,
+      "p75": 0.9892,
+      "p90": 1.0
+    }
+  },
+  "meat:plant": {
+    "categories": [
+      "meat",
+      "plant"
+    ],
+    "pairingCount": 890,
+    "mean": 0.0773,
+    "median": 0.0323,
+    "stdev": 0.1824,
+    "percentiles": {
+      "p25": 0.0319,
+      "p75": 0.046,
+      "p90": 0.0606
+    }
+  },
+  "beverage:plant": {
+    "categories": [
+      "beverage",
+      "plant"
+    ],
+    "pairingCount": 297,
+    "mean": 0.16,
+    "median": 0.0521,
+    "stdev": 0.299,
+    "percentiles": {
+      "p25": 0.0319,
+      "p75": 0.0625,
+      "p90": 0.9684
+    }
+  },
+  "bakery:legume": {
+    "categories": [
+      "bakery",
+      "legume"
+    ],
+    "pairingCount": 311,
+    "mean": 0.1927,
+    "median": 0.0412,
+    "stdev": 0.312,
+    "percentiles": {
+      "p25": 0.0319,
+      "p75": 0.0885,
+      "p90": 0.9208
+    }
+  },
+  "fish:legume": {
+    "categories": [
+      "fish",
+      "legume"
+    ],
+    "pairingCount": 613,
+    "mean": 0.1777,
+    "median": 0.04,
+    "stdev": 0.3208,
+    "percentiles": {
+      "p25": 0.0316,
+      "p75": 0.048,
+      "p90": 0.95
+    }
+  },
+  "legume:vegetable tuber": {
+    "categories": [
+      "legume",
+      "vegetable tuber"
+    ],
+    "pairingCount": 190,
+    "mean": 0.7749,
+    "median": 0.93,
+    "stdev": 0.2825,
+    "percentiles": {
+      "p25": 0.5284,
+      "p75": 0.9789,
+      "p90": 1.0
+    }
+  },
+  "fungus:legume": {
+    "categories": [
+      "fungus",
+      "legume"
+    ],
+    "pairingCount": 212,
+    "mean": 0.7055,
+    "median": 0.9208,
+    "stdev": 0.3433,
+    "percentiles": {
+      "p25": 0.4185,
+      "p75": 0.9789,
+      "p90": 0.9894
+    }
+  },
+  "cereal:fungus": {
+    "categories": [
+      "cereal",
+      "fungus"
+    ],
+    "pairingCount": 228,
+    "mean": 0.5871,
+    "median": 0.6667,
+    "stdev": 0.4077,
+    "percentiles": {
+      "p25": 0.0674,
+      "p75": 0.9892,
+      "p90": 0.9895
+    }
+  },
+  "cereal:nut": {
+    "categories": [
+      "cereal",
+      "nut"
+    ],
+    "pairingCount": 464,
+    "mean": 0.5913,
+    "median": 0.6897,
+    "stdev": 0.3608,
+    "percentiles": {
+      "p25": 0.1034,
+      "p75": 0.92,
+      "p90": 0.9894
+    }
+  },
+  "berry:fruit": {
+    "categories": [
+      "berry",
+      "fruit"
+    ],
+    "pairingCount": 2902,
+    "mean": 0.5834,
+    "median": 0.5761,
+    "stdev": 0.2848,
+    "percentiles": {
+      "p25": 0.4067,
+      "p75": 0.844,
+      "p90": 0.9684
+    }
+  },
+  "berry:vegetable root": {
+    "categories": [
+      "berry",
+      "vegetable root"
+    ],
+    "pairingCount": 328,
+    "mean": 0.6989,
+    "median": 0.7471,
+    "stdev": 0.1956,
+    "percentiles": {
+      "p25": 0.5444,
+      "p75": 0.823,
+      "p90": 0.8942
+    }
+  },
+  "berry:vegetable": {
+    "categories": [
+      "berry",
+      "vegetable"
+    ],
+    "pairingCount": 1041,
+    "mean": 0.6343,
+    "median": 0.6788,
+    "stdev": 0.2774,
+    "percentiles": {
+      "p25": 0.4796,
+      "p75": 0.8611,
+      "p90": 0.9787
+    }
+  },
+  "berry:meat": {
+    "categories": [
+      "berry",
+      "meat"
+    ],
+    "pairingCount": 522,
+    "mean": 0.1075,
+    "median": 0.0393,
+    "stdev": 0.2223,
+    "percentiles": {
+      "p25": 0.032,
+      "p75": 0.0597,
+      "p90": 0.1043
+    }
+  },
+  "berry:beverage": {
+    "categories": [
+      "berry",
+      "beverage"
+    ],
+    "pairingCount": 212,
+    "mean": 0.2051,
+    "median": 0.0602,
+    "stdev": 0.3245,
+    "percentiles": {
+      "p25": 0.0432,
+      "p75": 0.0859,
+      "p90": 0.9684
+    }
+  },
+  "fruit:vegetable root": {
+    "categories": [
+      "fruit",
+      "vegetable root"
+    ],
+    "pairingCount": 560,
+    "mean": 0.5801,
+    "median": 0.5981,
+    "stdev": 0.2453,
+    "percentiles": {
+      "p25": 0.4434,
+      "p75": 0.7769,
+      "p90": 0.8846
+    }
+  },
+  "fruit:vegetable": {
+    "categories": [
+      "fruit",
+      "vegetable"
+    ],
+    "pairingCount": 1822,
+    "mean": 0.5186,
+    "median": 0.5083,
+    "stdev": 0.2907,
+    "percentiles": {
+      "p25": 0.3674,
+      "p75": 0.7328,
+      "p90": 0.9118
+    }
+  },
+  "fruit:meat": {
+    "categories": [
+      "fruit",
+      "meat"
+    ],
+    "pairingCount": 1156,
+    "mean": 0.0876,
+    "median": 0.0406,
+    "stdev": 0.165,
+    "percentiles": {
+      "p25": 0.0323,
+      "p75": 0.0667,
+      "p90": 0.1026
+    }
+  },
+  "beverage:fruit": {
+    "categories": [
+      "beverage",
+      "fruit"
+    ],
+    "pairingCount": 434,
+    "mean": 0.154,
+    "median": 0.0588,
+    "stdev": 0.2543,
+    "percentiles": {
+      "p25": 0.0373,
+      "p75": 0.0882,
+      "p90": 0.561
+    }
+  },
+  "vegetable:vegetable root": {
+    "categories": [
+      "vegetable",
+      "vegetable root"
+    ],
+    "pairingCount": 211,
+    "mean": 0.6099,
+    "median": 0.6934,
+    "stdev": 0.2619,
+    "percentiles": {
+      "p25": 0.4868,
+      "p75": 0.8087,
+      "p90": 0.8846
+    }
+  },
+  "meat:vegetable root": {
+    "categories": [
+      "meat",
+      "vegetable root"
+    ],
+    "pairingCount": 138,
+    "mean": 0.0908,
+    "median": 0.0439,
+    "stdev": 0.1787,
+    "percentiles": {
+      "p25": 0.0354,
+      "p75": 0.0652,
+      "p90": 0.0749
+    }
+  },
+  "beverage:vegetable root": {
+    "categories": [
+      "beverage",
+      "vegetable root"
+    ],
+    "pairingCount": 56,
+    "mean": 0.1602,
+    "median": 0.0587,
+    "stdev": 0.2667,
+    "percentiles": {
+      "p25": 0.0413,
+      "p75": 0.0785,
+      "p90": 0.7603
+    }
+  },
+  "fungus:plant": {
+    "categories": [
+      "fungus",
+      "plant"
+    ],
+    "pairingCount": 398,
+    "mean": 0.747,
+    "median": 0.9684,
+    "stdev": 0.3498,
+    "percentiles": {
+      "p25": 0.4188,
+      "p75": 0.9894,
+      "p90": 1.0
+    }
+  },
+  "nut:plant": {
+    "categories": [
+      "nut",
+      "plant"
+    ],
+    "pairingCount": 834,
+    "mean": 0.7334,
+    "median": 0.8378,
+    "stdev": 0.2876,
+    "percentiles": {
+      "p25": 0.6242,
+      "p75": 0.9787,
+      "p90": 1.0
+    }
+  },
+  "additive:plant": {
+    "categories": [
+      "additive",
+      "plant"
+    ],
+    "pairingCount": 532,
+    "mean": 0.1645,
+    "median": 0.0323,
+    "stdev": 0.3186,
+    "percentiles": {
+      "p25": 0.0316,
+      "p75": 0.05,
+      "p90": 0.9789
+    }
+  },
+  "plant:vegetable tuber": {
+    "categories": [
+      "plant",
+      "vegetable tuber"
+    ],
+    "pairingCount": 359,
+    "mean": 0.8182,
+    "median": 0.9684,
+    "stdev": 0.2823,
+    "percentiles": {
+      "p25": 0.8304,
+      "p75": 0.9892,
+      "p90": 1.0
+    }
+  },
+  "fish:plant": {
+    "categories": [
+      "fish",
+      "plant"
+    ],
+    "pairingCount": 1027,
+    "mean": 0.202,
+    "median": 0.0357,
+    "stdev": 0.3528,
+    "percentiles": {
+      "p25": 0.0316,
+      "p75": 0.0526,
+      "p90": 0.9789
+    }
+  },
+  "plant:plant derivative": {
+    "categories": [
+      "plant",
+      "plant derivative"
+    ],
+    "pairingCount": 437,
+    "mean": 0.282,
+    "median": 0.082,
+    "stdev": 0.368,
+    "percentiles": {
+      "p25": 0.0532,
+      "p75": 0.445,
+      "p90": 0.9892
+    }
+  },
+  "flower:plant": {
+    "categories": [
+      "flower",
+      "plant"
+    ],
+    "pairingCount": 286,
+    "mean": 0.5807,
+    "median": 0.675,
+    "stdev": 0.402,
+    "percentiles": {
+      "p25": 0.0594,
+      "p75": 0.9216,
+      "p90": 0.9894
+    }
+  },
+  "plant:seafood": {
+    "categories": [
+      "plant",
+      "seafood"
+    ],
+    "pairingCount": 652,
+    "mean": 0.3534,
+    "median": 0.0696,
+    "stdev": 0.4174,
+    "percentiles": {
+      "p25": 0.0504,
+      "p75": 0.8942,
+      "p90": 0.9892
+    }
+  },
+  "gourd:plant": {
+    "categories": [
+      "gourd",
+      "plant"
+    ],
+    "pairingCount": 318,
+    "mean": 0.8052,
+    "median": 0.8816,
+    "stdev": 0.2313,
+    "percentiles": {
+      "p25": 0.7381,
+      "p75": 0.9688,
+      "p90": 0.9894
+    }
+  },
+  "vegetable:vegetable": {
+    "categories": [
+      "vegetable",
+      "vegetable"
+    ],
+    "pairingCount": 352,
+    "mean": 0.5176,
+    "median": 0.5754,
+    "stdev": 0.3142,
+    "percentiles": {
+      "p25": 0.129,
+      "p75": 0.7661,
+      "p90": 0.8962
+    }
+  },
+  "meat:vegetable": {
+    "categories": [
+      "meat",
+      "vegetable"
+    ],
+    "pairingCount": 670,
+    "mean": 0.1468,
+    "median": 0.0495,
+    "stdev": 0.2126,
+    "percentiles": {
+      "p25": 0.0339,
+      "p75": 0.1154,
+      "p90": 0.4516
+    }
+  },
+  "beverage:vegetable": {
+    "categories": [
+      "beverage",
+      "vegetable"
+    ],
+    "pairingCount": 236,
+    "mean": 0.1832,
+    "median": 0.0625,
+    "stdev": 0.2554,
+    "percentiles": {
+      "p25": 0.0397,
+      "p75": 0.2,
+      "p90": 0.6571
+    }
+  },
+  "fruit:fungus": {
+    "categories": [
+      "fruit",
+      "fungus"
+    ],
+    "pairingCount": 698,
+    "mean": 0.5754,
+    "median": 0.568,
+    "stdev": 0.3275,
+    "percentiles": {
+      "p25": 0.3893,
+      "p75": 0.9109,
+      "p90": 0.9789
+    }
+  },
+  "fruit:nut": {
+    "categories": [
+      "fruit",
+      "nut"
+    ],
+    "pairingCount": 1469,
+    "mean": 0.5787,
+    "median": 0.6026,
+    "stdev": 0.2854,
+    "percentiles": {
+      "p25": 0.4097,
+      "p75": 0.8378,
+      "p90": 0.9307
+    }
+  },
+  "additive:fruit": {
+    "categories": [
+      "additive",
+      "fruit"
+    ],
+    "pairingCount": 656,
+    "mean": 0.1761,
+    "median": 0.0387,
+    "stdev": 0.2915,
+    "percentiles": {
+      "p25": 0.0319,
+      "p75": 0.0833,
+      "p90": 0.7266
+    }
+  },
+  "fruit:vegetable tuber": {
+    "categories": [
+      "fruit",
+      "vegetable tuber"
+    ],
+    "pairingCount": 631,
+    "mean": 0.6272,
+    "median": 0.6463,
+    "stdev": 0.2961,
+    "percentiles": {
+      "p25": 0.3942,
+      "p75": 0.9208,
+      "p90": 0.9789
+    }
+  },
+  "fish:fruit": {
+    "categories": [
+      "fish",
+      "fruit"
+    ],
+    "pairingCount": 1556,
+    "mean": 0.1857,
+    "median": 0.0412,
+    "stdev": 0.2976,
+    "percentiles": {
+      "p25": 0.0323,
+      "p75": 0.0833,
+      "p90": 0.7881
+    }
+  },
+  "fruit:plant derivative": {
+    "categories": [
+      "fruit",
+      "plant derivative"
+    ],
+    "pairingCount": 836,
+    "mean": 0.2171,
+    "median": 0.0748,
+    "stdev": 0.2898,
+    "percentiles": {
+      "p25": 0.0503,
+      "p75": 0.1481,
+      "p90": 0.7881
+    }
+  },
+  "flower:fruit": {
+    "categories": [
+      "flower",
+      "fruit"
+    ],
+    "pairingCount": 497,
+    "mean": 0.4552,
+    "median": 0.4647,
+    "stdev": 0.3486,
+    "percentiles": {
+      "p25": 0.0566,
+      "p75": 0.7692,
+      "p90": 0.9208
+    }
+  },
+  "fruit:seafood": {
+    "categories": [
+      "fruit",
+      "seafood"
+    ],
+    "pairingCount": 1170,
+    "mean": 0.2771,
+    "median": 0.0733,
+    "stdev": 0.3359,
+    "percentiles": {
+      "p25": 0.0496,
+      "p75": 0.4921,
+      "p90": 0.902
+    }
+  },
+  "fruit:gourd": {
+    "categories": [
+      "fruit",
+      "gourd"
+    ],
+    "pairingCount": 555,
+    "mean": 0.6281,
+    "median": 0.6714,
+    "stdev": 0.265,
+    "percentiles": {
+      "p25": 0.4471,
+      "p75": 0.8455,
+      "p90": 0.9688
+    }
+  },
+  "nut:vegetable": {
+    "categories": [
+      "nut",
+      "vegetable"
+    ],
+    "pairingCount": 543,
+    "mean": 0.6156,
+    "median": 0.6889,
+    "stdev": 0.2929,
+    "percentiles": {
+      "p25": 0.4468,
+      "p75": 0.8532,
+      "p90": 0.949
+    }
+  },
+  "additive:cereal": {
+    "categories": [
+      "additive",
+      "cereal"
+    ],
+    "pairingCount": 369,
+    "mean": 0.2405,
+    "median": 0.0526,
+    "stdev": 0.3134,
+    "percentiles": {
+      "p25": 0.0357,
+      "p75": 0.4,
+      "p90": 0.75
+    }
+  },
+  "cereal:vegetable tuber": {
+    "categories": [
+      "cereal",
+      "vegetable tuber"
+    ],
+    "pairingCount": 211,
+    "mean": 0.6278,
+    "median": 0.8482,
+    "stdev": 0.3932,
+    "percentiles": {
+      "p25": 0.0833,
+      "p75": 0.9892,
+      "p90": 0.9894
+    }
+  },
+  "cereal:fish": {
+    "categories": [
+      "cereal",
+      "fish"
+    ],
+    "pairingCount": 1183,
+    "mean": 0.2569,
+    "median": 0.087,
+    "stdev": 0.3038,
+    "percentiles": {
+      "p25": 0.0357,
+      "p75": 0.5,
+      "p90": 0.75
+    }
+  },
+  "cereal:plant derivative": {
+    "categories": [
+      "cereal",
+      "plant derivative"
+    ],
+    "pairingCount": 302,
+    "mean": 0.2293,
+    "median": 0.079,
+    "stdev": 0.3109,
+    "percentiles": {
+      "p25": 0.0526,
+      "p75": 0.1667,
+      "p90": 0.8393
+    }
+  },
+  "cereal:flower": {
+    "categories": [
+      "cereal",
+      "flower"
+    ],
+    "pairingCount": 149,
+    "mean": 0.4928,
+    "median": 0.5632,
+    "stdev": 0.407,
+    "percentiles": {
+      "p25": 0.0556,
+      "p75": 0.9208,
+      "p90": 0.9892
+    }
+  },
+  "cereal:seafood": {
+    "categories": [
+      "cereal",
+      "seafood"
+    ],
+    "pairingCount": 483,
+    "mean": 0.2882,
+    "median": 0.0806,
+    "stdev": 0.3522,
+    "percentiles": {
+      "p25": 0.0504,
+      "p75": 0.5,
+      "p90": 0.9787
+    }
+  },
+  "cereal:gourd": {
+    "categories": [
+      "cereal",
+      "gourd"
+    ],
+    "pairingCount": 177,
+    "mean": 0.6421,
+    "median": 0.775,
+    "stdev": 0.3561,
+    "percentiles": {
+      "p25": 0.465,
+      "p75": 0.9583,
+      "p90": 0.9792
+    }
+  },
+  "bakery:cereal": {
+    "categories": [
+      "bakery",
+      "cereal"
+    ],
+    "pairingCount": 447,
+    "mean": 0.2372,
+    "median": 0.0688,
+    "stdev": 0.3071,
+    "percentiles": {
+      "p25": 0.04,
+      "p75": 0.4,
+      "p90": 0.75
+    }
+  },
+  "bakery:bakery": {
+    "categories": [
+      "bakery",
+      "bakery"
+    ],
+    "pairingCount": 440,
+    "mean": 0.4218,
+    "median": 0.5,
+    "stdev": 0.3317,
+    "percentiles": {
+      "p25": 0.0968,
+      "p75": 0.6667,
+      "p90": 1.0
+    }
+  },
+  "bakery:plant": {
+    "categories": [
+      "bakery",
+      "plant"
+    ],
+    "pairingCount": 547,
+    "mean": 0.2086,
+    "median": 0.0408,
+    "stdev": 0.3359,
+    "percentiles": {
+      "p25": 0.0319,
+      "p75": 0.0696,
+      "p90": 0.9588
+    }
+  },
+  "bakery:fish": {
+    "categories": [
+      "bakery",
+      "fish"
+    ],
+    "pairingCount": 3340,
+    "mean": 0.4657,
+    "median": 0.5,
+    "stdev": 0.3029,
+    "percentiles": {
+      "p25": 0.1667,
+      "p75": 0.6667,
+      "p90": 1.0
+    }
+  },
+  "bakery:berry": {
+    "categories": [
+      "bakery",
+      "berry"
+    ],
+    "pairingCount": 376,
+    "mean": 0.2804,
+    "median": 0.056,
+    "stdev": 0.3568,
+    "percentiles": {
+      "p25": 0.0342,
+      "p75": 0.6554,
+      "p90": 0.9583
+    }
+  },
+  "bakery:vegetable tuber": {
+    "categories": [
+      "bakery",
+      "vegetable tuber"
+    ],
+    "pairingCount": 175,
+    "mean": 0.2459,
+    "median": 0.0421,
+    "stdev": 0.3449,
+    "percentiles": {
+      "p25": 0.0319,
+      "p75": 0.5,
+      "p90": 0.9789
+    }
+  },
+  "bakery:cabbage": {
+    "categories": [
+      "bakery",
+      "cabbage"
+    ],
+    "pairingCount": 228,
+    "mean": 0.2029,
+    "median": 0.0421,
+    "stdev": 0.3164,
+    "percentiles": {
+      "p25": 0.0319,
+      "p75": 0.0839,
+      "p90": 0.76
+    }
+  },
+  "bakery:fungus": {
+    "categories": [
+      "bakery",
+      "fungus"
+    ],
+    "pairingCount": 184,
+    "mean": 0.2168,
+    "median": 0.0426,
+    "stdev": 0.3135,
+    "percentiles": {
+      "p25": 0.0319,
+      "p75": 0.3333,
+      "p90": 0.7287
+    }
+  },
+  "beverage alcoholic:seafood": {
+    "categories": [
+      "beverage alcoholic",
+      "seafood"
+    ],
+    "pairingCount": 717,
+    "mean": 0.1182,
+    "median": 0.0741,
+    "stdev": 0.1492,
+    "percentiles": {
+      "p25": 0.0513,
+      "p75": 0.1061,
+      "p90": 0.25
+    }
+  },
+  "beverage alcoholic:fish": {
+    "categories": [
+      "beverage alcoholic",
+      "fish"
+    ],
+    "pairingCount": 1192,
+    "mean": 0.2641,
+    "median": 0.1176,
+    "stdev": 0.2796,
+    "percentiles": {
+      "p25": 0.0561,
+      "p75": 0.4,
+      "p90": 0.75
+    }
+  },
+  "beverage alcoholic:meat": {
+    "categories": [
+      "beverage alcoholic",
+      "meat"
+    ],
+    "pairingCount": 606,
+    "mean": 0.1948,
+    "median": 0.1111,
+    "stdev": 0.2156,
+    "percentiles": {
+      "p25": 0.0571,
+      "p75": 0.2353,
+      "p90": 0.5
+    }
+  },
+  "beverage alcoholic:vegetable": {
+    "categories": [
+      "beverage alcoholic",
+      "vegetable"
+    ],
+    "pairingCount": 1032,
+    "mean": 0.0862,
+    "median": 0.0717,
+    "stdev": 0.0809,
+    "percentiles": {
+      "p25": 0.049,
+      "p75": 0.0896,
+      "p90": 0.1267
+    }
+  },
+  "beverage:beverage alcoholic": {
+    "categories": [
+      "beverage",
+      "beverage alcoholic"
+    ],
+    "pairingCount": 170,
+    "mean": 0.2045,
+    "median": 0.1327,
+    "stdev": 0.2103,
+    "percentiles": {
+      "p25": 0.0638,
+      "p75": 0.25,
+      "p90": 0.5
+    }
+  },
+  "beverage alcoholic:dairy": {
+    "categories": [
+      "beverage alcoholic",
+      "dairy"
+    ],
+    "pairingCount": 1314,
+    "mean": 0.2063,
+    "median": 0.1953,
+    "stdev": 0.1264,
+    "percentiles": {
+      "p25": 0.1214,
+      "p75": 0.2849,
+      "p90": 0.3021
+    }
+  },
+  "beverage alcoholic:dish": {
+    "categories": [
+      "beverage alcoholic",
+      "dish"
+    ],
+    "pairingCount": 544,
+    "mean": 0.3462,
+    "median": 0.2727,
+    "stdev": 0.2481,
+    "percentiles": {
+      "p25": 0.1667,
+      "p75": 0.5,
+      "p90": 0.6667
+    }
+  },
+  "additive:beverage alcoholic": {
+    "categories": [
+      "additive",
+      "beverage alcoholic"
+    ],
+    "pairingCount": 261,
+    "mean": 0.2717,
+    "median": 0.1765,
+    "stdev": 0.2636,
+    "percentiles": {
+      "p25": 0.0541,
+      "p75": 0.4,
+      "p90": 0.6667
+    }
+  },
+  "beverage alcoholic:beverage caffeinated": {
+    "categories": [
+      "beverage alcoholic",
+      "beverage caffeinated"
+    ],
+    "pairingCount": 161,
+    "mean": 0.088,
+    "median": 0.0596,
+    "stdev": 0.0963,
+    "percentiles": {
+      "p25": 0.0435,
+      "p75": 0.0909,
+      "p90": 0.1708
+    }
+  },
+  "beverage alcoholic:vegetable tuber": {
+    "categories": [
+      "beverage alcoholic",
+      "vegetable tuber"
+    ],
+    "pairingCount": 354,
+    "mean": 0.084,
+    "median": 0.0648,
+    "stdev": 0.0851,
+    "percentiles": {
+      "p25": 0.0492,
+      "p75": 0.0782,
+      "p90": 0.1254
+    }
+  },
+  "bakery:beverage alcoholic": {
+    "categories": [
+      "bakery",
+      "beverage alcoholic"
+    ],
+    "pairingCount": 463,
+    "mean": 0.1779,
+    "median": 0.0909,
+    "stdev": 0.1999,
+    "percentiles": {
+      "p25": 0.0571,
+      "p75": 0.2,
+      "p90": 0.5
+    }
+  },
+  "beverage alcoholic:maize": {
+    "categories": [
+      "beverage alcoholic",
+      "maize"
+    ],
+    "pairingCount": 170,
+    "mean": 0.1191,
+    "median": 0.0891,
+    "stdev": 0.1061,
+    "percentiles": {
+      "p25": 0.0618,
+      "p75": 0.1412,
+      "p90": 0.1824
+    }
+  },
+  "berry:fungus": {
+    "categories": [
+      "berry",
+      "fungus"
+    ],
+    "pairingCount": 412,
+    "mean": 0.7,
+    "median": 0.8345,
+    "stdev": 0.3228,
+    "percentiles": {
+      "p25": 0.4194,
+      "p75": 0.9787,
+      "p90": 0.9892
+    }
+  },
+  "fungus:nut": {
+    "categories": [
+      "fungus",
+      "nut"
+    ],
+    "pairingCount": 212,
+    "mean": 0.6797,
+    "median": 0.8378,
+    "stdev": 0.3295,
+    "percentiles": {
+      "p25": 0.4187,
+      "p75": 0.9789,
+      "p90": 0.9895
+    }
+  },
+  "additive:fungus": {
+    "categories": [
+      "additive",
+      "fungus"
+    ],
+    "pairingCount": 169,
+    "mean": 0.1847,
+    "median": 0.0421,
+    "stdev": 0.2951,
+    "percentiles": {
+      "p25": 0.0319,
+      "p75": 0.0625,
+      "p90": 0.6667
+    }
+  },
+  "fungus:vegetable tuber": {
+    "categories": [
+      "fungus",
+      "vegetable tuber"
+    ],
+    "pairingCount": 91,
+    "mean": 0.7656,
+    "median": 0.9688,
+    "stdev": 0.3329,
+    "percentiles": {
+      "p25": 0.4123,
+      "p75": 0.9894,
+      "p90": 1.0
+    }
+  },
+  "fish:fungus": {
+    "categories": [
+      "fish",
+      "fungus"
+    ],
+    "pairingCount": 419,
+    "mean": 0.2228,
+    "median": 0.0426,
+    "stdev": 0.2988,
+    "percentiles": {
+      "p25": 0.0319,
+      "p75": 0.3333,
+      "p90": 0.6667
+    }
+  },
+  "fungus:plant derivative": {
+    "categories": [
+      "fungus",
+      "plant derivative"
+    ],
+    "pairingCount": 123,
+    "mean": 0.2565,
+    "median": 0.0851,
+    "stdev": 0.3452,
+    "percentiles": {
+      "p25": 0.0526,
+      "p75": 0.1818,
+      "p90": 0.9789
+    }
+  },
+  "flower:fungus": {
+    "categories": [
+      "flower",
+      "fungus"
+    ],
+    "pairingCount": 70,
+    "mean": 0.5575,
+    "median": 0.6714,
+    "stdev": 0.4108,
+    "percentiles": {
+      "p25": 0.0588,
+      "p75": 0.9307,
+      "p90": 0.9894
+    }
+  },
+  "fungus:vegetable": {
+    "categories": [
+      "fungus",
+      "vegetable"
+    ],
+    "pairingCount": 260,
+    "mean": 0.6127,
+    "median": 0.7121,
+    "stdev": 0.3323,
+    "percentiles": {
+      "p25": 0.4079,
+      "p75": 0.9118,
+      "p90": 0.9789
+    }
+  },
+  "fungus:herb": {
+    "categories": [
+      "fungus",
+      "herb"
+    ],
+    "pairingCount": 501,
+    "mean": 0.6366,
+    "median": 0.6619,
+    "stdev": 0.3161,
+    "percentiles": {
+      "p25": 0.4141,
+      "p75": 0.9485,
+      "p90": 0.9894
+    }
+  },
+  "fungus:seafood": {
+    "categories": [
+      "fungus",
+      "seafood"
+    ],
+    "pairingCount": 201,
+    "mean": 0.3141,
+    "median": 0.0759,
+    "stdev": 0.3816,
+    "percentiles": {
+      "p25": 0.0488,
+      "p75": 0.5,
+      "p90": 0.9789
+    }
+  },
+  "fungus:fungus": {
+    "categories": [
+      "fungus",
+      "fungus"
+    ],
+    "pairingCount": 45,
+    "mean": 0.6905,
+    "median": 0.9307,
+    "stdev": 0.3864,
+    "percentiles": {
+      "p25": 0.4097,
+      "p75": 0.9894,
+      "p90": 1.0
+    }
+  },
+  "fungus:gourd": {
+    "categories": [
+      "fungus",
+      "gourd"
+    ],
+    "pairingCount": 80,
+    "mean": 0.7528,
+    "median": 0.8391,
+    "stdev": 0.2949,
+    "percentiles": {
+      "p25": 0.7015,
+      "p75": 0.9789,
+      "p90": 0.9894
+    }
+  },
+  "berry:nut": {
+    "categories": [
+      "berry",
+      "nut"
+    ],
+    "pairingCount": 867,
+    "mean": 0.6951,
+    "median": 0.7578,
+    "stdev": 0.2644,
+    "percentiles": {
+      "p25": 0.5412,
+      "p75": 0.9038,
+      "p90": 0.9892
+    }
+  },
+  "additive:berry": {
+    "categories": [
+      "additive",
+      "berry"
+    ],
+    "pairingCount": 267,
+    "mean": 0.2816,
+    "median": 0.0408,
+    "stdev": 0.3888,
+    "percentiles": {
+      "p25": 0.0319,
+      "p75": 0.6118,
+      "p90": 0.9892
+    }
+  },
+  "berry:vegetable tuber": {
+    "categories": [
+      "berry",
+      "vegetable tuber"
+    ],
+    "pairingCount": 370,
+    "mean": 0.7707,
+    "median": 0.902,
+    "stdev": 0.2549,
+    "percentiles": {
+      "p25": 0.6013,
+      "p75": 0.9787,
+      "p90": 0.9892
+    }
+  },
+  "berry:fish": {
+    "categories": [
+      "berry",
+      "fish"
+    ],
+    "pairingCount": 587,
+    "mean": 0.3162,
+    "median": 0.0455,
+    "stdev": 0.4002,
+    "percentiles": {
+      "p25": 0.032,
+      "p75": 0.7561,
+      "p90": 0.9789
+    }
+  },
+  "berry:plant derivative": {
+    "categories": [
+      "berry",
+      "plant derivative"
+    ],
+    "pairingCount": 447,
+    "mean": 0.2689,
+    "median": 0.0779,
+    "stdev": 0.3457,
+    "percentiles": {
+      "p25": 0.0515,
+      "p75": 0.5101,
+      "p90": 0.9684
+    }
+  },
+  "berry:flower": {
+    "categories": [
+      "berry",
+      "flower"
+    ],
+    "pairingCount": 293,
+    "mean": 0.5515,
+    "median": 0.6571,
+    "stdev": 0.3734,
+    "percentiles": {
+      "p25": 0.06,
+      "p75": 0.9109,
+      "p90": 0.9789
+    }
+  },
+  "berry:seafood": {
+    "categories": [
+      "berry",
+      "seafood"
+    ],
+    "pairingCount": 624,
+    "mean": 0.357,
+    "median": 0.072,
+    "stdev": 0.3955,
+    "percentiles": {
+      "p25": 0.0541,
+      "p75": 0.8158,
+      "p90": 0.9787
+    }
+  },
+  "berry:gourd": {
+    "categories": [
+      "berry",
+      "gourd"
+    ],
+    "pairingCount": 328,
+    "mean": 0.762,
+    "median": 0.7931,
+    "stdev": 0.207,
+    "percentiles": {
+      "p25": 0.6691,
+      "p75": 0.9583,
+      "p90": 0.9787
+    }
+  },
+  "additive:nut": {
+    "categories": [
+      "additive",
+      "nut"
+    ],
+    "pairingCount": 278,
+    "mean": 0.1535,
+    "median": 0.0367,
+    "stdev": 0.2919,
+    "percentiles": {
+      "p25": 0.0316,
+      "p75": 0.0472,
+      "p90": 0.8378
+    }
+  },
+  "nut:vegetable tuber": {
+    "categories": [
+      "nut",
+      "vegetable tuber"
+    ],
+    "pairingCount": 189,
+    "mean": 0.7548,
+    "median": 0.8532,
+    "stdev": 0.261,
+    "percentiles": {
+      "p25": 0.6284,
+      "p75": 0.9789,
+      "p90": 1.0
+    }
+  },
+  "fish:nut": {
+    "categories": [
+      "fish",
+      "nut"
+    ],
+    "pairingCount": 522,
+    "mean": 0.1927,
+    "median": 0.0367,
+    "stdev": 0.3271,
+    "percentiles": {
+      "p25": 0.0319,
+      "p75": 0.0533,
+      "p90": 0.8774
+    }
+  },
+  "nut:nut": {
+    "categories": [
+      "nut",
+      "nut"
+    ],
+    "pairingCount": 211,
+    "mean": 0.6898,
+    "median": 0.7615,
+    "stdev": 0.2712,
+    "percentiles": {
+      "p25": 0.4793,
+      "p75": 0.8919,
+      "p90": 0.9894
+    }
+  },
+  "nut:plant derivative": {
+    "categories": [
+      "nut",
+      "plant derivative"
+    ],
+    "pairingCount": 252,
+    "mean": 0.249,
+    "median": 0.0811,
+    "stdev": 0.3287,
+    "percentiles": {
+      "p25": 0.0547,
+      "p75": 0.1511,
+      "p90": 0.8393
+    }
+  },
+  "flower:nut": {
+    "categories": [
+      "flower",
+      "nut"
+    ],
+    "pairingCount": 147,
+    "mean": 0.5478,
+    "median": 0.6643,
+    "stdev": 0.3725,
+    "percentiles": {
+      "p25": 0.0588,
+      "p75": 0.8868,
+      "p90": 0.9894
+    }
+  },
+  "legume:nut": {
+    "categories": [
+      "legume",
+      "nut"
+    ],
+    "pairingCount": 446,
+    "mean": 0.6984,
+    "median": 0.8008,
+    "stdev": 0.2872,
+    "percentiles": {
+      "p25": 0.5167,
+      "p75": 0.9352,
+      "p90": 0.9894
+    }
+  },
+  "herb:nut": {
+    "categories": [
+      "herb",
+      "nut"
+    ],
+    "pairingCount": 1053,
+    "mean": 0.6325,
+    "median": 0.649,
+    "stdev": 0.265,
+    "percentiles": {
+      "p25": 0.4493,
+      "p75": 0.8455,
+      "p90": 0.9787
+    }
+  },
+  "nut:seafood": {
+    "categories": [
+      "nut",
+      "seafood"
+    ],
+    "pairingCount": 351,
+    "mean": 0.3245,
+    "median": 0.0738,
+    "stdev": 0.3778,
+    "percentiles": {
+      "p25": 0.0517,
+      "p75": 0.7623,
+      "p90": 0.9684
+    }
+  },
+  "gourd:nut": {
+    "categories": [
+      "gourd",
+      "nut"
+    ],
+    "pairingCount": 168,
+    "mean": 0.7492,
+    "median": 0.7815,
+    "stdev": 0.2256,
+    "percentiles": {
+      "p25": 0.6838,
+      "p75": 0.9135,
+      "p90": 0.9894
+    }
+  },
+  "additive:vegetable tuber": {
+    "categories": [
+      "additive",
+      "vegetable tuber"
+    ],
+    "pairingCount": 160,
+    "mean": 0.2035,
+    "median": 0.0421,
+    "stdev": 0.3154,
+    "percentiles": {
+      "p25": 0.0316,
+      "p75": 0.25,
+      "p90": 0.9789
+    }
+  },
+  "additive:fish": {
+    "categories": [
+      "additive",
+      "fish"
+    ],
+    "pairingCount": 2672,
+    "mean": 0.5356,
+    "median": 0.5,
+    "stdev": 0.2546,
+    "percentiles": {
+      "p25": 0.4,
+      "p75": 0.75,
+      "p90": 1.0
+    }
+  },
+  "additive:plant derivative": {
+    "categories": [
+      "additive",
+      "plant derivative"
+    ],
+    "pairingCount": 348,
+    "mean": 0.2559,
+    "median": 0.1538,
+    "stdev": 0.2637,
+    "percentiles": {
+      "p25": 0.0667,
+      "p75": 0.3333,
+      "p90": 0.75
+    }
+  },
+  "additive:flower": {
+    "categories": [
+      "additive",
+      "flower"
+    ],
+    "pairingCount": 79,
+    "mean": 0.1494,
+    "median": 0.0396,
+    "stdev": 0.2908,
+    "percentiles": {
+      "p25": 0.0319,
+      "p75": 0.0495,
+      "p90": 0.9118
+    }
+  },
+  "additive:vegetable": {
+    "categories": [
+      "additive",
+      "vegetable"
+    ],
+    "pairingCount": 439,
+    "mean": 0.1863,
+    "median": 0.0467,
+    "stdev": 0.2594,
+    "percentiles": {
+      "p25": 0.0357,
+      "p75": 0.25,
+      "p90": 0.5083
+    }
+  },
+  "additive:legume": {
+    "categories": [
+      "additive",
+      "legume"
+    ],
+    "pairingCount": 257,
+    "mean": 0.1695,
+    "median": 0.0388,
+    "stdev": 0.314,
+    "percentiles": {
+      "p25": 0.0316,
+      "p75": 0.0515,
+      "p90": 0.9394
+    }
+  },
+  "additive:herb": {
+    "categories": [
+      "additive",
+      "herb"
+    ],
+    "pairingCount": 437,
+    "mean": 0.2036,
+    "median": 0.0412,
+    "stdev": 0.3218,
+    "percentiles": {
+      "p25": 0.0319,
+      "p75": 0.0698,
+      "p90": 0.9029
+    }
+  },
+  "additive:seafood": {
+    "categories": [
+      "additive",
+      "seafood"
+    ],
+    "pairingCount": 676,
+    "mean": 0.3252,
+    "median": 0.25,
+    "stdev": 0.2769,
+    "percentiles": {
+      "p25": 0.0714,
+      "p75": 0.5,
+      "p90": 0.75
+    }
+  },
+  "additive:additive": {
+    "categories": [
+      "additive",
+      "additive"
+    ],
+    "pairingCount": 296,
+    "mean": 0.5801,
+    "median": 0.6,
+    "stdev": 0.2941,
+    "percentiles": {
+      "p25": 0.4,
+      "p75": 0.8,
+      "p90": 1.0
+    }
+  },
+  "additive:gourd": {
+    "categories": [
+      "additive",
+      "gourd"
+    ],
+    "pairingCount": 99,
+    "mean": 0.1771,
+    "median": 0.0392,
+    "stdev": 0.3194,
+    "percentiles": {
+      "p25": 0.0316,
+      "p75": 0.0521,
+      "p90": 0.9118
+    }
+  },
+  "fish:seafood": {
+    "categories": [
+      "fish",
+      "seafood"
+    ],
+    "pairingCount": 2875,
+    "mean": 0.3848,
+    "median": 0.3333,
+    "stdev": 0.3229,
+    "percentiles": {
+      "p25": 0.0789,
+      "p75": 0.5,
+      "p90": 1.0
+    }
+  },
+  "meat:seafood": {
+    "categories": [
+      "meat",
+      "seafood"
+    ],
+    "pairingCount": 1135,
+    "mean": 0.3215,
+    "median": 0.25,
+    "stdev": 0.2868,
+    "percentiles": {
+      "p25": 0.0653,
+      "p75": 0.5,
+      "p90": 0.6667
+    }
+  },
+  "seafood:seafood": {
+    "categories": [
+      "seafood",
+      "seafood"
+    ],
+    "pairingCount": 368,
+    "mean": 0.2881,
+    "median": 0.1289,
+    "stdev": 0.3062,
+    "percentiles": {
+      "p25": 0.0621,
+      "p75": 0.5,
+      "p90": 0.8942
+    }
+  },
+  "seafood:vegetable": {
+    "categories": [
+      "seafood",
+      "vegetable"
+    ],
+    "pairingCount": 550,
+    "mean": 0.2952,
+    "median": 0.0776,
+    "stdev": 0.3445,
+    "percentiles": {
+      "p25": 0.0476,
+      "p75": 0.5,
+      "p90": 0.9126
+    }
+  },
+  "beverage:seafood": {
+    "categories": [
+      "beverage",
+      "seafood"
+    ],
+    "pairingCount": 342,
+    "mean": 0.3177,
+    "median": 0.2,
+    "stdev": 0.2934,
+    "percentiles": {
+      "p25": 0.069,
+      "p75": 0.5,
+      "p90": 0.75
+    }
+  },
+  "dairy:seafood": {
+    "categories": [
+      "dairy",
+      "seafood"
+    ],
+    "pairingCount": 969,
+    "mean": 0.1881,
+    "median": 0.1029,
+    "stdev": 0.2064,
+    "percentiles": {
+      "p25": 0.0752,
+      "p75": 0.2,
+      "p90": 0.5
+    }
+  },
+  "dish:seafood": {
+    "categories": [
+      "dish",
+      "seafood"
+    ],
+    "pairingCount": 2012,
+    "mean": 0.3579,
+    "median": 0.3333,
+    "stdev": 0.2942,
+    "percentiles": {
+      "p25": 0.0833,
+      "p75": 0.5,
+      "p90": 0.75
+    }
+  },
+  "beverage caffeinated:seafood": {
+    "categories": [
+      "beverage caffeinated",
+      "seafood"
+    ],
+    "pairingCount": 71,
+    "mean": 0.2298,
+    "median": 0.0838,
+    "stdev": 0.3005,
+    "percentiles": {
+      "p25": 0.0567,
+      "p75": 0.25,
+      "p90": 0.6667
+    }
+  },
+  "seafood:vegetable tuber": {
+    "categories": [
+      "seafood",
+      "vegetable tuber"
+    ],
+    "pairingCount": 178,
+    "mean": 0.3743,
+    "median": 0.0741,
+    "stdev": 0.4124,
+    "percentiles": {
+      "p25": 0.0517,
+      "p75": 0.9208,
+      "p90": 0.9895
+    }
+  },
+  "bakery:seafood": {
+    "categories": [
+      "bakery",
+      "seafood"
+    ],
+    "pairingCount": 832,
+    "mean": 0.3201,
+    "median": 0.151,
+    "stdev": 0.307,
+    "percentiles": {
+      "p25": 0.069,
+      "p75": 0.5,
+      "p90": 0.75
+    }
+  },
+  "maize:seafood": {
+    "categories": [
+      "maize",
+      "seafood"
+    ],
+    "pairingCount": 129,
+    "mean": 0.2326,
+    "median": 0.1,
+    "stdev": 0.27,
+    "percentiles": {
+      "p25": 0.0556,
+      "p75": 0.4286,
+      "p90": 0.6
+    }
+  },
+  "fish:vegetable tuber": {
+    "categories": [
+      "fish",
+      "vegetable tuber"
+    ],
+    "pairingCount": 396,
+    "mean": 0.3057,
+    "median": 0.0421,
+    "stdev": 0.3877,
+    "percentiles": {
+      "p25": 0.0319,
+      "p75": 0.5,
+      "p90": 1.0
+    }
+  },
+  "plant derivative:vegetable tuber": {
+    "categories": [
+      "plant derivative",
+      "vegetable tuber"
+    ],
+    "pairingCount": 115,
+    "mean": 0.271,
+    "median": 0.0851,
+    "stdev": 0.3525,
+    "percentiles": {
+      "p25": 0.0521,
+      "p75": 0.3661,
+      "p90": 0.9789
+    }
+  },
+  "flower:vegetable tuber": {
+    "categories": [
+      "flower",
+      "vegetable tuber"
+    ],
+    "pairingCount": 63,
+    "mean": 0.6111,
+    "median": 0.8796,
+    "stdev": 0.3952,
+    "percentiles": {
+      "p25": 0.0594,
+      "p75": 0.9406,
+      "p90": 1.0
+    }
+  },
+  "vegetable:vegetable tuber": {
+    "categories": [
+      "vegetable",
+      "vegetable tuber"
+    ],
+    "pairingCount": 238,
+    "mean": 0.6652,
+    "median": 0.7381,
+    "stdev": 0.2993,
+    "percentiles": {
+      "p25": 0.457,
+      "p75": 0.9208,
+      "p90": 0.9892
+    }
+  },
+  "herb:vegetable tuber": {
+    "categories": [
+      "herb",
+      "vegetable tuber"
+    ],
+    "pairingCount": 451,
+    "mean": 0.6983,
+    "median": 0.7561,
+    "stdev": 0.2643,
+    "percentiles": {
+      "p25": 0.4745,
+      "p75": 0.9588,
+      "p90": 0.9892
+    }
+  },
+  "vegetable tuber:vegetable tuber": {
+    "categories": [
+      "vegetable tuber",
+      "vegetable tuber"
+    ],
+    "pairingCount": 36,
+    "mean": 0.8359,
+    "median": 0.9789,
+    "stdev": 0.2538,
+    "percentiles": {
+      "p25": 0.9208,
+      "p75": 0.9789,
+      "p90": 1.0
+    }
+  },
+  "gourd:vegetable tuber": {
+    "categories": [
+      "gourd",
+      "vegetable tuber"
+    ],
+    "pairingCount": 72,
+    "mean": 0.8282,
+    "median": 0.9118,
+    "stdev": 0.1907,
+    "percentiles": {
+      "p25": 0.7686,
+      "p75": 0.9688,
+      "p90": 0.9894
+    }
+  },
+  "fish:plant derivative": {
+    "categories": [
+      "fish",
+      "plant derivative"
+    ],
+    "pairingCount": 1410,
+    "mean": 0.225,
+    "median": 0.1364,
+    "stdev": 0.2304,
+    "percentiles": {
+      "p25": 0.0583,
+      "p75": 0.3077,
+      "p90": 0.5
+    }
+  },
+  "fish:fish": {
+    "categories": [
+      "fish",
+      "fish"
+    ],
+    "pairingCount": 6041,
+    "mean": 0.561,
+    "median": 0.5,
+    "stdev": 0.299,
+    "percentiles": {
+      "p25": 0.25,
+      "p75": 0.75,
+      "p90": 1.0
+    }
+  },
+  "fish:flower": {
+    "categories": [
+      "fish",
+      "flower"
+    ],
+    "pairingCount": 139,
+    "mean": 0.195,
+    "median": 0.0396,
+    "stdev": 0.3354,
+    "percentiles": {
+      "p25": 0.0357,
+      "p75": 0.0495,
+      "p90": 0.9208
+    }
+  },
+  "fish:vegetable": {
+    "categories": [
+      "fish",
+      "vegetable"
+    ],
+    "pairingCount": 1234,
+    "mean": 0.2422,
+    "median": 0.0606,
+    "stdev": 0.2986,
+    "percentiles": {
+      "p25": 0.0357,
+      "p75": 0.4,
+      "p90": 0.754
+    }
+  },
+  "fish:herb": {
+    "categories": [
+      "fish",
+      "herb"
+    ],
+    "pairingCount": 957,
+    "mean": 0.2251,
+    "median": 0.0412,
+    "stdev": 0.337,
+    "percentiles": {
+      "p25": 0.0319,
+      "p75": 0.3891,
+      "p90": 0.9388
+    }
+  },
+  "fish:gourd": {
+    "categories": [
+      "fish",
+      "gourd"
+    ],
+    "pairingCount": 197,
+    "mean": 0.2113,
+    "median": 0.0392,
+    "stdev": 0.3484,
+    "percentiles": {
+      "p25": 0.0316,
+      "p75": 0.049,
+      "p90": 0.9688
+    }
+  },
+  "fish:meat": {
+    "categories": [
+      "fish",
+      "meat"
+    ],
+    "pairingCount": 4441,
+    "mean": 0.5039,
+    "median": 0.5,
+    "stdev": 0.2782,
+    "percentiles": {
+      "p25": 0.25,
+      "p75": 0.6667,
+      "p90": 1.0
+    }
+  },
+  "beverage:fish": {
+    "categories": [
+      "beverage",
+      "fish"
+    ],
+    "pairingCount": 1327,
+    "mean": 0.4889,
+    "median": 0.5,
+    "stdev": 0.2776,
+    "percentiles": {
+      "p25": 0.25,
+      "p75": 0.6667,
+      "p90": 1.0
+    }
+  },
+  "dairy:fish": {
+    "categories": [
+      "dairy",
+      "fish"
+    ],
+    "pairingCount": 2360,
+    "mean": 0.3608,
+    "median": 0.25,
+    "stdev": 0.3071,
+    "percentiles": {
+      "p25": 0.0896,
+      "p75": 0.5,
+      "p90": 1.0
+    }
+  },
+  "dish:fish": {
+    "categories": [
+      "dish",
+      "fish"
+    ],
+    "pairingCount": 8538,
+    "mean": 0.5444,
+    "median": 0.5,
+    "stdev": 0.2554,
+    "percentiles": {
+      "p25": 0.4,
+      "p75": 0.6667,
+      "p90": 1.0
+    }
+  },
+  "beverage caffeinated:fish": {
+    "categories": [
+      "beverage caffeinated",
+      "fish"
+    ],
+    "pairingCount": 142,
+    "mean": 0.5169,
+    "median": 0.5,
+    "stdev": 0.3683,
+    "percentiles": {
+      "p25": 0.25,
+      "p75": 1.0,
+      "p90": 1.0
+    }
+  },
+  "fish:maize": {
+    "categories": [
+      "fish",
+      "maize"
+    ],
+    "pairingCount": 376,
+    "mean": 0.3777,
+    "median": 0.4,
+    "stdev": 0.3294,
+    "percentiles": {
+      "p25": 0.0561,
+      "p75": 0.5,
+      "p90": 1.0
+    }
+  },
+  "meat:meat": {
+    "categories": [
+      "meat",
+      "meat"
+    ],
+    "pairingCount": 777,
+    "mean": 0.5131,
+    "median": 0.5,
+    "stdev": 0.2901,
+    "percentiles": {
+      "p25": 0.25,
+      "p75": 0.75,
+      "p90": 1.0
+    }
+  },
+  "beverage:meat": {
+    "categories": [
+      "beverage",
+      "meat"
+    ],
+    "pairingCount": 486,
+    "mean": 0.4848,
+    "median": 0.5,
+    "stdev": 0.2843,
+    "percentiles": {
+      "p25": 0.2353,
+      "p75": 0.6667,
+      "p90": 0.8
+    }
+  },
+  "additive:meat": {
+    "categories": [
+      "additive",
+      "meat"
+    ],
+    "pairingCount": 984,
+    "mean": 0.5226,
+    "median": 0.6,
+    "stdev": 0.2821,
+    "percentiles": {
+      "p25": 0.4,
+      "p75": 0.75,
+      "p90": 0.8
+    }
+  },
+  "dish:meat": {
+    "categories": [
+      "dish",
+      "meat"
+    ],
+    "pairingCount": 2980,
+    "mean": 0.5633,
+    "median": 0.6,
+    "stdev": 0.2498,
+    "percentiles": {
+      "p25": 0.4,
+      "p75": 0.75,
+      "p90": 0.8
+    }
+  },
+  "dairy:meat": {
+    "categories": [
+      "dairy",
+      "meat"
+    ],
+    "pairingCount": 1020,
+    "mean": 0.3072,
+    "median": 0.1971,
+    "stdev": 0.2711,
+    "percentiles": {
+      "p25": 0.0968,
+      "p75": 0.5,
+      "p90": 0.75
+    }
+  },
+  "bakery:meat": {
+    "categories": [
+      "bakery",
+      "meat"
+    ],
+    "pairingCount": 1234,
+    "mean": 0.4452,
+    "median": 0.5,
+    "stdev": 0.3035,
+    "percentiles": {
+      "p25": 0.1111,
+      "p75": 0.6667,
+      "p90": 0.75
+    }
+  },
+  "maize:meat": {
+    "categories": [
+      "maize",
+      "meat"
+    ],
+    "pairingCount": 151,
+    "mean": 0.3532,
+    "median": 0.2078,
+    "stdev": 0.3164,
+    "percentiles": {
+      "p25": 0.0789,
+      "p75": 0.6667,
+      "p90": 0.75
+    }
+  },
+  "flower:plant derivative": {
+    "categories": [
+      "flower",
+      "plant derivative"
+    ],
+    "pairingCount": 72,
+    "mean": 0.2322,
+    "median": 0.0667,
+    "stdev": 0.3311,
+    "percentiles": {
+      "p25": 0.0495,
+      "p75": 0.1183,
+      "p90": 0.9118
+    }
+  },
+  "plant derivative:vegetable": {
+    "categories": [
+      "plant derivative",
+      "vegetable"
+    ],
+    "pairingCount": 371,
+    "mean": 0.2141,
+    "median": 0.0777,
+    "stdev": 0.2868,
+    "percentiles": {
+      "p25": 0.05,
+      "p75": 0.1556,
+      "p90": 0.7686
+    }
+  },
+  "legume:plant derivative": {
+    "categories": [
+      "legume",
+      "plant derivative"
+    ],
+    "pairingCount": 257,
+    "mean": 0.2521,
+    "median": 0.0796,
+    "stdev": 0.3398,
+    "percentiles": {
+      "p25": 0.0521,
+      "p75": 0.1406,
+      "p90": 0.9394
+    }
+  },
+  "herb:plant derivative": {
+    "categories": [
+      "herb",
+      "plant derivative"
+    ],
+    "pairingCount": 539,
+    "mean": 0.2488,
+    "median": 0.075,
+    "stdev": 0.3221,
+    "percentiles": {
+      "p25": 0.0485,
+      "p75": 0.4429,
+      "p90": 0.8304
+    }
+  },
+  "plant derivative:seafood": {
+    "categories": [
+      "plant derivative",
+      "seafood"
+    ],
+    "pairingCount": 394,
+    "mean": 0.1777,
+    "median": 0.0858,
+    "stdev": 0.2227,
+    "percentiles": {
+      "p25": 0.0526,
+      "p75": 0.1818,
+      "p90": 0.5
+    }
+  },
+  "plant derivative:plant derivative": {
+    "categories": [
+      "plant derivative",
+      "plant derivative"
+    ],
+    "pairingCount": 104,
+    "mean": 0.1623,
+    "median": 0.0851,
+    "stdev": 0.1888,
+    "percentiles": {
+      "p25": 0.0667,
+      "p75": 0.1765,
+      "p90": 0.3333
+    }
+  },
+  "gourd:plant derivative": {
+    "categories": [
+      "gourd",
+      "plant derivative"
+    ],
+    "pairingCount": 92,
+    "mean": 0.2762,
+    "median": 0.0835,
+    "stdev": 0.3518,
+    "percentiles": {
+      "p25": 0.0556,
+      "p75": 0.694,
+      "p90": 0.9118
+    }
+  },
+  "flower:vegetable": {
+    "categories": [
+      "flower",
+      "vegetable"
+    ],
+    "pairingCount": 180,
+    "mean": 0.492,
+    "median": 0.5911,
+    "stdev": 0.3632,
+    "percentiles": {
+      "p25": 0.0541,
+      "p75": 0.8407,
+      "p90": 0.9216
+    }
+  },
+  "flower:legume": {
+    "categories": [
+      "flower",
+      "legume"
+    ],
+    "pairingCount": 149,
+    "mean": 0.5578,
+    "median": 0.6643,
+    "stdev": 0.3886,
+    "percentiles": {
+      "p25": 0.0594,
+      "p75": 0.9208,
+      "p90": 0.9892
+    }
+  },
+  "flower:herb": {
+    "categories": [
+      "flower",
+      "herb"
+    ],
+    "pairingCount": 364,
+    "mean": 0.5002,
+    "median": 0.5706,
+    "stdev": 0.3552,
+    "percentiles": {
+      "p25": 0.0596,
+      "p75": 0.8158,
+      "p90": 0.9412
+    }
+  },
+  "flower:seafood": {
+    "categories": [
+      "flower",
+      "seafood"
+    ],
+    "pairingCount": 110,
+    "mean": 0.2801,
+    "median": 0.0619,
+    "stdev": 0.3751,
+    "percentiles": {
+      "p25": 0.0482,
+      "p75": 0.6643,
+      "p90": 0.9307
+    }
+  },
+  "flower:flower": {
+    "categories": [
+      "flower",
+      "flower"
+    ],
+    "pairingCount": 24,
+    "mean": 0.3754,
+    "median": 0.0731,
+    "stdev": 0.3951,
+    "percentiles": {
+      "p25": 0.0451,
+      "p75": 0.8796,
+      "p90": 0.9208
+    }
+  },
+  "flower:gourd": {
+    "categories": [
+      "flower",
+      "gourd"
+    ],
+    "pairingCount": 57,
+    "mean": 0.5918,
+    "median": 0.7226,
+    "stdev": 0.3733,
+    "percentiles": {
+      "p25": 0.0588,
+      "p75": 0.9118,
+      "p90": 0.9894
+    }
+  },
+  "gourd:vegetable": {
+    "categories": [
+      "gourd",
+      "vegetable"
+    ],
+    "pairingCount": 205,
+    "mean": 0.6695,
+    "median": 0.7209,
+    "stdev": 0.2627,
+    "percentiles": {
+      "p25": 0.5397,
+      "p75": 0.8692,
+      "p90": 0.9688
+    }
+  },
+  "legume:seafood": {
+    "categories": [
+      "legume",
+      "seafood"
+    ],
+    "pairingCount": 368,
+    "mean": 0.3252,
+    "median": 0.0714,
+    "stdev": 0.3906,
+    "percentiles": {
+      "p25": 0.0492,
+      "p75": 0.8762,
+      "p90": 0.9787
+    }
+  },
+  "gourd:legume": {
+    "categories": [
+      "gourd",
+      "legume"
+    ],
+    "pairingCount": 168,
+    "mean": 0.7668,
+    "median": 0.8158,
+    "stdev": 0.2378,
+    "percentiles": {
+      "p25": 0.6866,
+      "p75": 0.9684,
+      "p90": 0.9894
+    }
+  },
+  "beverage caffeinated:meat": {
+    "categories": [
+      "beverage caffeinated",
+      "meat"
+    ],
+    "pairingCount": 66,
+    "mean": 0.377,
+    "median": 0.325,
+    "stdev": 0.3118,
+    "percentiles": {
+      "p25": 0.0769,
+      "p75": 0.6667,
+      "p90": 0.6667
+    }
+  },
+  "meat:vegetable tuber": {
+    "categories": [
+      "meat",
+      "vegetable tuber"
+    ],
+    "pairingCount": 276,
+    "mean": 0.1452,
+    "median": 0.0377,
+    "stdev": 0.2541,
+    "percentiles": {
+      "p25": 0.0319,
+      "p75": 0.0582,
+      "p90": 0.6667
+    }
+  },
+  "herb:seafood": {
+    "categories": [
+      "herb",
+      "seafood"
+    ],
+    "pairingCount": 778,
+    "mean": 0.3188,
+    "median": 0.0698,
+    "stdev": 0.3642,
+    "percentiles": {
+      "p25": 0.0496,
+      "p75": 0.6458,
+      "p90": 0.9588
+    }
+  },
+  "gourd:herb": {
+    "categories": [
+      "gourd",
+      "herb"
+    ],
+    "pairingCount": 401,
+    "mean": 0.6911,
+    "median": 0.7015,
+    "stdev": 0.2277,
+    "percentiles": {
+      "p25": 0.5421,
+      "p75": 0.902,
+      "p90": 0.9694
+    }
+  },
+  "meat:plant derivative": {
+    "categories": [
+      "meat",
+      "plant derivative"
+    ],
+    "pairingCount": 589,
+    "mean": 0.1968,
+    "median": 0.1053,
+    "stdev": 0.2082,
+    "percentiles": {
+      "p25": 0.0526,
+      "p75": 0.2727,
+      "p90": 0.4444
+    }
+  },
+  "gourd:seafood": {
+    "categories": [
+      "gourd",
+      "seafood"
+    ],
+    "pairingCount": 128,
+    "mean": 0.3642,
+    "median": 0.0732,
+    "stdev": 0.4028,
+    "percentiles": {
+      "p25": 0.0517,
+      "p75": 0.8158,
+      "p90": 0.9688
+    }
+  },
+  "beverage alcoholic:plant derivative": {
+    "categories": [
+      "beverage alcoholic",
+      "plant derivative"
+    ],
+    "pairingCount": 427,
+    "mean": 0.1025,
+    "median": 0.0687,
+    "stdev": 0.1153,
+    "percentiles": {
+      "p25": 0.0435,
+      "p75": 0.1284,
+      "p90": 0.1768
+    }
+  },
+  "dish:dish": {
+    "categories": [
+      "dish",
+      "dish"
+    ],
+    "pairingCount": 2838,
+    "mean": 0.6183,
+    "median": 0.6,
+    "stdev": 0.2386,
+    "percentiles": {
+      "p25": 0.4,
+      "p75": 0.8,
+      "p90": 1.0
+    }
+  },
+  "additive:dish": {
+    "categories": [
+      "additive",
+      "dish"
+    ],
+    "pairingCount": 1854,
+    "mean": 0.5833,
+    "median": 0.6,
+    "stdev": 0.2486,
+    "percentiles": {
+      "p25": 0.4,
+      "p75": 0.75,
+      "p90": 1.0
+    }
+  },
+  "dairy:dish": {
+    "categories": [
+      "dairy",
+      "dish"
+    ],
+    "pairingCount": 1477,
+    "mean": 0.3962,
+    "median": 0.4,
+    "stdev": 0.2835,
+    "percentiles": {
+      "p25": 0.129,
+      "p75": 0.6,
+      "p90": 0.8
+    }
+  },
+  "beverage:dish": {
+    "categories": [
+      "beverage",
+      "dish"
+    ],
+    "pairingCount": 892,
+    "mean": 0.5483,
+    "median": 0.5556,
+    "stdev": 0.2598,
+    "percentiles": {
+      "p25": 0.4,
+      "p75": 0.75,
+      "p90": 1.0
+    }
+  },
+  "dish:plant derivative": {
+    "categories": [
+      "dish",
+      "plant derivative"
+    ],
+    "pairingCount": 994,
+    "mean": 0.2258,
+    "median": 0.1579,
+    "stdev": 0.2062,
+    "percentiles": {
+      "p25": 0.0612,
+      "p75": 0.3077,
+      "p90": 0.6
+    }
+  },
+  "bakery:dish": {
+    "categories": [
+      "bakery",
+      "dish"
+    ],
+    "pairingCount": 2269,
+    "mean": 0.5128,
+    "median": 0.5,
+    "stdev": 0.3107,
+    "percentiles": {
+      "p25": 0.25,
+      "p75": 0.75,
+      "p90": 1.0
+    }
+  },
+  "dish:maize": {
+    "categories": [
+      "dish",
+      "maize"
+    ],
+    "pairingCount": 226,
+    "mean": 0.4672,
+    "median": 0.5,
+    "stdev": 0.3392,
+    "percentiles": {
+      "p25": 0.1081,
+      "p75": 0.75,
+      "p90": 1.0
+    }
+  },
+  "additive:dairy": {
+    "categories": [
+      "additive",
+      "dairy"
+    ],
+    "pairingCount": 542,
+    "mean": 0.3597,
+    "median": 0.25,
+    "stdev": 0.2979,
+    "percentiles": {
+      "p25": 0.0895,
+      "p75": 0.6,
+      "p90": 0.8
+    }
+  },
+  "bakery:dairy": {
+    "categories": [
+      "bakery",
+      "dairy"
+    ],
+    "pairingCount": 777,
+    "mean": 0.2734,
+    "median": 0.1348,
+    "stdev": 0.2682,
+    "percentiles": {
+      "p25": 0.0741,
+      "p75": 0.435,
+      "p90": 0.6667
+    }
+  },
+  "dairy:dairy": {
+    "categories": [
+      "dairy",
+      "dairy"
+    ],
+    "pairingCount": 706,
+    "mean": 0.444,
+    "median": 0.2979,
+    "stdev": 0.3639,
+    "percentiles": {
+      "p25": 0.0758,
+      "p75": 0.8169,
+      "p90": 0.9417
+    }
+  },
+  "additive:beverage": {
+    "categories": [
+      "additive",
+      "beverage"
+    ],
+    "pairingCount": 298,
+    "mean": 0.5231,
+    "median": 0.5,
+    "stdev": 0.2836,
+    "percentiles": {
+      "p25": 0.3333,
+      "p75": 0.75,
+      "p90": 0.9892
+    }
+  },
+  "additive:bakery": {
+    "categories": [
+      "additive",
+      "bakery"
+    ],
+    "pairingCount": 743,
+    "mean": 0.4723,
+    "median": 0.5,
+    "stdev": 0.2959,
+    "percentiles": {
+      "p25": 0.1538,
+      "p75": 0.75,
+      "p90": 0.8
+    }
+  },
+  "beverage:dairy": {
+    "categories": [
+      "beverage",
+      "dairy"
+    ],
+    "pairingCount": 299,
+    "mean": 0.3039,
+    "median": 0.2,
+    "stdev": 0.2666,
+    "percentiles": {
+      "p25": 0.089,
+      "p75": 0.5,
+      "p90": 0.75
+    }
+  },
+  "dairy:plant derivative": {
+    "categories": [
+      "dairy",
+      "plant derivative"
+    ],
+    "pairingCount": 494,
+    "mean": 0.137,
+    "median": 0.0926,
+    "stdev": 0.1514,
+    "percentiles": {
+      "p25": 0.0612,
+      "p75": 0.1429,
+      "p90": 0.25
+    }
+  },
+  "bakery:plant derivative": {
+    "categories": [
+      "bakery",
+      "plant derivative"
+    ],
+    "pairingCount": 428,
+    "mean": 0.2004,
+    "median": 0.1111,
+    "stdev": 0.2106,
+    "percentiles": {
+      "p25": 0.0541,
+      "p75": 0.25,
+      "p90": 0.5
+    }
+  },
+  "beverage:plant derivative": {
+    "categories": [
+      "beverage",
+      "plant derivative"
+    ],
+    "pairingCount": 178,
+    "mean": 0.2297,
+    "median": 0.1169,
+    "stdev": 0.2368,
+    "percentiles": {
+      "p25": 0.0667,
+      "p75": 0.3,
+      "p90": 0.6
+    }
+  },
+  "cereal:dish": {
+    "categories": [
+      "cereal",
+      "dish"
+    ],
+    "pairingCount": 899,
+    "mean": 0.1945,
+    "median": 0.05,
+    "stdev": 0.2527,
+    "percentiles": {
+      "p25": 0.0355,
+      "p75": 0.2174,
+      "p90": 0.6667
+    }
+  },
+  "additive:maize": {
+    "categories": [
+      "additive",
+      "maize"
+    ],
+    "pairingCount": 81,
+    "mean": 0.3811,
+    "median": 0.4,
+    "stdev": 0.3054,
+    "percentiles": {
+      "p25": 0.0789,
+      "p75": 0.6,
+      "p90": 0.8
+    }
+  },
+  "cereal:dairy": {
+    "categories": [
+      "cereal",
+      "dairy"
+    ],
+    "pairingCount": 813,
+    "mean": 0.1197,
+    "median": 0.0909,
+    "stdev": 0.1201,
+    "percentiles": {
+      "p25": 0.069,
+      "p75": 0.1075,
+      "p90": 0.2
+    }
+  },
+  "dairy:maize": {
+    "categories": [
+      "dairy",
+      "maize"
+    ],
+    "pairingCount": 186,
+    "mean": 0.1663,
+    "median": 0.1246,
+    "stdev": 0.1824,
+    "percentiles": {
+      "p25": 0.0638,
+      "p75": 0.156,
+      "p90": 0.4
+    }
+  },
+  "dairy:vegetable": {
+    "categories": [
+      "dairy",
+      "vegetable"
+    ],
+    "pairingCount": 1015,
+    "mean": 0.1117,
+    "median": 0.0918,
+    "stdev": 0.1013,
+    "percentiles": {
+      "p25": 0.0692,
+      "p75": 0.1128,
+      "p90": 0.1546
+    }
+  },
+  "dish:vegetable": {
+    "categories": [
+      "dish",
+      "vegetable"
+    ],
+    "pairingCount": 984,
+    "mean": 0.1414,
+    "median": 0.0404,
+    "stdev": 0.1913,
+    "percentiles": {
+      "p25": 0.0319,
+      "p75": 0.2222,
+      "p90": 0.4
+    }
+  },
+  "beverage caffeinated:vegetable": {
+    "categories": [
+      "beverage caffeinated",
+      "vegetable"
+    ],
+    "pairingCount": 75,
+    "mean": 0.0988,
+    "median": 0.0674,
+    "stdev": 0.1315,
+    "percentiles": {
+      "p25": 0.0457,
+      "p75": 0.0976,
+      "p90": 0.1361
+    }
+  },
+  "bakery:vegetable": {
+    "categories": [
+      "bakery",
+      "vegetable"
+    ],
+    "pairingCount": 488,
+    "mean": 0.2153,
+    "median": 0.0588,
+    "stdev": 0.2789,
+    "percentiles": {
+      "p25": 0.0374,
+      "p75": 0.3333,
+      "p90": 0.6934
+    }
+  },
+  "maize:vegetable": {
+    "categories": [
+      "maize",
+      "vegetable"
+    ],
+    "pairingCount": 131,
+    "mean": 0.1486,
+    "median": 0.0611,
+    "stdev": 0.1809,
+    "percentiles": {
+      "p25": 0.04,
+      "p75": 0.129,
+      "p90": 0.468
+    }
+  },
+  "bakery:maize": {
+    "categories": [
+      "bakery",
+      "maize"
+    ],
+    "pairingCount": 121,
+    "mean": 0.3189,
+    "median": 0.1081,
+    "stdev": 0.3311,
+    "percentiles": {
+      "p25": 0.0645,
+      "p75": 0.5,
+      "p90": 1.0
+    }
+  },
+  "bakery:beverage": {
+    "categories": [
+      "bakery",
+      "beverage"
+    ],
+    "pairingCount": 369,
+    "mean": 0.4434,
+    "median": 0.5,
+    "stdev": 0.3084,
+    "percentiles": {
+      "p25": 0.129,
+      "p75": 0.6667,
+      "p90": 0.8
+    }
+  },
+  "beverage:beverage": {
+    "categories": [
+      "beverage",
+      "beverage"
+    ],
+    "pairingCount": 67,
+    "mean": 0.4455,
+    "median": 0.4444,
+    "stdev": 0.2661,
+    "percentiles": {
+      "p25": 0.2,
+      "p75": 0.6667,
+      "p90": 0.8
+    }
+  },
+  "beverage:beverage caffeinated": {
+    "categories": [
+      "beverage",
+      "beverage caffeinated"
+    ],
+    "pairingCount": 18,
+    "mean": 0.378,
+    "median": 0.3196,
+    "stdev": 0.3198,
+    "percentiles": {
+      "p25": 0.0808,
+      "p75": 0.6667,
+      "p90": 1.0
+    }
+  },
+  "beverage:vegetable tuber": {
+    "categories": [
+      "beverage",
+      "vegetable tuber"
+    ],
+    "pairingCount": 88,
+    "mean": 0.1999,
+    "median": 0.0588,
+    "stdev": 0.314,
+    "percentiles": {
+      "p25": 0.0319,
+      "p75": 0.0833,
+      "p90": 0.9684
+    }
+  },
+  "beverage:maize": {
+    "categories": [
+      "beverage",
+      "maize"
+    ],
+    "pairingCount": 45,
+    "mean": 0.3474,
+    "median": 0.1978,
+    "stdev": 0.312,
+    "percentiles": {
+      "p25": 0.0811,
+      "p75": 0.6,
+      "p90": 0.8
+    }
+  },
+  "beverage caffeinated:dairy": {
+    "categories": [
+      "beverage caffeinated",
+      "dairy"
+    ],
+    "pairingCount": 118,
+    "mean": 0.1537,
+    "median": 0.1351,
+    "stdev": 0.173,
+    "percentiles": {
+      "p25": 0.0435,
+      "p75": 0.1721,
+      "p90": 0.25
+    }
+  },
+  "dairy:vegetable tuber": {
+    "categories": [
+      "dairy",
+      "vegetable tuber"
+    ],
+    "pairingCount": 329,
+    "mean": 0.1171,
+    "median": 0.0899,
+    "stdev": 0.1199,
+    "percentiles": {
+      "p25": 0.0823,
+      "p75": 0.1016,
+      "p90": 0.1798
+    }
+  },
+  "beverage caffeinated:dish": {
+    "categories": [
+      "beverage caffeinated",
+      "dish"
+    ],
+    "pairingCount": 76,
+    "mean": 0.5912,
+    "median": 0.5,
+    "stdev": 0.2491,
+    "percentiles": {
+      "p25": 0.4,
+      "p75": 0.6667,
+      "p90": 1.0
+    }
+  },
+  "dish:vegetable tuber": {
+    "categories": [
+      "dish",
+      "vegetable tuber"
+    ],
+    "pairingCount": 393,
+    "mean": 0.1431,
+    "median": 0.0319,
+    "stdev": 0.2453,
+    "percentiles": {
+      "p25": 0.0316,
+      "p75": 0.0495,
+      "p90": 0.5
+    }
+  },
+  "dish:fungus": {
+    "categories": [
+      "dish",
+      "fungus"
+    ],
+    "pairingCount": 406,
+    "mean": 0.1126,
+    "median": 0.0421,
+    "stdev": 0.1747,
+    "percentiles": {
+      "p25": 0.0319,
+      "p75": 0.0426,
+      "p90": 0.4
+    }
+  },
+  "additive:beverage caffeinated": {
+    "categories": [
+      "additive",
+      "beverage caffeinated"
+    ],
+    "pairingCount": 27,
+    "mean": 0.4359,
+    "median": 0.5,
+    "stdev": 0.2343,
+    "percentiles": {
+      "p25": 0.25,
+      "p75": 0.5,
+      "p90": 0.6667
+    }
+  },
+  "beverage caffeinated:vegetable tuber": {
+    "categories": [
+      "beverage caffeinated",
+      "vegetable tuber"
+    ],
+    "pairingCount": 21,
+    "mean": 0.126,
+    "median": 0.0838,
+    "stdev": 0.2048,
+    "percentiles": {
+      "p25": 0.0588,
+      "p75": 0.0898,
+      "p90": 0.1172
+    }
+  },
+  "bakery:beverage caffeinated": {
+    "categories": [
+      "bakery",
+      "beverage caffeinated"
+    ],
+    "pairingCount": 52,
+    "mean": 0.3322,
+    "median": 0.1324,
+    "stdev": 0.3299,
+    "percentiles": {
+      "p25": 0.0717,
+      "p75": 0.5,
+      "p90": 1.0
+    }
+  },
+  "beverage caffeinated:maize": {
+    "categories": [
+      "beverage caffeinated",
+      "maize"
+    ],
+    "pairingCount": 19,
+    "mean": 0.1476,
+    "median": 0.0751,
+    "stdev": 0.2319,
+    "percentiles": {
+      "p25": 0.0435,
+      "p75": 0.1299,
+      "p90": 0.5
+    }
+  },
+  "maize:vegetable tuber": {
+    "categories": [
+      "maize",
+      "vegetable tuber"
+    ],
+    "pairingCount": 47,
+    "mean": 0.1612,
+    "median": 0.0611,
+    "stdev": 0.2145,
+    "percentiles": {
+      "p25": 0.032,
+      "p75": 0.087,
+      "p90": 0.475
+    }
+  },
+  "spice:spice": {
+    "categories": [
+      "spice",
+      "spice"
+    ],
+    "pairingCount": 469,
+    "mean": 0.2846,
+    "median": 0.2294,
+    "stdev": 0.2369,
+    "percentiles": {
+      "p25": 0.0541,
+      "p75": 0.5345,
+      "p90": 0.6111
+    }
+  },
+  "herb:spice": {
+    "categories": [
+      "herb",
+      "spice"
+    ],
+    "pairingCount": 1316,
+    "mean": 0.415,
+    "median": 0.4971,
+    "stdev": 0.2192,
+    "percentiles": {
+      "p25": 0.2982,
+      "p75": 0.5714,
+      "p90": 0.6414
+    }
+  },
+  "bakery:gourd": {
+    "categories": [
+      "bakery",
+      "gourd"
+    ],
+    "pairingCount": 105,
+    "mean": 0.2217,
+    "median": 0.0417,
+    "stdev": 0.3338,
+    "percentiles": {
+      "p25": 0.0319,
+      "p75": 0.0862,
+      "p90": 0.8017
+    }
+  },
+  "bakery:herb": {
+    "categories": [
+      "bakery",
+      "herb"
+    ],
+    "pairingCount": 534,
+    "mean": 0.2263,
+    "median": 0.0464,
+    "stdev": 0.3169,
+    "percentiles": {
+      "p25": 0.034,
+      "p75": 0.4455,
+      "p90": 0.7686
+    }
+  },
+  "bakery:fruit": {
+    "categories": [
+      "bakery",
+      "fruit"
+    ],
+    "pairingCount": 824,
+    "mean": 0.1976,
+    "median": 0.0545,
+    "stdev": 0.287,
+    "percentiles": {
+      "p25": 0.0357,
+      "p75": 0.0984,
+      "p90": 0.7132
+    }
+  },
+  "bakery:nut": {
+    "categories": [
+      "bakery",
+      "nut"
+    ],
+    "pairingCount": 294,
+    "mean": 0.1979,
+    "median": 0.0426,
+    "stdev": 0.3069,
+    "percentiles": {
+      "p25": 0.0319,
+      "p75": 0.0915,
+      "p90": 0.7815
+    }
+  },
+  "gourd:gourd": {
+    "categories": [
+      "gourd",
+      "gourd"
+    ],
+    "pairingCount": 28,
+    "mean": 0.8131,
+    "median": 0.7924,
+    "stdev": 0.1168,
+    "percentiles": {
+      "p25": 0.7266,
+      "p75": 0.9223,
+      "p90": 0.9789
+    }
+  },
+  "cabbage:vegetable root": {
+    "categories": [
+      "cabbage",
+      "vegetable root"
+    ],
+    "pairingCount": 128,
+    "mean": 0.737,
+    "median": 0.7622,
+    "stdev": 0.1445,
+    "percentiles": {
+      "p25": 0.6479,
+      "p75": 0.8319,
+      "p90": 0.9135
+    }
+  },
+  "cabbage:meat": {
+    "categories": [
+      "cabbage",
+      "meat"
+    ],
+    "pairingCount": 355,
+    "mean": 0.0782,
+    "median": 0.0348,
+    "stdev": 0.1723,
+    "percentiles": {
+      "p25": 0.0319,
+      "p75": 0.0511,
+      "p90": 0.0722
+    }
+  },
+  "beverage:cabbage": {
+    "categories": [
+      "beverage",
+      "cabbage"
+    ],
+    "pairingCount": 124,
+    "mean": 0.1542,
+    "median": 0.0538,
+    "stdev": 0.2763,
+    "percentiles": {
+      "p25": 0.0323,
+      "p75": 0.0686,
+      "p90": 0.7077
+    }
+  },
+  "fungus:vegetable root": {
+    "categories": [
+      "fungus",
+      "vegetable root"
+    ],
+    "pairingCount": 80,
+    "mean": 0.6823,
+    "median": 0.7917,
+    "stdev": 0.2759,
+    "percentiles": {
+      "p25": 0.4921,
+      "p75": 0.8942,
+      "p90": 0.9135
+    }
+  },
+  "nut:vegetable root": {
+    "categories": [
+      "nut",
+      "vegetable root"
+    ],
+    "pairingCount": 168,
+    "mean": 0.6901,
+    "median": 0.752,
+    "stdev": 0.2096,
+    "percentiles": {
+      "p25": 0.5556,
+      "p75": 0.8288,
+      "p90": 0.8942
+    }
+  },
+  "additive:vegetable root": {
+    "categories": [
+      "additive",
+      "vegetable root"
+    ],
+    "pairingCount": 120,
+    "mean": 0.1409,
+    "median": 0.0385,
+    "stdev": 0.2641,
+    "percentiles": {
+      "p25": 0.0354,
+      "p75": 0.0481,
+      "p90": 0.7686
+    }
+  },
+  "vegetable root:vegetable tuber": {
+    "categories": [
+      "vegetable root",
+      "vegetable tuber"
+    ],
+    "pairingCount": 72,
+    "mean": 0.7523,
+    "median": 0.823,
+    "stdev": 0.1872,
+    "percentiles": {
+      "p25": 0.7045,
+      "p75": 0.8942,
+      "p90": 0.9135
+    }
+  },
+  "fish:vegetable root": {
+    "categories": [
+      "fish",
+      "vegetable root"
+    ],
+    "pairingCount": 224,
+    "mean": 0.1745,
+    "median": 0.0385,
+    "stdev": 0.2986,
+    "percentiles": {
+      "p25": 0.0354,
+      "p75": 0.0481,
+      "p90": 0.823
+    }
+  },
+  "plant derivative:vegetable root": {
+    "categories": [
+      "plant derivative",
+      "vegetable root"
+    ],
+    "pairingCount": 102,
+    "mean": 0.2352,
+    "median": 0.0762,
+    "stdev": 0.3101,
+    "percentiles": {
+      "p25": 0.05,
+      "p75": 0.1418,
+      "p90": 0.8214
+    }
+  },
+  "flower:vegetable root": {
+    "categories": [
+      "flower",
+      "vegetable root"
+    ],
+    "pairingCount": 56,
+    "mean": 0.5542,
+    "median": 0.6727,
+    "stdev": 0.3436,
+    "percentiles": {
+      "p25": 0.0628,
+      "p75": 0.823,
+      "p90": 0.8942
+    }
+  },
+  "seafood:vegetable root": {
+    "categories": [
+      "seafood",
+      "vegetable root"
+    ],
+    "pairingCount": 137,
+    "mean": 0.3141,
+    "median": 0.0741,
+    "stdev": 0.3594,
+    "percentiles": {
+      "p25": 0.0476,
+      "p75": 0.75,
+      "p90": 0.8942
+    }
+  },
+  "gourd:vegetable root": {
+    "categories": [
+      "gourd",
+      "vegetable root"
+    ],
+    "pairingCount": 64,
+    "mean": 0.7489,
+    "median": 0.7602,
+    "stdev": 0.1338,
+    "percentiles": {
+      "p25": 0.6812,
+      "p75": 0.843,
+      "p90": 0.902
+    }
+  },
+  "fungus:meat": {
+    "categories": [
+      "fungus",
+      "meat"
+    ],
+    "pairingCount": 289,
+    "mean": 0.1116,
+    "median": 0.0392,
+    "stdev": 0.1915,
+    "percentiles": {
+      "p25": 0.0319,
+      "p75": 0.0566,
+      "p90": 0.3333
+    }
+  },
+  "beverage:fungus": {
+    "categories": [
+      "beverage",
+      "fungus"
+    ],
+    "pairingCount": 94,
+    "mean": 0.1719,
+    "median": 0.0557,
+    "stdev": 0.2787,
+    "percentiles": {
+      "p25": 0.0319,
+      "p75": 0.0779,
+      "p90": 0.6667
+    }
+  },
+  "meat:nut": {
+    "categories": [
+      "meat",
+      "nut"
+    ],
+    "pairingCount": 424,
+    "mean": 0.0825,
+    "median": 0.037,
+    "stdev": 0.174,
+    "percentiles": {
+      "p25": 0.0319,
+      "p75": 0.0511,
+      "p90": 0.083
+    }
+  },
+  "beverage:nut": {
+    "categories": [
+      "beverage",
+      "nut"
+    ],
+    "pairingCount": 149,
+    "mean": 0.1596,
+    "median": 0.0573,
+    "stdev": 0.2764,
+    "percentiles": {
+      "p25": 0.0338,
+      "p75": 0.0741,
+      "p90": 0.7863
+    }
+  },
+  "flower:meat": {
+    "categories": [
+      "flower",
+      "meat"
+    ],
+    "pairingCount": 112,
+    "mean": 0.0808,
+    "median": 0.0392,
+    "stdev": 0.178,
+    "percentiles": {
+      "p25": 0.0323,
+      "p75": 0.0511,
+      "p90": 0.0643
+    }
+  },
+  "beverage:flower": {
+    "categories": [
+      "beverage",
+      "flower"
+    ],
+    "pairingCount": 45,
+    "mean": 0.1438,
+    "median": 0.0573,
+    "stdev": 0.2703,
+    "percentiles": {
+      "p25": 0.0357,
+      "p75": 0.0643,
+      "p90": 0.6571
+    }
+  },
+  "gourd:meat": {
+    "categories": [
+      "gourd",
+      "meat"
+    ],
+    "pairingCount": 164,
+    "mean": 0.0822,
+    "median": 0.0373,
+    "stdev": 0.1842,
+    "percentiles": {
+      "p25": 0.0319,
+      "p75": 0.0508,
+      "p90": 0.0643
+    }
+  },
+  "beverage:gourd": {
+    "categories": [
+      "beverage",
+      "gourd"
+    ],
+    "pairingCount": 59,
+    "mean": 0.1636,
+    "median": 0.0521,
+    "stdev": 0.2913,
+    "percentiles": {
+      "p25": 0.0319,
+      "p75": 0.0625,
+      "p90": 0.807
+    }
+  },
+  "bakery:flower": {
+    "categories": [
+      "bakery",
+      "flower"
+    ],
+    "pairingCount": 78,
+    "mean": 0.1942,
+    "median": 0.0396,
+    "stdev": 0.3183,
+    "percentiles": {
+      "p25": 0.0325,
+      "p75": 0.0696,
+      "p90": 0.9314
+    }
+  },
+  "dairy:fruit": {
+    "categories": [
+      "dairy",
+      "fruit"
+    ],
+    "pairingCount": 2572,
+    "mean": 0.1125,
+    "median": 0.0967,
+    "stdev": 0.069,
+    "percentiles": {
+      "p25": 0.0753,
+      "p75": 0.1357,
+      "p90": 0.1887
+    }
+  },
+  "bakery:vegetable root": {
+    "categories": [
+      "bakery",
+      "vegetable root"
+    ],
+    "pairingCount": 118,
+    "mean": 0.1891,
+    "median": 0.0385,
+    "stdev": 0.2951,
+    "percentiles": {
+      "p25": 0.0354,
+      "p75": 0.0809,
+      "p90": 0.7851
+    }
+  },
+  "dairy:herb": {
+    "categories": [
+      "dairy",
+      "herb"
+    ],
+    "pairingCount": 1642,
+    "mean": 0.0986,
+    "median": 0.0914,
+    "stdev": 0.0613,
+    "percentiles": {
+      "p25": 0.0836,
+      "p75": 0.1027,
+      "p90": 0.1179
+    }
+  },
+  "dairy:nut": {
+    "categories": [
+      "dairy",
+      "nut"
+    ],
+    "pairingCount": 736,
+    "mean": 0.1013,
+    "median": 0.0896,
+    "stdev": 0.0702,
+    "percentiles": {
+      "p25": 0.0795,
+      "p75": 0.1097,
+      "p90": 0.1543
+    }
+  },
+  "beverage alcoholic:herb": {
+    "categories": [
+      "beverage alcoholic",
+      "herb"
+    ],
+    "pairingCount": 1917,
+    "mean": 0.0765,
+    "median": 0.0612,
+    "stdev": 0.0608,
+    "percentiles": {
+      "p25": 0.0476,
+      "p75": 0.0829,
+      "p90": 0.1111
+    }
+  },
+  "berry:spice": {
+    "categories": [
+      "berry",
+      "spice"
+    ],
+    "pairingCount": 965,
+    "mean": 0.448,
+    "median": 0.4974,
+    "stdev": 0.1905,
+    "percentiles": {
+      "p25": 0.3601,
+      "p75": 0.5723,
+      "p90": 0.6414
+    }
+  },
+  "beverage alcoholic:fruit": {
+    "categories": [
+      "beverage alcoholic",
+      "fruit"
+    ],
+    "pairingCount": 2880,
+    "mean": 0.0963,
+    "median": 0.0769,
+    "stdev": 0.0701,
+    "percentiles": {
+      "p25": 0.0511,
+      "p75": 0.1106,
+      "p90": 0.1773
+    }
+  },
+  "beverage alcoholic:nut": {
+    "categories": [
+      "beverage alcoholic",
+      "nut"
+    ],
+    "pairingCount": 836,
+    "mean": 0.0805,
+    "median": 0.0683,
+    "stdev": 0.0673,
+    "percentiles": {
+      "p25": 0.0479,
+      "p75": 0.0844,
+      "p90": 0.1198
+    }
+  },
+  "legume:spice": {
+    "categories": [
+      "legume",
+      "spice"
+    ],
+    "pairingCount": 490,
+    "mean": 0.4459,
+    "median": 0.486,
+    "stdev": 0.1926,
+    "percentiles": {
+      "p25": 0.3645,
+      "p75": 0.5897,
+      "p90": 0.6643
+    }
+  },
+  "fruit:spice": {
+    "categories": [
+      "fruit",
+      "spice"
+    ],
+    "pairingCount": 1633,
+    "mean": 0.3962,
+    "median": 0.4266,
+    "stdev": 0.1938,
+    "percentiles": {
+      "p25": 0.315,
+      "p75": 0.5311,
+      "p90": 0.6159
+    }
+  },
+  "spice:vegetable": {
+    "categories": [
+      "spice",
+      "vegetable"
+    ],
+    "pairingCount": 625,
+    "mean": 0.3999,
+    "median": 0.4393,
+    "stdev": 0.1996,
+    "percentiles": {
+      "p25": 0.3018,
+      "p75": 0.5424,
+      "p90": 0.6242
+    }
+  },
+  "fish:spice": {
+    "categories": [
+      "fish",
+      "spice"
+    ],
+    "pairingCount": 582,
+    "mean": 0.141,
+    "median": 0.0488,
+    "stdev": 0.1976,
+    "percentiles": {
+      "p25": 0.0417,
+      "p75": 0.0788,
+      "p90": 0.5376
+    }
+  },
+  "seafood:spice": {
+    "categories": [
+      "seafood",
+      "spice"
+    ],
+    "pairingCount": 384,
+    "mean": 0.2132,
+    "median": 0.0642,
+    "stdev": 0.2383,
+    "percentiles": {
+      "p25": 0.0455,
+      "p75": 0.4794,
+      "p90": 0.6053
+    }
+  },
+  "vegetable root:vegetable root": {
+    "categories": [
+      "vegetable root",
+      "vegetable root"
+    ],
+    "pairingCount": 28,
+    "mean": 0.7055,
+    "median": 0.7216,
+    "stdev": 0.1266,
+    "percentiles": {
+      "p25": 0.6443,
+      "p75": 0.8142,
+      "p90": 0.8571
+    }
+  },
+  "fruit citrus:vegetable": {
+    "categories": [
+      "fruit citrus",
+      "vegetable"
+    ],
+    "pairingCount": 184,
+    "mean": 0.4201,
+    "median": 0.4798,
+    "stdev": 0.2378,
+    "percentiles": {
+      "p25": 0.3321,
+      "p75": 0.5671,
+      "p90": 0.7132
+    }
+  },
+  "fruit:fruit citrus": {
+    "categories": [
+      "fruit",
+      "fruit citrus"
+    ],
+    "pairingCount": 545,
+    "mean": 0.3821,
+    "median": 0.4556,
+    "stdev": 0.2398,
+    "percentiles": {
+      "p25": 0.0759,
+      "p75": 0.5407,
+      "p90": 0.6815
+    }
+  },
+  "fruit citrus:nut": {
+    "categories": [
+      "fruit citrus",
+      "nut"
+    ],
+    "pairingCount": 151,
+    "mean": 0.4571,
+    "median": 0.5082,
+    "stdev": 0.2364,
+    "percentiles": {
+      "p25": 0.3709,
+      "p75": 0.5697,
+      "p90": 0.7209
+    }
+  },
+  "fruit citrus:herb": {
+    "categories": [
+      "fruit citrus",
+      "herb"
+    ],
+    "pairingCount": 393,
+    "mean": 0.4276,
+    "median": 0.5046,
+    "stdev": 0.2443,
+    "percentiles": {
+      "p25": 0.095,
+      "p75": 0.5671,
+      "p90": 0.7132
+    }
+  },
+  "fruit citrus:plant": {
+    "categories": [
+      "fruit citrus",
+      "plant"
+    ],
+    "pairingCount": 285,
+    "mean": 0.485,
+    "median": 0.5287,
+    "stdev": 0.2459,
+    "percentiles": {
+      "p25": 0.4767,
+      "p75": 0.5793,
+      "p90": 0.8174
+    }
+  },
+  "fruit citrus:vegetable tuber": {
+    "categories": [
+      "fruit citrus",
+      "vegetable tuber"
+    ],
+    "pairingCount": 63,
+    "mean": 0.5081,
+    "median": 0.5588,
+    "stdev": 0.2307,
+    "percentiles": {
+      "p25": 0.4774,
+      "p75": 0.7037,
+      "p90": 0.823
+    }
+  },
+  "berry:fruit citrus": {
+    "categories": [
+      "berry",
+      "fruit citrus"
+    ],
+    "pairingCount": 298,
+    "mean": 0.4647,
+    "median": 0.5027,
+    "stdev": 0.2318,
+    "percentiles": {
+      "p25": 0.4232,
+      "p75": 0.5671,
+      "p90": 0.7209
+    }
+  },
+  "cabbage:fruit citrus": {
+    "categories": [
+      "cabbage",
+      "fruit citrus"
+    ],
+    "pairingCount": 113,
+    "mean": 0.4934,
+    "median": 0.5137,
+    "stdev": 0.2156,
+    "percentiles": {
+      "p25": 0.465,
+      "p75": 0.5854,
+      "p90": 0.7287
+    }
+  },
+  "cereal:fruit citrus": {
+    "categories": [
+      "cereal",
+      "fruit citrus"
+    ],
+    "pairingCount": 146,
+    "mean": 0.4229,
+    "median": 0.4975,
+    "stdev": 0.2672,
+    "percentiles": {
+      "p25": 0.0631,
+      "p75": 0.5697,
+      "p90": 0.7287
+    }
+  },
+  "fruit citrus:fungus": {
+    "categories": [
+      "fruit citrus",
+      "fungus"
+    ],
+    "pairingCount": 67,
+    "mean": 0.4824,
+    "median": 0.5137,
+    "stdev": 0.2484,
+    "percentiles": {
+      "p25": 0.3906,
+      "p75": 0.5793,
+      "p90": 0.823
+    }
+  },
+  "additive:fruit citrus": {
+    "categories": [
+      "additive",
+      "fruit citrus"
+    ],
+    "pairingCount": 48,
+    "mean": 0.1795,
+    "median": 0.0384,
+    "stdev": 0.261,
+    "percentiles": {
+      "p25": 0.031,
+      "p75": 0.4819,
+      "p90": 0.5671
+    }
+  },
+  "fish:fruit citrus": {
+    "categories": [
+      "fish",
+      "fruit citrus"
+    ],
+    "pairingCount": 92,
+    "mean": 0.2268,
+    "median": 0.0457,
+    "stdev": 0.2807,
+    "percentiles": {
+      "p25": 0.031,
+      "p75": 0.5082,
+      "p90": 0.7209
+    }
+  },
+  "fruit citrus:plant derivative": {
+    "categories": [
+      "fruit citrus",
+      "plant derivative"
+    ],
+    "pairingCount": 80,
+    "mean": 0.1822,
+    "median": 0.0585,
+    "stdev": 0.2401,
+    "percentiles": {
+      "p25": 0.0412,
+      "p75": 0.1111,
+      "p90": 0.5671
+    }
+  },
+  "flower:fruit citrus": {
+    "categories": [
+      "flower",
+      "fruit citrus"
+    ],
+    "pairingCount": 65,
+    "mean": 0.3116,
+    "median": 0.1579,
+    "stdev": 0.2786,
+    "percentiles": {
+      "p25": 0.0504,
+      "p75": 0.5636,
+      "p90": 0.7164
+    }
+  },
+  "fruit citrus:legume": {
+    "categories": [
+      "fruit citrus",
+      "legume"
+    ],
+    "pairingCount": 150,
+    "mean": 0.469,
+    "median": 0.5027,
+    "stdev": 0.2376,
+    "percentiles": {
+      "p25": 0.4061,
+      "p75": 0.568,
+      "p90": 0.7686
+    }
+  },
+  "fruit citrus:seafood": {
+    "categories": [
+      "fruit citrus",
+      "seafood"
+    ],
+    "pairingCount": 108,
+    "mean": 0.2396,
+    "median": 0.0675,
+    "stdev": 0.2712,
+    "percentiles": {
+      "p25": 0.0465,
+      "p75": 0.5082,
+      "p90": 0.7154
+    }
+  },
+  "fruit citrus:gourd": {
+    "categories": [
+      "fruit citrus",
+      "gourd"
+    ],
+    "pairingCount": 57,
+    "mean": 0.502,
+    "median": 0.5275,
+    "stdev": 0.2227,
+    "percentiles": {
+      "p25": 0.4794,
+      "p75": 0.6,
+      "p90": 0.7424
+    }
+  },
+  "fruit citrus:vegetable root": {
+    "categories": [
+      "fruit citrus",
+      "vegetable root"
+    ],
+    "pairingCount": 60,
+    "mean": 0.466,
+    "median": 0.5142,
+    "stdev": 0.2287,
+    "percentiles": {
+      "p25": 0.4615,
+      "p75": 0.5723,
+      "p90": 0.7231
+    }
+  },
+  "fruit citrus:meat": {
+    "categories": [
+      "fruit citrus",
+      "meat"
+    ],
+    "pairingCount": 74,
+    "mean": 0.0958,
+    "median": 0.0477,
+    "stdev": 0.1581,
+    "percentiles": {
+      "p25": 0.0327,
+      "p75": 0.07,
+      "p90": 0.0988
+    }
+  },
+  "beverage:fruit citrus": {
+    "categories": [
+      "beverage",
+      "fruit citrus"
+    ],
+    "pairingCount": 36,
+    "mean": 0.1435,
+    "median": 0.0528,
+    "stdev": 0.2168,
+    "percentiles": {
+      "p25": 0.0412,
+      "p75": 0.0675,
+      "p90": 0.5576
+    }
+  },
+  "bakery:fruit citrus": {
+    "categories": [
+      "bakery",
+      "fruit citrus"
+    ],
+    "pairingCount": 51,
+    "mean": 0.2382,
+    "median": 0.0569,
+    "stdev": 0.2715,
+    "percentiles": {
+      "p25": 0.0368,
+      "p75": 0.5191,
+      "p90": 0.6025
+    }
+  },
+  "plant derivative:spice": {
+    "categories": [
+      "plant derivative",
+      "spice"
+    ],
+    "pairingCount": 295,
+    "mean": 0.1649,
+    "median": 0.063,
+    "stdev": 0.2106,
+    "percentiles": {
+      "p25": 0.0395,
+      "p75": 0.1214,
+      "p90": 0.5602
+    }
+  },
+  "beverage alcoholic:cereal": {
+    "categories": [
+      "beverage alcoholic",
+      "cereal"
+    ],
+    "pairingCount": 822,
+    "mean": 0.0891,
+    "median": 0.0664,
+    "stdev": 0.085,
+    "percentiles": {
+      "p25": 0.0492,
+      "p75": 0.0848,
+      "p90": 0.1607
+    }
+  },
+  "berry:essential oil": {
+    "categories": [
+      "berry",
+      "essential oil"
+    ],
+    "pairingCount": 726,
+    "mean": 0.2204,
+    "median": 0.0742,
+    "stdev": 0.2371,
+    "percentiles": {
+      "p25": 0.0462,
+      "p75": 0.492,
+      "p90": 0.5679
+    }
+  },
+  "essential oil:vegetable": {
+    "categories": [
+      "essential oil",
+      "vegetable"
+    ],
+    "pairingCount": 427,
+    "mean": 0.2075,
+    "median": 0.0705,
+    "stdev": 0.2265,
+    "percentiles": {
+      "p25": 0.0438,
+      "p75": 0.4692,
+      "p90": 0.5591
+    }
+  },
+  "essential oil:fruit": {
+    "categories": [
+      "essential oil",
+      "fruit"
+    ],
+    "pairingCount": 1299,
+    "mean": 0.1892,
+    "median": 0.0667,
+    "stdev": 0.2113,
+    "percentiles": {
+      "p25": 0.0435,
+      "p75": 0.3885,
+      "p90": 0.5439
+    }
+  },
+  "essential oil:nut": {
+    "categories": [
+      "essential oil",
+      "nut"
+    ],
+    "pairingCount": 356,
+    "mean": 0.2207,
+    "median": 0.069,
+    "stdev": 0.2381,
+    "percentiles": {
+      "p25": 0.0442,
+      "p75": 0.4947,
+      "p90": 0.5644
+    }
+  },
+  "essential oil:herb": {
+    "categories": [
+      "essential oil",
+      "herb"
+    ],
+    "pairingCount": 997,
+    "mean": 0.2007,
+    "median": 0.0714,
+    "stdev": 0.2264,
+    "percentiles": {
+      "p25": 0.0446,
+      "p75": 0.4516,
+      "p90": 0.5644
+    }
+  },
+  "essential oil:plant": {
+    "categories": [
+      "essential oil",
+      "plant"
+    ],
+    "pairingCount": 700,
+    "mean": 0.227,
+    "median": 0.0755,
+    "stdev": 0.2458,
+    "percentiles": {
+      "p25": 0.0481,
+      "p75": 0.5193,
+      "p90": 0.5732
+    }
+  },
+  "essential oil:vegetable tuber": {
+    "categories": [
+      "essential oil",
+      "vegetable tuber"
+    ],
+    "pairingCount": 146,
+    "mean": 0.2437,
+    "median": 0.0766,
+    "stdev": 0.2519,
+    "percentiles": {
+      "p25": 0.0485,
+      "p75": 0.5407,
+      "p90": 0.6
+    }
+  },
+  "cabbage:essential oil": {
+    "categories": [
+      "cabbage",
+      "essential oil"
+    ],
+    "pairingCount": 262,
+    "mean": 0.2384,
+    "median": 0.0755,
+    "stdev": 0.2452,
+    "percentiles": {
+      "p25": 0.0461,
+      "p75": 0.4975,
+      "p90": 0.5741
+    }
+  },
+  "cereal:essential oil": {
+    "categories": [
+      "cereal",
+      "essential oil"
+    ],
+    "pairingCount": 344,
+    "mean": 0.2061,
+    "median": 0.0662,
+    "stdev": 0.2361,
+    "percentiles": {
+      "p25": 0.0446,
+      "p75": 0.4794,
+      "p90": 0.5644
+    }
+  },
+  "essential oil:fungus": {
+    "categories": [
+      "essential oil",
+      "fungus"
+    ],
+    "pairingCount": 162,
+    "mean": 0.2264,
+    "median": 0.0751,
+    "stdev": 0.2457,
+    "percentiles": {
+      "p25": 0.0467,
+      "p75": 0.4894,
+      "p90": 0.5644
+    }
+  },
+  "additive:essential oil": {
+    "categories": [
+      "additive",
+      "essential oil"
+    ],
+    "pairingCount": 74,
+    "mean": 0.1419,
+    "median": 0.0651,
+    "stdev": 0.2019,
+    "percentiles": {
+      "p25": 0.0385,
+      "p75": 0.0769,
+      "p90": 0.5576
+    }
+  },
+  "essential oil:fish": {
+    "categories": [
+      "essential oil",
+      "fish"
+    ],
+    "pairingCount": 272,
+    "mean": 0.1135,
+    "median": 0.0515,
+    "stdev": 0.1708,
+    "percentiles": {
+      "p25": 0.04,
+      "p75": 0.0769,
+      "p90": 0.4894
+    }
+  },
+  "essential oil:plant derivative": {
+    "categories": [
+      "essential oil",
+      "plant derivative"
+    ],
+    "pairingCount": 152,
+    "mean": 0.1183,
+    "median": 0.052,
+    "stdev": 0.1746,
+    "percentiles": {
+      "p25": 0.0383,
+      "p75": 0.0833,
+      "p90": 0.508
+    }
+  },
+  "essential oil:flower": {
+    "categories": [
+      "essential oil",
+      "flower"
+    ],
+    "pairingCount": 169,
+    "mean": 0.1567,
+    "median": 0.0635,
+    "stdev": 0.1997,
+    "percentiles": {
+      "p25": 0.0435,
+      "p75": 0.1154,
+      "p90": 0.5497
+    }
+  },
+  "essential oil:legume": {
+    "categories": [
+      "essential oil",
+      "legume"
+    ],
+    "pairingCount": 359,
+    "mean": 0.2227,
+    "median": 0.0727,
+    "stdev": 0.24,
+    "percentiles": {
+      "p25": 0.0446,
+      "p75": 0.4894,
+      "p90": 0.5644
+    }
+  },
+  "essential oil:seafood": {
+    "categories": [
+      "essential oil",
+      "seafood"
+    ],
+    "pairingCount": 247,
+    "mean": 0.1324,
+    "median": 0.0531,
+    "stdev": 0.1901,
+    "percentiles": {
+      "p25": 0.0392,
+      "p75": 0.0826,
+      "p90": 0.5471
+    }
+  },
+  "essential oil:gourd": {
+    "categories": [
+      "essential oil",
+      "gourd"
+    ],
+    "pairingCount": 135,
+    "mean": 0.237,
+    "median": 0.0748,
+    "stdev": 0.2489,
+    "percentiles": {
+      "p25": 0.0446,
+      "p75": 0.5185,
+      "p90": 0.581
+    }
+  },
+  "essential oil:vegetable root": {
+    "categories": [
+      "essential oil",
+      "vegetable root"
+    ],
+    "pairingCount": 141,
+    "mean": 0.222,
+    "median": 0.0685,
+    "stdev": 0.237,
+    "percentiles": {
+      "p25": 0.042,
+      "p75": 0.492,
+      "p90": 0.5647
+    }
+  },
+  "essential oil:meat": {
+    "categories": [
+      "essential oil",
+      "meat"
+    ],
+    "pairingCount": 146,
+    "mean": 0.0778,
+    "median": 0.0518,
+    "stdev": 0.1091,
+    "percentiles": {
+      "p25": 0.0388,
+      "p75": 0.0714,
+      "p90": 0.0915
+    }
+  },
+  "beverage:essential oil": {
+    "categories": [
+      "beverage",
+      "essential oil"
+    ],
+    "pairingCount": 63,
+    "mean": 0.1087,
+    "median": 0.0576,
+    "stdev": 0.1605,
+    "percentiles": {
+      "p25": 0.04,
+      "p75": 0.0769,
+      "p90": 0.1875
+    }
+  },
+  "essential oil:fruit citrus": {
+    "categories": [
+      "essential oil",
+      "fruit citrus"
+    ],
+    "pairingCount": 229,
+    "mean": 0.1377,
+    "median": 0.0667,
+    "stdev": 0.1671,
+    "percentiles": {
+      "p25": 0.0435,
+      "p75": 0.1154,
+      "p90": 0.4654
+    }
+  },
+  "bakery:essential oil": {
+    "categories": [
+      "bakery",
+      "essential oil"
+    ],
+    "pairingCount": 121,
+    "mean": 0.1298,
+    "median": 0.055,
+    "stdev": 0.1839,
+    "percentiles": {
+      "p25": 0.04,
+      "p75": 0.0769,
+      "p90": 0.5026
+    }
+  },
+  "fruit citrus:spice": {
+    "categories": [
+      "fruit citrus",
+      "spice"
+    ],
+    "pairingCount": 233,
+    "mean": 0.3079,
+    "median": 0.3277,
+    "stdev": 0.2361,
+    "percentiles": {
+      "p25": 0.0529,
+      "p75": 0.5319,
+      "p90": 0.583
+    }
+  },
+  "cereal:maize": {
+    "categories": [
+      "cereal",
+      "maize"
+    ],
+    "pairingCount": 110,
+    "mean": 0.1607,
+    "median": 0.0669,
+    "stdev": 0.191,
+    "percentiles": {
+      "p25": 0.0476,
+      "p75": 0.1339,
+      "p90": 0.475
+    }
+  },
+  "spice:vegetable tuber": {
+    "categories": [
+      "spice",
+      "vegetable tuber"
+    ],
+    "pairingCount": 212,
+    "mean": 0.4642,
+    "median": 0.5167,
+    "stdev": 0.1934,
+    "percentiles": {
+      "p25": 0.3454,
+      "p75": 0.6026,
+      "p90": 0.7045
+    }
+  },
+  "cereal:spice": {
+    "categories": [
+      "cereal",
+      "spice"
+    ],
+    "pairingCount": 486,
+    "mean": 0.3937,
+    "median": 0.4588,
+    "stdev": 0.2301,
+    "percentiles": {
+      "p25": 0.0946,
+      "p75": 0.5602,
+      "p90": 0.6438
+    }
+  },
+  "nut:spice": {
+    "categories": [
+      "nut",
+      "spice"
+    ],
+    "pairingCount": 493,
+    "mean": 0.4394,
+    "median": 0.5,
+    "stdev": 0.195,
+    "percentiles": {
+      "p25": 0.3441,
+      "p75": 0.5697,
+      "p90": 0.6414
+    }
+  },
+  "flower:spice": {
+    "categories": [
+      "flower",
+      "spice"
+    ],
+    "pairingCount": 175,
+    "mean": 0.3416,
+    "median": 0.417,
+    "stdev": 0.2526,
+    "percentiles": {
+      "p25": 0.0577,
+      "p75": 0.5602,
+      "p90": 0.6414
+    }
+  },
+  "plant:spice": {
+    "categories": [
+      "plant",
+      "spice"
+    ],
+    "pairingCount": 939,
+    "mean": 0.4543,
+    "median": 0.5167,
+    "stdev": 0.206,
+    "percentiles": {
+      "p25": 0.35,
+      "p75": 0.6053,
+      "p90": 0.6934
+    }
+  },
+  "fruit citrus:fruit citrus": {
+    "categories": [
+      "fruit citrus",
+      "fruit citrus"
+    ],
+    "pairingCount": 39,
+    "mean": 0.2637,
+    "median": 0.1139,
+    "stdev": 0.2594,
+    "percentiles": {
+      "p25": 0.0465,
+      "p75": 0.533,
+      "p90": 0.6761
+    }
+  },
+  "cabbage:spice": {
+    "categories": [
+      "cabbage",
+      "spice"
+    ],
+    "pairingCount": 364,
+    "mean": 0.4724,
+    "median": 0.5027,
+    "stdev": 0.1656,
+    "percentiles": {
+      "p25": 0.4135,
+      "p75": 0.5689,
+      "p90": 0.6414
+    }
+  },
+  "fungus:spice": {
+    "categories": [
+      "fungus",
+      "spice"
+    ],
+    "pairingCount": 229,
+    "mean": 0.4338,
+    "median": 0.5054,
+    "stdev": 0.2158,
+    "percentiles": {
+      "p25": 0.3263,
+      "p75": 0.5962,
+      "p90": 0.6889
+    }
+  },
+  "additive:spice": {
+    "categories": [
+      "additive",
+      "spice"
+    ],
+    "pairingCount": 184,
+    "mean": 0.1776,
+    "median": 0.0732,
+    "stdev": 0.2152,
+    "percentiles": {
+      "p25": 0.0415,
+      "p75": 0.2982,
+      "p90": 0.5569
+    }
+  },
+  "gourd:spice": {
+    "categories": [
+      "gourd",
+      "spice"
+    ],
+    "pairingCount": 186,
+    "mean": 0.4747,
+    "median": 0.5149,
+    "stdev": 0.1785,
+    "percentiles": {
+      "p25": 0.4152,
+      "p75": 0.5974,
+      "p90": 0.6414
+    }
+  },
+  "legume:seed": {
+    "categories": [
+      "legume",
+      "seed"
+    ],
+    "pairingCount": 63,
+    "mean": 0.5307,
+    "median": 0.6739,
+    "stdev": 0.1942,
+    "percentiles": {
+      "p25": 0.3209,
+      "p75": 0.7045,
+      "p90": 0.7154
+    }
+  },
+  "cereal:seed": {
+    "categories": [
+      "cereal",
+      "seed"
+    ],
+    "pairingCount": 67,
+    "mean": 0.4439,
+    "median": 0.4646,
+    "stdev": 0.2635,
+    "percentiles": {
+      "p25": 0.3119,
+      "p75": 0.7077,
+      "p90": 0.7197
+    }
+  },
+  "bakery:seed": {
+    "categories": [
+      "bakery",
+      "seed"
+    ],
+    "pairingCount": 41,
+    "mean": 0.164,
+    "median": 0.0329,
+    "stdev": 0.2398,
+    "percentiles": {
+      "p25": 0.0308,
+      "p75": 0.1,
+      "p90": 0.6603
+    }
+  },
+  "plant:seed": {
+    "categories": [
+      "plant",
+      "seed"
+    ],
+    "pairingCount": 121,
+    "mean": 0.5307,
+    "median": 0.6917,
+    "stdev": 0.2155,
+    "percentiles": {
+      "p25": 0.3129,
+      "p75": 0.7077,
+      "p90": 0.7154
+    }
+  },
+  "fish:seed": {
+    "categories": [
+      "fish",
+      "seed"
+    ],
+    "pairingCount": 83,
+    "mean": 0.1357,
+    "median": 0.0308,
+    "stdev": 0.2251,
+    "percentiles": {
+      "p25": 0.0303,
+      "p75": 0.0641,
+      "p90": 0.7045
+    }
+  },
+  "berry:seed": {
+    "categories": [
+      "berry",
+      "seed"
+    ],
+    "pairingCount": 125,
+    "mean": 0.5137,
+    "median": 0.574,
+    "stdev": 0.1902,
+    "percentiles": {
+      "p25": 0.3195,
+      "p75": 0.697,
+      "p90": 0.7077
+    }
+  },
+  "seed:vegetable tuber": {
+    "categories": [
+      "seed",
+      "vegetable tuber"
+    ],
+    "pairingCount": 27,
+    "mean": 0.5617,
+    "median": 0.7045,
+    "stdev": 0.1906,
+    "percentiles": {
+      "p25": 0.3186,
+      "p75": 0.7176,
+      "p90": 0.7259
+    }
+  },
+  "cabbage:seed": {
+    "categories": [
+      "cabbage",
+      "seed"
+    ],
+    "pairingCount": 48,
+    "mean": 0.5464,
+    "median": 0.6157,
+    "stdev": 0.1706,
+    "percentiles": {
+      "p25": 0.3292,
+      "p75": 0.7045,
+      "p90": 0.7154
+    }
+  },
+  "fungus:seed": {
+    "categories": [
+      "fungus",
+      "seed"
+    ],
+    "pairingCount": 30,
+    "mean": 0.511,
+    "median": 0.6965,
+    "stdev": 0.2378,
+    "percentiles": {
+      "p25": 0.3153,
+      "p75": 0.7154,
+      "p90": 0.7231
+    }
+  },
+  "gourd:seed": {
+    "categories": [
+      "gourd",
+      "seed"
+    ],
+    "pairingCount": 25,
+    "mean": 0.5316,
+    "median": 0.6098,
+    "stdev": 0.1965,
+    "percentiles": {
+      "p25": 0.3176,
+      "p75": 0.6992,
+      "p90": 0.7143
+    }
+  },
+  "bakery:spice": {
+    "categories": [
+      "bakery",
+      "spice"
+    ],
+    "pairingCount": 252,
+    "mean": 0.1669,
+    "median": 0.0556,
+    "stdev": 0.2116,
+    "percentiles": {
+      "p25": 0.0417,
+      "p75": 0.3053,
+      "p90": 0.548
+    }
+  },
+  "spice:vegetable root": {
+    "categories": [
+      "spice",
+      "vegetable root"
+    ],
+    "pairingCount": 185,
+    "mean": 0.4761,
+    "median": 0.5158,
+    "stdev": 0.1673,
+    "percentiles": {
+      "p25": 0.4224,
+      "p75": 0.5771,
+      "p90": 0.6433
+    }
+  },
+  "meat:spice": {
+    "categories": [
+      "meat",
+      "spice"
+    ],
+    "pairingCount": 322,
+    "mean": 0.0862,
+    "median": 0.0515,
+    "stdev": 0.1235,
+    "percentiles": {
+      "p25": 0.0427,
+      "p75": 0.0724,
+      "p90": 0.0889
+    }
+  },
+  "beverage:spice": {
+    "categories": [
+      "beverage",
+      "spice"
+    ],
+    "pairingCount": 141,
+    "mean": 0.1266,
+    "median": 0.0545,
+    "stdev": 0.1781,
+    "percentiles": {
+      "p25": 0.0417,
+      "p75": 0.08,
+      "p90": 0.5027
+    }
+  },
+  "herb:seed": {
+    "categories": [
+      "herb",
+      "seed"
+    ],
+    "pairingCount": 171,
+    "mean": 0.4338,
+    "median": 0.431,
+    "stdev": 0.2225,
+    "percentiles": {
+      "p25": 0.3043,
+      "p75": 0.6815,
+      "p90": 0.7077
+    }
+  },
+  "fruit:seed": {
+    "categories": [
+      "fruit",
+      "seed"
+    ],
+    "pairingCount": 225,
+    "mean": 0.4287,
+    "median": 0.4015,
+    "stdev": 0.217,
+    "percentiles": {
+      "p25": 0.3153,
+      "p75": 0.6528,
+      "p90": 0.7045
+    }
+  },
+  "seafood:seed": {
+    "categories": [
+      "seafood",
+      "seed"
+    ],
+    "pairingCount": 53,
+    "mean": 0.2409,
+    "median": 0.0947,
+    "stdev": 0.2665,
+    "percentiles": {
+      "p25": 0.0483,
+      "p75": 0.3153,
+      "p90": 0.7121
+    }
+  },
+  "nut:seed": {
+    "categories": [
+      "nut",
+      "seed"
+    ],
+    "pairingCount": 66,
+    "mean": 0.5033,
+    "median": 0.588,
+    "stdev": 0.2069,
+    "percentiles": {
+      "p25": 0.3258,
+      "p75": 0.6963,
+      "p90": 0.7154
+    }
+  },
+  "seed:vegetable root": {
+    "categories": [
+      "seed",
+      "vegetable root"
+    ],
+    "pairingCount": 26,
+    "mean": 0.4897,
+    "median": 0.575,
+    "stdev": 0.2019,
+    "percentiles": {
+      "p25": 0.3257,
+      "p75": 0.6531,
+      "p90": 0.7077
+    }
+  },
+  "flower:seed": {
+    "categories": [
+      "flower",
+      "seed"
+    ],
+    "pairingCount": 21,
+    "mean": 0.4116,
+    "median": 0.3289,
+    "stdev": 0.281,
+    "percentiles": {
+      "p25": 0.0588,
+      "p75": 0.7045,
+      "p90": 0.7154
+    }
+  },
+  "seed:vegetable": {
+    "categories": [
+      "seed",
+      "vegetable"
+    ],
+    "pairingCount": 79,
+    "mean": 0.4647,
+    "median": 0.4692,
+    "stdev": 0.2186,
+    "percentiles": {
+      "p25": 0.3153,
+      "p75": 0.6786,
+      "p90": 0.7077
+    }
+  },
+  "additive:seed": {
+    "categories": [
+      "additive",
+      "seed"
+    ],
+    "pairingCount": 40,
+    "mean": 0.116,
+    "median": 0.0344,
+    "stdev": 0.2097,
+    "percentiles": {
+      "p25": 0.0308,
+      "p75": 0.0385,
+      "p90": 0.7045
+    }
+  },
+  "plant derivative:seed": {
+    "categories": [
+      "plant derivative",
+      "seed"
+    ],
+    "pairingCount": 37,
+    "mean": 0.1831,
+    "median": 0.0642,
+    "stdev": 0.2374,
+    "percentiles": {
+      "p25": 0.0364,
+      "p75": 0.1258,
+      "p90": 0.7045
+    }
+  },
+  "berry:dairy": {
+    "categories": [
+      "berry",
+      "dairy"
+    ],
+    "pairingCount": 1355,
+    "mean": 0.1048,
+    "median": 0.0899,
+    "stdev": 0.0651,
+    "percentiles": {
+      "p25": 0.0861,
+      "p75": 0.1092,
+      "p90": 0.1514
+    }
+  },
+  "meat:seed": {
+    "categories": [
+      "meat",
+      "seed"
+    ],
+    "pairingCount": 50,
+    "mean": 0.0873,
+    "median": 0.0385,
+    "stdev": 0.1362,
+    "percentiles": {
+      "p25": 0.0308,
+      "p75": 0.0868,
+      "p90": 0.1505
+    }
+  },
+  "beverage:seed": {
+    "categories": [
+      "beverage",
+      "seed"
+    ],
+    "pairingCount": 19,
+    "mean": 0.1358,
+    "median": 0.0576,
+    "stdev": 0.2101,
+    "percentiles": {
+      "p25": 0.0369,
+      "p75": 0.1121,
+      "p90": 0.697
+    }
+  },
+  "berry:beverage alcoholic": {
+    "categories": [
+      "berry",
+      "beverage alcoholic"
+    ],
+    "pairingCount": 1614,
+    "mean": 0.0812,
+    "median": 0.0676,
+    "stdev": 0.0644,
+    "percentiles": {
+      "p25": 0.0467,
+      "p75": 0.0855,
+      "p90": 0.1234
+    }
+  },
+  "essential oil:spice": {
+    "categories": [
+      "essential oil",
+      "spice"
+    ],
+    "pairingCount": 601,
+    "mean": 0.152,
+    "median": 0.0621,
+    "stdev": 0.1826,
+    "percentiles": {
+      "p25": 0.0405,
+      "p75": 0.125,
+      "p90": 0.498
+    }
+  },
+  "dairy:spice": {
+    "categories": [
+      "dairy",
+      "spice"
+    ],
+    "pairingCount": 804,
+    "mean": 0.0979,
+    "median": 0.0896,
+    "stdev": 0.0594,
+    "percentiles": {
+      "p25": 0.0753,
+      "p75": 0.1154,
+      "p90": 0.1362
+    }
+  },
+  "dairy:fungus": {
+    "categories": [
+      "dairy",
+      "fungus"
+    ],
+    "pairingCount": 361,
+    "mean": 0.1152,
+    "median": 0.0938,
+    "stdev": 0.0868,
+    "percentiles": {
+      "p25": 0.0859,
+      "p75": 0.115,
+      "p90": 0.2186
+    }
+  },
+  "beverage caffeinated:cereal": {
+    "categories": [
+      "beverage caffeinated",
+      "cereal"
+    ],
+    "pairingCount": 59,
+    "mean": 0.1045,
+    "median": 0.0667,
+    "stdev": 0.1206,
+    "percentiles": {
+      "p25": 0.0584,
+      "p75": 0.0882,
+      "p90": 0.1714
+    }
+  },
+  "beverage alcoholic:spice": {
+    "categories": [
+      "beverage alcoholic",
+      "spice"
+    ],
+    "pairingCount": 862,
+    "mean": 0.0814,
+    "median": 0.0688,
+    "stdev": 0.0589,
+    "percentiles": {
+      "p25": 0.0478,
+      "p75": 0.0975,
+      "p90": 0.1261
+    }
+  },
+  "seed:spice": {
+    "categories": [
+      "seed",
+      "spice"
+    ],
+    "pairingCount": 105,
+    "mean": 0.2731,
+    "median": 0.2961,
+    "stdev": 0.1864,
+    "percentiles": {
+      "p25": 0.0721,
+      "p75": 0.4558,
+      "p90": 0.5105
+    }
+  },
+  "fruit-berry:herb": {
+    "categories": [
+      "fruit-berry",
+      "herb"
+    ],
+    "pairingCount": 50,
+    "mean": 0.5348,
+    "median": 0.5877,
+    "stdev": 0.1179,
+    "percentiles": {
+      "p25": 0.5,
+      "p75": 0.6078,
+      "p90": 0.6144
+    }
+  },
+  "fruit:fruit-berry": {
+    "categories": [
+      "fruit",
+      "fruit-berry"
+    ],
+    "pairingCount": 74,
+    "mean": 0.4656,
+    "median": 0.5453,
+    "stdev": 0.1857,
+    "percentiles": {
+      "p25": 0.4183,
+      "p75": 0.6,
+      "p90": 0.6078
+    }
+  },
+  "fruit citrus:seed": {
+    "categories": [
+      "fruit citrus",
+      "seed"
+    ],
+    "pairingCount": 29,
+    "mean": 0.299,
+    "median": 0.3011,
+    "stdev": 0.2134,
+    "percentiles": {
+      "p25": 0.0552,
+      "p75": 0.4925,
+      "p90": 0.6087
+    }
+  },
+  "cabbage:fruit-berry": {
+    "categories": [
+      "cabbage",
+      "fruit-berry"
+    ],
+    "pairingCount": 16,
+    "mean": 0.5768,
+    "median": 0.5946,
+    "stdev": 0.0436,
+    "percentiles": {
+      "p25": 0.5365,
+      "p75": 0.6078,
+      "p90": 0.6209
+    }
+  },
+  "fruit-berry:plant": {
+    "categories": [
+      "fruit-berry",
+      "plant"
+    ],
+    "pairingCount": 40,
+    "mean": 0.5634,
+    "median": 0.6078,
+    "stdev": 0.1344,
+    "percentiles": {
+      "p25": 0.6,
+      "p75": 0.6078,
+      "p90": 0.6144
+    }
+  },
+  "fruit-berry:legume": {
+    "categories": [
+      "fruit-berry",
+      "legume"
+    ],
+    "pairingCount": 21,
+    "mean": 0.5514,
+    "median": 0.6013,
+    "stdev": 0.1213,
+    "percentiles": {
+      "p25": 0.5849,
+      "p75": 0.6078,
+      "p90": 0.6129
+    }
+  },
+  "cereal:fruit-berry": {
+    "categories": [
+      "cereal",
+      "fruit-berry"
+    ],
+    "pairingCount": 22,
+    "mean": 0.4598,
+    "median": 0.6013,
+    "stdev": 0.2336,
+    "percentiles": {
+      "p25": 0.4309,
+      "p75": 0.6078,
+      "p90": 0.6144
+    }
+  },
+  "bakery:fruit-berry": {
+    "categories": [
+      "bakery",
+      "fruit-berry"
+    ],
+    "pairingCount": 7,
+    "mean": 0.2866,
+    "median": 0.0711,
+    "stdev": 0.2893,
+    "percentiles": {
+      "p25": 0.0474,
+      "p75": 0.6209,
+      "p90": 0.6209
+    }
+  },
+  "fish:fruit-berry": {
+    "categories": [
+      "fish",
+      "fruit-berry"
+    ],
+    "pairingCount": 13,
+    "mean": 0.2579,
+    "median": 0.0441,
+    "stdev": 0.2901,
+    "percentiles": {
+      "p25": 0.0327,
+      "p75": 0.6078,
+      "p90": 0.6078
+    }
+  },
+  "berry:fruit-berry": {
+    "categories": [
+      "berry",
+      "fruit-berry"
+    ],
+    "pairingCount": 42,
+    "mean": 0.5453,
+    "median": 0.5987,
+    "stdev": 0.125,
+    "percentiles": {
+      "p25": 0.5531,
+      "p75": 0.6078,
+      "p90": 0.6078
+    }
+  },
+  "fruit-berry:vegetable tuber": {
+    "categories": [
+      "fruit-berry",
+      "vegetable tuber"
+    ],
+    "pairingCount": 9,
+    "mean": 0.5841,
+    "median": 0.6078,
+    "stdev": 0.082,
+    "percentiles": {
+      "p25": 0.6078,
+      "p75": 0.6104,
+      "p90": 0.6209
+    }
+  },
+  "fruit-berry:fungus": {
+    "categories": [
+      "fruit-berry",
+      "fungus"
+    ],
+    "pairingCount": 10,
+    "mean": 0.5304,
+    "median": 0.6078,
+    "stdev": 0.1854,
+    "percentiles": {
+      "p25": 0.5875,
+      "p75": 0.6144,
+      "p90": 0.6209
+    }
+  },
+  "fruit-berry:gourd": {
+    "categories": [
+      "fruit-berry",
+      "gourd"
+    ],
+    "pairingCount": 8,
+    "mean": 0.5794,
+    "median": 0.6038,
+    "stdev": 0.0394,
+    "percentiles": {
+      "p25": 0.5455,
+      "p75": 0.6078,
+      "p90": 0.6169
+    }
+  },
+  "fruit-berry:vegetable root": {
+    "categories": [
+      "fruit-berry",
+      "vegetable root"
+    ],
+    "pairingCount": 8,
+    "mean": 0.5712,
+    "median": 0.5946,
+    "stdev": 0.0568,
+    "percentiles": {
+      "p25": 0.5659,
+      "p75": 0.6121,
+      "p90": 0.6164
+    }
+  },
+  "fruit-berry:vegetable": {
+    "categories": [
+      "fruit-berry",
+      "vegetable"
+    ],
+    "pairingCount": 26,
+    "mean": 0.4946,
+    "median": 0.5659,
+    "stdev": 0.1734,
+    "percentiles": {
+      "p25": 0.4741,
+      "p75": 0.6013,
+      "p90": 0.6115
+    }
+  },
+  "fruit-berry:nut": {
+    "categories": [
+      "fruit-berry",
+      "nut"
+    ],
+    "pairingCount": 21,
+    "mean": 0.5424,
+    "median": 0.5976,
+    "stdev": 0.1312,
+    "percentiles": {
+      "p25": 0.5401,
+      "p75": 0.6078,
+      "p90": 0.6087
+    }
+  },
+  "fruit-berry:seafood": {
+    "categories": [
+      "fruit-berry",
+      "seafood"
+    ],
+    "pairingCount": 16,
+    "mean": 0.2616,
+    "median": 0.0736,
+    "stdev": 0.2734,
+    "percentiles": {
+      "p25": 0.0511,
+      "p75": 0.6078,
+      "p90": 0.6144
+    }
+  },
+  "flower:fruit-berry": {
+    "categories": [
+      "flower",
+      "fruit-berry"
+    ],
+    "pairingCount": 8,
+    "mean": 0.3905,
+    "median": 0.5872,
+    "stdev": 0.2906,
+    "percentiles": {
+      "p25": 0.0529,
+      "p75": 0.6078,
+      "p90": 0.6139
+    }
+  },
+  "additive:fruit-berry": {
+    "categories": [
+      "additive",
+      "fruit-berry"
+    ],
+    "pairingCount": 9,
+    "mean": 0.1619,
+    "median": 0.0327,
+    "stdev": 0.2528,
+    "percentiles": {
+      "p25": 0.0327,
+      "p75": 0.0455,
+      "p90": 0.6078
+    }
+  },
+  "fruit-berry:plant derivative": {
+    "categories": [
+      "fruit-berry",
+      "plant derivative"
+    ],
+    "pairingCount": 12,
+    "mean": 0.1989,
+    "median": 0.0712,
+    "stdev": 0.2477,
+    "percentiles": {
+      "p25": 0.0446,
+      "p75": 0.6061,
+      "p90": 0.6078
+    }
+  },
+  "essential oil:seed": {
+    "categories": [
+      "essential oil",
+      "seed"
+    ],
+    "pairingCount": 69,
+    "mean": 0.1511,
+    "median": 0.058,
+    "stdev": 0.1767,
+    "percentiles": {
+      "p25": 0.0362,
+      "p75": 0.2809,
+      "p90": 0.4747
+    }
+  },
+  "fruit-berry:meat": {
+    "categories": [
+      "fruit-berry",
+      "meat"
+    ],
+    "pairingCount": 12,
+    "mean": 0.0983,
+    "median": 0.0611,
+    "stdev": 0.1595,
+    "percentiles": {
+      "p25": 0.0327,
+      "p75": 0.0727,
+      "p90": 0.0746
+    }
+  },
+  "beverage:fruit-berry": {
+    "categories": [
+      "beverage",
+      "fruit-berry"
+    ],
+    "pairingCount": 6,
+    "mean": 0.1453,
+    "median": 0.0542,
+    "stdev": 0.2246,
+    "percentiles": {
+      "p25": 0.0327,
+      "p75": 0.0964,
+      "p90": 0.6013
+    }
+  },
+  "fruit citrus:fruit-berry": {
+    "categories": [
+      "fruit citrus",
+      "fruit-berry"
+    ],
+    "pairingCount": 8,
+    "mean": 0.3966,
+    "median": 0.4866,
+    "stdev": 0.2172,
+    "percentiles": {
+      "p25": 0.4723,
+      "p75": 0.5161,
+      "p90": 0.6
+    }
+  },
+  "maize:plant derivative": {
+    "categories": [
+      "maize",
+      "plant derivative"
+    ],
+    "pairingCount": 69,
+    "mean": 0.137,
+    "median": 0.0789,
+    "stdev": 0.1511,
+    "percentiles": {
+      "p25": 0.0488,
+      "p75": 0.1158,
+      "p90": 0.465
+    }
+  },
+  "nut:vegetable stem": {
+    "categories": [
+      "nut",
+      "vegetable stem"
+    ],
+    "pairingCount": 21,
+    "mean": 0.5168,
+    "median": 0.5536,
+    "stdev": 0.0951,
+    "percentiles": {
+      "p25": 0.5204,
+      "p75": 0.5536,
+      "p90": 0.5595
+    }
+  },
+  "vegetable:vegetable stem": {
+    "categories": [
+      "vegetable",
+      "vegetable stem"
+    ],
+    "pairingCount": 26,
+    "mean": 0.4711,
+    "median": 0.5434,
+    "stdev": 0.1629,
+    "percentiles": {
+      "p25": 0.4925,
+      "p75": 0.5556,
+      "p90": 0.5745
+    }
+  },
+  "essential oil:fruit-berry": {
+    "categories": [
+      "essential oil",
+      "fruit-berry"
+    ],
+    "pairingCount": 22,
+    "mean": 0.1759,
+    "median": 0.0604,
+    "stdev": 0.2025,
+    "percentiles": {
+      "p25": 0.0406,
+      "p75": 0.4346,
+      "p90": 0.4953
+    }
+  },
+  "fruit:vegetable stem": {
+    "categories": [
+      "fruit",
+      "vegetable stem"
+    ],
+    "pairingCount": 71,
+    "mean": 0.4425,
+    "median": 0.5025,
+    "stdev": 0.1523,
+    "percentiles": {
+      "p25": 0.3993,
+      "p75": 0.5476,
+      "p90": 0.5536
+    }
+  },
+  "essential oil:essential oil": {
+    "categories": [
+      "essential oil",
+      "essential oil"
+    ],
+    "pairingCount": 328,
+    "mean": 0.0902,
+    "median": 0.0625,
+    "stdev": 0.0962,
+    "percentiles": {
+      "p25": 0.0417,
+      "p75": 0.0968,
+      "p90": 0.1458
+    }
+  },
+  "spice:vegetable fruit": {
+    "categories": [
+      "spice",
+      "vegetable fruit"
+    ],
+    "pairingCount": 105,
+    "mean": 0.193,
+    "median": 0.068,
+    "stdev": 0.1778,
+    "percentiles": {
+      "p25": 0.0426,
+      "p75": 0.356,
+      "p90": 0.4473
+    }
+  },
+  "cabbage:vegetable stem": {
+    "categories": [
+      "cabbage",
+      "vegetable stem"
+    ],
+    "pairingCount": 16,
+    "mean": 0.5415,
+    "median": 0.5519,
+    "stdev": 0.0261,
+    "percentiles": {
+      "p25": 0.5314,
+      "p75": 0.5536,
+      "p90": 0.5655
+    }
+  },
+  "cereal:vegetable stem": {
+    "categories": [
+      "cereal",
+      "vegetable stem"
+    ],
+    "pairingCount": 22,
+    "mean": 0.45,
+    "median": 0.552,
+    "stdev": 0.2013,
+    "percentiles": {
+      "p25": 0.5476,
+      "p75": 0.5595,
+      "p90": 0.5606
+    }
+  },
+  "legume:vegetable stem": {
+    "categories": [
+      "legume",
+      "vegetable stem"
+    ],
+    "pairingCount": 21,
+    "mean": 0.5271,
+    "median": 0.5476,
+    "stdev": 0.0871,
+    "percentiles": {
+      "p25": 0.5388,
+      "p75": 0.5536,
+      "p90": 0.5588
+    }
+  },
+  "bakery:vegetable stem": {
+    "categories": [
+      "bakery",
+      "vegetable stem"
+    ],
+    "pairingCount": 9,
+    "mean": 0.2294,
+    "median": 0.0879,
+    "stdev": 0.2466,
+    "percentiles": {
+      "p25": 0.0532,
+      "p75": 0.5389,
+      "p90": 0.5655
+    }
+  },
+  "plant:vegetable stem": {
+    "categories": [
+      "plant",
+      "vegetable stem"
+    ],
+    "pairingCount": 39,
+    "mean": 0.5271,
+    "median": 0.5536,
+    "stdev": 0.0879,
+    "percentiles": {
+      "p25": 0.5471,
+      "p75": 0.5536,
+      "p90": 0.5595
+    }
+  },
+  "fish:vegetable stem": {
+    "categories": [
+      "fish",
+      "vegetable stem"
+    ],
+    "pairingCount": 10,
+    "mean": 0.3129,
+    "median": 0.3171,
+    "stdev": 0.2564,
+    "percentiles": {
+      "p25": 0.0729,
+      "p75": 0.5536,
+      "p90": 0.5655
+    }
+  },
+  "berry:vegetable stem": {
+    "categories": [
+      "berry",
+      "vegetable stem"
+    ],
+    "pairingCount": 42,
+    "mean": 0.496,
+    "median": 0.5476,
+    "stdev": 0.1105,
+    "percentiles": {
+      "p25": 0.4902,
+      "p75": 0.5503,
+      "p90": 0.5536
+    }
+  },
+  "vegetable stem:vegetable tuber": {
+    "categories": [
+      "vegetable stem",
+      "vegetable tuber"
+    ],
+    "pairingCount": 9,
+    "mean": 0.5452,
+    "median": 0.5536,
+    "stdev": 0.036,
+    "percentiles": {
+      "p25": 0.5536,
+      "p75": 0.5562,
+      "p90": 0.5655
+    }
+  },
+  "fungus:vegetable stem": {
+    "categories": [
+      "fungus",
+      "vegetable stem"
+    ],
+    "pairingCount": 10,
+    "mean": 0.4983,
+    "median": 0.5565,
+    "stdev": 0.1569,
+    "percentiles": {
+      "p25": 0.5536,
+      "p75": 0.5595,
+      "p90": 0.5655
+    }
+  },
+  "fruit-berry:spice": {
+    "categories": [
+      "fruit-berry",
+      "spice"
+    ],
+    "pairingCount": 23,
+    "mean": 0.4404,
+    "median": 0.4954,
+    "stdev": 0.1399,
+    "percentiles": {
+      "p25": 0.4135,
+      "p75": 0.519,
+      "p90": 0.5351
+    }
+  },
+  "vegetable root:vegetable stem": {
+    "categories": [
+      "vegetable root",
+      "vegetable stem"
+    ],
+    "pairingCount": 8,
+    "mean": 0.5257,
+    "median": 0.5405,
+    "stdev": 0.0443,
+    "percentiles": {
+      "p25": 0.5272,
+      "p75": 0.5543,
+      "p90": 0.5632
+    }
+  },
+  "gourd:vegetable stem": {
+    "categories": [
+      "gourd",
+      "vegetable stem"
+    ],
+    "pairingCount": 8,
+    "mean": 0.5331,
+    "median": 0.5503,
+    "stdev": 0.0312,
+    "percentiles": {
+      "p25": 0.5253,
+      "p75": 0.5536,
+      "p90": 0.5621
+    }
+  },
+  "herb:vegetable stem": {
+    "categories": [
+      "herb",
+      "vegetable stem"
+    ],
+    "pairingCount": 51,
+    "mean": 0.4672,
+    "median": 0.5185,
+    "stdev": 0.1249,
+    "percentiles": {
+      "p25": 0.41,
+      "p75": 0.5536,
+      "p90": 0.5575
+    }
+  },
+  "seafood:vegetable stem": {
+    "categories": [
+      "seafood",
+      "vegetable stem"
+    ],
+    "pairingCount": 15,
+    "mean": 0.2827,
+    "median": 0.1508,
+    "stdev": 0.2323,
+    "percentiles": {
+      "p25": 0.0824,
+      "p75": 0.5536,
+      "p90": 0.5595
+    }
+  },
+  "berry:fruit essence": {
+    "categories": [
+      "berry",
+      "fruit essence"
+    ],
+    "pairingCount": 42,
+    "mean": 0.4889,
+    "median": 0.5242,
+    "stdev": 0.103,
+    "percentiles": {
+      "p25": 0.5049,
+      "p75": 0.5287,
+      "p90": 0.5345
+    }
+  },
+  "plant derivative:vegetable stem": {
+    "categories": [
+      "plant derivative",
+      "vegetable stem"
+    ],
+    "pairingCount": 11,
+    "mean": 0.1894,
+    "median": 0.0559,
+    "stdev": 0.2283,
+    "percentiles": {
+      "p25": 0.0407,
+      "p75": 0.5217,
+      "p90": 0.5536
+    }
+  },
+  "flower:vegetable stem": {
+    "categories": [
+      "flower",
+      "vegetable stem"
+    ],
+    "pairingCount": 7,
+    "mean": 0.3944,
+    "median": 0.546,
+    "stdev": 0.241,
+    "percentiles": {
+      "p25": 0.049,
+      "p75": 0.5536,
+      "p90": 0.5536
+    }
+  },
+  "fruit:maize": {
+    "categories": [
+      "fruit",
+      "maize"
+    ],
+    "pairingCount": 315,
+    "mean": 0.1339,
+    "median": 0.0588,
+    "stdev": 0.1582,
+    "percentiles": {
+      "p25": 0.0412,
+      "p75": 0.1,
+      "p90": 0.46
+    }
+  },
+  "spice:vegetable stem": {
+    "categories": [
+      "spice",
+      "vegetable stem"
+    ],
+    "pairingCount": 21,
+    "mean": 0.4093,
+    "median": 0.4133,
+    "stdev": 0.0551,
+    "percentiles": {
+      "p25": 0.3755,
+      "p75": 0.4268,
+      "p90": 0.468
+    }
+  },
+  "meat:vegetable stem": {
+    "categories": [
+      "meat",
+      "vegetable stem"
+    ],
+    "pairingCount": 9,
+    "mean": 0.1485,
+    "median": 0.1324,
+    "stdev": 0.1555,
+    "percentiles": {
+      "p25": 0.0571,
+      "p75": 0.1376,
+      "p90": 0.5476
+    }
+  },
+  "cereal:fruit essence": {
+    "categories": [
+      "cereal",
+      "fruit essence"
+    ],
+    "pairingCount": 20,
+    "mean": 0.451,
+    "median": 0.5287,
+    "stdev": 0.1627,
+    "percentiles": {
+      "p25": 0.4685,
+      "p75": 0.5314,
+      "p90": 0.5345
+    }
+  },
+  "fruit essence:herb": {
+    "categories": [
+      "fruit essence",
+      "herb"
+    ],
+    "pairingCount": 50,
+    "mean": 0.4615,
+    "median": 0.5014,
+    "stdev": 0.1011,
+    "percentiles": {
+      "p25": 0.4204,
+      "p75": 0.5287,
+      "p90": 0.5345
+    }
+  },
+  "fruit essence:vegetable tuber": {
+    "categories": [
+      "fruit essence",
+      "vegetable tuber"
+    ],
+    "pairingCount": 9,
+    "mean": 0.5156,
+    "median": 0.5345,
+    "stdev": 0.0507,
+    "percentiles": {
+      "p25": 0.5284,
+      "p75": 0.5345,
+      "p90": 0.5371
+    }
+  },
+  "fruit essence:plant": {
+    "categories": [
+      "fruit essence",
+      "plant"
+    ],
+    "pairingCount": 40,
+    "mean": 0.4954,
+    "median": 0.5287,
+    "stdev": 0.11,
+    "percentiles": {
+      "p25": 0.5246,
+      "p75": 0.5345,
+      "p90": 0.5345
+    }
+  },
+  "fruit:fruit essence": {
+    "categories": [
+      "fruit",
+      "fruit essence"
+    ],
+    "pairingCount": 73,
+    "mean": 0.427,
+    "median": 0.4808,
+    "stdev": 0.1502,
+    "percentiles": {
+      "p25": 0.4243,
+      "p75": 0.5272,
+      "p90": 0.5345
+    }
+  },
+  "cabbage:fruit essence": {
+    "categories": [
+      "cabbage",
+      "fruit essence"
+    ],
+    "pairingCount": 16,
+    "mean": 0.4975,
+    "median": 0.5196,
+    "stdev": 0.0435,
+    "percentiles": {
+      "p25": 0.4747,
+      "p75": 0.5345,
+      "p90": 0.5345
+    }
+  },
+  "fruit essence:fungus": {
+    "categories": [
+      "fruit essence",
+      "fungus"
+    ],
+    "pairingCount": 10,
+    "mean": 0.4766,
+    "median": 0.5314,
+    "stdev": 0.1502,
+    "percentiles": {
+      "p25": 0.5278,
+      "p75": 0.5345,
+      "p90": 0.5345
+    }
+  },
+  "fruit essence:nut": {
+    "categories": [
+      "fruit essence",
+      "nut"
+    ],
+    "pairingCount": 21,
+    "mean": 0.4766,
+    "median": 0.5054,
+    "stdev": 0.1,
+    "percentiles": {
+      "p25": 0.4771,
+      "p75": 0.5345,
+      "p90": 0.5345
+    }
+  },
+  "fish:fruit essence": {
+    "categories": [
+      "fish",
+      "fruit essence"
+    ],
+    "pairingCount": 11,
+    "mean": 0.2698,
+    "median": 0.0761,
+    "stdev": 0.2527,
+    "percentiles": {
+      "p25": 0.0323,
+      "p75": 0.5345,
+      "p90": 0.5345
+    }
+  },
+  "fruit essence:plant derivative": {
+    "categories": [
+      "fruit essence",
+      "plant derivative"
+    ],
+    "pairingCount": 9,
+    "mean": 0.2209,
+    "median": 0.1095,
+    "stdev": 0.2285,
+    "percentiles": {
+      "p25": 0.0432,
+      "p75": 0.4974,
+      "p90": 0.5345
+    }
+  },
+  "flower:fruit essence": {
+    "categories": [
+      "flower",
+      "fruit essence"
+    ],
+    "pairingCount": 7,
+    "mean": 0.3779,
+    "median": 0.511,
+    "stdev": 0.2255,
+    "percentiles": {
+      "p25": 0.0628,
+      "p75": 0.5345,
+      "p90": 0.5345
+    }
+  },
+  "fruit essence:vegetable": {
+    "categories": [
+      "fruit essence",
+      "vegetable"
+    ],
+    "pairingCount": 25,
+    "mean": 0.4514,
+    "median": 0.4921,
+    "stdev": 0.1234,
+    "percentiles": {
+      "p25": 0.452,
+      "p75": 0.5222,
+      "p90": 0.5314
+    }
+  },
+  "fruit essence:legume": {
+    "categories": [
+      "fruit essence",
+      "legume"
+    ],
+    "pairingCount": 21,
+    "mean": 0.4903,
+    "median": 0.5257,
+    "stdev": 0.0936,
+    "percentiles": {
+      "p25": 0.5054,
+      "p75": 0.5314,
+      "p90": 0.5345
+    }
+  },
+  "fruit essence:seafood": {
+    "categories": [
+      "fruit essence",
+      "seafood"
+    ],
+    "pairingCount": 15,
+    "mean": 0.258,
+    "median": 0.1085,
+    "stdev": 0.2285,
+    "percentiles": {
+      "p25": 0.0632,
+      "p75": 0.5227,
+      "p90": 0.5345
+    }
+  },
+  "fruit essence:gourd": {
+    "categories": [
+      "fruit essence",
+      "gourd"
+    ],
+    "pairingCount": 8,
+    "mean": 0.505,
+    "median": 0.5168,
+    "stdev": 0.0313,
+    "percentiles": {
+      "p25": 0.4798,
+      "p75": 0.5314,
+      "p90": 0.5345
+    }
+  },
+  "maize:nut": {
+    "categories": [
+      "maize",
+      "nut"
+    ],
+    "pairingCount": 99,
+    "mean": 0.1423,
+    "median": 0.0611,
+    "stdev": 0.1727,
+    "percentiles": {
+      "p25": 0.0377,
+      "p75": 0.107,
+      "p90": 0.4813
+    }
+  },
+  "fruit essence:vegetable root": {
+    "categories": [
+      "fruit essence",
+      "vegetable root"
+    ],
+    "pairingCount": 8,
+    "mean": 0.4809,
+    "median": 0.487,
+    "stdev": 0.046,
+    "percentiles": {
+      "p25": 0.4677,
+      "p75": 0.5191,
+      "p90": 0.5287
+    }
+  },
+  "fruit essence:meat": {
+    "categories": [
+      "fruit essence",
+      "meat"
+    ],
+    "pairingCount": 7,
+    "mean": 0.1495,
+    "median": 0.096,
+    "stdev": 0.1686,
+    "percentiles": {
+      "p25": 0.078,
+      "p75": 0.1091,
+      "p90": 0.5287
+    }
+  },
+  "berry:vegetable fruit": {
+    "categories": [
+      "berry",
+      "vegetable fruit"
+    ],
+    "pairingCount": 94,
+    "mean": 0.3446,
+    "median": 0.3868,
+    "stdev": 0.1296,
+    "percentiles": {
+      "p25": 0.3395,
+      "p75": 0.4266,
+      "p90": 0.4351
+    }
+  },
+  "bakery:fruit essence": {
+    "categories": [
+      "bakery",
+      "fruit essence"
+    ],
+    "pairingCount": 6,
+    "mean": 0.2997,
+    "median": 0.2984,
+    "stdev": 0.2431,
+    "percentiles": {
+      "p25": 0.0737,
+      "p75": 0.5284,
+      "p90": 0.5284
+    }
+  },
+  "herb:maize": {
+    "categories": [
+      "herb",
+      "maize"
+    ],
+    "pairingCount": 213,
+    "mean": 0.1419,
+    "median": 0.0588,
+    "stdev": 0.1691,
+    "percentiles": {
+      "p25": 0.0406,
+      "p75": 0.0885,
+      "p90": 0.465
+    }
+  },
+  "vegetable:vegetable fruit": {
+    "categories": [
+      "vegetable",
+      "vegetable fruit"
+    ],
+    "pairingCount": 66,
+    "mean": 0.2962,
+    "median": 0.3526,
+    "stdev": 0.1569,
+    "percentiles": {
+      "p25": 0.0891,
+      "p75": 0.422,
+      "p90": 0.4521
+    }
+  },
+  "gourd:maize": {
+    "categories": [
+      "gourd",
+      "maize"
+    ],
+    "pairingCount": 34,
+    "mean": 0.1494,
+    "median": 0.0592,
+    "stdev": 0.1803,
+    "percentiles": {
+      "p25": 0.0417,
+      "p75": 0.0738,
+      "p90": 0.465
+    }
+  },
+  "vegetable fruit:vegetable root": {
+    "categories": [
+      "vegetable fruit",
+      "vegetable root"
+    ],
+    "pairingCount": 21,
+    "mean": 0.327,
+    "median": 0.3754,
+    "stdev": 0.1681,
+    "percentiles": {
+      "p25": 0.3395,
+      "p75": 0.4267,
+      "p90": 0.4803
+    }
+  },
+  "fruit citrus:vegetable stem": {
+    "categories": [
+      "fruit citrus",
+      "vegetable stem"
+    ],
+    "pairingCount": 7,
+    "mean": 0.384,
+    "median": 0.4249,
+    "stdev": 0.1532,
+    "percentiles": {
+      "p25": 0.3779,
+      "p75": 0.5,
+      "p90": 0.5081
+    }
+  },
+  "fruit citrus:fruit essence": {
+    "categories": [
+      "fruit citrus",
+      "fruit essence"
+    ],
+    "pairingCount": 7,
+    "mean": 0.3802,
+    "median": 0.4202,
+    "stdev": 0.1461,
+    "percentiles": {
+      "p25": 0.3797,
+      "p75": 0.4638,
+      "p90": 0.5079
+    }
+  },
+  "maize:vegetable root": {
+    "categories": [
+      "maize",
+      "vegetable root"
+    ],
+    "pairingCount": 38,
+    "mean": 0.1413,
+    "median": 0.0567,
+    "stdev": 0.1749,
+    "percentiles": {
+      "p25": 0.0448,
+      "p75": 0.0791,
+      "p90": 0.4757
+    }
+  },
+  "cabbage:maize": {
+    "categories": [
+      "cabbage",
+      "maize"
+    ],
+    "pairingCount": 74,
+    "mean": 0.1424,
+    "median": 0.0611,
+    "stdev": 0.1722,
+    "percentiles": {
+      "p25": 0.0417,
+      "p75": 0.0843,
+      "p90": 0.465
+    }
+  },
+  "berry:maize": {
+    "categories": [
+      "berry",
+      "maize"
+    ],
+    "pairingCount": 176,
+    "mean": 0.1438,
+    "median": 0.0569,
+    "stdev": 0.1715,
+    "percentiles": {
+      "p25": 0.04,
+      "p75": 0.1014,
+      "p90": 0.465
+    }
+  },
+  "legume:maize": {
+    "categories": [
+      "legume",
+      "maize"
+    ],
+    "pairingCount": 100,
+    "mean": 0.1411,
+    "median": 0.0611,
+    "stdev": 0.1665,
+    "percentiles": {
+      "p25": 0.0388,
+      "p75": 0.1197,
+      "p90": 0.465
+    }
+  },
+  "beverage alcoholic:fungus": {
+    "categories": [
+      "beverage alcoholic",
+      "fungus"
+    ],
+    "pairingCount": 394,
+    "mean": 0.083,
+    "median": 0.063,
+    "stdev": 0.068,
+    "percentiles": {
+      "p25": 0.0504,
+      "p75": 0.0821,
+      "p90": 0.1267
+    }
+  },
+  "beverage caffeinated:plant derivative": {
+    "categories": [
+      "beverage caffeinated",
+      "plant derivative"
+    ],
+    "pairingCount": 33,
+    "mean": 0.1088,
+    "median": 0.0588,
+    "stdev": 0.1194,
+    "percentiles": {
+      "p25": 0.0408,
+      "p75": 0.1053,
+      "p90": 0.2222
+    }
+  },
+  "fungus:maize": {
+    "categories": [
+      "fungus",
+      "maize"
+    ],
+    "pairingCount": 49,
+    "mean": 0.1446,
+    "median": 0.0615,
+    "stdev": 0.1701,
+    "percentiles": {
+      "p25": 0.0426,
+      "p75": 0.1098,
+      "p90": 0.47
+    }
+  },
+  "maize:maize": {
+    "categories": [
+      "maize",
+      "maize"
+    ],
+    "pairingCount": 9,
+    "mean": 0.1392,
+    "median": 0.1061,
+    "stdev": 0.137,
+    "percentiles": {
+      "p25": 0.0837,
+      "p75": 0.1132,
+      "p90": 0.5
+    }
+  },
+  "maize:plant": {
+    "categories": [
+      "maize",
+      "plant"
+    ],
+    "pairingCount": 187,
+    "mean": 0.1329,
+    "median": 0.0569,
+    "stdev": 0.1679,
+    "percentiles": {
+      "p25": 0.032,
+      "p75": 0.0687,
+      "p90": 0.465
+    }
+  },
+  "flower:maize": {
+    "categories": [
+      "flower",
+      "maize"
+    ],
+    "pairingCount": 27,
+    "mean": 0.13,
+    "median": 0.0569,
+    "stdev": 0.1676,
+    "percentiles": {
+      "p25": 0.0392,
+      "p75": 0.0909,
+      "p90": 0.4683
+    }
+  },
+  "herb:vegetable fruit": {
+    "categories": [
+      "herb",
+      "vegetable fruit"
+    ],
+    "pairingCount": 145,
+    "mean": 0.2743,
+    "median": 0.3432,
+    "stdev": 0.1651,
+    "percentiles": {
+      "p25": 0.0641,
+      "p75": 0.422,
+      "p90": 0.4342
+    }
+  },
+  "maize:spice": {
+    "categories": [
+      "maize",
+      "spice"
+    ],
+    "pairingCount": 96,
+    "mean": 0.1323,
+    "median": 0.0547,
+    "stdev": 0.1561,
+    "percentiles": {
+      "p25": 0.0417,
+      "p75": 0.0878,
+      "p90": 0.4291
+    }
+  },
+  "essential oil:fruit essence": {
+    "categories": [
+      "essential oil",
+      "fruit essence"
+    ],
+    "pairingCount": 20,
+    "mean": 0.1746,
+    "median": 0.0651,
+    "stdev": 0.1784,
+    "percentiles": {
+      "p25": 0.0512,
+      "p75": 0.4102,
+      "p90": 0.4469
+    }
+  },
+  "essential oil:vegetable stem": {
+    "categories": [
+      "essential oil",
+      "vegetable stem"
+    ],
+    "pairingCount": 17,
+    "mean": 0.1834,
+    "median": 0.0618,
+    "stdev": 0.184,
+    "percentiles": {
+      "p25": 0.0407,
+      "p75": 0.3909,
+      "p90": 0.4459
+    }
+  },
+  "nut:vegetable fruit": {
+    "categories": [
+      "nut",
+      "vegetable fruit"
+    ],
+    "pairingCount": 47,
+    "mean": 0.351,
+    "median": 0.3841,
+    "stdev": 0.1326,
+    "percentiles": {
+      "p25": 0.3432,
+      "p75": 0.4312,
+      "p90": 0.4688
+    }
+  },
+  "fruit essence:spice": {
+    "categories": [
+      "fruit essence",
+      "spice"
+    ],
+    "pairingCount": 22,
+    "mean": 0.3931,
+    "median": 0.411,
+    "stdev": 0.0942,
+    "percentiles": {
+      "p25": 0.3483,
+      "p75": 0.442,
+      "p90": 0.47
+    }
+  },
+  "fruit:vegetable fruit": {
+    "categories": [
+      "fruit",
+      "vegetable fruit"
+    ],
+    "pairingCount": 183,
+    "mean": 0.2878,
+    "median": 0.3577,
+    "stdev": 0.1639,
+    "percentiles": {
+      "p25": 0.0639,
+      "p75": 0.4198,
+      "p90": 0.4358
+    }
+  },
+  "plant:vegetable fruit": {
+    "categories": [
+      "plant",
+      "vegetable fruit"
+    ],
+    "pairingCount": 91,
+    "mean": 0.3349,
+    "median": 0.3506,
+    "stdev": 0.1299,
+    "percentiles": {
+      "p25": 0.3419,
+      "p75": 0.4266,
+      "p90": 0.4312
+    }
+  },
+  "fruit citrus:maize": {
+    "categories": [
+      "fruit citrus",
+      "maize"
+    ],
+    "pairingCount": 30,
+    "mean": 0.1307,
+    "median": 0.0531,
+    "stdev": 0.1541,
+    "percentiles": {
+      "p25": 0.0377,
+      "p75": 0.1047,
+      "p90": 0.4304
+    }
+  },
+  "beverage alcoholic:vegetable root": {
+    "categories": [
+      "beverage alcoholic",
+      "vegetable root"
+    ],
+    "pairingCount": 313,
+    "mean": 0.0803,
+    "median": 0.0651,
+    "stdev": 0.0639,
+    "percentiles": {
+      "p25": 0.0526,
+      "p75": 0.087,
+      "p90": 0.1091
+    }
+  },
+  "cereal:vegetable fruit": {
+    "categories": [
+      "cereal",
+      "vegetable fruit"
+    ],
+    "pairingCount": 48,
+    "mean": 0.2985,
+    "median": 0.3469,
+    "stdev": 0.1577,
+    "percentiles": {
+      "p25": 0.1148,
+      "p75": 0.4266,
+      "p90": 0.4418
+    }
+  },
+  "gourd:vegetable fruit": {
+    "categories": [
+      "gourd",
+      "vegetable fruit"
+    ],
+    "pairingCount": 20,
+    "mean": 0.3228,
+    "median": 0.3653,
+    "stdev": 0.15,
+    "percentiles": {
+      "p25": 0.3402,
+      "p75": 0.4247,
+      "p90": 0.4679
+    }
+  },
+  "essential oil:maize": {
+    "categories": [
+      "essential oil",
+      "maize"
+    ],
+    "pairingCount": 68,
+    "mean": 0.0931,
+    "median": 0.0533,
+    "stdev": 0.1084,
+    "percentiles": {
+      "p25": 0.0413,
+      "p75": 0.0893,
+      "p90": 0.1324
+    }
+  },
+  "cabbage:vegetable fruit": {
+    "categories": [
+      "cabbage",
+      "vegetable fruit"
+    ],
+    "pairingCount": 35,
+    "mean": 0.3653,
+    "median": 0.3972,
+    "stdev": 0.1078,
+    "percentiles": {
+      "p25": 0.3432,
+      "p75": 0.4266,
+      "p90": 0.4404
+    }
+  },
+  "flower:vegetable fruit": {
+    "categories": [
+      "flower",
+      "vegetable fruit"
+    ],
+    "pairingCount": 18,
+    "mean": 0.245,
+    "median": 0.3432,
+    "stdev": 0.1768,
+    "percentiles": {
+      "p25": 0.0533,
+      "p75": 0.4241,
+      "p90": 0.4414
+    }
+  },
+  "maize:seed": {
+    "categories": [
+      "maize",
+      "seed"
+    ],
+    "pairingCount": 14,
+    "mean": 0.1457,
+    "median": 0.0784,
+    "stdev": 0.1541,
+    "percentiles": {
+      "p25": 0.0645,
+      "p75": 0.1284,
+      "p90": 0.4435
+    }
+  },
+  "dairy:vegetable root": {
+    "categories": [
+      "dairy",
+      "vegetable root"
+    ],
+    "pairingCount": 282,
+    "mean": 0.0979,
+    "median": 0.0952,
+    "stdev": 0.063,
+    "percentiles": {
+      "p25": 0.0829,
+      "p75": 0.1091,
+      "p90": 0.1182
+    }
+  },
+  "legume:vegetable fruit": {
+    "categories": [
+      "legume",
+      "vegetable fruit"
+    ],
+    "pairingCount": 47,
+    "mean": 0.3498,
+    "median": 0.3887,
+    "stdev": 0.1264,
+    "percentiles": {
+      "p25": 0.3419,
+      "p75": 0.4292,
+      "p90": 0.445
+    }
+  },
+  "essential oil:vegetable fruit": {
+    "categories": [
+      "essential oil",
+      "vegetable fruit"
+    ],
+    "pairingCount": 80,
+    "mean": 0.1074,
+    "median": 0.057,
+    "stdev": 0.1194,
+    "percentiles": {
+      "p25": 0.0426,
+      "p75": 0.0897,
+      "p90": 0.3594
+    }
+  },
+  "dairy:gourd": {
+    "categories": [
+      "dairy",
+      "gourd"
+    ],
+    "pairingCount": 268,
+    "mean": 0.0945,
+    "median": 0.0895,
+    "stdev": 0.0616,
+    "percentiles": {
+      "p25": 0.0826,
+      "p75": 0.0963,
+      "p90": 0.1082
+    }
+  },
+  "plant derivative:vegetable fruit": {
+    "categories": [
+      "plant derivative",
+      "vegetable fruit"
+    ],
+    "pairingCount": 26,
+    "mean": 0.1351,
+    "median": 0.0571,
+    "stdev": 0.1478,
+    "percentiles": {
+      "p25": 0.0394,
+      "p75": 0.1228,
+      "p90": 0.4266
+    }
+  },
+  "dairy:legume": {
+    "categories": [
+      "dairy",
+      "legume"
+    ],
+    "pairingCount": 748,
+    "mean": 0.1091,
+    "median": 0.0895,
+    "stdev": 0.0732,
+    "percentiles": {
+      "p25": 0.0783,
+      "p75": 0.1,
+      "p90": 0.2066
+    }
+  },
+  "maize:vegetable fruit": {
+    "categories": [
+      "maize",
+      "vegetable fruit"
+    ],
+    "pairingCount": 10,
+    "mean": 0.1397,
+    "median": 0.0738,
+    "stdev": 0.1474,
+    "percentiles": {
+      "p25": 0.0625,
+      "p75": 0.0931,
+      "p90": 0.4514
+    }
+  },
+  "fruit citrus:vegetable fruit": {
+    "categories": [
+      "fruit citrus",
+      "vegetable fruit"
+    ],
+    "pairingCount": 29,
+    "mean": 0.1907,
+    "median": 0.0756,
+    "stdev": 0.1683,
+    "percentiles": {
+      "p25": 0.0493,
+      "p75": 0.3509,
+      "p90": 0.4361
+    }
+  },
+  "cabbage:dairy": {
+    "categories": [
+      "cabbage",
+      "dairy"
+    ],
+    "pairingCount": 549,
+    "mean": 0.0996,
+    "median": 0.0913,
+    "stdev": 0.0623,
+    "percentiles": {
+      "p25": 0.0828,
+      "p75": 0.1096,
+      "p90": 0.1327
+    }
+  },
+  "beverage alcoholic:flower": {
+    "categories": [
+      "beverage alcoholic",
+      "flower"
+    ],
+    "pairingCount": 250,
+    "mean": 0.07,
+    "median": 0.0551,
+    "stdev": 0.0549,
+    "percentiles": {
+      "p25": 0.0465,
+      "p75": 0.0778,
+      "p90": 0.0924
+    }
+  },
+  "beverage alcoholic:gourd": {
+    "categories": [
+      "beverage alcoholic",
+      "gourd"
+    ],
+    "pairingCount": 307,
+    "mean": 0.0735,
+    "median": 0.0565,
+    "stdev": 0.0627,
+    "percentiles": {
+      "p25": 0.0462,
+      "p75": 0.0776,
+      "p90": 0.0942
+    }
+  },
+  "beverage alcoholic:cabbage": {
+    "categories": [
+      "beverage alcoholic",
+      "cabbage"
+    ],
+    "pairingCount": 620,
+    "mean": 0.0793,
+    "median": 0.0675,
+    "stdev": 0.0619,
+    "percentiles": {
+      "p25": 0.05,
+      "p75": 0.0817,
+      "p90": 0.117
+    }
+  },
+  "beverage alcoholic:legume": {
+    "categories": [
+      "beverage alcoholic",
+      "legume"
+    ],
+    "pairingCount": 822,
+    "mean": 0.0881,
+    "median": 0.0707,
+    "stdev": 0.0708,
+    "percentiles": {
+      "p25": 0.047,
+      "p75": 0.0867,
+      "p90": 0.1845
+    }
+  },
+  "vegetable fruit:vegetable tuber": {
+    "categories": [
+      "vegetable fruit",
+      "vegetable tuber"
+    ],
+    "pairingCount": 20,
+    "mean": 0.359,
+    "median": 0.3947,
+    "stdev": 0.1175,
+    "percentiles": {
+      "p25": 0.3432,
+      "p75": 0.4358,
+      "p90": 0.4369
+    }
+  },
+  "beverage alcoholic:plant": {
+    "categories": [
+      "beverage alcoholic",
+      "plant"
+    ],
+    "pairingCount": 1542,
+    "mean": 0.0752,
+    "median": 0.0579,
+    "stdev": 0.0625,
+    "percentiles": {
+      "p25": 0.0462,
+      "p75": 0.0778,
+      "p90": 0.112
+    }
+  },
+  "dairy:flower": {
+    "categories": [
+      "dairy",
+      "flower"
+    ],
+    "pairingCount": 231,
+    "mean": 0.0835,
+    "median": 0.0878,
+    "stdev": 0.0547,
+    "percentiles": {
+      "p25": 0.0536,
+      "p75": 0.094,
+      "p90": 0.1005
+    }
+  },
+  "bakery:vegetable fruit": {
+    "categories": [
+      "bakery",
+      "vegetable fruit"
+    ],
+    "pairingCount": 20,
+    "mean": 0.1627,
+    "median": 0.0766,
+    "stdev": 0.1625,
+    "percentiles": {
+      "p25": 0.042,
+      "p75": 0.3506,
+      "p90": 0.4358
+    }
+  },
+  "fish:vegetable fruit": {
+    "categories": [
+      "fish",
+      "vegetable fruit"
+    ],
+    "pairingCount": 26,
+    "mean": 0.1827,
+    "median": 0.0725,
+    "stdev": 0.1671,
+    "percentiles": {
+      "p25": 0.05,
+      "p75": 0.3432,
+      "p90": 0.4266
+    }
+  },
+  "fungus:vegetable fruit": {
+    "categories": [
+      "fungus",
+      "vegetable fruit"
+    ],
+    "pairingCount": 21,
+    "mean": 0.3388,
+    "median": 0.3577,
+    "stdev": 0.1326,
+    "percentiles": {
+      "p25": 0.3432,
+      "p75": 0.4266,
+      "p90": 0.4312
+    }
+  },
+  "dairy:plant": {
+    "categories": [
+      "dairy",
+      "plant"
+    ],
+    "pairingCount": 1329,
+    "mean": 0.0955,
+    "median": 0.0891,
+    "stdev": 0.0619,
+    "percentiles": {
+      "p25": 0.0786,
+      "p75": 0.095,
+      "p90": 0.1082
+    }
+  },
+  "seafood:vegetable fruit": {
+    "categories": [
+      "seafood",
+      "vegetable fruit"
+    ],
+    "pairingCount": 34,
+    "mean": 0.1787,
+    "median": 0.0851,
+    "stdev": 0.16,
+    "percentiles": {
+      "p25": 0.0511,
+      "p75": 0.3469,
+      "p90": 0.4266
+    }
+  },
+  "additive:vegetable fruit": {
+    "categories": [
+      "additive",
+      "vegetable fruit"
+    ],
+    "pairingCount": 8,
+    "mean": 0.2376,
+    "median": 0.2742,
+    "stdev": 0.1685,
+    "percentiles": {
+      "p25": 0.0673,
+      "p75": 0.4266,
+      "p90": 0.4266
+    }
+  },
+  "meat:vegetable fruit": {
+    "categories": [
+      "meat",
+      "vegetable fruit"
+    ],
+    "pairingCount": 18,
+    "mean": 0.1173,
+    "median": 0.0865,
+    "stdev": 0.1046,
+    "percentiles": {
+      "p25": 0.0558,
+      "p75": 0.1453,
+      "p90": 0.3395
+    }
+  },
+  "beverage:vegetable fruit": {
+    "categories": [
+      "beverage",
+      "vegetable fruit"
+    ],
+    "pairingCount": 8,
+    "mean": 0.1458,
+    "median": 0.0789,
+    "stdev": 0.1497,
+    "percentiles": {
+      "p25": 0.0554,
+      "p75": 0.3395,
+      "p90": 0.422
+    }
+  },
+  "seed:vegetable fruit": {
+    "categories": [
+      "seed",
+      "vegetable fruit"
+    ],
+    "pairingCount": 11,
+    "mean": 0.231,
+    "median": 0.3474,
+    "stdev": 0.1739,
+    "percentiles": {
+      "p25": 0.042,
+      "p75": 0.378,
+      "p90": 0.4113
+    }
+  },
+  "beverage alcoholic:fruit citrus": {
+    "categories": [
+      "beverage alcoholic",
+      "fruit citrus"
+    ],
+    "pairingCount": 294,
+    "mean": 0.0789,
+    "median": 0.0642,
+    "stdev": 0.0519,
+    "percentiles": {
+      "p25": 0.0479,
+      "p75": 0.098,
+      "p90": 0.1216
+    }
+  },
+  "beverage alcoholic:seed": {
+    "categories": [
+      "beverage alcoholic",
+      "seed"
+    ],
+    "pairingCount": 117,
+    "mean": 0.1251,
+    "median": 0.1051,
+    "stdev": 0.071,
+    "percentiles": {
+      "p25": 0.0838,
+      "p75": 0.1319,
+      "p90": 0.2264
+    }
+  },
+  "dairy:fruit citrus": {
+    "categories": [
+      "dairy",
+      "fruit citrus"
+    ],
+    "pairingCount": 248,
+    "mean": 0.0974,
+    "median": 0.1007,
+    "stdev": 0.053,
+    "percentiles": {
+      "p25": 0.0743,
+      "p75": 0.114,
+      "p90": 0.1255
+    }
+  },
+  "dairy:seed": {
+    "categories": [
+      "dairy",
+      "seed"
+    ],
+    "pairingCount": 108,
+    "mean": 0.1303,
+    "median": 0.1303,
+    "stdev": 0.0698,
+    "percentiles": {
+      "p25": 0.1046,
+      "p75": 0.1932,
+      "p90": 0.207
+    }
+  },
+  "beverage alcoholic:essential oil": {
+    "categories": [
+      "beverage alcoholic",
+      "essential oil"
+    ],
+    "pairingCount": 724,
+    "mean": 0.0678,
+    "median": 0.0557,
+    "stdev": 0.0415,
+    "percentiles": {
+      "p25": 0.0414,
+      "p75": 0.0848,
+      "p90": 0.1082
+    }
+  },
+  "dairy:essential oil": {
+    "categories": [
+      "dairy",
+      "essential oil"
+    ],
+    "pairingCount": 552,
+    "mean": 0.0834,
+    "median": 0.0769,
+    "stdev": 0.0549,
+    "percentiles": {
+      "p25": 0.0435,
+      "p75": 0.1062,
+      "p90": 0.1241
+    }
+  },
+  "dairy:fruit-berry": {
+    "categories": [
+      "dairy",
+      "fruit-berry"
+    ],
+    "pairingCount": 33,
+    "mean": 0.1257,
+    "median": 0.1303,
+    "stdev": 0.0571,
+    "percentiles": {
+      "p25": 0.127,
+      "p75": 0.1341,
+      "p90": 0.1478
+    }
+  },
+  "beverage alcoholic:fruit-berry": {
+    "categories": [
+      "beverage alcoholic",
+      "fruit-berry"
+    ],
+    "pairingCount": 38,
+    "mean": 0.1012,
+    "median": 0.0895,
+    "stdev": 0.0558,
+    "percentiles": {
+      "p25": 0.0622,
+      "p75": 0.1195,
+      "p90": 0.1284
+    }
+  },
+  "beverage alcoholic:vegetable stem": {
+    "categories": [
+      "beverage alcoholic",
+      "vegetable stem"
+    ],
+    "pairingCount": 39,
+    "mean": 0.1091,
+    "median": 0.1107,
+    "stdev": 0.0567,
+    "percentiles": {
+      "p25": 0.0735,
+      "p75": 0.1232,
+      "p90": 0.1553
+    }
+  },
+  "dairy:vegetable stem": {
+    "categories": [
+      "dairy",
+      "vegetable stem"
+    ],
+    "pairingCount": 34,
+    "mean": 0.139,
+    "median": 0.1433,
+    "stdev": 0.0551,
+    "percentiles": {
+      "p25": 0.14,
+      "p75": 0.1538,
+      "p90": 0.1704
+    }
+  },
+  "dairy:fruit essence": {
+    "categories": [
+      "dairy",
+      "fruit essence"
+    ],
+    "pairingCount": 32,
+    "mean": 0.1632,
+    "median": 0.1755,
+    "stdev": 0.0559,
+    "percentiles": {
+      "p25": 0.1706,
+      "p75": 0.1803,
+      "p90": 0.1878
+    }
+  },
+  "beverage alcoholic:fruit essence": {
+    "categories": [
+      "beverage alcoholic",
+      "fruit essence"
+    ],
+    "pairingCount": 39,
+    "mean": 0.1303,
+    "median": 0.1417,
+    "stdev": 0.0589,
+    "percentiles": {
+      "p25": 0.0766,
+      "p75": 0.1629,
+      "p90": 0.1887
+    }
+  },
+  "beverage caffeinated:fungus": {
+    "categories": [
+      "beverage caffeinated",
+      "fungus"
+    ],
+    "pairingCount": 25,
+    "mean": 0.0855,
+    "median": 0.0704,
+    "stdev": 0.0615,
+    "percentiles": {
+      "p25": 0.0584,
+      "p75": 0.0868,
+      "p90": 0.1255
+    }
+  },
+  "dairy:vegetable fruit": {
+    "categories": [
+      "dairy",
+      "vegetable fruit"
+    ],
+    "pairingCount": 73,
+    "mean": 0.1277,
+    "median": 0.1242,
+    "stdev": 0.0592,
+    "percentiles": {
+      "p25": 0.1078,
+      "p75": 0.1672,
+      "p90": 0.184
+    }
+  },
+  "beverage alcoholic:vegetable fruit": {
+    "categories": [
+      "beverage alcoholic",
+      "vegetable fruit"
+    ],
+    "pairingCount": 89,
+    "mean": 0.1128,
+    "median": 0.0987,
+    "stdev": 0.0649,
+    "percentiles": {
+      "p25": 0.0591,
+      "p75": 0.1527,
+      "p90": 0.1981
+    }
+  },
+  "beverage caffeinated:seed": {
+    "categories": [
+      "beverage caffeinated",
+      "seed"
+    ],
+    "pairingCount": 11,
+    "mean": 0.0941,
+    "median": 0.0767,
+    "stdev": 0.0735,
+    "percentiles": {
+      "p25": 0.0443,
+      "p75": 0.1047,
+      "p90": 0.1599
+    }
+  },
+  "beverage caffeinated:nut": {
+    "categories": [
+      "beverage caffeinated",
+      "nut"
+    ],
+    "pairingCount": 57,
+    "mean": 0.08,
+    "median": 0.0658,
+    "stdev": 0.0449,
+    "percentiles": {
+      "p25": 0.0538,
+      "p75": 0.0997,
+      "p90": 0.1243
+    }
+  },
+  "beverage caffeinated:plant": {
+    "categories": [
+      "beverage caffeinated",
+      "plant"
+    ],
+    "pairingCount": 85,
+    "mean": 0.0755,
+    "median": 0.0806,
+    "stdev": 0.0279,
+    "percentiles": {
+      "p25": 0.0584,
+      "p75": 0.0838,
+      "p90": 0.1014
+    }
+  },
+  "beverage caffeinated:legume": {
+    "categories": [
+      "beverage caffeinated",
+      "legume"
+    ],
+    "pairingCount": 53,
+    "mean": 0.0848,
+    "median": 0.0727,
+    "stdev": 0.0417,
+    "percentiles": {
+      "p25": 0.0588,
+      "p75": 0.095,
+      "p90": 0.1465
+    }
+  },
+  "beverage caffeinated:vegetable fruit": {
+    "categories": [
+      "beverage caffeinated",
+      "vegetable fruit"
+    ],
+    "pairingCount": 11,
+    "mean": 0.0853,
+    "median": 0.0659,
+    "stdev": 0.0624,
+    "percentiles": {
+      "p25": 0.0429,
+      "p75": 0.1065,
+      "p90": 0.1907
+    }
+  },
+  "beverage caffeinated:fruit": {
+    "categories": [
+      "beverage caffeinated",
+      "fruit"
+    ],
+    "pairingCount": 209,
+    "mean": 0.0754,
+    "median": 0.0636,
+    "stdev": 0.0371,
+    "percentiles": {
+      "p25": 0.0463,
+      "p75": 0.0947,
+      "p90": 0.1306
+    }
+  },
+  "beverage caffeinated:vegetable stem": {
+    "categories": [
+      "beverage caffeinated",
+      "vegetable stem"
+    ],
+    "pairingCount": 5,
+    "mean": 0.0872,
+    "median": 0.0573,
+    "stdev": 0.0564,
+    "percentiles": {
+      "p25": 0.0542,
+      "p75": 0.1061,
+      "p90": 0.1779
+    }
+  },
+  "beverage caffeinated:herb": {
+    "categories": [
+      "beverage caffeinated",
+      "herb"
+    ],
+    "pairingCount": 122,
+    "mean": 0.0718,
+    "median": 0.0667,
+    "stdev": 0.0263,
+    "percentiles": {
+      "p25": 0.057,
+      "p75": 0.0878,
+      "p90": 0.1009
+    }
+  },
+  "berry:beverage caffeinated": {
+    "categories": [
+      "berry",
+      "beverage caffeinated"
+    ],
+    "pairingCount": 106,
+    "mean": 0.0755,
+    "median": 0.0628,
+    "stdev": 0.0313,
+    "percentiles": {
+      "p25": 0.058,
+      "p75": 0.0866,
+      "p90": 0.1232
+    }
+  },
+  "beverage caffeinated:spice": {
+    "categories": [
+      "beverage caffeinated",
+      "spice"
+    ],
+    "pairingCount": 71,
+    "mean": 0.0617,
+    "median": 0.0481,
+    "stdev": 0.0311,
+    "percentiles": {
+      "p25": 0.0358,
+      "p75": 0.0872,
+      "p90": 0.102
+    }
+  },
+  "beverage caffeinated:essential oil": {
+    "categories": [
+      "beverage caffeinated",
+      "essential oil"
+    ],
+    "pairingCount": 61,
+    "mean": 0.0605,
+    "median": 0.0552,
+    "stdev": 0.0281,
+    "percentiles": {
+      "p25": 0.037,
+      "p75": 0.078,
+      "p90": 0.0962
+    }
+  },
+  "beverage caffeinated:cabbage": {
+    "categories": [
+      "beverage caffeinated",
+      "cabbage"
+    ],
+    "pairingCount": 41,
+    "mean": 0.0728,
+    "median": 0.0657,
+    "stdev": 0.0284,
+    "percentiles": {
+      "p25": 0.0573,
+      "p75": 0.0864,
+      "p90": 0.1163
+    }
+  },
+  "beverage caffeinated:gourd": {
+    "categories": [
+      "beverage caffeinated",
+      "gourd"
+    ],
+    "pairingCount": 18,
+    "mean": 0.073,
+    "median": 0.0715,
+    "stdev": 0.0245,
+    "percentiles": {
+      "p25": 0.0584,
+      "p75": 0.0838,
+      "p90": 0.1108
+    }
+  },
+  "beverage caffeinated:vegetable root": {
+    "categories": [
+      "beverage caffeinated",
+      "vegetable root"
+    ],
+    "pairingCount": 19,
+    "mean": 0.0758,
+    "median": 0.0708,
+    "stdev": 0.0311,
+    "percentiles": {
+      "p25": 0.0488,
+      "p75": 0.1036,
+      "p90": 0.122
+    }
+  },
+  "dish:legume": {
+    "categories": [
+      "dish",
+      "legume"
+    ],
+    "pairingCount": 570,
+    "mean": 0.036,
+    "median": 0.0319,
+    "stdev": 0.007,
+    "percentiles": {
+      "p25": 0.0316,
+      "p75": 0.04,
+      "p90": 0.0421
+    }
+  },
+  "dish:fruit": {
+    "categories": [
+      "dish",
+      "fruit"
+    ],
+    "pairingCount": 1232,
+    "mean": 0.04,
+    "median": 0.0328,
+    "stdev": 0.0154,
+    "percentiles": {
+      "p25": 0.0316,
+      "p75": 0.0396,
+      "p90": 0.0645
+    }
+  },
+  "beverage caffeinated:fruit citrus": {
+    "categories": [
+      "beverage caffeinated",
+      "fruit citrus"
+    ],
+    "pairingCount": 20,
+    "mean": 0.0653,
+    "median": 0.0655,
+    "stdev": 0.0258,
+    "percentiles": {
+      "p25": 0.0405,
+      "p75": 0.0896,
+      "p90": 0.102
+    }
+  },
+  "beverage caffeinated:beverage caffeinated": {
+    "categories": [
+      "beverage caffeinated",
+      "beverage caffeinated"
+    ],
+    "pairingCount": 7,
+    "mean": 0.0621,
+    "median": 0.0617,
+    "stdev": 0.0268,
+    "percentiles": {
+      "p25": 0.037,
+      "p75": 0.0922,
+      "p90": 0.1009
+    }
+  },
+  "beverage caffeinated:flower": {
+    "categories": [
+      "beverage caffeinated",
+      "flower"
+    ],
+    "pairingCount": 16,
+    "mean": 0.0676,
+    "median": 0.0622,
+    "stdev": 0.019,
+    "percentiles": {
+      "p25": 0.0588,
+      "p75": 0.0838,
+      "p90": 0.0944
+    }
+  },
+  "dish:spice": {
+    "categories": [
+      "dish",
+      "spice"
+    ],
+    "pairingCount": 308,
+    "mean": 0.0544,
+    "median": 0.0488,
+    "stdev": 0.0167,
+    "percentiles": {
+      "p25": 0.0417,
+      "p75": 0.0652,
+      "p90": 0.075
+    }
+  },
+  "dish:essential oil": {
+    "categories": [
+      "dish",
+      "essential oil"
+    ],
+    "pairingCount": 106,
+    "mean": 0.0558,
+    "median": 0.0542,
+    "stdev": 0.0173,
+    "percentiles": {
+      "p25": 0.0385,
+      "p75": 0.0714,
+      "p90": 0.0769
+    }
+  },
+  "dish:herb": {
+    "categories": [
+      "dish",
+      "herb"
+    ],
+    "pairingCount": 785,
+    "mean": 0.0369,
+    "median": 0.0323,
+    "stdev": 0.0076,
+    "percentiles": {
+      "p25": 0.0316,
+      "p75": 0.0426,
+      "p90": 0.0465
+    }
+  },
+  "dish:plant": {
+    "categories": [
+      "dish",
+      "plant"
+    ],
+    "pairingCount": 1168,
+    "mean": 0.0347,
+    "median": 0.0319,
+    "stdev": 0.0061,
+    "percentiles": {
+      "p25": 0.0316,
+      "p75": 0.0333,
+      "p90": 0.0426
+    }
+  },
+  "berry:dish": {
+    "categories": [
+      "berry",
+      "dish"
+    ],
+    "pairingCount": 411,
+    "mean": 0.0337,
+    "median": 0.0319,
+    "stdev": 0.0045,
+    "percentiles": {
+      "p25": 0.0316,
+      "p75": 0.032,
+      "p90": 0.0421
+    }
+  },
+  "cabbage:dish": {
+    "categories": [
+      "cabbage",
+      "dish"
+    ],
+    "pairingCount": 451,
+    "mean": 0.0357,
+    "median": 0.032,
+    "stdev": 0.0055,
+    "percentiles": {
+      "p25": 0.0319,
+      "p75": 0.0417,
+      "p90": 0.0426
+    }
+  },
+  "dish:gourd": {
+    "categories": [
+      "dish",
+      "gourd"
+    ],
+    "pairingCount": 202,
+    "mean": 0.0357,
+    "median": 0.0319,
+    "stdev": 0.0061,
+    "percentiles": {
+      "p25": 0.0316,
+      "p75": 0.0392,
+      "p90": 0.0417
+    }
+  },
+  "dish:flower": {
+    "categories": [
+      "dish",
+      "flower"
+    ],
+    "pairingCount": 147,
+    "mean": 0.0368,
+    "median": 0.0357,
+    "stdev": 0.0058,
+    "percentiles": {
+      "p25": 0.0319,
+      "p75": 0.0396,
+      "p90": 0.049
+    }
+  },
+  "dish:nut": {
+    "categories": [
+      "dish",
+      "nut"
+    ],
+    "pairingCount": 553,
+    "mean": 0.0349,
+    "median": 0.0319,
+    "stdev": 0.0046,
+    "percentiles": {
+      "p25": 0.0316,
+      "p75": 0.037,
+      "p90": 0.0426
+    }
+  },
+  "dish:vegetable root": {
+    "categories": [
+      "dish",
+      "vegetable root"
+    ],
+    "pairingCount": 204,
+    "mean": 0.0375,
+    "median": 0.0379,
+    "stdev": 0.005,
+    "percentiles": {
+      "p25": 0.0354,
+      "p75": 0.0385,
+      "p90": 0.0442
+    }
+  },
+  "dish:fruit citrus": {
+    "categories": [
+      "dish",
+      "fruit citrus"
+    ],
+    "pairingCount": 52,
+    "mean": 0.0321,
+    "median": 0.031,
+    "stdev": 0.0031,
+    "percentiles": {
+      "p25": 0.0305,
+      "p75": 0.031,
+      "p90": 0.0388
+    }
+  },
+  "dish:seed": {
+    "categories": [
+      "dish",
+      "seed"
+    ],
+    "pairingCount": 68,
+    "mean": 0.0326,
+    "median": 0.0308,
+    "stdev": 0.0034,
+    "percentiles": {
+      "p25": 0.0303,
+      "p75": 0.0379,
+      "p90": 0.0385
+    }
+  },
+  "dish:fruit-berry": {
+    "categories": [
+      "dish",
+      "fruit-berry"
+    ],
+    "pairingCount": 9,
+    "mean": 0.0327,
+    "median": 0.0327,
+    "stdev": 0.0,
+    "percentiles": {
+      "p25": 0.0327,
+      "p75": 0.0327,
+      "p90": 0.0327
+    }
+  }
+}
