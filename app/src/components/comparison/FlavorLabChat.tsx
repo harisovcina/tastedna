@@ -44,7 +44,7 @@ function LabSuggestions({ ingredients, onSelect }: { ingredients: Ingredient[]; 
     const pair = names.slice(0, 2).join(' and ');
     suggestions.push(
       { text: `What would bridge ${pair}?`, color: '#7c3aed' },
-      { text: `Suggest a third ingredient for this palette`, color: '#059669' },
+      { text: `Suggest more ingredients for this palette`, color: '#059669' },
       { text: `Why do these ingredients work together?`, color: '#d97706' },
     );
   }
