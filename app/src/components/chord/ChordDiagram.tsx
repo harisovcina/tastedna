@@ -722,6 +722,12 @@ export function ChordDiagram({
     });
 
     return () => {
+      // Clear any pending hover timeout
+      if (hoverTimeoutRef.current !== null) {
+        clearTimeout(hoverTimeoutRef.current);
+        hoverTimeoutRef.current = null;
+      }
+
       cancelAnimationFrame(animFrameRef.current);
       // Clean up D3 event listeners to prevent memory leaks
       svg.on('.zoom', null);
