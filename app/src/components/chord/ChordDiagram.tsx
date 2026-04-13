@@ -56,6 +56,7 @@ export function ChordDiagram({
   const zoomOutOnClear = useRef(false);
   const initialAnimDone = useRef(false);
   const animFrameRef = useRef(0);
+  const hoverTimeoutRef = useRef<number | null>(null);
   const setIntroAnimDone = useFlavorStore((s) => s.setIntroAnimDone);
 
   const { arcs, idToArc, minPairings, maxPairings } = useMemo(() => {
@@ -441,36 +442,50 @@ export function ChordDiagram({
 
     };
 
+    // --- Debounced hover handlers ---
+    const HOVER_DELAY = 100; // milliseconds
+
+    const handleHoverEnter = (ingredientId: string) => {
+      // Clear any pending hover timeout
+      if (hoverTimeoutRef.current !== null) {
+        clearTimeout(hoverTimeoutRef.current);
+      }
+
+      // Set new timeout for hover enter
+      hoverTimeoutRef.current = window.setTimeout(() => {
+        onHover(ingredientId);
+        applyHover(ingredientId);
+        hoverTimeoutRef.current = null;
+      }, HOVER_DELAY);
+    };
+
+    const handleHoverLeave = () => {
+      // Clear any pending hover timeout
+      if (hoverTimeoutRef.current !== null) {
+        clearTimeout(hoverTimeoutRef.current);
+        hoverTimeoutRef.current = null;
+      }
+
+      // Immediately clear hover state
+      onHover(null);
+      clearHover();
+    };
+
     // --- Attach event handlers ---
     g.selectAll<SVGPathElement, ArcDatum>('.arcs path')
-      .on('mouseenter', (_event, d) => {
-        onHover(d.ingredient.id);
-        applyHover(d.ingredient.id);
-      })
-      .on('mouseleave', () => {
-        onHover(null);
-        clearHover();
-      })
+      .on('mouseenter', (_event, d) => handleHoverEnter(d.ingredient.id))
+      .on('mouseleave', handleHoverLeave)
       .on('click', (_event, d) => onSelect(d.ingredient.id));
 
     // Labels: clickable + hoverable (same behavior as arcs)
     g.selectAll<SVGTextElement, ArcDatum>('.labels text')
       .style('cursor', 'pointer')
-      .on('mouseenter', (_event, d) => {
-        onHover(d.ingredient.id);
-        applyHover(d.ingredient.id);
-      })
-      .on('mouseleave', () => {
-        onHover(null);
-        clearHover();
-      })
+      .on('mouseenter', (_event, d) => handleHoverEnter(d.ingredient.id))
+      .on('mouseleave', handleHoverLeave)
       .on('click', (_event, d) => onSelect(d.ingredient.id));
 
     // Safety net: clear hover when mouse leaves the SVG entirely
-    svg.on('mouseleave.hover', () => {
-      onHover(null);
-      clearHover();
-    });
+    svg.on('mouseleave.hover', handleHoverLeave);
 
     // --- Group labels ---
     const groups = new Map<number, { start: number; end: number; label: string }>();
