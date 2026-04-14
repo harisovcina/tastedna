@@ -58,6 +58,22 @@ export interface Ingredient {
   chordPosition: number;
   clusterId: number;
   clusterLabel: string;
+
+  // Provenance — where the compound data came from.
+  // Omitted/undefined is treated as 'flavordb' for legacy entries.
+  source?: IngredientSource;
+  references?: Reference[];
+}
+
+export type IngredientSource = 'flavordb' | 'foodb' | 'composed' | 'curated';
+
+export interface Reference {
+  title: string;
+  authors?: string;
+  journal?: string;
+  year?: number;
+  doi?: string;
+  url?: string;
 }
 
 export interface Compound {

@@ -1,7 +1,7 @@
 import { useRef, useMemo, useState } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
-import { Search, X, ChevronDown, Fingerprint, Sparkles, Layers, Globe } from 'lucide-react';
+import { Search, X, ChevronDown, Fingerprint, Sparkles, Layers, Globe, BookOpen } from 'lucide-react';
 import type { Compound, Ingredient } from '../../types/flavor';
 import { getFlavorColor } from '../../utils/flavorColors';
 import { useFlavorStore } from '../../store/flavorStore';
@@ -234,8 +234,56 @@ export function CompoundsTab({ compounds, ingredient }: Props) {
     });
   }, { scope: containerRef, dependencies: [compounds] });
 
+  const isCurated = ingredient.source && ingredient.source !== 'flavordb';
+  const refs = ingredient.references ?? [];
+
   return (
     <div ref={containerRef} className="space-y-5">
+      {/* Sources / provenance disclaimer (custom ingredients only) */}
+      {isCurated && (
+        <div className="mx-5 mt-4 rounded-xl border border-[var(--border-light)] bg-[var(--hover-bg)] p-3.5">
+          <div className="flex items-center gap-2 mb-1.5">
+            <BookOpen size={12} className="text-[var(--fg-muted)]" />
+            <span className="text-[11px] font-bold tracking-[0.2em] uppercase text-[var(--fg)]">
+              {ingredient.source === 'curated' ? 'Curated from research' :
+               ingredient.source === 'foodb'    ? 'Sourced from FooDB'     :
+                                                  'Composed from components'}
+            </span>
+          </div>
+          <p className="text-[11px] leading-[1.5] text-[var(--fg-muted)]">
+            {ingredient.source === 'curated'
+              ? 'Compound data was hand-curated from peer-reviewed research. Citations below.'
+              : ingredient.source === 'foodb'
+              ? 'Compound data sourced from the FooDB database (foodb.ca).'
+              : `Compound profile estimated by combining the profiles of its component ingredients.`}
+          </p>
+          {refs.length > 0 && (
+            <ul className="mt-2.5 space-y-1.5">
+              {refs.map((r, i) => {
+                const body = (
+                  <>
+                    <span className="font-semibold text-[var(--fg)]">{r.title}</span>
+                    {r.authors && <span className="text-[var(--fg-muted)]"> — {r.authors}</span>}
+                    {r.journal && <span className="text-[var(--fg-muted)] italic"> · {r.journal}</span>}
+                    {r.year && <span className="text-[var(--fg-muted)]"> ({r.year})</span>}
+                  </>
+                );
+                const href = r.url ?? (r.doi ? `https://doi.org/${r.doi}` : undefined);
+                return (
+                  <li key={i} className="text-[11px] leading-[1.5]">
+                    {href ? (
+                      <a href={href} target="_blank" rel="noreferrer" className="hover:underline">
+                        {body}
+                      </a>
+                    ) : body}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </div>
+      )}
+
       {/* Flavor Profile */}
       <div className="px-5">
         <div className="flex items-baseline justify-between mb-3">
