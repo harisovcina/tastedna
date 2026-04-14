@@ -1,6 +1,7 @@
 FROM node:20-alpine
 
 RUN corepack enable && corepack prepare pnpm@9 --activate
+RUN npm install -g tsx
 
 WORKDIR /app
 
@@ -9,4 +10,4 @@ RUN pnpm install --frozen-lockfile --prod=false
 
 COPY . .
 
-CMD ["node_modules/.bin/tsx", "src/index.ts"]
+CMD ["tsx", "src/index.ts"]
