@@ -11,13 +11,12 @@ interface Props {
 export function ChatInput({ onSend, disabled }: Props) {
   const [text, setText] = useState('');
   const inputRef = useRef<HTMLTextAreaElement>(null);
-  const isPro = useFlavorStore((s) => s.isPro);
   const aiMessagesUsed = useChatStore((s) => s.aiMessagesUsed);
   const aiMessagesLimit = useChatStore((s) => s.aiMessagesLimit);
   const setShowPaywall = useFlavorStore((s) => s.setShowPaywall);
 
   const remaining = aiMessagesLimit - aiMessagesUsed;
-  const atLimit = !isPro && remaining <= 0;
+  const atLimit = remaining <= 0;
 
   const handleSend = useCallback(() => {
     const trimmed = text.trim();
@@ -80,7 +79,7 @@ export function ChatInput({ onSend, disabled }: Props) {
           <Send size={14} />
         </button>
       </div>
-      {!isPro && !atLimit && (
+      {!atLimit && (
         <div className="mt-1.5 text-[11px] text-[var(--fg-dim)] text-center">
           {remaining} of {aiMessagesLimit} free messages left today
         </div>

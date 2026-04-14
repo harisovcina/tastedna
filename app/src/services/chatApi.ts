@@ -22,7 +22,6 @@ interface StreamCallbacks {
 export function streamChat(
   messages: { role: 'user' | 'assistant'; content: string }[],
   sessionId: string,
-  isPro: boolean,
   callbacks: StreamCallbacks,
   /** Optional context about Flavor Lab ingredients, injected as system context */
   labContext?: string,
@@ -34,7 +33,7 @@ export function streamChat(
       const res = await fetch(`${API_BASE}/api/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages, sessionId, isPro, ...(labContext ? { labContext } : {}) }),
+        body: JSON.stringify({ messages, sessionId, ...(labContext ? { labContext } : {}) }),
         signal: controller.signal,
       });
 

@@ -52,9 +52,6 @@ interface FlavorStore {
   flavorLabOpen: boolean;
   setFlavorLabOpen: (v: boolean) => void;
 
-  // Pro mode (will be tied to real auth later)
-  isPro: boolean;
-
   // On-demand full pairings (fetched from API)
   fetchedPairings: Map<string, Pairing[]>;
   fetchingPairings: Set<string>;
@@ -156,9 +153,6 @@ export const useFlavorStore = create<FlavorStore>((set, get) => ({
   // Flavor Lab modal
   flavorLabOpen: false,
   setFlavorLabOpen: (v) => set({ flavorLabOpen: v }),
-
-  // Pro mode (enabled by default - will be controlled by auth system later)
-  isPro: true,
 
   // On-demand full pairings
   fetchedPairings: new Map(),

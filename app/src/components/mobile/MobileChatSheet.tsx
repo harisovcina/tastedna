@@ -28,7 +28,6 @@ export function MobileChatSheet() {
   const toolInProgress = useChatStore((s) => s.toolInProgress);
   const closeChat = useChatStore((s) => s.closeChat);
   const clearChat = useChatStore((s) => s.clearChat);
-  const isPro = useFlavorStore((s) => s.isPro);
   const sessionId = useChatStore((s) => s.sessionId);
 
   // Animate slide up/down
@@ -84,7 +83,7 @@ export function MobileChatSheet() {
     const assistantId = store.addAssistantMessage();
 
     abortRef.current?.abort();
-    abortRef.current = streamChat(chatMessages, sessionId, isPro, {
+    abortRef.current = streamChat(chatMessages, sessionId, {
       onToken: (token) => {
         useChatStore.getState().appendToken(assistantId, token);
       },
@@ -109,7 +108,7 @@ export function MobileChatSheet() {
         s.setToolInProgress(null);
       },
     });
-  }, [sessionId, isPro]);
+  }, [sessionId]);
 
   const handleSend = useCallback((content: string) => {
     useChatStore.getState().addUserMessage(content);

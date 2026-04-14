@@ -10,7 +10,7 @@ export function createChatRouter(db: FlavorDatabase): Router {
 
   router.post('/chat', (req: Request, res: Response) => {
     console.log('[chat] Request received');
-    const { messages, sessionId, isPro } = req.body as ChatRequest;
+    const { messages, sessionId } = req.body as ChatRequest;
 
     if (!messages || !Array.isArray(messages) || messages.length === 0) {
       res.status(400).json({ error: 'messages array required' });
@@ -22,7 +22,7 @@ export function createChatRouter(db: FlavorDatabase): Router {
     }
 
     // Rate limit check
-    const { allowed, remaining } = checkRateLimit(sessionId, isPro);
+    const { allowed, remaining } = checkRateLimit(sessionId);
     if (!allowed) {
       res.setHeader('Content-Type', 'text/event-stream');
       res.setHeader('Cache-Control', 'no-cache');
@@ -56,7 +56,7 @@ export function createChatRouter(db: FlavorDatabase): Router {
         console.log('[chat] Done');
         if (!res.writableEnded) {
           const usage = getUsage(sessionId);
-          res.write(`event: done\ndata: ${JSON.stringify({ remaining: isPro ? null : usage.limit - usage.used })}\n\n`);
+          res.write(`event: done\ndata: ${JSON.stringify({ remaining: usage.limit - usage.used })}\n\n`);
           res.end();
         }
       },

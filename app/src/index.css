@@ -10,7 +10,7 @@
   --bg-panel: #ffffff;
   --fg: #1a1a1a;
   --fg-muted: #525a6a;
-  --fg-dim: #7a8492;
+  --fg-dim: #656d7a;
   --border: #d1d5db;
   --border-light: #e5e7eb;
   --hover-bg: #f3f4f6;
@@ -46,10 +46,15 @@ html, body {
 /* Fade-in animation for UI overlays */
 @keyframes fade-in {
   from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+  to { opacity: 1; transform: none; }
 }
 .animate-fade-in {
   animation: fade-in 0.6s ease-out both;
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.95); }
+  to { opacity: 1; transform: none; }
 }
 
 /* Reduced motion — CSS animations/transitions */
