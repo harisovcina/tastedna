@@ -9,4 +9,4 @@ RUN pnpm install --frozen-lockfile --prod=false
 
 COPY . .
 
-CMD ["pnpm", "tsx", "src/index.ts"]
+CMD ["node_modules/.bin/tsx", "src/index.ts"]
