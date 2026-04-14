@@ -2,14 +2,21 @@
   "$schema": "https://schema.railpack.com",
   "provider": "node",
   "packages": {
-    "node": "20"
+    "node": "20",
+    "pnpm": "latest"
   },
   "steps": {
     "install": {
-      "commands": ["corepack enable", "pnpm install --frozen-lockfile"]
+      "commands": ["pnpm install --frozen-lockfile"]
     }
   },
   "deploy": {
-    "startCommand": "pnpm tsx src/index.ts"
+    "startCommand": "pnpm tsx src/index.ts",
+    "inputs": [
+      {
+        "step": "install",
+        "include": ["."]
+      }
+    ]
   }
 }
