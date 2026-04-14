@@ -11,6 +11,7 @@ import { createBlueprintRouter } from './routes/blueprints.js';
 const PORT = parseInt(process.env.PORT || '3001', 10);
 
 const app = express();
+app.set('trust proxy', 1);
 app.use(corsMiddleware);
 app.use(express.json());
 app.use(cookieParser());
