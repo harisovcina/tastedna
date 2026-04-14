@@ -16,7 +16,6 @@ server/.env
 server/dist
 
 # Large data files (exceed GitHub 100MB limit)
-app/public/data/pairings.json
 app/public/data/pairings-frontend.json
 data/raw/
 data/processed/pairings.json
