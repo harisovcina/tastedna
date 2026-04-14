@@ -3,26 +3,7 @@
   "outputDirectory": "app/dist",
   "framework": null,
   "rewrites": [
-    { "source": "/api/pairings/between", "destination": "/api/pairings/between" },
-    { "source": "/api/pairings/:ingredientId", "destination": "/api/pairings/[ingredientId]" },
-    { "source": "/api/chat", "destination": "/api/chat" },
-    { "source": "/api/generate-title", "destination": "/api/generate-title" },
-    { "source": "/api/health", "destination": "/api/health" },
+    { "source": "/api/(.*)", "destination": "https://tastedna-production.up.railway.app/api/$1" },
     { "source": "/((?!api/|data/).*)", "destination": "/index.html" }
-  ],
-  "functions": {
-    "api/chat.ts": {
-      "maxDuration": 60
-    }
-  },
-  "headers": [
-    {
-      "source": "/api/(.*)",
-      "headers": [
-        { "key": "Access-Control-Allow-Origin", "value": "*" },
-        { "key": "Access-Control-Allow-Methods", "value": "GET, POST, OPTIONS" },
-        { "key": "Access-Control-Allow-Headers", "value": "Content-Type" }
-      ]
-    }
   ]
 }
