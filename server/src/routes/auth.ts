@@ -14,6 +14,11 @@ const FRONTEND_URL = process.env.FRONTEND_URL || 'http://localhost:3000';
 const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID || '';
 const GOOGLE_CLIENT_SECRET = process.env.GOOGLE_CLIENT_SECRET || '';
 const CALLBACK_URL = '/api/auth/google/callback';
+// In production the browser hits Vercel (tastedna.vercel.app) and Vercel proxies
+// /api/* to Railway. We must tell Google to redirect back to the Vercel origin
+// (not Railway's host), so the session cookie lands on tastedna.vercel.app.
+const PUBLIC_URL = process.env.PUBLIC_URL || FRONTEND_URL;
+const REDIRECT_URI = `${PUBLIC_URL}${CALLBACK_URL}`;
 
 export function createAuthRouter(): Router {
   const router = Router();
@@ -28,7 +33,7 @@ export function createAuthRouter(): Router {
     router.get('/auth/google', authLimiter, (_req, res) => {
       const params = new URLSearchParams({
         client_id: GOOGLE_CLIENT_ID,
-        redirect_uri: `${_req.protocol}://${_req.get('host')}${CALLBACK_URL}`,
+        redirect_uri: REDIRECT_URI,
         response_type: 'code',
         scope: 'openid email profile',
         access_type: 'offline',
@@ -57,7 +62,7 @@ export function createAuthRouter(): Router {
             code,
             client_id: GOOGLE_CLIENT_ID,
             client_secret: GOOGLE_CLIENT_SECRET,
-            redirect_uri: `${req.protocol}://${req.get('host')}${CALLBACK_URL}`,
+            redirect_uri: REDIRECT_URI,
             grant_type: 'authorization_code',
           }),
         });
