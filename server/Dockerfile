@@ -5,11 +5,9 @@ RUN npm install -g tsx
 
 WORKDIR /app
 
-COPY package.json pnpm-lock.yaml ./
+COPY server/package.json server/pnpm-lock.yaml ./
 RUN pnpm install --frozen-lockfile --prod=false
 
-COPY . .
-
-RUN ls -la /app
+COPY server/ ./
 
 CMD ["tsx", "src/index.ts"]
