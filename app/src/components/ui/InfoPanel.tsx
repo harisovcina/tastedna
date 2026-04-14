@@ -60,17 +60,17 @@ export function InfoPanel() {
 
   return (
     <>
-      {/* Floating button */}
+      {/* Trigger button — no fixed positioning, intended for use inside a toolbar */}
       <button
         onClick={() => setIsOpen(!isOpen)}
         aria-label={isOpen ? 'Close info panel' : 'Open info panel'}
         aria-expanded={isOpen}
-        className="fixed top-5 right-5 z-30 w-10 h-10 rounded-full flex items-center justify-center
+        className="inline-flex items-center justify-center w-[34px] h-[34px] rounded-full
                    bg-white/70 backdrop-blur-md border border-[var(--border)]
                    text-[var(--fg-muted)] hover:text-[var(--fg)] hover:border-[var(--fg-muted)]
                    shadow-sm transition-colors"
       >
-        {isOpen ? <X size={18} /> : <HelpCircle size={18} />}
+        {isOpen ? <X size={14} /> : <HelpCircle size={14} />}
       </button>
 
       {/* Panel */}
@@ -79,7 +79,7 @@ export function InfoPanel() {
           role="dialog"
           aria-label="About TasteDNA"
           className="fixed top-18 right-5 z-50 w-[min(380px,calc(100vw-40px))] max-h-[70vh] flex flex-col
-                     bg-white/80 backdrop-blur-xl border border-[var(--border)]
+                     bg-white border border-[var(--border)]
                      rounded-xl shadow-lg overflow-hidden
                      animate-[info-panel-in_0.25s_ease-out]"
         >

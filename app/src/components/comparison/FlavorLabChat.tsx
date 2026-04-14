@@ -30,21 +30,21 @@ function LabSuggestions({ ingredients, onSelect }: { ingredients: Ingredient[]; 
 
   if (ingredients.length === 0) {
     suggestions.push(
-      { text: 'Build a dessert around lavender', color: '#8b5cf6' },
-      { text: 'What pairs well with goat cheese?', color: '#d97706' },
-      { text: 'Create a bold umami combination', color: '#dc2626' },
+      { text: 'What pairs well with lavender?', color: '#8b5cf6' },
+      { text: 'Show me goat cheese pairings', color: '#d97706' },
+      { text: 'Find ingredients with bold umami', color: '#dc2626' },
     );
   } else if (ingredients.length === 1) {
     suggestions.push(
       { text: `What pairs best with ${names[0]}?`, color: '#d97706' },
-      { text: `Build a dish around ${names[0]}`, color: '#059669' },
+      { text: `Why does ${names[0]} work in certain pairings?`, color: '#059669' },
       { text: `Find a contrasting ingredient for ${names[0]}`, color: '#7c3aed' },
     );
   } else {
     const pair = names.slice(0, 2).join(' and ');
     suggestions.push(
       { text: `What would bridge ${pair}?`, color: '#7c3aed' },
-      { text: `Suggest a third ingredient for this combination`, color: '#059669' },
+      { text: `Suggest more ingredients for this palette`, color: '#059669' },
       { text: `Why do these ingredients work together?`, color: '#d97706' },
     );
   }
@@ -58,7 +58,7 @@ function LabSuggestions({ ingredients, onSelect }: { ingredients: Ingredient[]; 
       <p className="text-[12px] font-semibold text-[var(--fg)] mb-1">AI Flavor Assistant</p>
       <p className="text-[11px] text-[var(--fg-muted)] text-center mb-5 max-w-[220px] leading-relaxed">
         {ingredients.length === 0
-          ? 'Ask me to help you build a flavor composition.'
+          ? 'Ask me about ingredient pairings and compound connections.'
           : `I can see your ${ingredients.length} ingredient${ingredients.length !== 1 ? 's' : ''}. Ask me anything about them.`
         }
       </p>
@@ -103,7 +103,7 @@ export function FlavorLabChat({ ingredients }: Props) {
   const labContext = useMemo(() => {
     if (ingredients.length === 0) return undefined;
     const names = ingredients.map((i) => i.name).join(', ');
-    return `The user is in Flavor Lab with these ingredients on their canvas: ${names}. When they ask about "these ingredients" or "my ingredients" or what to create, refer to this list. Help them build dishes, suggest additions, and explain compound connections between these specific ingredients.`;
+    return `The user is in Flavor Lab with these ingredients on their canvas: ${names}. When they ask about "these ingredients" or "my ingredients", refer to this list. Help them understand pairing connections, suggest additions to the palette, and explain compound relationships between these specific ingredients. Remember: TasteDNA is an exploration tool, not a recipe generator.`;
   }, [ingredients]);
 
   // Auto-send when new user message appears

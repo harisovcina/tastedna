@@ -14,12 +14,14 @@ import { generateBlueprintTitle } from '../../services/chatApi';
 import { useBreakpoint } from '../../hooks/useBreakpoint';
 import { useFlavorStore } from '../../store/flavorStore';
 import { useBlueprintStore } from '../../store/blueprintStore';
+import { useAuthStore } from '../../store/authStore';
 import { groupColor } from '../../utils/colors';
 import { getFoodGroup } from '../../utils/foodGroups';
 import { getIngredientImageUrl } from '../../utils/ingredientImage';
 import { getTraditionalScore, isClassicPairing } from '../../utils/traditionalPairings';
 import { exportBlueprintPdf } from '../../utils/exportPdf';
 import type { Ingredient, Pairing } from '../../types/flavor';
+import { toast } from '../../store/toastStore';
 
 // ── Types ──
 
@@ -112,7 +114,7 @@ export function ComparisonModal({ onClose }: Props) {
   const allIngredients = useFlavorStore((s) => s.ingredients);
   const addToComparison = useFlavorStore((s) => s.addToComparison);
   const removeFromComparison = useFlavorStore((s) => s.removeFromComparison);
-  const isPro = useFlavorStore((s) => s.isPro);
+  const isLoggedIn = useAuthStore((s) => !!s.user);
   const setComparisonSet = useFlavorStore((s) => s.setComparisonSet);
   const saveBlueprintToStore = useBlueprintStore((s) => s.saveBlueprint);
   const blueprints = useBlueprintStore((s) => s.blueprints);
@@ -617,10 +619,10 @@ export function ComparisonModal({ onClose }: Props) {
       >
         {/* ── Header / Blueprint ── */}
         <div className="px-5 sm:px-6 pt-4 pb-3.5 shrink-0 border-b border-[var(--border-light)]">
-          {/* Top row: blueprint name dropdown + actions + close */}
+          {/* Top row: blueprint name + close */}
           <div className="flex items-center gap-3 mb-2">
             {/* Blueprint name — dropdown trigger or inline edit */}
-            <div ref={blueprintMenuRef} className="relative min-w-0">
+            <div ref={blueprintMenuRef} className="relative min-w-0 flex-1">
               {isEditingName ? (
                 <div className="flex items-center gap-1.5">
                   <span className="text-[15px] font-medium text-[var(--fg-dim)] leading-tight shrink-0">Blueprint:</span>
@@ -634,7 +636,7 @@ export function ComparisonModal({ onClose }: Props) {
                       : 'Untitled'}
                     onKeyDown={(e) => { if (e.key === 'Enter' || e.key === 'Escape') setIsEditingName(false); }}
                     autoFocus
-                    className="min-w-0 w-[260px] bg-white border border-[var(--fg-muted)] rounded-lg px-2.5 py-1 text-[15px] font-bold text-[var(--fg)] placeholder-[var(--fg-dim)] outline-none"
+                    className="min-w-0 w-full max-w-[260px] bg-white border border-[var(--fg-muted)] rounded-lg px-2.5 py-1 text-[15px] font-bold text-[var(--fg)] placeholder-[var(--fg-dim)] outline-none"
                   />
                   <button
                     onClick={() => setIsEditingName(false)}
@@ -684,19 +686,20 @@ export function ComparisonModal({ onClose }: Props) {
                   </div>
 
                   {/* Save current */}
-                  {isPro && ingredients.length >= 2 && (
+                  {isLoggedIn && ingredients.length >= 2 && (
                     <div className="px-3 pb-2">
                       <button
-                        onClick={() => {
+                        onClick={async () => {
                           const displayName = blueprintName || (ingredients.length >= 2
                             ? `${ingredients[0].name} + ${ingredients[1].name}${ingredients.length > 2 ? ` + ${ingredients.length - 2} more` : ''}`
                             : 'Untitled Blueprint');
-                          const bp = saveBlueprintToStore({
+                          const bp = await saveBlueprintToStore({
                             name: displayName,
                             ingredientIds: ingredients.map((i) => i.id),
                             metadata: { overallHarmony, connectionSummary },
                           });
                           setSavedId(bp.id);
+                          toast.success('Blueprint saved');
                           setTimeout(() => setSavedId(null), 3000);
                           setBlueprintMenuOpen(false);
                         }}
@@ -735,7 +738,7 @@ export function ComparisonModal({ onClose }: Props) {
                               </div>
                             </div>
                             <button
-                              onClick={(e) => { e.stopPropagation(); deleteBlueprint(bp.id); }}
+                              onClick={(e) => { e.stopPropagation(); deleteBlueprint(bp.id); toast.success('Blueprint deleted'); }}
                               className="shrink-0 w-5 h-5 rounded flex items-center justify-center text-[var(--fg-dim)] hover:text-red-500 opacity-0 group-hover:opacity-100 transition-all"
                               aria-label={`Delete ${bp.name}`}
                             >
@@ -781,21 +784,32 @@ export function ComparisonModal({ onClose }: Props) {
               </button>
             )}
 
-            {/* Save / Export actions */}
-            <div className="flex items-center gap-1.5 shrink-0 ml-auto">
-              {isPro ? (
+            {/* Close */}
+            <button
+              onClick={handleClose}
+              aria-label="Close Flavor Lab"
+              className="w-8 h-8 flex items-center justify-center rounded-full text-[var(--fg-dim)] hover:text-[var(--fg)] hover:bg-[var(--hover-bg)] transition-colors shrink-0"
+            >
+              <X size={16} />
+            </button>
+          </div>
+
+          {/* Save / Export actions — second row */}
+          <div className="flex items-center gap-1.5 mb-2">
+              {isLoggedIn ? (
                 <>
                 <button
-                  onClick={() => {
+                  onClick={async () => {
                     const displayName = blueprintName || (ingredients.length >= 2
                       ? `${ingredients[0].name} + ${ingredients[1].name}${ingredients.length > 2 ? ` + ${ingredients.length - 2} more` : ''}`
                       : 'Untitled Blueprint');
-                    const bp = saveBlueprintToStore({
+                    const bp = await saveBlueprintToStore({
                       name: displayName,
                       ingredientIds: ingredients.map((i) => i.id),
                       metadata: { overallHarmony, connectionSummary },
                     });
                     setSavedId(bp.id);
+                    toast.success('Blueprint saved');
                     setTimeout(() => setSavedId(null), 3000);
                   }}
                   disabled={ingredients.length < 2}
@@ -853,26 +867,15 @@ export function ComparisonModal({ onClose }: Props) {
                 </button>
                 </>
               ) : (
-                <div className="relative group/pdf">
-                  <button disabled className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-[var(--hover-bg)] text-[var(--fg-dim)] cursor-not-allowed">
-                    <Lock size={10} /> PDF
-                  </button>
-                  <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 px-2 py-1 rounded-md bg-[var(--fg)] text-white text-[11px] font-medium whitespace-nowrap opacity-0 pointer-events-none group-hover/pdf:opacity-100 transition-opacity z-50 shadow-lg">
-                    Upgrade to Pro to export PDFs
-                  </span>
-                </div>
+                <a
+                  href={`${import.meta.env.VITE_API_BASE_URL || 'http://localhost:3001'}/api/auth/google`}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-semibold
+                             bg-[var(--hover-bg)] text-[var(--fg-dim)] hover:text-[var(--fg)] transition-colors"
+                >
+                  <Lock size={10} /> Log in to save
+                </a>
               )}
             </div>
-
-            {/* Close */}
-            <button
-              onClick={handleClose}
-              aria-label="Close Flavor Lab"
-              className="w-8 h-8 flex items-center justify-center rounded-full text-[var(--fg-dim)] hover:text-[var(--fg)] hover:bg-[var(--hover-bg)] transition-colors shrink-0"
-            >
-              <X size={16} />
-            </button>
-          </div>
 
           {/* Ingredient pills + inline search + remix dropdown */}
           <div className="flex flex-wrap items-center gap-1.5">

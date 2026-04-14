@@ -11,9 +11,7 @@ function today(): string {
   return new Date().toDateString();
 }
 
-export function checkRateLimit(sessionId: string, isPro: boolean): { allowed: boolean; remaining: number } {
-  if (isPro) return { allowed: true, remaining: Infinity };
-
+export function checkRateLimit(sessionId: string): { allowed: boolean; remaining: number } {
   const d = today();
   let entry = sessions.get(sessionId);
 

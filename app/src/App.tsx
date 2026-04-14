@@ -3,6 +3,13 @@ import type { ReactNode, ErrorInfo } from 'react';
 import { Routes, Route, useNavigate } from 'react-router-dom';
 import { BookOpen, FlaskConical, AlertTriangle, RotateCcw, ChefHat } from 'lucide-react';
 import { useFlavorStore } from './store/flavorStore';
+import { useAuthStore } from './store/authStore';
+import { useBlueprintStore } from './store/blueprintStore';
+import { LoginButton } from './components/auth/LoginButton';
+import { UserMenu } from './components/auth/UserMenu';
+import { ProfilePage } from './pages/ProfilePage';
+import { BlueprintPage } from './pages/BlueprintPage';
+import { PublicProfilePage } from './pages/PublicProfilePage';
 import { ChordContainer } from './components/chord/ChordContainer';
 import { SearchBar } from './components/ui/SearchBar';
 import { IngredientPanel } from './components/panel/IngredientPanel';
@@ -16,6 +23,7 @@ import { SelectionDock } from './components/comparison/SelectionDock';
 import { ChatPanel } from './components/chat/ChatPanel';
 import { useChatStore } from './store/chatStore';
 import { useBreakpoint } from './hooks/useBreakpoint';
+import { Toaster } from './components/ui/Toaster';
 
 // ── Error Boundary ──
 
@@ -63,36 +71,6 @@ class ErrorBoundary extends Component<{ children: ReactNode }, ErrorBoundaryStat
   }
 }
 
-// ── Dev-only Pro Toggle ──
-
-function ProToggle() {
-  const isPro = useFlavorStore((s) => s.isPro);
-  const togglePro = useFlavorStore((s) => s.togglePro);
-
-  return (
-    <button
-      onClick={togglePro}
-      aria-label={`Toggle pro mode, currently ${isPro ? 'pro' : 'free'}`}
-      className="fixed bottom-5 left-5 z-50 flex items-center gap-2 px-3 py-1.5 rounded-full text-[11px] font-semibold border transition-colors select-none"
-      style={
-        isPro
-          ? { background: '#fef3c7', borderColor: '#fcd34d', color: '#92400e' }
-          : { background: 'rgba(255,255,255,0.7)', borderColor: '#d1d5db', color: '#6b7280' }
-      }
-    >
-      <span
-        className="w-6 h-3.5 rounded-full relative transition-colors"
-        style={{ backgroundColor: isPro ? '#f59e0b' : '#d1d5db' }}
-      >
-        <span
-          className="absolute top-0.5 w-2.5 h-2.5 rounded-full bg-white shadow-sm transition-all"
-          style={{ left: isPro ? '12px' : '2px' }}
-        />
-      </span>
-      {isPro ? 'Pro' : 'Free'}
-    </button>
-  );
-}
 
 // ── Floating AI Chat Widget ──
 
@@ -139,6 +117,18 @@ function AiChatWidget() {
       <ChatPanel />
     </>
   );
+}
+
+// ── Auth Widget ──
+
+function AuthWidget() {
+  const user = useAuthStore((s) => s.user);
+
+  if (user) {
+    return <UserMenu user={user} />;
+  }
+
+  return <LoginButton />;
 }
 
 // ── Desktop View ──
@@ -203,20 +193,22 @@ function DesktopView() {
           </div>
 
           <FilterPanel />
-          <InfoPanel />
           <SelectionDock />
-          <ProToggle />
 
-          <button
-            onClick={() => navigate('/kb')}
-            className="fixed top-5 right-[4.25rem] z-30 inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full
-                       bg-white/70 backdrop-blur-md border border-[var(--border)]
-                       text-[var(--fg-muted)] hover:text-[var(--fg)] hover:border-[var(--fg-muted)]
-                       shadow-sm transition-colors text-xs font-medium animate-fade-in"
-          >
-            <BookOpen size={14} />
-            Knowledge Base
-          </button>
+          <div className="fixed top-5 right-5 z-30 flex items-center gap-2 animate-fade-in">
+            <InfoPanel />
+            <button
+              onClick={() => navigate('/kb')}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full
+                         bg-white/70 backdrop-blur-md border border-[var(--border)]
+                         text-[var(--fg-muted)] hover:text-[var(--fg)] hover:border-[var(--fg-muted)]
+                         shadow-sm transition-colors text-xs font-medium"
+            >
+              <BookOpen size={14} />
+              Knowledge Base
+            </button>
+            <AuthWidget />
+          </div>
         </>
       )}
 
@@ -246,27 +238,40 @@ function MainView() {
 
 function App() {
   const { isLoading, loadData } = useFlavorStore();
+  const fetchUser = useAuthStore((s) => s.fetchUser);
+  const fetchBlueprints = useBlueprintStore((s) => s.fetchBlueprints);
 
   useEffect(() => {
     loadData();
   }, [loadData]);
 
-  if (isLoading) {
-    return (
-      <div className="min-h-screen bg-[var(--bg)] text-[var(--fg)] flex items-center justify-center">
-        <div className="text-center flex flex-col items-center">
-          <Logo ingredients={0} compounds={0} pairings={0} />
-          <div className="text-[var(--fg-muted)] text-sm mt-3">Loading flavor data...</div>
-        </div>
+  // Check auth state on mount and after OAuth redirect
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('auth') === 'success' || params.get('auth') === 'failed') {
+      window.history.replaceState({}, '', window.location.pathname);
+    }
+    fetchUser().then(() => fetchBlueprints());
+  }, [fetchUser, fetchBlueprints]);
+
+  const loadingScreen = (
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--fg)] flex items-center justify-center">
+      <div className="text-center flex flex-col items-center">
+        <Logo ingredients={0} compounds={0} pairings={0} />
+        <div className="text-[var(--fg-muted)] text-sm mt-3">Loading flavor data...</div>
       </div>
-    );
-  }
+    </div>
+  );
 
   return (
     <ErrorBoundary>
+      <Toaster />
       <Routes>
-        <Route path="/" element={<MainView />} />
-        <Route path="/kb/*" element={<KnowledgeBase />} />
+        <Route path="/" element={isLoading ? loadingScreen : <MainView />} />
+        <Route path="/kb/*" element={isLoading ? loadingScreen : <KnowledgeBase />} />
+        <Route path="/profile" element={<ProfilePage />} />
+        <Route path="/b/:id" element={<BlueprintPage />} />
+        <Route path="/u/:username" element={<PublicProfilePage />} />
       </Routes>
     </ErrorBoundary>
   );

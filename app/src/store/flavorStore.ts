@@ -52,10 +52,6 @@ interface FlavorStore {
   flavorLabOpen: boolean;
   setFlavorLabOpen: (v: boolean) => void;
 
-  // Pro toggle (temporary, remove when real auth is in place)
-  isPro: boolean;
-  togglePro: () => void;
-
   // On-demand full pairings (fetched from API)
   fetchedPairings: Map<string, Pairing[]>;
   fetchingPairings: Set<string>;
@@ -157,18 +153,6 @@ export const useFlavorStore = create<FlavorStore>((set, get) => ({
   // Flavor Lab modal
   flavorLabOpen: false,
   setFlavorLabOpen: (v) => set({ flavorLabOpen: v }),
-
-  // Pro toggle (temporary)
-  isPro: false,
-  togglePro: () =>
-    set((state) => {
-      const next = !state.isPro;
-      if (!next) {
-        try { localStorage.removeItem('tastedna_views'); } catch {}
-        return { isPro: next, freeViewsUsed: 0, showPaywall: false };
-      }
-      return { isPro: next, showPaywall: false };
-    }),
 
   // On-demand full pairings
   fetchedPairings: new Map(),

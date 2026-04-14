@@ -48,7 +48,6 @@ export function FilterPanel() {
   const setConnectionMode = useFlavorStore((s) => s.setConnectionMode);
   const ingredients = useFlavorStore((s) => s.ingredients);
   const tasteScores = useFlavorStore((s) => s.tasteScores);
-  const isPro = useFlavorStore((s) => s.isPro);
   const setShowPaywall = useFlavorStore((s) => s.setShowPaywall);
 
   const hasActiveFilters =
@@ -97,7 +96,7 @@ export function FilterPanel() {
         <div
           ref={panelRef}
           className="fixed top-[calc(4.5rem+12px)] left-5 z-40 w-[260px] max-h-[calc(100vh-120px)] flex flex-col
-                     bg-white/90 backdrop-blur-xl border border-[var(--border)] rounded-xl shadow-lg overflow-hidden"
+                     bg-white border border-[var(--border)] rounded-xl shadow-lg overflow-hidden"
         >
           {/* Header */}
           <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--border-light)] shrink-0">
@@ -145,7 +144,7 @@ export function FilterPanel() {
               <div className="grid grid-cols-2 gap-1.5" role="radiogroup" aria-label="Connection mode">
                 {MODE_INFO.map((mode) => {
                   const active = activeFilters.connectionMode === mode.id;
-                  const locked = !isPro && mode.id !== 'all';
+                  const locked = false; // All modes unlocked (was: isPro gating)
                   return (
                     <button
                       key={mode.id}

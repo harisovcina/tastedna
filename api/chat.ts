@@ -10,8 +10,7 @@ function today(): string {
   return new Date().toDateString();
 }
 
-function checkRateLimit(sessionId: string, isPro: boolean): { allowed: boolean; remaining: number } {
-  if (isPro) return { allowed: true, remaining: Infinity };
+function checkRateLimit(sessionId: string): { allowed: boolean; remaining: number } {
   const d = today();
   let entry = sessions.get(sessionId);
   if (!entry || entry.date !== d) {
@@ -41,7 +40,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return;
   }
 
-  const { messages, sessionId, isPro } = req.body ?? {};
+  const { messages, sessionId } = req.body ?? {};
 
   if (!messages || !Array.isArray(messages) || messages.length === 0) {
     res.status(400).json({ error: 'messages array required' });
@@ -52,7 +51,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return;
   }
 
-  const { allowed, remaining } = checkRateLimit(sessionId, isPro);
+  const { allowed, remaining } = checkRateLimit(sessionId);
 
   // SSE headers
   res.setHeader('Content-Type', 'text/event-stream');
@@ -84,7 +83,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     },
     () => {
       if (!res.writableEnded) {
-        res.write(`event: done\ndata: ${JSON.stringify({ remaining: isPro ? null : remaining })}\n\n`);
+        res.write(`event: done\ndata: ${JSON.stringify({ remaining })}\n\n`);
         res.end();
       }
     },

@@ -1,4 +1,10 @@
+/**
+ * Blueprint store — persists to server API, falls back to localStorage for unauthenticated users
+ */
+
 import { create } from 'zustand';
+import { API_BASE } from '../lib/constants';
+import { toast } from './toastStore';
 
 export interface BlueprintMetadata {
   overallHarmony: number;
@@ -14,79 +20,193 @@ export interface BlueprintMetadata {
 
 export interface Blueprint {
   id: string;
-  name: string;
+  userId?: string;
+  title: string;
+  description?: string | null;
   ingredientIds: string[];
+  isPublic: boolean;
+  forkedFrom?: string | null;
+  forkCount: number;
+  viewCount: number;
   metadata: BlueprintMetadata;
   createdAt: string;
   updatedAt: string;
+  user?: {
+    username: string;
+    displayName: string | null;
+    avatarUrl: string | null;
+  };
+  commentCount?: number;
 }
 
 interface BlueprintStore {
   blueprints: Blueprint[];
+  isLoading: boolean;
 
-  saveBlueprint: (blueprint: Omit<Blueprint, 'id' | 'createdAt' | 'updatedAt'>) => Blueprint;
-  updateBlueprint: (id: string, updates: Partial<Pick<Blueprint, 'name' | 'metadata' | 'ingredientIds'>>) => void;
-  deleteBlueprint: (id: string) => void;
+  fetchBlueprints: () => Promise<void>;
+  saveBlueprint: (data: { name: string; ingredientIds: string[]; metadata: BlueprintMetadata }) => Promise<Blueprint>;
+  updateBlueprint: (id: string, updates: Partial<Pick<Blueprint, 'title' | 'metadata' | 'ingredientIds' | 'description' | 'isPublic'>>) => Promise<void>;
+  deleteBlueprint: (id: string) => Promise<void>;
   getBlueprint: (id: string) => Blueprint | undefined;
 }
 
 const STORAGE_KEY = 'tastedna_blueprints';
 
-function loadFromStorage(): Blueprint[] {
+/** Load legacy localStorage blueprints for migration */
+function loadLegacy(): Blueprint[] {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return [];
-    return JSON.parse(raw) as Blueprint[];
+    const parsed = JSON.parse(raw);
+    return parsed.map((bp: any) => ({
+      ...bp,
+      title: bp.name || bp.title || 'Untitled',
+      isPublic: true,
+      forkCount: 0,
+      viewCount: 0,
+    }));
   } catch {
     return [];
   }
 }
 
-function saveToStorage(blueprints: Blueprint[]) {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(blueprints));
-  } catch { /* storage full or unavailable */ }
+async function apiFetch(path: string, opts?: RequestInit) {
+  const res = await fetch(`${API_BASE}${path}`, {
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/json' },
+    ...opts,
+  });
+  return res;
 }
 
 export const useBlueprintStore = create<BlueprintStore>((set, get) => ({
-  blueprints: loadFromStorage(),
+  blueprints: [],
+  isLoading: false,
 
-  saveBlueprint: (data) => {
+  fetchBlueprints: async () => {
+    set({ isLoading: true });
+    try {
+      const res = await apiFetch('/api/blueprints/mine');
+      if (res.ok) {
+        const blueprints = await res.json();
+        set({ blueprints, isLoading: false });
+
+        // Migrate localStorage blueprints if any exist
+        const legacy = loadLegacy();
+        if (legacy.length > 0) {
+          for (const bp of legacy) {
+            await apiFetch('/api/blueprints', {
+              method: 'POST',
+              body: JSON.stringify({
+                title: bp.title,
+                ingredientIds: bp.ingredientIds,
+                metadata: bp.metadata,
+                isPublic: true,
+              }),
+            });
+          }
+          localStorage.removeItem(STORAGE_KEY);
+          // Re-fetch to get server IDs
+          const res2 = await apiFetch('/api/blueprints/mine');
+          if (res2.ok) {
+            set({ blueprints: await res2.json() });
+          }
+          console.log(`[blueprints] Migrated ${legacy.length} blueprints from localStorage`);
+        }
+      } else {
+        // Not authenticated — use localStorage as fallback
+        set({ blueprints: loadLegacy(), isLoading: false });
+      }
+    } catch {
+      set({ blueprints: loadLegacy(), isLoading: false });
+    }
+  },
+
+  saveBlueprint: async (data) => {
+    try {
+      const res = await apiFetch('/api/blueprints', {
+        method: 'POST',
+        body: JSON.stringify({
+          title: data.name,
+          ingredientIds: data.ingredientIds,
+          metadata: data.metadata,
+          isPublic: true,
+        }),
+      });
+
+      if (res.ok) {
+        const blueprint = await res.json();
+        set((state) => ({ blueprints: [blueprint, ...state.blueprints] }));
+        return blueprint;
+      }
+    } catch { /* fall through to localStorage */ }
+
+    // Fallback: localStorage
     const now = new Date().toISOString();
     const blueprint: Blueprint = {
-      ...data,
       id: crypto.randomUUID(),
+      title: data.name,
+      ingredientIds: data.ingredientIds,
+      isPublic: true,
+      forkCount: 0,
+      viewCount: 0,
+      metadata: data.metadata,
       createdAt: now,
       updatedAt: now,
     };
-
     set((state) => {
       const next = [blueprint, ...state.blueprints];
-      saveToStorage(next);
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(next)); } catch {}
       return { blueprints: next };
     });
-
     return blueprint;
   },
 
-  updateBlueprint: (id, updates) => {
-    set((state) => {
-      const next = state.blueprints.map((bp) =>
-        bp.id === id
-          ? { ...bp, ...updates, updatedAt: new Date().toISOString() }
-          : bp,
-      );
-      saveToStorage(next);
-      return { blueprints: next };
-    });
+  updateBlueprint: async (id, updates) => {
+    try {
+      const res = await apiFetch(`/api/blueprints/${id}`, {
+        method: 'PATCH',
+        body: JSON.stringify(updates),
+      });
+      if (res.ok) {
+        const updated = await res.json();
+        set((state) => ({
+          blueprints: state.blueprints.map((bp) => bp.id === id ? { ...bp, ...updated } : bp),
+        }));
+        return;
+      }
+    } catch { /* fall through */ }
+
+    // Fallback: local update
+    set((state) => ({
+      blueprints: state.blueprints.map((bp) =>
+        bp.id === id ? { ...bp, ...updates, updatedAt: new Date().toISOString() } : bp,
+      ),
+    }));
   },
 
-  deleteBlueprint: (id) => {
+  deleteBlueprint: async (id) => {
+    // Optimistic: remove from UI immediately
     set((state) => {
       const next = state.blueprints.filter((bp) => bp.id !== id);
-      saveToStorage(next);
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(next)); } catch {}
       return { blueprints: next };
     });
+
+    try {
+      const res = await apiFetch(`/api/blueprints/${id}`, { method: 'DELETE' });
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        console.error('[blueprints] Delete failed:', res.status, data);
+        toast.error(`Delete failed: ${data.error || res.statusText}`);
+        // Re-fetch to restore server state
+        get().fetchBlueprints();
+      }
+    } catch (err) {
+      console.error('[blueprints] Delete error:', err);
+      toast.error('Failed to delete blueprint');
+      get().fetchBlueprints();
+    }
   },
 
   getBlueprint: (id) => {
