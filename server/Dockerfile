@@ -8,9 +8,8 @@ WORKDIR /app
 COPY package.json pnpm-lock.yaml ./
 RUN pnpm install --frozen-lockfile --prod=false
 
-COPY src ./src
-COPY tsconfig.json ./
+COPY . .
 
-RUN ls -la /app && ls -la /app/src
+RUN ls -la /app
 
 CMD ["tsx", "src/index.ts"]
