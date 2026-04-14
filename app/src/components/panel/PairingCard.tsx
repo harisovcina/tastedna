@@ -174,11 +174,6 @@ export function PairingCard({ detail, mode, maxRecipeCount = 1, onCompare, selec
               </>
             )}
           </div>
-          {contextLabel && (
-            <span className="text-[10px] text-[var(--fg-muted)] italic">
-              {contextLabel}
-            </span>
-          )}
         </div>
       </div>
     </div>

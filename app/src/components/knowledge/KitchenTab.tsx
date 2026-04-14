@@ -311,7 +311,7 @@ export function KitchenTab({ ingredient, pairings, onNavigate }: Props) {
                 >
                   {/* Image */}
                   <div
-                    className="w-8 h-8 rounded-full shrink-0 overflow-hidden border-2 flex items-center justify-center text-[10px] font-bold"
+                    className="w-8 h-8 rounded-full shrink-0 overflow-hidden border-2 flex items-center justify-center text-[11px] font-bold"
                     style={{
                       borderColor: color,
                       backgroundColor: imgErrors.has(ing.id) ? `${color}22` : 'transparent',
@@ -342,7 +342,7 @@ export function KitchenTab({ ingredient, pairings, onNavigate }: Props) {
 
                   {/* Compound overlap pill */}
                   <span
-                    className="shrink-0 px-2 py-0.5 text-[10px] font-medium rounded-full border"
+                    className="shrink-0 px-2 py-0.5 text-[11px] font-medium rounded-full border"
                     style={{
                       borderColor: `${color}44`,
                       backgroundColor: `${color}11`,
@@ -391,7 +391,7 @@ export function KitchenTab({ ingredient, pairings, onNavigate }: Props) {
                 >
                   {/* Image */}
                   <div
-                    className="w-8 h-8 rounded-full shrink-0 overflow-hidden border-2 flex items-center justify-center text-[10px] font-bold"
+                    className="w-8 h-8 rounded-full shrink-0 overflow-hidden border-2 flex items-center justify-center text-[11px] font-bold"
                     style={{
                       borderColor: color,
                       backgroundColor: imgErrors.has(ing.id) ? `${color}22` : 'transparent',
@@ -425,7 +425,7 @@ export function KitchenTab({ ingredient, pairings, onNavigate }: Props) {
                     <div className="flex items-center gap-2">
                       {/* Compound bar (small, gray) */}
                       <div className="flex-1 flex items-center gap-1.5">
-                        <span className="text-[10px] text-[var(--fg-dim)] w-14 shrink-0">
+                        <span className="text-[11px] text-[var(--fg-dim)] w-14 shrink-0">
                           Compound
                         </span>
                         <div className="flex-1 h-1.5 rounded-full bg-[var(--border-light)] overflow-hidden">
@@ -438,7 +438,7 @@ export function KitchenTab({ ingredient, pairings, onNavigate }: Props) {
 
                       {/* Recipe bar (larger, rose) */}
                       <div className="flex-1 flex items-center gap-1.5">
-                        <span className="text-[10px] text-[var(--fg-dim)] w-14 shrink-0">
+                        <span className="text-[11px] text-[var(--fg-dim)] w-14 shrink-0">
                           Recipe
                         </span>
                         <div className="flex-1 h-1.5 rounded-full bg-[var(--border-light)] overflow-hidden">
@@ -489,7 +489,7 @@ export function KitchenTab({ ingredient, pairings, onNavigate }: Props) {
                   {rd.cuisines.slice(0, 3).map((c) => (
                     <span
                       key={c.name}
-                      className="px-2 py-0.5 text-[10px] font-medium rounded-full bg-[var(--bg-panel)] border border-[var(--border-light)] text-[var(--fg-muted)]"
+                      className="px-2 py-0.5 text-[11px] font-medium rounded-full bg-[var(--bg-panel)] border border-[var(--border-light)] text-[var(--fg-muted)]"
                     >
                       {c.name}
                     </span>

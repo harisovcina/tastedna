@@ -1,7 +1,7 @@
 /** Shared constants */
 
 /** Backend API base URL */
-export const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3001';
+export const API_BASE = import.meta.env.VITE_API_BASE_URL ?? (import.meta.env.DEV ? 'http://localhost:3001' : '');
 
 /** Glassmorphism card style (used across profile/blueprint pages) */
 export const GLASS_STYLE: React.CSSProperties = {

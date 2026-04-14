@@ -233,7 +233,7 @@ export function IngredientPanel({ details, onClose, onOpenKnowledgeBase }: Props
                 .map((trait) => (
                   <span
                     key={trait}
-                    className="px-1.5 py-px text-[10px] font-medium rounded-md"
+                    className="px-1.5 py-px text-[11px] font-medium rounded-md"
                     style={{ backgroundColor: `${color}14`, color: `${color}cc` }}
                   >
                     {trait}
@@ -304,7 +304,7 @@ export function IngredientPanel({ details, onClose, onOpenKnowledgeBase }: Props
             {/* Text */}
             <div className="flex-1 min-w-0">
               <span
-                className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[9px] font-bold tracking-widest uppercase mb-2"
+                className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-bold tracking-widest uppercase mb-2"
                 style={{ backgroundColor: color + '18', color }}
               >
                 <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ backgroundColor: color }} />
@@ -415,7 +415,7 @@ export function IngredientPanel({ details, onClose, onOpenKnowledgeBase }: Props
                       }`}
                     >
                       {ft.label}
-                      <span className="text-[10px] opacity-70 tabular-nums">{count}</span>
+                      <span className="text-[11px] opacity-70 tabular-nums">{count}</span>
                     </button>
                   );
                 })}

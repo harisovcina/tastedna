@@ -108,7 +108,7 @@ function GridCard({
 
       {/* Rank badge */}
       {recipeRank && recipeRank <= 30 && (
-        <div className="absolute top-2.5 right-2.5 z-10 px-1.5 py-0.5 rounded-md text-[9px] font-bold text-white/80 bg-black/40 backdrop-blur-sm tabular-nums">
+        <div className="absolute top-2.5 right-2.5 z-10 px-1.5 py-0.5 rounded-md text-[11px] font-bold text-white/80 bg-black/40 backdrop-blur-sm tabular-nums">
           #{recipeRank}
         </div>
       )}
@@ -118,11 +118,11 @@ function GridCard({
         <div className="text-[13px] font-bold text-white leading-tight truncate">
           {card.ingredient.name}
         </div>
-        <div className="text-[10px] text-white/40 mt-0.5 truncate uppercase tracking-wider">
+        <div className="text-[11px] text-white/40 mt-0.5 truncate uppercase tracking-wider">
           {card.ingredient.category}
         </div>
         <div
-          className="text-[10px] text-white/65 mt-1.5 tabular-nums"
+          className="text-[11px] text-white/65 mt-1.5 tabular-nums"
           style={{ fontFamily: "'DM Mono', monospace" }}
         >
           {card.stat}
@@ -242,7 +242,7 @@ function SearchHit({
         <div className="text-[13px] font-bold text-[var(--fg)] truncate">{ingredient.name}</div>
         <div className="flex items-center gap-1.5 mt-0.5">
           <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: color }} />
-          <span className="text-[10px] text-[var(--fg-dim)] truncate uppercase tracking-wider">{ingredient.category}</span>
+          <span className="text-[11px] text-[var(--fg-dim)] truncate uppercase tracking-wider">{ingredient.category}</span>
         </div>
       </div>
       <div className="flex flex-col items-end shrink-0 gap-0.5">
@@ -250,7 +250,7 @@ function SearchHit({
           {ingredient.compoundIds.length} cpd
         </span>
         {rp && (
-          <span className="text-[9px] text-[var(--fg-dim)]">#{rp.rank} in recipes</span>
+          <span className="text-[11px] text-[var(--fg-dim)]">#{rp.rank} in recipes</span>
         )}
       </div>
     </div>

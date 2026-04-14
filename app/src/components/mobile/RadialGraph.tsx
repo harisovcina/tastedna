@@ -331,7 +331,7 @@ export function RadialGraph({ ingredientId, onSelectIngredient, onBack, onClose,
 
       {/* ── Flavor DNA ── */}
       <div className="px-5 pt-5 pb-4" data-section>
-        <div className="text-[10px] font-bold tracking-wider text-[var(--fg-dim)] uppercase mb-3">
+        <div className="text-[11px] font-bold tracking-wider text-[var(--fg-dim)] uppercase mb-3">
           Flavor Profile
         </div>
         {compounds.length < 5 ? (
@@ -391,7 +391,7 @@ export function RadialGraph({ ingredientId, onSelectIngredient, onBack, onClose,
             <div className="px-6 pb-6 text-center">
               {/* Badge */}
               <span
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase mb-3"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold tracking-widest uppercase mb-3"
                 style={{ backgroundColor: color + '18', color }}
               >
                 <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ backgroundColor: color }} />
@@ -426,7 +426,7 @@ export function RadialGraph({ ingredientId, onSelectIngredient, onBack, onClose,
                   {flavorSlices.map((f) => (
                     <span
                       key={f.name}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[10px] font-semibold"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold"
                       style={{ backgroundColor: f.color + '15', color: f.color }}
                       data-flavor-tag
                     >
@@ -463,7 +463,7 @@ export function RadialGraph({ ingredientId, onSelectIngredient, onBack, onClose,
                 >
                   <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: f.color }} />
                   {f.name}
-                  <span className="text-[10px] text-[var(--fg-dim)]">{Math.round(f.pct * 100)}%</span>
+                  <span className="text-[11px] text-[var(--fg-dim)]">{Math.round(f.pct * 100)}%</span>
                 </span>
               ))}
             </div>
@@ -493,7 +493,7 @@ export function RadialGraph({ ingredientId, onSelectIngredient, onBack, onClose,
       <div className="px-5 pt-5 pb-4" data-section>
         {/* Sort toggle */}
         <div className="flex items-center justify-between mb-3">
-          <div className="text-[10px] font-bold tracking-wider text-[var(--fg-dim)] uppercase">
+          <div className="text-[11px] font-bold tracking-wider text-[var(--fg-dim)] uppercase">
             Pairings
           </div>
           <div className="flex items-center gap-1 p-0.5 rounded-lg bg-[var(--hover-bg)]">
@@ -541,7 +541,7 @@ export function RadialGraph({ ingredientId, onSelectIngredient, onBack, onClose,
       {compounds.length > 0 && (
         <div className="px-5 pt-2 pb-8" data-section>
           <div className="h-px bg-[var(--border-light)] mb-5" />
-          <div className="text-[10px] font-bold tracking-wider text-[var(--fg-dim)] uppercase mb-3">
+          <div className="text-[11px] font-bold tracking-wider text-[var(--fg-dim)] uppercase mb-3">
             Key Compounds
           </div>
           <div className="space-y-2.5">
@@ -556,7 +556,7 @@ export function RadialGraph({ ingredientId, onSelectIngredient, onBack, onClose,
                     return (
                       <span
                         key={fp}
-                        className="px-1.5 py-0.5 rounded text-[9px] font-medium"
+                        className="px-1.5 py-0.5 rounded text-[11px] font-medium"
                         style={{
                           backgroundColor: fpColor + '18',
                           color: fpColor,

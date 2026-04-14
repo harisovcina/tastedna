@@ -1,8 +1,10 @@
 import { useState, useMemo, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
-import { Search, ChevronRight } from 'lucide-react';
+import { Search, ChevronRight, LogIn } from 'lucide-react';
 import { useFlavorStore } from '../../store/flavorStore';
+import { useAuthStore } from '../../store/authStore';
 import { groupColor } from '../../utils/colors';
 import { getFoodGroup } from '../../utils/foodGroups';
 import { getFlavorColor } from '../../utils/flavorColors';
@@ -125,7 +127,7 @@ function IngredientCard({
           <span className="text-[11px] text-[var(--fg-dim)] truncate">{ingredient.category}</span>
         </div>
         <FlavorMiniBar ingredient={ingredient} compoundMap={compoundMap} />
-        <div className="text-[10px] text-[var(--fg-dim)] font-mono">{pairingCount} pairings</div>
+        <div className="text-[11px] text-[var(--fg-dim)] font-mono">{pairingCount} pairings</div>
       </div>
     </button>
   );
@@ -175,7 +177,7 @@ function SpotlightCard({
 
       {/* Info */}
       <div className="flex-1 py-4 pr-4 pl-4">
-        <div className="text-[10px] font-bold tracking-wider text-amber-600 uppercase mb-1">Spotlight</div>
+        <div className="text-[11px] font-bold tracking-wider text-amber-600 uppercase mb-1">Spotlight</div>
         <div className="text-lg font-bold text-[var(--fg)]">{ingredient.name}</div>
         <div className="flex items-center gap-1.5 mt-1">
           <span className="w-2 h-2 rounded-full" style={{ backgroundColor: color }} />
@@ -224,7 +226,7 @@ function PairCard({
       </div>
       <div className="text-right shrink-0">
         <div className="text-[12px] font-bold text-amber-600 tabular-nums">{Math.round(score * 100)}%</div>
-        <div className="text-[10px] text-[var(--fg-dim)]">{shared} shared</div>
+        <div className="text-[11px] text-[var(--fg-dim)]">{shared} shared</div>
       </div>
     </button>
   );
@@ -349,13 +351,18 @@ export function MobileHome({ onSelectIngredient }: Props) {
             'linear-gradient(165deg, rgba(251,191,36,0.07) 0%, rgba(229,117,71,0.04) 40%, transparent 80%)',
         }}
       >
-        <h1 className="text-3xl font-extrabold text-[var(--fg)] tracking-tight" data-reveal>
-          Taste
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-600 to-orange-500">DNA</span>
-        </h1>
-        <p className="text-sm text-[var(--fg-muted)] mt-1 font-medium" data-reveal>
-          The molecular science of flavor
-        </p>
+        <div className="flex items-start justify-between" data-reveal>
+          <div>
+            <h1 className="text-3xl font-extrabold text-[var(--fg)] tracking-tight">
+              Taste
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-600 to-orange-500">DNA</span>
+            </h1>
+            <p className="text-sm text-[var(--fg-muted)] mt-1 font-medium">
+              The molecular science of flavor
+            </p>
+          </div>
+          <MobileAuthButton />
+        </div>
         <div className="flex gap-3 mt-3 text-[11px] font-mono text-[var(--fg-dim)]" data-reveal>
           <span>{ingredients.length.toLocaleString()} ingredients</span>
           <span className="text-[var(--border)]">/</span>
@@ -489,5 +496,60 @@ export function MobileHome({ onSelectIngredient }: Props) {
         </>
       )}
     </div>
+  );
+}
+
+// ── Mobile Auth Button ──
+
+const API_BASE = import.meta.env.VITE_API_BASE_URL ?? (import.meta.env.DEV ? 'http://localhost:3001' : '');
+
+function MobileAuthButton() {
+  const user = useAuthStore((s) => s.user);
+  const navigate = useNavigate();
+
+  if (user) {
+    const displayName = user.displayName || user.username;
+    const initials = displayName
+      .split(' ')
+      .map((n) => n[0])
+      .join('')
+      .toUpperCase()
+      .substring(0, 2);
+
+    return (
+      <button
+        onClick={() => navigate('/profile')}
+        className="flex items-center gap-2 px-3 py-2 rounded-xl
+                   bg-white/70 backdrop-blur-sm border border-[var(--border-light)]
+                   shadow-sm active:scale-95 transition-transform"
+      >
+        {user.avatarUrl ? (
+          <img
+            src={user.avatarUrl}
+            alt={displayName}
+            referrerPolicy="no-referrer"
+            className="w-7 h-7 rounded-full object-cover"
+          />
+        ) : (
+          <div className="w-7 h-7 rounded-full bg-gradient-to-br from-amber-400 to-amber-500 flex items-center justify-center text-white text-[11px] font-bold">
+            {initials}
+          </div>
+        )}
+        <span className="text-[13px] font-medium text-[var(--fg)] max-w-[80px] truncate">{displayName.split(' ')[0]}</span>
+      </button>
+    );
+  }
+
+  return (
+    <button
+      onClick={() => { window.location.href = `${API_BASE}/api/auth/google`; }}
+      className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl
+                 bg-white/70 backdrop-blur-sm border border-[var(--border-light)]
+                 shadow-sm active:scale-95 transition-transform
+                 text-[13px] font-medium text-[var(--fg-muted)]"
+    >
+      <LogIn size={14} />
+      Log in
+    </button>
   );
 }

@@ -470,7 +470,7 @@ export function ConnectionsTab({ ingredient, pairings, onNavigate }: Props) {
 
                   {/* Overlap % */}
                   <div
-                    className="mt-1 text-[10px] text-center text-[var(--fg-muted)] tabular-nums"
+                    className="mt-1 text-[11px] text-center text-[var(--fg-muted)] tabular-nums"
                     style={{ fontFamily: "'DM Mono', monospace" }}
                   >
                     {Math.round(overlap * 100)}%

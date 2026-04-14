@@ -167,7 +167,7 @@ export const useChatStore = create<ChatStore>((set, get) => ({
 
     // Abort any in-flight stream
     activeAbort?.abort();
-    activeAbort = streamChat(chatMessages, state.sessionId, false, {
+    activeAbort = streamChat(chatMessages, state.sessionId, {
       onToken: (token) => {
         get().appendToken(assistantId, token);
       },

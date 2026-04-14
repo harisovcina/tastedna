@@ -1,10 +1,11 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import type { Ingredient, Compound } from '../../types/flavor';
 import { useFlavorStore } from '../../store/flavorStore';
 import { getIngredientImageUrl } from '../../utils/ingredientImage';
+import { getOverlapContext } from '../../utils/categoryBaselines';
 
 gsap.registerPlugin(useGSAP);
 
@@ -128,6 +129,13 @@ export function CompareView({ ingredientA, ingredientB, onBack }: Props) {
     };
   }, [ingredientA, ingredientB, compoundMap]);
 
+  // Context label (e.g. "Typical for flower-spice")
+  const [contextLabel, setContextLabel] = useState<string | null>(null);
+  useEffect(() => {
+    getOverlapContext(overlapPct / 100, ingredientA.category, ingredientB.category)
+      .then(setContextLabel);
+  }, [overlapPct, ingredientA.category, ingredientB.category]);
+
   // Layout
   const W = 370;
   const ROW_H = 40;
@@ -177,23 +185,34 @@ export function CompareView({ ingredientA, ingredientB, onBack }: Props) {
           <img src={getIngredientImageUrl(ingredientA.name)} alt="" className="w-9 h-9 rounded-xl object-cover border-2 shadow-sm" style={{ borderColor: COLOR_A + '40' }} />
           <div className="min-w-0">
             <div className="text-[13px] font-bold truncate" style={{ color: COLOR_A }}>{ingredientA.name}</div>
-            <div className="text-[9px] text-[var(--fg-dim)]">Flavour Profile</div>
+            <div className="text-[11px] text-[var(--fg-dim)]">Flavour Profile</div>
           </div>
         </div>
-        <div data-compare-badge className="shrink-0 w-14 h-14 rounded-full border-2 border-[var(--border)] flex flex-col items-center justify-center bg-[var(--bg)]">
-          <div className="text-[16px] font-black leading-none text-[var(--fg)]">{overlapPct}%</div>
-          <div className="text-[7px] font-bold text-[var(--fg-dim)] uppercase tracking-wider mt-0.5">{sharedCount} shared</div>
+        <div data-compare-badge className="shrink-0 w-16 h-16 rounded-full border-2 border-[var(--border)] flex flex-col items-center justify-center bg-[var(--bg)]">
+          <div className="text-[18px] font-black leading-none text-[var(--fg)]">{overlapPct}%</div>
+          <div className="text-[11px] font-bold text-[var(--fg-dim)] uppercase tracking-wider mt-0.5">{sharedCount} shared</div>
         </div>
         <div className="flex items-center gap-2.5 min-w-0 justify-end">
           <div className="min-w-0 text-right">
             <div className="text-[13px] font-bold truncate" style={{ color: COLOR_B }}>{ingredientB.name}</div>
-            <div className="text-[9px] text-[var(--fg-dim)]">Flavour Profile</div>
+            <div className="text-[11px] text-[var(--fg-dim)]">Flavour Profile</div>
           </div>
           <img src={getIngredientImageUrl(ingredientB.name)} alt="" className="w-9 h-9 rounded-xl object-cover border-2 shadow-sm" style={{ borderColor: COLOR_B + '40' }} />
         </div>
       </div>
 
-      <div className="h-px bg-[var(--border-light)] mx-1 mb-2" />
+      {contextLabel && (
+        <div className="flex items-center justify-center gap-2 px-1 my-2">
+          <div className="h-px flex-1 bg-gradient-to-r from-transparent via-[var(--border)] to-transparent" />
+          <span className="shrink-0 px-3 py-1 rounded-full text-[12px] font-medium text-[var(--fg-muted)]
+                           bg-white/60 backdrop-blur-sm border border-[var(--border-light)] shadow-sm">
+            {contextLabel}
+          </span>
+          <div className="h-px flex-1 bg-gradient-to-r from-transparent via-[var(--border)] to-transparent" />
+        </div>
+      )}
+
+      {!contextLabel && <div className="h-px bg-[var(--border-light)] mx-1 mb-2" />}
 
       {/* Graph */}
       <div
@@ -348,7 +367,7 @@ export function CompareView({ ingredientA, ingredientB, onBack }: Props) {
           const midY = ((sy + ty) / 2) / H * 100;
           return (
             <div className="absolute left-1/2 -translate-x-1/2 pointer-events-none z-50" style={{ top: `${midY}%` }}>
-              <div className="px-3 py-1.5 rounded-lg bg-[var(--fg)] text-white text-[10px] font-medium text-center whitespace-nowrap shadow-xl capitalize">
+              <div className="px-3 py-1.5 rounded-lg bg-[var(--fg)] text-white text-[11px] font-medium text-center whitespace-nowrap shadow-xl capitalize">
                 {link.isSameLabel
                   ? `${link.leftLabel}: ${link.weight} shared compounds`
                   : `${link.leftLabel} → ${link.rightLabel}: ${link.weight} shared`}
@@ -359,7 +378,7 @@ export function CompareView({ ingredientA, ingredientB, onBack }: Props) {
       </div>
 
       {/* Legend */}
-      <div className="mt-1 flex items-center justify-center gap-5 text-[9px] text-[var(--fg-dim)] font-medium">
+      <div className="mt-1 flex items-center justify-center gap-5 text-[11px] text-[var(--fg-dim)] font-medium">
         <span className="flex items-center gap-1.5">
           <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: COLOR_A }} />
           {ingredientA.name}

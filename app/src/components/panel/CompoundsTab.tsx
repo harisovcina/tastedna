@@ -449,11 +449,11 @@ export function CompoundsTab({ compounds, ingredient }: Props) {
                       <div className="px-3.5 pt-3.5 pb-3">
                         {/* Rarity + count row */}
                         <div className="flex items-center justify-between mb-2.5">
-                          <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-extrabold tracking-wide ${rs.bg} ${rs.text}`}>
+                          <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold tracking-wide ${rs.bg} ${rs.text}`}>
                             <RarityIcon size={11} strokeWidth={2.5} />
                             {rs.label}
                           </span>
-                          <span className="text-[10px] font-medium text-[var(--fg-dim)] tabular-nums">
+                          <span className="text-[11px] font-medium text-[var(--fg-dim)] tabular-nums">
                             {insight.ingredientCount === 1
                               ? 'Only here'
                               : `${insight.ingredientCount} ingredient${insight.ingredientCount !== 1 ? 's' : ''}`}
@@ -474,7 +474,7 @@ export function CompoundsTab({ compounds, ingredient }: Props) {
                             return (
                               <span
                                 key={fp}
-                                className="inline-flex items-center gap-1 px-2 py-[3px] rounded-full text-[10px] font-semibold border"
+                                className="inline-flex items-center gap-1 px-2 py-[3px] rounded-full text-[11px] font-semibold border"
                                 style={{
                                   backgroundColor: `${col}10`,
                                   borderColor: `${col}30`,
@@ -493,7 +493,7 @@ export function CompoundsTab({ compounds, ingredient }: Props) {
                       {insight.bridges.length > 0 && (
                         <div className="mx-3.5 flex items-center gap-2.5">
                           <div className="flex-1 h-px bg-[var(--border-light)]" />
-                          <span className="text-[9px] font-bold tracking-[0.2em] uppercase text-[var(--fg-dim)]">
+                          <span className="text-[11px] font-bold tracking-[0.2em] uppercase text-[var(--fg-dim)]">
                             {insight.rarity === 'signature' ? 'Rare link' : 'Bridges to'}
                           </span>
                           <div className="flex-1 h-px bg-[var(--border-light)]" />
@@ -526,14 +526,14 @@ export function CompoundsTab({ compounds, ingredient }: Props) {
                                 <span className="text-[11px] font-bold text-[var(--fg)] truncate block leading-tight group-hover:text-[var(--fg)] transition-colors">
                                   {ing.name}
                                 </span>
-                                <span className="text-[9px] text-[var(--fg-dim)] leading-tight block mt-px">
+                                <span className="text-[11px] text-[var(--fg-dim)] leading-tight block mt-px">
                                   {sharedNotes.length > 0
                                     ? `Shared ${sharedNotes.slice(0, 2).join(' · ')} character`
                                     : ing.foodGroup}
                                 </span>
                               </div>
                               {recipeCount > 0 && (
-                                <span className="text-[9px] font-semibold tabular-nums shrink-0 px-2 py-[3px] rounded-full bg-[var(--hover-bg)] text-[var(--fg-muted)]">
+                                <span className="text-[11px] font-semibold tabular-nums shrink-0 px-2 py-[3px] rounded-full bg-[var(--hover-bg)] text-[var(--fg-muted)]">
                                   {recipeCount > 1000 ? `${(recipeCount / 1000).toFixed(1)}k` : recipeCount}
                                 </span>
                               )}

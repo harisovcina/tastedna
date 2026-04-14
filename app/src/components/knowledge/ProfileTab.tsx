@@ -493,7 +493,7 @@ export function ProfileTab({ ingredient, imageUrl, compounds }: Props) {
                 {compound.flavorProfile.slice(0, 4).map((fp) => (
                   <span
                     key={fp}
-                    className="inline-flex items-center gap-1 px-1.5 py-0.5 text-[10px] rounded bg-[var(--bg-panel)] border border-[var(--border-light)]"
+                    className="inline-flex items-center gap-1 px-1.5 py-0.5 text-[11px] rounded bg-[var(--bg-panel)] border border-[var(--border-light)]"
                   >
                     <span
                       className="w-1.5 h-1.5 rounded-full"
@@ -503,7 +503,7 @@ export function ProfileTab({ ingredient, imageUrl, compounds }: Props) {
                   </span>
                 ))}
                 {compound.flavorProfile.length > 4 && (
-                  <span className="text-[10px] text-[var(--fg-dim)] self-center">
+                  <span className="text-[11px] text-[var(--fg-dim)] self-center">
                     +{compound.flavorProfile.length - 4}
                   </span>
                 )}

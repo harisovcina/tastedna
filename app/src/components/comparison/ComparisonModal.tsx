@@ -868,7 +868,7 @@ export function ComparisonModal({ onClose }: Props) {
                 </>
               ) : (
                 <a
-                  href={`${import.meta.env.VITE_API_BASE_URL || 'http://localhost:3001'}/api/auth/google`}
+                  href={`${import.meta.env.VITE_API_BASE_URL ?? (import.meta.env.DEV ? 'http://localhost:3001' : '')}/api/auth/google`}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-semibold
                              bg-[var(--hover-bg)] text-[var(--fg-dim)] hover:text-[var(--fg)] transition-colors"
                 >
