@@ -124,6 +124,10 @@ export function ChordDiagram({
 
     const size = Math.min(width, height);
     const outerRadius = size / 2 - 70;
+    // Guard against too-small containers — D3 arc throws "negative radius" if
+    // outerRadius would be ≤ maxThickness. Can happen on first layout pass or
+    // very narrow viewports before ResizeObserver settles.
+    if (outerRadius <= 30) return;
     const minThickness = 6;
     const maxThickness = 28;
     const ribbonRadius = outerRadius - maxThickness;
