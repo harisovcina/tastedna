@@ -44,7 +44,7 @@ interface BlueprintStore {
   isLoading: boolean;
 
   fetchBlueprints: () => Promise<void>;
-  saveBlueprint: (data: { name: string; ingredientIds: string[]; metadata: BlueprintMetadata }) => Promise<Blueprint>;
+  saveBlueprint: (data: { id?: string; name: string; ingredientIds: string[]; metadata: BlueprintMetadata }) => Promise<Blueprint>;
   updateBlueprint: (id: string, updates: Partial<Pick<Blueprint, 'title' | 'metadata' | 'ingredientIds' | 'description' | 'isPublic'>>) => Promise<void>;
   deleteBlueprint: (id: string) => Promise<void>;
   getBlueprint: (id: string) => Blueprint | undefined;
@@ -123,20 +123,40 @@ export const useBlueprintStore = create<BlueprintStore>((set, get) => ({
   },
 
   saveBlueprint: async (data) => {
+    const payload = {
+      title: data.name,
+      ingredientIds: data.ingredientIds,
+      metadata: data.metadata,
+      isPublic: true,
+    };
+
     try {
+      // If we already have an id for this save session, update in place
+      if (data.id) {
+        const res = await apiFetch(`/api/blueprints/${data.id}`, {
+          method: 'PATCH',
+          body: JSON.stringify(payload),
+        });
+        if (res.ok) {
+          const blueprint = await res.json();
+          set((state) => ({
+            blueprints: state.blueprints.map((bp) => (bp.id === blueprint.id ? blueprint : bp)),
+          }));
+          return blueprint;
+        }
+      }
+
       const res = await apiFetch('/api/blueprints', {
         method: 'POST',
-        body: JSON.stringify({
-          title: data.name,
-          ingredientIds: data.ingredientIds,
-          metadata: data.metadata,
-          isPublic: true,
-        }),
+        body: JSON.stringify(payload),
       });
 
       if (res.ok) {
         const blueprint = await res.json();
-        set((state) => ({ blueprints: [blueprint, ...state.blueprints] }));
+        set((state) => {
+          const without = state.blueprints.filter((bp) => bp.id !== blueprint.id);
+          return { blueprints: [blueprint, ...without] };
+        });
         return blueprint;
       }
     } catch { /* fall through to localStorage */ }

@@ -35,7 +35,13 @@ export function SelectionDock() {
         { y: 0, opacity: 1, scale: 1, duration: 0.45, ease: 'back.out(1.6)' },
       );
       prevCount.current = ingredients.length;
-      return () => { tween.kill(); };
+      const el = dockRef.current;
+      return () => {
+        tween.kill();
+        // StrictMode double-invokes this effect; if the tween is killed before
+        // completing, the element would stay at opacity:0. Snap to final state.
+        if (el) gsap.set(el, { clearProps: 'transform,opacity,scale' });
+      };
     }
     prevCount.current = ingredients.length;
   }, [ingredients.length]);

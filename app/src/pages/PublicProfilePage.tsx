@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { getIngredientImageUrl } from '../utils/ingredientImage';
 import { API_BASE, GLASS_STYLE, getBannerGradient } from '../lib/constants';
+import { TopNav } from '../components/ui/TopNav';
 import { toast } from '../store/toastStore';
 
 interface ProfileData {
@@ -93,7 +94,8 @@ export function PublicProfilePage() {
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--fg)]">
-      <div className="max-w-[720px] mx-auto px-4 sm:px-6 py-6 sm:py-8 animate-fade-in">
+      <TopNav />
+      <div className="max-w-[720px] mx-auto px-4 sm:px-6 pt-16 sm:pt-20 pb-6 sm:pb-8 animate-fade-in">
         <button
           onClick={() => navigate(-1)}
           className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl mb-6

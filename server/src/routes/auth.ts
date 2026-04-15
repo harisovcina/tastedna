@@ -10,7 +10,12 @@ import { generateUsername } from '../auth/username.js';
 import { authLimiter } from '../middleware/apiRateLimit.js';
 import type { User } from '../auth/types.js';
 
-const FRONTEND_URL = process.env.FRONTEND_URL || 'http://localhost:3000';
+// In dev, always use localhost so OAuth redirects come back to the local app
+// regardless of what FRONTEND_URL is set to in server/.env (which may point at
+// the prod Vercel origin for deployed Railway use).
+const FRONTEND_URL = process.env.NODE_ENV === 'production'
+  ? (process.env.FRONTEND_URL || 'https://tastedna.vercel.app')
+  : 'http://localhost:3000';
 const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID || '';
 const GOOGLE_CLIENT_SECRET = process.env.GOOGLE_CLIENT_SECRET || '';
 const CALLBACK_URL = '/api/auth/google/callback';

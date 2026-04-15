@@ -142,6 +142,8 @@ export function ComparisonModal({ onClose }: Props) {
   const [blueprintName, setBlueprintName] = useState('');
   const [isEditingName, setIsEditingName] = useState(false);
   const [savedId, setSavedId] = useState<string | null>(null);
+  const [isSaving, setIsSaving] = useState(false);
+  const savingRef = useRef(false);
   const [isExporting, setIsExporting] = useState(false);
   const [blueprintMenuOpen, setBlueprintMenuOpen] = useState(false);
   const [isGeneratingTitle, setIsGeneratingTitle] = useState(false);
@@ -620,9 +622,11 @@ export function ComparisonModal({ onClose }: Props) {
         {/* ── Header / Blueprint ── */}
         <div className="px-5 sm:px-6 pt-4 pb-3.5 shrink-0 border-b border-[var(--border-light)]">
           {/* Top row: blueprint name + close */}
-          <div className="flex items-center gap-3 mb-2">
+          <div className="flex items-center gap-3 mb-2 max-sm:flex-col max-sm:items-stretch max-sm:gap-2">
+            {/* Title group — title + AI sparkles, stays on its own row on mobile */}
+            <div className="flex items-center gap-1 min-w-0 max-sm:w-full">
             {/* Blueprint name — dropdown trigger or inline edit */}
-            <div ref={blueprintMenuRef} className="relative min-w-0 flex-1">
+            <div ref={blueprintMenuRef} className="relative min-w-0 max-sm:flex-1">
               {isEditingName ? (
                 <div className="flex items-center gap-1.5">
                   <span className="text-[15px] font-medium text-[var(--fg-dim)] leading-tight shrink-0">Blueprint:</span>
@@ -690,24 +694,44 @@ export function ComparisonModal({ onClose }: Props) {
                     <div className="px-3 pb-2">
                       <button
                         onClick={async () => {
-                          const displayName = blueprintName || (ingredients.length >= 2
-                            ? `${ingredients[0].name} + ${ingredients[1].name}${ingredients.length > 2 ? ` + ${ingredients.length - 2} more` : ''}`
-                            : 'Untitled Blueprint');
-                          const bp = await saveBlueprintToStore({
-                            name: displayName,
-                            ingredientIds: ingredients.map((i) => i.id),
-                            metadata: { overallHarmony, connectionSummary },
-                          });
-                          setSavedId(bp.id);
-                          toast.success('Blueprint saved');
-                          setTimeout(() => setSavedId(null), 3000);
-                          setBlueprintMenuOpen(false);
+                          if (savingRef.current) return;
+                          savingRef.current = true;
+                          setIsSaving(true);
+                          try {
+                            const displayName = blueprintName || (ingredients.length >= 2
+                              ? `${ingredients[0].name} + ${ingredients[1].name}${ingredients.length > 2 ? ` + ${ingredients.length - 2} more` : ''}`
+                              : 'Untitled Blueprint');
+                            const bp = await saveBlueprintToStore({
+                              name: displayName,
+                              ingredientIds: ingredients.map((i) => i.id),
+                              metadata: { overallHarmony, connectionSummary },
+                            });
+                            setSavedId(bp.id);
+                            toast.success('Blueprint saved');
+                            setTimeout(() => setSavedId(null), 3000);
+                            setBlueprintMenuOpen(false);
+                          } finally {
+                            savingRef.current = false;
+                            setIsSaving(false);
+                          }
                         }}
-                        className={`w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-[11px] font-semibold transition-all active:scale-[0.98] ${
-                          savedId ? 'bg-emerald-600 text-white' : 'bg-[var(--fg)] text-white hover:bg-[#111]'
+                        disabled={isSaving || !!savedId}
+                        aria-busy={isSaving}
+                        className={`w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-[11px] font-semibold transition-all active:scale-[0.98] disabled:cursor-not-allowed disabled:active:scale-100 ${
+                          savedId
+                            ? 'bg-emerald-600 text-white'
+                            : isSaving
+                              ? 'bg-[var(--fg)] text-white opacity-60'
+                              : 'bg-[var(--fg)] text-white hover:bg-[#111]'
                         }`}
                       >
-                        {savedId ? <><CheckCircle2 size={12} /> Saved</> : <><Save size={12} /> Save current blueprint</>}
+                        {savedId ? (
+                          <><CheckCircle2 size={12} /> Saved</>
+                        ) : isSaving ? (
+                          <><Loader2 size={12} className="animate-spin" /> Saving…</>
+                        ) : (
+                          <><Save size={12} /> Save current blueprint</>
+                        )}
                       </button>
                     </div>
                   )}
@@ -768,7 +792,7 @@ export function ComparisonModal({ onClose }: Props) {
               )}
             </div>
 
-            {/* Generate title button */}
+            {/* Generate title button — sits right next to the blueprint title */}
             {ingredients.length >= 1 && (
               <button
                 onClick={handleGenerateTitle}
@@ -783,46 +807,16 @@ export function ComparisonModal({ onClose }: Props) {
                 )}
               </button>
             )}
+            </div>
 
-            {/* Close */}
-            <button
-              onClick={handleClose}
-              aria-label="Close Flavor Lab"
-              className="w-8 h-8 flex items-center justify-center rounded-full text-[var(--fg-dim)] hover:text-[var(--fg)] hover:bg-[var(--hover-bg)] transition-colors shrink-0"
-            >
-              <X size={16} />
-            </button>
-          </div>
+            {/* Spacer — desktop only */}
+            <div className="flex-1 max-sm:hidden" />
 
-          {/* Save / Export actions — second row */}
-          <div className="flex items-center gap-1.5 mb-2">
-              {isLoggedIn ? (
-                <>
-                <button
-                  onClick={async () => {
-                    const displayName = blueprintName || (ingredients.length >= 2
-                      ? `${ingredients[0].name} + ${ingredients[1].name}${ingredients.length > 2 ? ` + ${ingredients.length - 2} more` : ''}`
-                      : 'Untitled Blueprint');
-                    const bp = await saveBlueprintToStore({
-                      name: displayName,
-                      ingredientIds: ingredients.map((i) => i.id),
-                      metadata: { overallHarmony, connectionSummary },
-                    });
-                    setSavedId(bp.id);
-                    toast.success('Blueprint saved');
-                    setTimeout(() => setSavedId(null), 3000);
-                  }}
-                  disabled={ingredients.length < 2}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-semibold transition-all active:scale-[0.97] ${
-                    savedId
-                      ? 'bg-emerald-600 text-white'
-                      : ingredients.length < 2
-                        ? 'bg-[var(--hover-bg)] text-[var(--fg-dim)] cursor-not-allowed'
-                        : 'bg-[var(--fg)] text-white hover:bg-[#111]'
-                  }`}
-                >
-                  {savedId ? <><CheckCircle2 size={12} /> Saved</> : <><Save size={12} /> Save</>}
-                </button>
+            {/* Actions group — PDF → Save → Close. Full-width on mobile with equal flex */}
+            <div className="flex items-center gap-1.5 max-sm:w-full">
+            {/* Right-aligned actions: PDF → Save → Close */}
+            {isLoggedIn ? (
+              <>
                 <button
                   disabled={ingredients.length < 2 || isExporting}
                   onClick={async () => {
@@ -853,7 +847,7 @@ export function ComparisonModal({ onClose }: Props) {
                       setIsExporting(false);
                     }
                   }}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-semibold border transition-colors active:scale-[0.97] ${
+                  className={`inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-semibold border transition-colors active:scale-[0.97] shrink-0 max-sm:flex-1 max-sm:shrink ${
                     ingredients.length < 2 || isExporting
                       ? 'border-[var(--border-light)] text-[var(--fg-dim)] cursor-not-allowed'
                       : 'border-[var(--border)] text-[var(--fg)] hover:bg-[var(--hover-bg)]'
@@ -865,17 +859,69 @@ export function ComparisonModal({ onClose }: Props) {
                     <><FileDown size={12} /> PDF</>
                   )}
                 </button>
-                </>
-              ) : (
-                <a
-                  href={`${import.meta.env.VITE_API_BASE_URL ?? (import.meta.env.DEV ? 'http://localhost:3001' : '')}/api/auth/google`}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-semibold
-                             bg-[var(--hover-bg)] text-[var(--fg-dim)] hover:text-[var(--fg)] transition-colors"
+                <button
+                  onClick={async () => {
+                    if (savingRef.current) return;
+                    savingRef.current = true;
+                    setIsSaving(true);
+                    try {
+                      const displayName = blueprintName || (ingredients.length >= 2
+                        ? `${ingredients[0].name} + ${ingredients[1].name}${ingredients.length > 2 ? ` + ${ingredients.length - 2} more` : ''}`
+                        : 'Untitled Blueprint');
+                      const bp = await saveBlueprintToStore({
+                        name: displayName,
+                        ingredientIds: ingredients.map((i) => i.id),
+                        metadata: { overallHarmony, connectionSummary },
+                      });
+                      setSavedId(bp.id);
+                      toast.success('Blueprint saved');
+                      setTimeout(() => setSavedId(null), 3000);
+                    } finally {
+                      savingRef.current = false;
+                      setIsSaving(false);
+                    }
+                  }}
+                  disabled={ingredients.length < 2 || isSaving || !!savedId}
+                  aria-busy={isSaving}
+                  className={`inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-semibold transition-all active:scale-[0.97] disabled:cursor-not-allowed disabled:active:scale-100 shrink-0 max-sm:flex-1 max-sm:shrink ${
+                    savedId
+                      ? 'bg-emerald-600 text-white'
+                      : isSaving
+                        ? 'bg-[var(--fg)] text-white opacity-60'
+                        : ingredients.length < 2
+                          ? 'bg-[var(--hover-bg)] text-[var(--fg-dim)]'
+                          : 'bg-[var(--fg)] text-white hover:bg-[#111]'
+                  }`}
                 >
-                  <Lock size={10} /> Log in to save
-                </a>
-              )}
+                  {savedId ? (
+                    <><CheckCircle2 size={12} /> Saved</>
+                  ) : isSaving ? (
+                    <><Loader2 size={12} className="animate-spin" /> Saving…</>
+                  ) : (
+                    <><Save size={12} /> Save</>
+                  )}
+                </button>
+              </>
+            ) : (
+              <a
+                href={`${import.meta.env.VITE_API_BASE_URL ?? (import.meta.env.DEV ? 'http://localhost:3001' : '')}/api/auth/google`}
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-semibold
+                           bg-[var(--hover-bg)] text-[var(--fg-dim)] hover:text-[var(--fg)] transition-colors shrink-0 max-sm:flex-1"
+              >
+                <Lock size={10} /> Log in to save
+              </a>
+            )}
+
+            {/* Close */}
+            <button
+              onClick={handleClose}
+              aria-label="Close Flavor Lab"
+              className="w-8 h-8 flex items-center justify-center rounded-full text-[var(--fg-dim)] hover:text-[var(--fg)] hover:bg-[var(--hover-bg)] transition-colors shrink-0 max-sm:flex-1 max-sm:w-auto max-sm:h-8 max-sm:rounded-lg max-sm:border max-sm:border-[var(--border)]"
+            >
+              <X size={16} />
+            </button>
             </div>
+          </div>
 
           {/* Ingredient pills + inline search + remix dropdown */}
           <div className="flex flex-wrap items-center gap-1.5">
@@ -884,7 +930,7 @@ export function ComparisonModal({ onClose }: Props) {
               return (
                 <span
                   key={ing.id}
-                  className="inline-flex items-center gap-1.5 pl-2.5 pr-2 py-0.5 rounded-full text-[12px] font-semibold bg-[var(--hover-bg)] border border-[var(--border-light)] text-[var(--fg)] transition-colors"
+                  className="inline-flex items-center gap-1.5 pl-2.5 pr-2 py-0.5 rounded-full text-[12px] font-semibold bg-[var(--hover-bg)] border border-[var(--border-light)] text-[var(--fg)] transition-colors max-sm:h-7 max-sm:py-0 max-sm:px-3"
                 >
                   <span
                     className="w-1.5 h-1.5 rounded-full shrink-0"

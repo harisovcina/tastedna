@@ -13,6 +13,21 @@ function getUser(req: Request) {
   return req.jwtUser ?? null;
 }
 
+// In-memory per-(user, title) serialization for POST /blueprints so concurrent
+// saves of the same name can't both see "no existing row" and both insert.
+const saveLocks = new Map<string, Promise<unknown>>();
+async function withSaveLock<T>(key: string, fn: () => Promise<T>): Promise<T> {
+  const prev = saveLocks.get(key) ?? Promise.resolve();
+  const next = prev.then(fn, fn);
+  const tracked = next.catch(() => {});
+  saveLocks.set(key, tracked);
+  try {
+    return await next;
+  } finally {
+    if (saveLocks.get(key) === tracked) saveLocks.delete(key);
+  }
+}
+
 export function createBlueprintRouter(): Router {
   const router = Router();
 
@@ -40,13 +55,42 @@ export function createBlueprintRouter(): Router {
       return;
     }
 
+    const lockKey = `${user.userId}:${String(title).toLowerCase()}`;
     try {
-      const rows = await sql`
-        INSERT INTO blueprints (user_id, title, description, ingredient_ids, is_public, metadata)
-        VALUES (${user.userId}, ${title}, ${description || null}, ${ingredientIds}, ${isPublic ?? true}, ${JSON.stringify(metadata || {})})
-        RETURNING *
-      `;
-      res.status(201).json(formatBlueprint(rows[0]));
+      const result = await withSaveLock(lockKey, async () => {
+        // Upsert by (user_id, lower(title)). The lock serializes concurrent
+        // saves with the same name so two in-flight requests can't both see
+        // "no existing row" and both insert.
+        const existing = await sql`
+          SELECT id FROM blueprints
+          WHERE user_id = ${user.userId} AND lower(title) = lower(${title})
+          LIMIT 1
+        `;
+
+        if (existing.length > 0) {
+          const rows = await sql`
+            UPDATE blueprints SET
+              title = ${title},
+              description = ${description || null},
+              ingredient_ids = ${ingredientIds},
+              is_public = ${isPublic ?? true},
+              metadata = ${JSON.stringify(metadata || {})},
+              updated_at = NOW()
+            WHERE id = ${existing[0].id}
+            RETURNING *
+          `;
+          return { status: 200, row: rows[0] };
+        }
+
+        const rows = await sql`
+          INSERT INTO blueprints (user_id, title, description, ingredient_ids, is_public, metadata)
+          VALUES (${user.userId}, ${title}, ${description || null}, ${ingredientIds}, ${isPublic ?? true}, ${JSON.stringify(metadata || {})})
+          RETURNING *
+        `;
+        return { status: 201, row: rows[0] };
+      });
+
+      res.status(result.status).json(formatBlueprint(result.row));
     } catch (error) {
       console.error('[blueprints] Create error:', error);
       res.status(500).json({ error: 'Failed to create blueprint' });
