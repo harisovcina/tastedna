@@ -16,7 +16,13 @@ export const corsMiddleware = cors({
     // Allow requests with no origin (mobile apps, curl, etc.)
     if (!origin) return callback(null, true);
     // Allow localhost and configured origins
-    if (ALLOWED_ORIGINS.includes(origin) || origin.endsWith('.vercel.app')) {
+    if (
+      ALLOWED_ORIGINS.includes(origin)
+      || origin.endsWith('.vercel.app')
+      || origin === 'https://taste-dna.com'
+      || origin === 'https://www.taste-dna.com'
+      || origin.endsWith('.pages.dev')
+    ) {
       return callback(null, true);
     }
     callback(new Error('Not allowed by CORS'));
