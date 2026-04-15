@@ -10,6 +10,7 @@ import { getIngredientImageUrl } from '../utils/ingredientImage';
 import { groupColor } from '../utils/colors';
 import { getFoodGroup } from '../utils/foodGroups';
 import { API_BASE, GLASS_STYLE } from '../lib/constants';
+import { TopNav } from '../components/ui/TopNav';
 import { toast } from '../store/toastStore';
 
 interface BlueprintData {
@@ -203,7 +204,8 @@ export function BlueprintPage() {
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--fg)]">
-      <div className="max-w-[720px] mx-auto px-4 sm:px-6 py-6 sm:py-8 animate-fade-in">
+      <TopNav />
+      <div className="max-w-[720px] mx-auto px-4 sm:px-6 pt-16 sm:pt-20 pb-6 sm:pb-8 animate-fade-in">
         {/* Back */}
         <button
           onClick={() => navigate(-1)}

@@ -1,5 +1,5 @@
-import { useState, useCallback } from 'react';
-import { Save, FileDown, Lock, Pencil, Check, Zap, CheckCircle2, Trash2 } from 'lucide-react';
+import { useState, useCallback, useEffect, useRef } from 'react';
+import { Save, FileDown, Lock, Pencil, Check, Zap, CheckCircle2, Trash2, Loader2 } from 'lucide-react';
 import { useBlueprintStore } from '../../store/blueprintStore';
 import { useAuthStore } from '../../store/authStore';
 import { toast } from '../../store/toastStore';
@@ -35,7 +35,11 @@ export function FlavorLabBlueprint({ ingredients, connectionSummary, overallHarm
   const [name, setName] = useState('');
   const [isEditingName, setIsEditingName] = useState(false);
   const [savedId, setSavedId] = useState<string | null>(null);
+  const [justSaved, setJustSaved] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
   const [showSavedList, setShowSavedList] = useState(false);
+  const savingRef = useRef(false);
+  const savedIdRef = useRef<string | null>(null);
 
   const defaultName = ingredients.length >= 2
     ? `${ingredients[0].name} + ${ingredients[1].name}${ingredients.length > 2 ? ` + ${ingredients.length - 2} more` : ''}`
@@ -43,16 +47,47 @@ export function FlavorLabBlueprint({ ingredients, connectionSummary, overallHarm
 
   const displayName = name || defaultName;
 
+  // Look for an existing blueprint with the same (case-insensitive) title so
+  // subsequent saves route to PATCH rather than creating a duplicate — this
+  // runs on every change to name/ingredients/blueprints list, so a refresh or
+  // a late fetch still resolves the association.
+  const ingredientKey = ingredients.map((i) => i.id).join(',');
+  const prevKeyRef = useRef<string>('');
+  useEffect(() => {
+    const key = `${displayName}|${ingredientKey}`;
+    const match = blueprints.find((bp) => bp.title.toLowerCase() === displayName.toLowerCase());
+    const matchId = match?.id ?? null;
+    if (savedIdRef.current !== matchId) {
+      savedIdRef.current = matchId;
+      setSavedId(matchId);
+    }
+    if (prevKeyRef.current && prevKeyRef.current !== key) {
+      setJustSaved(false);
+    }
+    prevKeyRef.current = key;
+  }, [displayName, ingredientKey, blueprints]);
+
   const handleSave = useCallback(async () => {
-    const bp = await saveBlueprint({
-      name: displayName,
-      ingredientIds: ingredients.map((i) => i.id),
-      metadata: { overallHarmony, connectionSummary },
-    });
-    setSavedId(bp.id);
-    toast.success('Blueprint saved');
-    // Reset saved indicator after 3 seconds
-    setTimeout(() => setSavedId(null), 3000);
+    if (savingRef.current) return;
+    savingRef.current = true;
+    setIsSaving(true);
+    const wasUpdate = !!savedIdRef.current;
+    try {
+      const bp = await saveBlueprint({
+        id: savedIdRef.current ?? undefined,
+        name: displayName,
+        ingredientIds: ingredients.map((i) => i.id),
+        metadata: { overallHarmony, connectionSummary },
+      });
+      savedIdRef.current = bp.id;
+      setSavedId(bp.id);
+      setJustSaved(true);
+      toast.success(wasUpdate ? 'Blueprint updated' : 'Blueprint saved');
+      setTimeout(() => setJustSaved(false), 3000);
+    } finally {
+      savingRef.current = false;
+      setIsSaving(false);
+    }
   }, [displayName, ingredients, overallHarmony, connectionSummary, saveBlueprint]);
 
   if (ingredients.length < 2) {
@@ -242,21 +277,30 @@ export function FlavorLabBlueprint({ ingredients, connectionSummary, overallHarm
           <>
             <button
               onClick={handleSave}
-              className={`w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-[12px] font-bold transition-all active:scale-[0.98] ${
-                savedId
+              disabled={isSaving || justSaved}
+              aria-busy={isSaving}
+              className={`w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-[12px] font-bold transition-all active:scale-[0.98] disabled:cursor-not-allowed disabled:active:scale-100 ${
+                justSaved
                   ? 'bg-emerald-600 text-white'
+                  : isSaving
+                  ? 'bg-[var(--fg)] text-white opacity-60'
                   : 'bg-[var(--fg)] text-white hover:bg-[#111]'
               }`}
             >
-              {savedId ? (
+              {justSaved ? (
                 <>
                   <CheckCircle2 size={13} />
                   Blueprint Saved
                 </>
+              ) : isSaving ? (
+                <>
+                  <Loader2 size={13} className="animate-spin" />
+                  Saving…
+                </>
               ) : (
                 <>
                   <Save size={13} />
-                  Save Blueprint
+                  {savedId ? 'Update Blueprint' : 'Save Blueprint'}
                 </>
               )}
             </button>

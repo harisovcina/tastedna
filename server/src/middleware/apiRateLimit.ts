@@ -13,10 +13,10 @@ export const authLimiter = rateLimit({
   message: { error: 'Too many auth requests, please try again later' },
 });
 
-/** Write operations (create/update/delete): 30 requests per hour per IP */
+/** Write operations (create/update/delete): 30/hr in prod, 1000/hr in dev */
 export const writeLimiter = rateLimit({
   windowMs: 60 * 60 * 1000,
-  limit: 30,
+  limit: process.env.NODE_ENV === 'production' ? 30 : 1000,
   standardHeaders: 'draft-8',
   legacyHeaders: false,
   message: { error: 'Too many write requests, please try again later' },

@@ -141,9 +141,16 @@ function DesktopView() {
   const idToSlug = useFlavorStore((s) => s.idToSlug);
   const clearSelection = useFlavorStore((s) => s.clearSelection);
   const introAnimDone = useFlavorStore((s) => s.introAnimDone);
+  const setFlavorLabOpen = useFlavorStore((s) => s.setFlavorLabOpen);
   const { details } = useIngredientDetails();
   const [panelOpen, setPanelOpen] = useState(false);
   const chatIsOpen = useChatStore((s) => s.isOpen);
+
+  // If the Flavor Lab modal was left open when we navigated to another route,
+  // close it on return so the bottom-left dock isn't covered by a stale modal.
+  useEffect(() => {
+    setFlavorLabOpen(false);
+  }, [setFlavorLabOpen]);
 
   // Mutual exclusivity: ingredient panel and chat cannot both be open
   useEffect(() => {
@@ -193,7 +200,6 @@ function DesktopView() {
           </div>
 
           <FilterPanel />
-          <SelectionDock />
 
           <div className="fixed top-5 right-5 z-30 flex items-center gap-2 animate-fade-in">
             <InfoPanel />
@@ -211,6 +217,9 @@ function DesktopView() {
           </div>
         </>
       )}
+
+      {/* Flavor Lab dock — always mounted so it survives route remounts cleanly */}
+      <SelectionDock />
 
       {/* SearchBar has its own entrance animation */}
       <SearchBar panelOpen={panelOpen} />

@@ -57,6 +57,8 @@ CREATE INDEX IF NOT EXISTS idx_blueprints_created_at ON blueprints(created_at DE
 CREATE INDEX IF NOT EXISTS idx_users_username ON users(username);
 CREATE INDEX IF NOT EXISTS idx_users_google_id ON users(google_id);
 CREATE INDEX IF NOT EXISTS idx_blueprints_forked_from ON blueprints(forked_from) WHERE forked_from IS NOT NULL;
+-- Prevents a user from saving two blueprints with the same (case-insensitive) title
+CREATE UNIQUE INDEX IF NOT EXISTS uniq_blueprints_user_title ON blueprints(user_id, lower(title));
 CREATE INDEX IF NOT EXISTS idx_follows_follower ON follows(follower_id);
 CREATE INDEX IF NOT EXISTS idx_follows_following ON follows(following_id);
 CREATE INDEX IF NOT EXISTS idx_comments_blueprint ON comments(blueprint_id);

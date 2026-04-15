@@ -5,6 +5,7 @@ import { useAuthStore } from '../store/authStore';
 import { useBlueprintStore } from '../store/blueprintStore';
 import { useFlavorStore } from '../store/flavorStore';
 import { ComparisonModal } from '../components/comparison/ComparisonModal';
+import { TopNav } from '../components/ui/TopNav';
 import { getIngredientImageUrl } from '../utils/ingredientImage';
 import { groupColor } from '../utils/colors';
 import { getFoodGroup } from '../utils/foodGroups';
@@ -99,6 +100,8 @@ export function ProfilePage() {
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--fg)]">
+      <TopNav />
+
       {/* Subtle background texture */}
       <div
         className="fixed inset-0 pointer-events-none opacity-[0.03]"
@@ -108,7 +111,7 @@ export function ProfilePage() {
         }}
       />
 
-      <div className="relative max-w-[1100px] mx-auto px-4 sm:px-6 py-6 sm:py-8 flex flex-col md:flex-row gap-6 md:gap-8 animate-fade-in">
+      <div className="relative max-w-[1100px] mx-auto px-4 sm:px-6 pt-16 sm:pt-20 pb-6 sm:pb-8 flex flex-col md:flex-row gap-6 md:gap-8 animate-fade-in">
         {/* ── Left Sidebar ── */}
         <aside className="w-full md:w-[260px] md:shrink-0">
           {/* Back button */}
@@ -536,15 +539,14 @@ function BlueprintsTab() {
             return (
               <div
                 key={bp.id}
-                className="rounded-2xl overflow-hidden group cursor-pointer
-                           hover:shadow-lg active:scale-[0.995] transition-all duration-200"
+                className="rounded-2xl overflow-hidden
+                           hover:shadow-lg transition-all duration-200"
                 style={{
                   background: 'rgba(255,255,255,0.85)',
                   backdropFilter: 'blur(24px) saturate(1.8)',
                   WebkitBackdropFilter: 'blur(24px) saturate(1.8)',
                   boxShadow: '0 4px 24px rgba(0,0,0,0.05), 0 0 0 1px rgba(0,0,0,0.03)',
                 }}
-                onClick={() => openBlueprint(bp)}
               >
                 {/* Harmony accent bar */}
                 <div className="h-1 relative overflow-hidden bg-[var(--border-light)]">
@@ -555,8 +557,8 @@ function BlueprintsTab() {
                 </div>
 
                 <div className="p-5">
-                  {/* Top: title + actions */}
-                  <div className="flex items-start justify-between gap-3 mb-4">
+                  {/* Top: title + actions — stacks on mobile, side-by-side on sm+ */}
+                  <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-4">
                     <div className="min-w-0">
                       <h3 className="text-[16px] font-bold truncate leading-tight">{bp.title}</h3>
                       <div className="flex items-center gap-2 mt-1 text-[11px] text-[var(--fg-dim)] font-mono">
@@ -582,27 +584,42 @@ function BlueprintsTab() {
                       </div>
                     </div>
 
-                    {/* Action buttons */}
-                    <div className="flex items-center gap-1 shrink-0" onClick={(e) => e.stopPropagation()}>
+                    {/* Action buttons — equal-width row on mobile, inline on sm+ */}
+                    <div className="flex items-center gap-1.5 w-full sm:w-auto sm:shrink-0">
+                      <button
+                        onClick={() => openBlueprint(bp)}
+                        className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg
+                                   border border-[var(--border)] bg-white/60 hover:bg-amber-50 hover:border-amber-300 hover:text-amber-700
+                                   text-[11px] font-semibold text-[var(--fg-muted)] transition-colors
+                                   active:scale-[0.97]"
+                        title="Open in Flavor Lab"
+                      >
+                        <FlaskConical size={13} />
+                        Lab
+                      </button>
                       {bp.userId && (
                         <button
                           onClick={() => navigate(`/b/${bp.id}`)}
-                          className="w-8 h-8 rounded-xl flex items-center justify-center
-                                     text-[var(--fg-dim)] hover:text-amber-600 hover:bg-amber-50
-                                     opacity-0 group-hover:opacity-100 transition-all"
-                          title="View public page"
+                          className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg
+                                     border border-[var(--border)] bg-white/60 hover:bg-[var(--hover-bg)] hover:border-[var(--fg-muted)] hover:text-[var(--fg)]
+                                     text-[11px] font-semibold text-[var(--fg-muted)] transition-colors
+                                     active:scale-[0.97]"
+                          title="Open blueprint page"
                         >
-                          <ExternalLink size={14} />
+                          <ExternalLink size={13} />
+                          Page
                         </button>
                       )}
                       <button
                         onClick={() => handleDelete(bp.id)}
-                        className="w-8 h-8 rounded-xl flex items-center justify-center transition-all
-                                   text-[var(--fg-dim)] hover:text-red-500 hover:bg-red-50
-                                   opacity-0 group-hover:opacity-100"
+                        className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg
+                                   border border-[var(--border)] bg-white/60 hover:bg-red-50 hover:border-red-300 hover:text-red-600
+                                   text-[11px] font-semibold text-[var(--fg-muted)] transition-colors
+                                   active:scale-[0.97]"
                         title="Delete blueprint"
                       >
-                        <Trash2 size={14} />
+                        <Trash2 size={13} className="text-red-500" />
+                        Delete
                       </button>
                     </div>
                   </div>
