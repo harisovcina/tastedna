@@ -1,4 +1,4 @@
-import { API_BASE } from '../config';
+import { API_BASE } from '../lib/constants';
 
 /** Generate a creative blueprint title from ingredient names */
 export async function generateBlueprintTitle(ingredientNames: string[]): Promise<string> {

@@ -1,5 +1,5 @@
 import type { Pairing } from '../types/flavor';
-import { API_BASE } from '../config';
+import { API_BASE } from '../lib/constants';
 
 const cache = new Map<string, { data: Pairing[]; timestamp: number }>();
 const CACHE_TTL = 5 * 60 * 1000; // 5 minutes
